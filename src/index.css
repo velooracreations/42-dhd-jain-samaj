@@ -8,17 +8,16 @@
   --color-gold-light: #E6CE97;
   --color-gold-muted: #6F511C;
   --color-ivory: #FCFAF5;
-  --color-ivory-warm: #F2EDE2;
-  --color-sky-mist: #E8EFF5;
+  --color-ivory-warm: #F3EEE3;
   --color-surface: #FFFFFF;
-  --color-charcoal: #1E2423;
-  --color-ink-muted: #4D5553;
-  --color-border-warm: #E4DDD0;
+  --color-charcoal: #19201F;
+  --color-ink-muted: #4C5452;
+  --color-border-warm: #DBD4C6;
   --color-shok-bg: #F4F3F1;
   --color-shok-surface: #FFFFFF;
-  --color-shok-ink: #222222;
-  --color-shok-muted: #5A5A5A;
-  --color-shok-border: #D4D1CC;
+  --color-shok-ink: #1F1F1F;
+  --color-shok-muted: #555555;
+  --color-shok-border: #D2CFC9;
 
   --font-serif-en: "Fraunces", Georgia, serif;
   --font-serif-gu: "Noto Serif Gujarati", "Fraunces", serif;
@@ -30,7 +29,7 @@
 :root {
   color-scheme: light;
   --bg: #FCFAF5;
-  --fg: #1E2423;
+  --fg: #19201F;
 }
 
 html {
@@ -48,6 +47,7 @@ body {
   font-family: var(--font-sans-en);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 html[lang="gu"] body {
@@ -57,7 +57,7 @@ html[lang="gu"] body {
 
 .font-display {
   font-family: var(--font-serif-en);
-  font-variation-settings: "opsz" 72, "SOFT" 40;
+  font-variation-settings: "opsz" 72, "SOFT" 20;
 }
 
 html[lang="gu"] .font-display {
@@ -67,38 +67,13 @@ html[lang="gu"] .font-display {
 
 .font-mono {
   font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
-/* Subtle architectural Jain lotus divider pattern */
-.ornament-rule {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-.ornament-rule::before,
-.ornament-rule::after {
-  content: "";
+/* Crisp editorial rule */
+.editorial-rule {
   height: 1px;
-  flex: 1;
-  background: linear-gradient(90deg, transparent, rgba(185, 139, 62, 0.55), transparent);
-}
-
-/* Subtle heritage surface texture */
-.bg-heritage-pattern {
-  background-color: #FCFAF5;
-  background-image: radial-gradient(rgba(185, 139, 62, 0.14) 1px, transparent 1px);
-  background-size: 28px 28px;
-}
-
-/* Telli-inspired dotted hairline grid for real zones & affiliated trusts */
-.hairline-trust-grid {
-  display: grid;
-  border-top: 1px dashed rgba(23, 65, 60, 0.16);
-  border-left: 1px dashed rgba(23, 65, 60, 0.16);
-}
-.hairline-trust-cell {
-  border-right: 1px dashed rgba(23, 65, 60, 0.16);
-  border-bottom: 1px dashed rgba(23, 65, 60, 0.16);
+  background-color: #DBD4C6;
 }
 
 /* Focus rings for keyboard accessibility */
@@ -107,7 +82,7 @@ html[lang="gu"] .font-display {
   outline-offset: 2px;
 }
 
-/* Clean print stylesheets for Family Tree PDF Export, QR Card & Shok Sandesh Notice */
+/* Print stylesheets for Family Tree PDF Export, QR Card & Shok Sandesh Notice */
 @media print {
   header,
   footer,
@@ -119,9 +94,6 @@ html[lang="gu"] .font-display {
     background: #ffffff !important;
     color: #000000 !important;
   }
-  .print-only {
-    display: block !important;
-  }
   .print-card {
     box-shadow: none !important;
     border: 1px solid #999999 !important;
@@ -129,17 +101,16 @@ html[lang="gu"] .font-display {
   }
 }
 
-/* Accessible scrollbar */
+/* Restrained scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #F2EDE2;
+  background: #F3EEE3;
 }
 ::-webkit-scrollbar-thumb {
-  background: #B98B3E;
-  border-radius: 999px;
+  background: #B9B09F;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #17413C;
@@ -154,11 +125,10 @@ html.shok-mode ::-webkit-scrollbar-thumb:hover {
   background: #4A4A4A;
 }
 
-/* Subtle architectural fade-up */
-@keyframes heroFadeUp {
+@keyframes subtleReveal {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -166,10 +136,9 @@ html.shok-mode ::-webkit-scrollbar-thumb:hover {
   }
 }
 .animate-hero-in {
-  animation: heroFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: subtleReveal 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Respect reduced motion preferences */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { Building2, Lock, Search, ShieldCheck } from 'lucide-react';
+import { Lock, Search } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import { ORG_CONTACT } from '@/lib/verifiedData';
-import { Badge, Card, SectionHeading } from '@/components/ui/Primitives';
+import { Badge, SectionHeading } from '@/components/ui/Primitives';
 
 export function OrganizationPage() {
   const { lang, state } = useApp();
@@ -32,41 +32,50 @@ export function OrganizationPage() {
   });
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-12">
-      <SectionHeading
-        as="h1"
-        eyebrow={lang === 'gu' ? 'સંગઠન અને ટ્રસ્ટો' : 'Governance & Institutions'}
-        title={lang === 'gu' ? 'સંલગ્ન ટ્રસ્ટો અને સમાજ સંસ્થાઓ' : 'Organization & 22 Affiliated Institutions'}
-        subtitle={`Migrated from the Aug 2022 Vastipatrak Supplement (Page 8). Committee verification applies before any office-bearer roster or bank account details are published.`}
-      />
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 space-y-12">
+      <div className="border-b border-[#DBD4C6] pb-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <SectionHeading
+          as="h1"
+          eyebrow={lang === 'gu' ? 'સંગઠન અને ટ્રસ્ટો' : 'Governance & Institutions'}
+          title={lang === 'gu' ? 'સંલગ્ન ટ્રસ્ટો અને સમાજ સંસ્થાઓ' : 'Organization & 22 Affiliated Institutions'}
+          subtitle="Migrated from the Aug 2022 Vastipatrak Supplement (Page 8). Committee verification applies before any office-bearer roster or bank account details are published."
+        />
+        <Badge tone={state.publicBankDetailsEnabled ? 'green' : 'neutral'} className="shrink-0 self-start lg:self-end mb-2">
+          <Lock className="h-3 w-3" />
+          {state.publicBankDetailsEnabled ? 'Bank Details Approved' : 'Bank Accounts Gated'}
+        </Badge>
+      </div>
 
-      {/* Committee Roster Notice (honesty — no fabricated member names!) */}
-      <Card className="p-6 bg-[#F2EDE2] border-[#B98B3E]/40">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-start gap-3">
-            <ShieldCheck className="h-6 w-6 text-[#17413C] shrink-0 mt-0.5" />
-            <div>
-              <h2 className="font-display text-2xl font-semibold text-[#17413C]">
-                {lang === 'gu' ? 'વર્તમાન સમિતિ અને ટ્રસ્ટી મંડળ' : 'Executive Committee & Trustees Roster'}
-              </h2>
-              <p className="mt-1 text-sm text-[#4D5553]">
-                {lang === 'gu'
-                  ? 'સમિતિની ચકાસણી બાદ અધિકૃત હોદ્દેદારોની યાદી અહીં પ્રકાશિત થશે.'
-                  : `To uphold strict verification accuracy, committee member names and designations are managed through the Admin CMS after trust verification. Inquiries: ${ORG_CONTACT.phone} · ${ORG_CONTACT.email}.`}
-              </p>
-            </div>
-          </div>
-          <Badge tone={state.publicBankDetailsEnabled ? 'green' : 'neutral'} className="shrink-0 self-start">
-            <Lock className="h-3 w-3" />
-            {state.publicBankDetailsEnabled ? 'Bank Details Approved' : 'Bank Account Numbers Gated'}
-          </Badge>
+      {/* Governance Note */}
+      <div className="bg-[#F3EEE3] border-l-2 border-[#17413C] px-5 py-4 text-sm text-[#353C3B] leading-relaxed">
+        <strong className="text-[#0F2E2A]">
+          {lang === 'gu' ? 'વર્તમાન સમિતિ અને ટ્રસ્ટી મંડળ: ' : 'Executive Committee & Trustees Roster: '}
+        </strong>
+        {lang === 'gu'
+          ? 'સમિતિની ચકાસણી બાદ અધિકૃત હોદ્દેદારોની યાદી અહીં પ્રકાશિત થશે.'
+          : `Managed through the Admin CMS after trust verification — zero fabricated member names. Inquiries: ${ORG_CONTACT.phone} · ${ORG_CONTACT.email}.`}
+      </div>
+
+      {/* Controls */}
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#DBD4C6] pb-4">
+        <div className="flex flex-wrap gap-5 text-sm">
+          {types.map((tp) => (
+            <button
+              key={tp.key}
+              type="button"
+              onClick={() => setFilter(tp.key)}
+              className={`pb-1.5 border-b-2 transition-colors cursor-pointer font-medium ${
+                filter === tp.key
+                  ? 'border-[#17413C] text-[#0F2E2A]'
+                  : 'border-transparent text-[#4C5452] hover:text-[#17413C]'
+              }`}
+            >
+              {lang === 'gu' ? tp.gu : tp.en}
+            </button>
+          ))}
         </div>
-      </Card>
-
-      {/* Search & Filter */}
-      <div className="space-y-4">
-        <div className="relative max-w-md">
-          <Search className="h-4 w-4 text-[#4D5553] absolute left-3.5 top-3.5" />
+        <div className="relative w-full md:w-72 shrink-0">
+          <Search className="h-4 w-4 text-[#4C5452] absolute left-3 top-3" />
           <input
             id="org-search"
             name="org-search"
@@ -74,52 +83,51 @@ export function OrganizationPage() {
             aria-label={lang === 'gu' ? 'ટ્રસ્ટ, મંદિર અથવા શહેર શોધો' : 'Search trusts, temples, or cities'}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder={lang === 'gu' ? 'ટ્રસ્ટ, મંદિર અથવા શહેર શોધો...' : 'Search trusts, temples, or cities...'}
-            className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-[#D6CEC0] bg-white text-sm min-h-[44px]"
+            placeholder={lang === 'gu' ? 'ટ્રસ્ટ અથવા શહેર શોધો...' : 'Filter by name or city...'}
+            className="w-full pl-9 pr-3 py-2 rounded-[4px] border border-[#CBC3B4] bg-white text-sm min-h-[40px] focus:border-[#17413C] outline-none"
           />
-        </div>
-        <div className="flex flex-wrap gap-2">
-          {types.map((tp) => (
-            <button
-              key={tp.key}
-              onClick={() => setFilter(tp.key)}
-              className={`px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium border cursor-pointer ${
-                filter === tp.key
-                  ? 'bg-[#17413C] text-[#FCFAF5] border-[#17413C]'
-                  : 'bg-white text-[#4D5553] border-[#E4DDD0] hover:border-[#B98B3E]'
-              }`}
-            >
-              {lang === 'gu' ? tp.gu : tp.en}
-            </button>
-          ))}
         </div>
       </div>
 
-      {/* Affiliated Orgs Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        {list.map((org, idx) => (
-          <Card key={org.id} className="p-5 flex flex-col justify-between hover:border-[#B98B3E] transition-colors">
-            <div>
-              <div className="flex items-center justify-between gap-2 mb-3">
-                <Badge tone="gold" className="capitalize">{org.org_type.replace('_', ' ')}</Badge>
-                <span className="text-xs font-mono text-[#4D5553]">#{idx + 1}</span>
-              </div>
-              <div className="flex items-start gap-2.5">
-                <Building2 className="h-4 w-4 text-[#17413C] shrink-0 mt-1" />
-                <h3 className="font-semibold text-sm text-[#1E2423] leading-snug">
-                  {lang === 'gu' ? org.name_gu : org.name_en}
-                </h3>
-              </div>
-              {lang === 'en' && (
-                <p className="mt-2 text-xs text-[#6B625D] leading-relaxed">{org.name_gu}</p>
-              )}
-            </div>
-            <div className="mt-4 pt-3 border-t border-[#E4DDD0] flex items-center justify-between text-xs text-[#6F511C]">
-              <span>{org.city}</span>
-              <span>{org.is_verified ? 'Verified (2022 Ref)' : 'Pending'}</span>
-            </div>
-          </Card>
-        ))}
+      {/* Authentic Architectural Directory Table */}
+      <div className="overflow-x-auto">
+        <table className="w-full text-left border-collapse">
+          <thead>
+            <tr className="border-b border-[#19201F]/20 text-[11px] font-mono uppercase tracking-[0.12em] text-[#4C5452]">
+              <th className="py-3 pr-4 w-12">#</th>
+              <th className="py-3 pr-4">Institution / Trust Name</th>
+              <th className="py-3 pr-4 hidden sm:table-cell">Type</th>
+              <th className="py-3 pr-4">Location</th>
+              <th className="py-3 text-right hidden md:table-cell">Status</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-[#DBD4C6]">
+            {list.map((org, idx) => (
+              <tr key={org.id} className="hover:bg-[#F3EEE3]/50 transition-colors">
+                <td className="py-4 pr-4 text-xs font-mono text-[#6F511C] align-top">
+                  {String(idx + 1).padStart(2, '0')}
+                </td>
+                <td className="py-4 pr-4 align-top">
+                  <p className="font-medium text-sm sm:text-base text-[#19201F] leading-snug">
+                    {lang === 'gu' ? org.name_gu : org.name_en}
+                  </p>
+                  {lang === 'en' && (
+                    <p className="text-xs text-[#4C5452] mt-1 leading-relaxed">{org.name_gu}</p>
+                  )}
+                </td>
+                <td className="py-4 pr-4 text-xs font-mono uppercase tracking-wider text-[#4C5452] align-top hidden sm:table-cell whitespace-nowrap">
+                  {org.org_type.replace('_', ' ')}
+                </td>
+                <td className="py-4 pr-4 text-xs sm:text-sm font-mono text-[#19201F] align-top whitespace-nowrap">
+                  {org.city}
+                </td>
+                <td className="py-4 text-right text-xs font-mono text-[#17413C] align-top hidden md:table-cell whitespace-nowrap">
+                  {org.is_verified ? '2022 Ref' : 'Pending'}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
     </div>
   );

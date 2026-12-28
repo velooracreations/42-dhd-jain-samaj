@@ -209,7 +209,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             : 'bg-[#FCFAF5]/95 border-[#E4DDD0]'
         )}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[70px] flex items-center justify-between gap-4">
           <Link to="/" className="py-1" onClick={() => setMobileOpen(false)}>
             <BrandLogo calm={isShokMode} />
           </Link>
@@ -325,9 +325,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <Link
                 to="/login"
                 className={cn(
-                  'inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors whitespace-nowrap min-h-[42px]',
+                  'inline-flex items-center gap-2 px-4 py-2 rounded-[4px] text-sm font-medium transition-colors whitespace-nowrap min-h-[40px]',
                   isShokMode
-                    ? 'bg-[#222222] text-white hover:bg-[#3A3A3A]'
+                    ? 'bg-[#1F1F1F] text-white hover:bg-[#3A3A3A]'
                     : 'bg-[#17413C] text-[#FCFAF5] hover:bg-[#0F2E2A]'
                 )}
               >
@@ -461,10 +461,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
       {/* Footer — High-contrast monochrome on Shok Sandesh, rich institutional burgundy elsewhere */}
       <footer
         className={cn(
-          'no-print mt-16 border-t',
+          'no-print mt-0 border-t',
           isShokMode
-            ? 'bg-[#2A2A2A] text-[#E5E3DF] border-[#3F3F3F]'
-            : 'bg-[#0F2E2A] text-[#F2EDE2] border-[#B98B3E]/40'
+            ? 'bg-[#1F1F1F] text-[#E5E3DF] border-[#3A3A3A]'
+            : 'bg-[#0F2E2A] text-[#F2EDE2] border-white/10'
         )}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
