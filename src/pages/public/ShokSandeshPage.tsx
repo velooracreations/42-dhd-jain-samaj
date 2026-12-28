@@ -1,0 +1,158 @@
+import { Link, useParams } from 'react-router-dom';
+import { Flame, CalendarDays, MapPin, Phone, Printer, Share2, ArrowLeft, Plus } from 'lucide-react';
+import { useApp } from '@/context/AppContext';
+import { buildWhatsAppUrl, formatDate, formatShokWhatsApp } from '@/lib/utils';
+import { Badge, Button, EmptyState, SectionHeading } from '@/components/ui/Primitives';
+
+// STRICT DESIGN RULE:
+// Shok Sandesh pages are calm, dignified, monochrome ivory/charcoal.
+// ZERO bright colors, ZERO animations, ZERO commercial advertising.
+export function ShokSandeshPage() {
+  const { slug } = useParams();
+  const { lang, state } = useApp();
+
+  const visibleNotices = state.shokSandesh.filter(
+    (s) =>
+      (s.status === 'approved' && s.visibility === 'public') ||
+      (s.status === 'approved' && s.visibility === 'members_only' && state.session) ||
+      ['super_admin', 'main_admin', 'committee_admin'].includes(state.session?.role || '')
+  );
+
+  if (slug) {
+    const item = visibleNotices.find((s) => s.slug === slug);
+    if (!item) {
+      return (
+        <div className="max-w-xl mx-auto px-4 py-20">
+          <EmptyState
+            icon={Flame}
+            title="Notice Not Found or Pending Verification"
+            description="Death announcements require admin verification before publication."
+            action={<Link to="/shok-sandesh"><Button variant="shok">Back to Shok Sandesh</Button></Link>}
+          />
+        </div>
+      );
+    }
+
+    const url = window.location.href;
+    const waText = formatShokWhatsApp(
+      {
+        deceasedName: lang === 'gu' && item.deceased_name_gu ? item.deceased_name_gu : item.deceased_name_en,
+        familyName: item.family_name,
+        dateOfPassing: item.date_of_passing,
+        besnaDate: item.besna_date,
+        besnaTime: item.besna_time,
+        besnaVenue: item.besna_venue,
+        url,
+      },
+      lang
+    );
+
+    return (
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12 space-y-6">
+        <Link to="/shok-sandesh" className="no-print inline-flex items-center gap-1.5 text-sm font-medium text-[#3A3A3A] hover:underline">
+          <ArrowLeft className="h-4 w-4" /> All Notices
+        </Link>
+
+        <article className="print-card rounded-2xl bg-white border border-[#CFCBC4] p-8 sm:p-12 text-center shadow-sm">
+          <p className="text-sm font-semibold tracking-[0.18em] uppercase text-[#5A5A5A]">
+            શ્રદ્ધાંજલિ | ઓમ શાંતિ
+          </p>
+          <div className="mx-auto my-5 h-px w-24 bg-[#CFCBC4]" />
+          <div className="mx-auto h-20 w-20 rounded-full bg-[#F0EEEA] border border-[#CFCBC4] flex items-center justify-center text-[#3A3A3A]">
+            <Flame className="h-8 w-8" />
+          </div>
+          <h1 className="mt-5 font-display text-3xl sm:text-4xl font-semibold text-[#222222]">
+            {lang === 'gu' && item.deceased_name_gu ? item.deceased_name_gu : item.deceased_name_en}
+          </h1>
+          <p className="mt-2 text-base text-[#5A5A5A]">{item.family_name}</p>
+          <p className="mt-1 text-sm text-[#5A5A5A]">
+            {item.native_village && <>Native Village: {item.native_village}</>}
+            {item.current_residence && <> · {item.current_residence}</>}
+          </p>
+
+          <div className="mt-6 rounded-xl bg-[#F4F3F1] border border-[#E0DDD7] p-5 text-sm text-[#222222] leading-relaxed">
+            <p className="font-medium">
+              Date of Passing: <strong>{formatDate(item.date_of_passing, lang)}</strong>
+            </p>
+            <p className="mt-3 whitespace-pre-line">
+              {lang === 'gu' && item.message_gu ? item.message_gu : item.message_en}
+            </p>
+          </div>
+
+          {item.besna_date && (
+            <div className="mt-6 rounded-xl border border-[#CFCBC4] p-5 text-left text-sm space-y-2 text-[#222222]">
+              <h2 className="font-display text-xl font-semibold text-center mb-3">
+                {lang === 'gu' ? 'બેસણું / પ્રાર્થના સભા' : 'Besna / Condolence Meeting'}
+              </h2>
+              <p className="flex items-center gap-2"><CalendarDays className="h-4 w-4 text-[#5A5A5A]" /> {formatDate(item.besna_date, lang)} {item.besna_time && `· ${item.besna_time}`}</p>
+              {item.besna_venue && <p className="flex items-center gap-2"><MapPin className="h-4 w-4 text-[#5A5A5A]" /> {item.besna_venue}</p>}
+              <p className="flex items-center gap-2"><Phone className="h-4 w-4 text-[#5A5A5A]" /> {item.contact_person}: {item.contact_phone}</p>
+            </div>
+          )}
+        </article>
+
+        <div className="no-print flex flex-wrap justify-center gap-3">
+          <a href={buildWhatsAppUrl(waText)} target="_blank" rel="noreferrer">
+            <Button variant="shok"><Share2 className="h-4 w-4" /> Respectful WhatsApp Share</Button>
+          </a>
+          <Button variant="secondary" onClick={() => window.print()} className="border-[#CFCBC4] bg-white text-[#222222]">
+            <Printer className="h-4 w-4" /> Print / Save Notice
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <SectionHeading
+          as="h1"
+          align="left"
+          calm
+          eyebrow="Shok Sandesh | શોક સંદેશ"
+          title={lang === 'gu' ? 'શોક સંદેશ અને બેસણું સૂચનાઓ' : 'Shok Sandesh | શોક સંદેશ'}
+          subtitle="Verified condolence announcements presented in a dignified, distraction-free format. Zero advertisements."
+        />
+        <Link to="/shok-sandesh/new" className="shrink-0">
+          <Button variant="shok"><Plus className="h-4 w-4" /> Submit Notice</Button>
+        </Link>
+      </div>
+
+      {visibleNotices.length === 0 ? (
+        <div className="rounded-2xl border border-[#CFCBC4] bg-white p-10 text-center">
+          <Flame className="h-8 w-8 mx-auto text-[#5A5A5A] mb-3" />
+          <h2 className="font-display text-2xl font-semibold text-[#222222]">
+            {lang === 'gu' ? 'કોઈ પ્રકાશિત શોક સંદેશ નથી' : 'No Published Notices'}
+          </h2>
+          <p className="mt-2 text-sm text-[#5A5A5A] max-w-md mx-auto">
+            All death announcements undergo strict admin verification before publication to protect families.
+          </p>
+        </div>
+      ) : (
+        <div className="space-y-4">
+          {visibleNotices.map((item) => (
+            <Link
+              key={item.id}
+              to={`/shok-sandesh/${item.slug}`}
+              className="block rounded-xl bg-white border border-[#D4D1CC] p-6 hover:border-[#222222] transition-colors"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <Badge tone="shok">Shok Sandesh</Badge>
+                <span className="text-xs text-[#5A5A5A]">{formatDate(item.date_of_passing, lang)}</span>
+              </div>
+              <h2 className="font-display text-2xl font-semibold text-[#222222]">
+                {lang === 'gu' && item.deceased_name_gu ? item.deceased_name_gu : item.deceased_name_en}
+              </h2>
+              <p className="text-sm text-[#5A5A5A] mt-1">
+                {item.family_name}
+                {item.native_village ? ` · ${item.native_village}` : ''}
+                {item.besna_date ? ` · Besna: ${formatDate(item.besna_date, lang)}` : ''}
+              </p>
+            </Link>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}

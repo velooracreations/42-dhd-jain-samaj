@@ -1,0 +1,29 @@
+User-agent: *
+Allow: /
+Allow: /about
+Allow: /organization
+Allow: /news
+Allow: /events
+Allow: /invitations
+Allow: /shok-sandesh
+Allow: /scholarships
+Allow: /downloads
+Allow: /gallery
+Allow: /contact
+
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /directory
+Disallow: /family
+Disallow: /family-tree
+Disallow: /matrimonial
+Disallow: /settings
+Disallow: /business
+Disallow: /login
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /verify
+Disallow: /invitations/new
+Disallow: /shok-sandesh/new
+
+Sitemap: https://42dhdjainsamaj.com/sitemap.xml

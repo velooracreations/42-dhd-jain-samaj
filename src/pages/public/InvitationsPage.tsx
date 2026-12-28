@@ -1,0 +1,232 @@
+import React, { useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { CalendarDays, Clock, MapPin, Copy, Share2, Printer, MailOpen, ArrowLeft, Plus } from 'lucide-react';
+import { useApp } from '@/context/AppContext';
+import {
+  buildGoogleCalendarUrl,
+  buildWhatsAppUrl,
+  formatDate,
+  formatInvitationWhatsApp,
+  getCountdownLabel,
+} from '@/lib/utils';
+import { Badge, Button, Card, EmptyState, Input, SectionHeading, Textarea } from '@/components/ui/Primitives';
+
+export function InvitationsPage() {
+  const { slug } = useParams();
+  const { lang, state, rsvpInvitation, notify } = useApp();
+  const [guestName, setGuestName] = useState(state.session?.full_name || '');
+  const [guestCount, setGuestCount] = useState(2);
+  const [rsvpNote, setRsvpNote] = useState('');
+
+  const visibleInvitations = state.invitations.filter(
+    (i) =>
+      (i.status === 'approved' && i.visibility === 'public') ||
+      (i.status === 'approved' && i.visibility === 'members_only' && state.session) ||
+      ['super_admin', 'main_admin', 'committee_admin'].includes(state.session?.role || '')
+  );
+
+  if (slug) {
+    const inv = visibleInvitations.find((i) => i.slug === slug);
+    if (!inv) {
+      return (
+        <div className="max-w-xl mx-auto px-4 py-20 text-center">
+          <EmptyState
+            icon={MailOpen}
+            title="Invitation Not Found or Restricted"
+            description="This invitation may still be awaiting committee verification or restricted to verified members."
+            action={<Link to="/invitations"><Button variant="outline">Back to Invitations</Button></Link>}
+          />
+        </div>
+      );
+    }
+
+    const url = window.location.href;
+    const waText = formatInvitationWhatsApp(
+      {
+        title: lang === 'gu' && inv.title_gu ? inv.title_gu : inv.title_en,
+        eventDate: inv.event_date,
+        eventTime: inv.event_time,
+        venue: `${inv.venue}, ${inv.city}`,
+        hostName: inv.host_name,
+        url,
+      },
+      lang
+    );
+
+    const handleRsvp = (e: React.FormEvent) => {
+      e.preventDefault();
+      if (!guestName.trim()) return;
+      rsvpInvitation(inv.id, { guest_name: guestName.trim(), attending: true, guest_count: guestCount, note: rsvpNote });
+      setRsvpNote('');
+    };
+
+    const handleCopy = () => {
+      navigator.clipboard?.writeText(url);
+      notify(lang === 'gu' ? 'લિંક કોપી થઈ!' : 'Invitation link copied!');
+    };
+
+    return (
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6">
+        <Link to="/invitations" className="no-print inline-flex items-center gap-1.5 text-sm font-medium text-[#641E32] hover:underline">
+          <ArrowLeft className="h-4 w-4" /> All Invitations
+        </Link>
+
+        {/* Invitation Artwork Card */}
+        <article className="print-card relative overflow-hidden rounded-2xl border-2 border-[#C49A45]/60 bg-[#FAF7F0] shadow-xl">
+          <div className="relative p-8 sm:p-14 text-center">
+            <img
+              src="/images/invitation-motif.webp"
+              alt=""
+              aria-hidden="true"
+              className="absolute inset-0 h-full w-full object-cover opacity-55 pointer-events-none"
+            />
+            <div className="relative z-10 max-w-2xl mx-auto bg-[#FAF7F0]/88 backdrop-blur-[2px] rounded-xl p-6 sm:p-10 border border-[#C49A45]/35">
+              <div className="flex flex-wrap items-center justify-center gap-2 mb-4">
+                <Badge tone="gold" className="capitalize">{inv.category.replace('_', ' ')}</Badge>
+                {inv.status !== 'approved' && <Badge tone="amber">Pending Verification</Badge>}
+                <Badge tone="burgundy">{getCountdownLabel(inv.event_date)}</Badge>
+              </div>
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#7A5B1F]">
+                ॥ શ્રી જિનેન્દ્રાય નમઃ ॥
+              </p>
+              <h1 className="mt-3 font-display text-3xl sm:text-5xl font-bold text-[#641E32]">
+                {lang === 'gu' && inv.title_gu ? inv.title_gu : inv.title_en}
+              </h1>
+              <p className="mt-4 text-base text-[#292929] leading-relaxed">
+                {lang === 'gu' && inv.description_gu ? inv.description_gu : inv.description_en}
+              </p>
+
+              <div className="ornament-rule my-6 max-w-xs mx-auto">
+                <span className="h-2 w-2 rotate-45 bg-[#C49A45]" />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm text-[#292929]">
+                <div className="rounded-lg bg-white/90 border border-[#E5DCCB] p-3">
+                  <CalendarDays className="h-4 w-4 text-[#641E32] mx-auto mb-1" />
+                  <p className="font-semibold">{formatDate(inv.event_date, lang)}</p>
+                </div>
+                <div className="rounded-lg bg-white/90 border border-[#E5DCCB] p-3">
+                  <Clock className="h-4 w-4 text-[#641E32] mx-auto mb-1" />
+                  <p className="font-semibold">{inv.event_time || 'As scheduled'}</p>
+                </div>
+                <div className="rounded-lg bg-white/90 border border-[#E5DCCB] p-3">
+                  <MapPin className="h-4 w-4 text-[#641E32] mx-auto mb-1" />
+                  <p className="font-semibold">{inv.city}</p>
+                </div>
+              </div>
+
+              <p className="mt-5 text-sm text-[#5C5550]">
+                <strong>Venue:</strong> {inv.venue}
+              </p>
+              <p className="mt-2 text-sm text-[#641E32] font-semibold">
+                With regards: {inv.host_name}
+              </p>
+              <p className="mt-1 text-xs text-[#5C5550]">
+                Contact: {inv.contact_person} · {inv.contact_phone}
+              </p>
+            </div>
+          </div>
+        </article>
+
+        {/* Share & Actions */}
+        <div className="no-print flex flex-wrap justify-center gap-3">
+          <a href={buildWhatsAppUrl(waText)} target="_blank" rel="noreferrer">
+            <Button variant="primary"><Share2 className="h-4 w-4" /> WhatsApp Share</Button>
+          </a>
+          <Button variant="gold" onClick={handleCopy}><Copy className="h-4 w-4" /> Copy Link</Button>
+          <a
+            href={buildGoogleCalendarUrl({
+              title: inv.title_en,
+              details: inv.description_en,
+              location: `${inv.venue}, ${inv.city}`,
+              date: inv.event_date,
+              startTime: inv.event_time,
+            })}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <Button variant="outline"><CalendarDays className="h-4 w-4" /> Add to Calendar</Button>
+          </a>
+          <Button variant="secondary" onClick={() => window.print()}>
+            <Printer className="h-4 w-4" /> Print / Save PDF
+          </Button>
+        </div>
+
+        {/* RSVP Form */}
+        <Card className="no-print p-6">
+          <h2 className="font-display text-2xl font-semibold text-[#641E32]">RSVP Attendance ({inv.rsvps.length})</h2>
+          <form onSubmit={handleRsvp} className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <Input label="Guest / Family Name" value={guestName} onChange={(e) => setGuestName(e.target.value)} required />
+            <Input label="Total Guests" type="number" min={1} max={25} value={guestCount} onChange={(e) => setGuestCount(Number(e.target.value))} required />
+            <div className="sm:col-span-2">
+              <Textarea label="Blessings / Note (optional)" value={rsvpNote} onChange={(e) => setRsvpNote(e.target.value)} />
+            </div>
+            <div className="sm:col-span-2">
+              <Button type="submit">Confirm RSVP</Button>
+            </div>
+          </form>
+        </Card>
+      </div>
+    );
+  }
+
+  return (
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <SectionHeading
+          as="h1"
+          align="left"
+          eyebrow={lang === 'gu' ? 'ડિજિટલ પત્રિકા' : 'Digital Invitations'}
+          title={lang === 'gu' ? 'આમંત્રણ પત્રિકાઓ' : 'Community & Family Invitations'}
+          subtitle="Verified marriage, engagement, religious, housewarming, and family ceremony invitations."
+        />
+        <Link to="/invitations/new" className="shrink-0">
+          <Button variant="gold"><Plus className="h-4 w-4" /> Submit Invitation</Button>
+        </Link>
+      </div>
+
+      {visibleInvitations.length === 0 ? (
+        <EmptyState
+          icon={MailOpen}
+          title={lang === 'gu' ? 'હાલમાં કોઈ આમંત્રણ પ્રકાશિત નથી' : 'No Approved Invitations Yet'}
+          description="Submit an invitation for Admin verification. Once approved, it receives a unique shareable URL, countdown, RSVP, and WhatsApp message."
+          action={<Link to="/invitations/new"><Button>Submit Invitation</Button></Link>}
+        />
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {visibleInvitations.map((inv) => {
+            const url = `${window.location.origin}/invitations/${inv.slug}`;
+            const wa = buildWhatsAppUrl(
+              formatInvitationWhatsApp(
+                { title: inv.title_en, eventDate: inv.event_date, eventTime: inv.event_time, venue: inv.venue, hostName: inv.host_name, url },
+                lang
+              )
+            );
+            return (
+              <Card key={inv.id} className="overflow-hidden flex flex-col border-[#C49A45]/35">
+                <div className="h-2 bg-[#641E32]" />
+                <div className="p-6 flex-1 flex flex-col">
+                  <div className="flex items-center justify-between gap-2">
+                    <Badge tone="gold" className="capitalize">{inv.category.replace('_', ' ')}</Badge>
+                    <span className="text-xs text-[#5C5550]">{inv.rsvps.length} RSVPs</span>
+                  </div>
+                  <h2 className="mt-3 font-display text-2xl font-semibold text-[#641E32]">
+                    {lang === 'gu' && inv.title_gu ? inv.title_gu : inv.title_en}
+                  </h2>
+                  <p className="mt-2 text-sm text-[#5C5550] flex-1">{inv.host_name}</p>
+                  <p className="mt-2 text-xs text-[#5C5550] flex items-center gap-1.5">
+                    <CalendarDays className="h-3.5 w-3.5 text-[#7A5B1F]" /> {formatDate(inv.event_date, lang)} · {inv.city}
+                  </p>
+                  <div className="mt-5 pt-4 border-t border-[#E5DCCB] flex gap-2">
+                    <Link to={`/invitations/${inv.slug}`} className="flex-1"><Button size="sm" className="w-full">Open Card</Button></Link>
+                    <a href={wa} target="_blank" rel="noreferrer"><Button size="sm" variant="secondary"><Share2 className="h-4 w-4" /></Button></a>
+                  </div>
+                </div>
+              </Card>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}

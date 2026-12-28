@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@theme {
+  --color-burgundy: #641E32;
+  --color-burgundy-deep: #4A1424;
+  --color-burgundy-soft: #7E2D44;
+  --color-gold: #C49A45;
+  --color-gold-light: #DFC27E;
+  --color-gold-muted: #7A5B1F;
+  --color-ivory: #FAF7F0;
+  --color-ivory-warm: #F3EDE0;
+  --color-surface: #FFFFFF;
+  --color-saffron: #D99A35;
+  --color-charcoal: #292929;
+  --color-ink-muted: #5C5550;
+  --color-border-warm: #E5DCCB;
+  --color-shok-bg: #F4F3F1;
+  --color-shok-surface: #FFFFFF;
+  --color-shok-ink: #222222;
+  --color-shok-muted: #5A5A5A;
+  --color-shok-border: #D4D1CC;
+
+  --font-serif-en: "Cormorant Garamond", Georgia, serif;
+  --font-serif-gu: "Noto Serif Gujarati", "Cormorant Garamond", serif;
+  --font-sans-en: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans-gu: "Noto Sans Gujarati", "Plus Jakarta Sans", sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #FAF7F0;
+  --fg: #292929;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+html.senior-font {
+  font-size: 18px;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans-en);
+  overflow-x: hidden;
+}
+
+html[lang="gu"] body {
+  font-family: var(--font-sans-gu);
+  line-height: 1.72;
+}
+
+.font-display {
+  font-family: var(--font-serif-en);
+}
+
+html[lang="gu"] .font-display {
+  font-family: var(--font-serif-gu);
+  line-height: 1.38;
+}
+
+/* Subtle architectural Jain lotus divider pattern */
+.ornament-rule {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.ornament-rule::before,
+.ornament-rule::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, transparent, rgba(196, 154, 69, 0.55), transparent);
+}
+
+/* Subtle heritage surface texture (non-flashy) */
+.bg-heritage-pattern {
+  background-color: #FAF7F0;
+  background-image: radial-gradient(rgba(196, 154, 69, 0.14) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Focus rings for keyboard accessibility */
+:focus-visible {
+  outline: 2px solid #C49A45;
+  outline-offset: 2px;
+}
+
+/* Clean print stylesheets for Family Tree PDF Export, QR Card & Shok Sandesh Notice */
+@media print {
+  header,
+  footer,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-card {
+    box-shadow: none !important;
+    border: 1px solid #999999 !important;
+    break-inside: avoid;
+  }
+}
+
+/* Accessible scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F3EDE0;
+}
+::-webkit-scrollbar-thumb {
+  background: #C49A45;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #641E32;
+}
+
+/* Subtle architectural fade-up replacing heavy JS animation libs */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-hero-in {
+  animation: heroFadeUp 0.45s ease-out both;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
