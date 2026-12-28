@@ -56,14 +56,14 @@ export function HomePage() {
       sub: lang === 'gu' ? 'સત્તાવાર ઝોન' : 'Zone',
       to: '/about',
     })),
-    { label: lang === 'gu' ? 'ચૈતન્યધામ ધણપ' : 'Chaitanyadham', sub: 'Dhanap', to: '/organization' },
-    { label: lang === 'gu' ? 'જૈન કેળવણી મંડળ' : 'Kelvani Mandal', sub: 'Scholarships', to: '/scholarships' },
-    { label: lang === 'gu' ? 'જીવન સુરભી યોજના' : 'Jivan Surbhi', sub: 'Welfare', to: '/downloads' },
-    { label: lang === 'gu' ? 'કુટુંબ સુરક્ષા ગ્રુપ' : 'Kutumb Suraksha', sub: 'Ahmedabad', to: '/organization' },
-    { label: lang === 'gu' ? 'વર્ધમાન ઉત્કર્ષ ફંડ' : 'Utkarsh Fund', sub: 'Trust Fund', to: '/downloads' },
+    { label: lang === 'gu' ? 'ચૈતન્યધામ ધણપ' : 'Chaitanyadham', sub: lang === 'gu' ? 'ધણપ' : 'Dhanap', to: '/organization' },
+    { label: lang === 'gu' ? 'જૈન કેળવણી મંડળ' : 'Kelvani Mandal', sub: lang === 'gu' ? 'શિષ્યવૃત્તિ' : 'Scholarships', to: '/scholarships' },
+    { label: lang === 'gu' ? 'જીવન સુરભી યોજના' : 'Jivan Surbhi', sub: lang === 'gu' ? 'કલ્યાણ' : 'Welfare', to: '/downloads' },
+    { label: lang === 'gu' ? 'કુટુંબ સુરક્ષા ગ્રુપ' : 'Kutumb Suraksha', sub: lang === 'gu' ? 'અમદાવાદ' : 'Ahmedabad', to: '/organization' },
+    { label: lang === 'gu' ? 'વર્ધમાન ઉત્કર્ષ ફંડ' : 'Utkarsh Fund', sub: lang === 'gu' ? 'ટ્રસ્ટ ફંડ' : 'Trust Fund', to: '/downloads' },
     { label: lang === 'gu' ? 'ચૈતન્ય યુવા ફોરમ' : 'Chaitanya Yuva', sub: 'CYF', to: '/organization' },
     { label: lang === 'gu' ? 'ધર્મ સંગીની ફોરમ' : 'Dharma Sangini', sub: 'CDF', to: '/organization' },
-    { label: lang === 'gu' ? 'જૈન છાત્રાલય પ્રાંતિજ' : 'Jain Chhatralaya', sub: 'Prantij', to: '/organization' },
+    { label: lang === 'gu' ? 'જૈન છાત્રાલય પ્રાંતિજ' : 'Jain Chhatralaya', sub: lang === 'gu' ? 'પ્રાંતિજ' : 'Prantij', to: '/organization' },
   ];
 
   const primaryDock = [
@@ -83,21 +83,24 @@ export function HomePage() {
       {/* SECTION 1: TELLI-INSPIRED WATERCOLOR VIGNETTE HERO + MEDALLION + FLOATING PILL CTA */}
       <section className="relative overflow-hidden bg-[#FCFAF5] pt-10 pb-8 sm:pt-14 sm:pb-12">
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Centered Feathered Watercolor Artwork */}
-          <div className="relative rounded-3xl overflow-hidden bg-[#FCFAF5] min-h-[500px] sm:min-h-[560px] flex flex-col items-center justify-start pt-6 pb-36 sm:pt-10 sm:pb-44 px-4 sm:px-8 text-center">
+          {/* Centered Feathered Watercolor Artwork — melts seamlessly into #FCFAF5 */}
+          <div className="relative bg-[#FCFAF5] min-h-[480px] sm:min-h-[540px] flex flex-col items-center justify-start pt-4 pb-32 sm:pt-8 sm:pb-40 px-4 sm:px-8 text-center">
             <img
               src="/images/hero-vignette.webp"
               alt="Watercolor painting of white marble Jain temple domes and a multi-generational family walking toward sunrise"
               fetchPriority="high"
               decoding="async"
-              className="absolute inset-0 h-full w-full object-cover object-bottom pointer-events-none select-none"
+              className="absolute inset-0 h-full w-full object-cover object-bottom mix-blend-multiply pointer-events-none select-none"
+              style={{
+                WebkitMaskImage: 'radial-gradient(ellipse 92% 90% at 50% 52%, #000 58%, transparent 100%)',
+                maskImage: 'radial-gradient(ellipse 92% 90% at 50% 52%, #000 58%, transparent 100%)',
+              }}
             />
-            {/* Soft radial edge feather dissolving cleanly into #FCFAF5 */}
             <div
               className="absolute inset-0 pointer-events-none"
               style={{
                 background:
-                  'radial-gradient(ellipse 84% 76% at 50% 42%, rgba(252,250,245,0.42) 0%, rgba(252,250,245,0.12) 56%, rgba(252,250,245,0.92) 96%, #FCFAF5 100%)',
+                  'radial-gradient(ellipse 76% 62% at 50% 34%, rgba(252,250,245,0.52) 0%, rgba(252,250,245,0.08) 65%, transparent 100%)',
               }}
               aria-hidden="true"
             />
@@ -123,8 +126,8 @@ export function HomePage() {
 
               <p className="mt-4 max-w-xl text-base sm:text-lg text-[#2C3533] leading-relaxed font-normal">
                 {lang === 'gu'
-                  ? '૪૨ દશા હુમ્મડ દિગંબર જૈન ચોખલા પંચ માટે એક વિશ્વસનીય ડિજિટલ ઘર — ઈ-વસ્તીપત્રક, પરિવાર વૃક્ષ, લગ્ન પરિચય, આમંત્રણો અને સેવા.'
-                  : 'One trusted digital home for the 42 Dasha Hummad Digambar Jain Samaj — E-Vastipatrak, family trees, matrimonial, invitations & seva.'}
+                  ? '૪૨ દશા હુમ્મડ દિગંબર જૈન ચોખલા પંચ માટે એક વિશ્વસનીય ડિજિટલ ઘર — ઈ\u2011વસ્તીપત્રક, પરિવાર વૃક્ષ, લગ્ન પરિચય, આમંત્રણો અને સેવા.'
+                  : 'One trusted digital home for the 42 Dasha Hummad Digambar Jain Samaj — E\u2011Vastipatrak, family trees, matrimonial, invitations & seva.'}
               </p>
 
               {/* Signature Elevated White Pill CTA Card */}
@@ -201,7 +204,7 @@ export function HomePage() {
         </div>
 
         {/* Compact Secondary Services Strip */}
-        <div className="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           {quickCards.slice(3, 8).filter((c) => c.to !== '/shok-sandesh').map((item) => {
             const Icon = item.icon;
             return (
@@ -355,7 +358,7 @@ export function HomePage() {
               icon={CalendarDays}
               title={lang === 'gu' ? 'કોઈ આગામી કાર્યક્રમ પ્રકાશિત નથી' : 'No Published Events Yet'}
               description={lang === 'gu' ? 'સમિતિ દ્વારા મંજૂર થયેલા કાર્યક્રમો અહીં દેખાશે. તમે એડમિન પેનલમાંથી નવા કાર્યક્રમ ઉમેરી શકો છો.' : 'Approved community events published by the committee will appear here. Zero placeholder events are shown as live schedules.'}
-              action={<Link to="/events"><Button variant="outline">Open Events Calendar</Button></Link>}
+              action={<Link to="/events"><Button variant="outline">{lang === 'gu' ? 'કાર્યક્રમ કેલેન્ડર ખોલો' : 'Open Events Calendar'}</Button></Link>}
             />
           )}
         </div>
@@ -507,8 +510,11 @@ export function HomePage() {
               { label: lang === 'gu' ? 'લગ્ન પ્રોફાઇલ્સ' : 'Matrimonial Profiles', value: verifiedMatCount },
               { label: lang === 'gu' ? 'સમાજ ઝોન' : 'Official Zones', value: OFFICIAL_ZONES.length },
               { label: lang === 'gu' ? 'આગામી કાર્યક્રમો' : 'Upcoming Events', value: publishedEvents.length },
-            ].map((stat) => (
-              <div key={stat.label} className="rounded-xl border border-[#E6CE97]/30 bg-white/5 p-5 text-center">
+            ].map((stat, idx) => (
+              <div
+                key={stat.label}
+                className={`rounded-xl border border-[#E6CE97]/30 bg-white/5 p-5 text-center ${idx === 4 ? 'col-span-2 md:col-span-1' : ''}`}
+              >
                 <div className="font-display text-3xl sm:text-4xl font-bold text-[#E6CE97]">{stat.value}</div>
                 <div className="mt-1 text-xs sm:text-sm text-[#F2EDE2]/90">{stat.label}</div>
               </div>

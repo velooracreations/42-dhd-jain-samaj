@@ -169,7 +169,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 aria-pressed={lang === 'en'}
                 aria-label="English"
                 className={cn(
-                  'px-2.5 py-1 rounded text-[11px] font-semibold cursor-pointer min-h-[28px]',
+                  'px-3 py-1 rounded text-[11px] font-semibold cursor-pointer min-h-[28px]',
                   lang === 'en'
                     ? isShokMode
                       ? 'bg-white text-[#222222]'
@@ -185,7 +185,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 aria-pressed={lang === 'gu'}
                 aria-label="Gujarati"
                 className={cn(
-                  'px-2.5 py-1 rounded text-[11px] font-semibold cursor-pointer min-h-[28px]',
+                  'px-3 py-1 rounded text-[11px] font-semibold cursor-pointer min-h-[28px]',
                   lang === 'gu'
                     ? isShokMode
                       ? 'bg-white text-[#222222]'

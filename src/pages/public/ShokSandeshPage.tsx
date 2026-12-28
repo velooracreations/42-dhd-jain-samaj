@@ -105,13 +105,13 @@ export function ShokSandeshPage() {
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10">
         <SectionHeading
           as="h1"
           align="left"
           calm
-          eyebrow="Shok Sandesh | શોક સંદેશ"
-          title={lang === 'gu' ? 'શોક સંદેશ અને બેસણું સૂચનાઓ' : 'Shok Sandesh | શોક સંદેશ'}
+          eyebrow={lang === 'gu' ? 'બેસણું અને શ્રદ્ધાંજલિ સૂચનાઓ' : 'Condolence & Besna Notices'}
+          title={lang === 'gu' ? 'શોક સંદેશ' : 'Shok Sandesh | શોક સંદેશ'}
           subtitle="Verified condolence announcements presented in a dignified, distraction-free format. Zero advertisements."
         />
         <Link to="/shok-sandesh/new" className="shrink-0">
