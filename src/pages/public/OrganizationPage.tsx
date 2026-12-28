@@ -68,7 +68,10 @@ export function OrganizationPage() {
         <div className="relative max-w-md">
           <Search className="h-4 w-4 text-[#5C5550] absolute left-3.5 top-3.5" />
           <input
+            id="org-search"
+            name="org-search"
             type="text"
+            aria-label={lang === 'gu' ? 'ટ્રસ્ટ, મંદિર અથવા શહેર શોધો' : 'Search trusts, temples, or cities'}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={lang === 'gu' ? 'ટ્રસ્ટ, મંદિર અથવા શહેર શોધો...' : 'Search trusts, temples, or cities...'}

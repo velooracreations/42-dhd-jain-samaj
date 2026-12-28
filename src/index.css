@@ -126,6 +126,15 @@ html[lang="gu"] .font-display {
 ::-webkit-scrollbar-thumb:hover {
   background: #641E32;
 }
+html.shok-mode ::-webkit-scrollbar-track {
+  background: #F4F3F1;
+}
+html.shok-mode ::-webkit-scrollbar-thumb {
+  background: #8C8A85;
+}
+html.shok-mode ::-webkit-scrollbar-thumb:hover {
+  background: #4A4A4A;
+}
 
 /* Subtle architectural fade-up replacing heavy JS animation libs */
 @keyframes heroFadeUp {

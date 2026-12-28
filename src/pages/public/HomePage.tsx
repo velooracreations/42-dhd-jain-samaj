@@ -434,10 +434,19 @@ export function HomePage() {
               <div>
                 <p className="font-semibold text-[#DFC27E]">{t(lang, 'historicalLabel')}</p>
                 <p className="text-[#F3EDE0]/90 mt-0.5">
-                  {lang === 'gu' ? HISTORICAL_2022_SUMMARY.edition_gu : HISTORICAL_2022_SUMMARY.edition_en}:{' '}
-                  <strong>{HISTORICAL_2022_SUMMARY.total_families.toLocaleString()}</strong> families ·{' '}
-                  <strong>{HISTORICAL_2022_SUMMARY.total_members.toLocaleString()}</strong> members ({HISTORICAL_2022_SUMMARY.male.toLocaleString()} M / {HISTORICAL_2022_SUMMARY.female.toLocaleString()} F) across 10 zones.
-                  Live database counts above update automatically as records are verified & imported.
+                  {lang === 'gu' ? (
+                    <>
+                      {HISTORICAL_2022_SUMMARY.edition_gu}:{' '}
+                      <strong>{HISTORICAL_2022_SUMMARY.total_families.toLocaleString('en-IN')}</strong> પરિવારો ·{' '}
+                      <strong>{HISTORICAL_2022_SUMMARY.total_members.toLocaleString('en-IN')}</strong> સભ્યો ({HISTORICAL_2022_SUMMARY.male.toLocaleString('en-IN')} પુ. / {HISTORICAL_2022_SUMMARY.female.toLocaleString('en-IN')} સ્ત્રી) — ૧૦ ઝોન. ઉપરના આંકડા ચકાસાયેલ ડેટાબેઝ રેકોર્ડમાંથી આપમેળે અપડેટ થાય છે.
+                    </>
+                  ) : (
+                    <>
+                      {HISTORICAL_2022_SUMMARY.edition_en}:{' '}
+                      <strong>{HISTORICAL_2022_SUMMARY.total_families.toLocaleString()}</strong> families ·{' '}
+                      <strong>{HISTORICAL_2022_SUMMARY.total_members.toLocaleString()}</strong> members ({HISTORICAL_2022_SUMMARY.male.toLocaleString()} M / {HISTORICAL_2022_SUMMARY.female.toLocaleString()} F) across 10 zones. Live database counts above update automatically as records are verified &amp; imported.
+                    </>
+                  )}
                 </p>
               </div>
             </div>

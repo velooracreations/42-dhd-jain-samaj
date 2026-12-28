@@ -43,7 +43,9 @@ export function FamilyPage() {
             <p className="text-[11px] uppercase tracking-[0.18em] text-[#DFC27E]">{ORG_CONTACT.motto_en}</p>
             <h2 className="font-display text-2xl font-bold">{ORG_CONTACT.name_en}</h2>
           </div>
-          <Badge tone="gold">{family.family_code}</Badge>
+          <span className="inline-flex items-center rounded-full border border-[#DFC27E]/60 bg-white/15 px-3 py-1 text-xs font-semibold text-[#FAF7F0]">
+            {family.family_code}
+          </span>
         </div>
         <div className="p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-8 bg-[#FAF7F0]">
           <div className="rounded-xl bg-white p-4 border border-[#E5DCCB] shadow-sm shrink-0">

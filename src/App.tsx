@@ -4,6 +4,7 @@ import { AppProvider } from '@/context/AppContext';
 import { Layout } from '@/components/Layout';
 import { ProtectedRoute } from '@/components/ProtectedRoute';
 import { RouteEffects } from '@/components/PageMeta';
+import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { HomePage } from '@/pages/public/HomePage';
 
 // Route-level code splitting for fast Indian 4G mobile load times
@@ -51,8 +52,9 @@ export default function App() {
       <BrowserRouter>
         <RouteEffects />
         <Layout>
-          <Suspense fallback={<PageLoader />}>
-            <Routes>
+          <ErrorBoundary>
+            <Suspense fallback={<PageLoader />}>
+              <Routes>
               {/* Public SEO-Indexable Pages */}
               <Route path="/" element={<HomePage />} />
               <Route path="/about" element={<AboutPage />} />
@@ -91,6 +93,7 @@ export default function App() {
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </Suspense>
+          </ErrorBoundary>
         </Layout>
       </BrowserRouter>
     </AppProvider>

@@ -35,7 +35,10 @@ export function DownloadsPage() {
         <div className="relative max-w-md">
           <Search className="h-4 w-4 text-[#5C5550] absolute left-3.5 top-3.5" />
           <input
+            id="downloads-search"
+            name="downloads-search"
             type="text"
+            aria-label={lang === 'gu' ? 'ફોર્મ અથવા દસ્તાવેજ શોધો' : 'Search forms or documents'}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={lang === 'gu' ? 'ફોર્મ અથવા દસ્તાવેજ શોધો...' : 'Search forms or documents...'}

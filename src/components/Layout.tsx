@@ -44,6 +44,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
   );
 
   useEffect(() => {
+    document.documentElement.classList.toggle('shok-mode', isShokMode);
+    return () => {
+      document.documentElement.classList.remove('shok-mode');
+    };
+  }, [isShokMode]);
+
+  useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setOpenMenu(null);
@@ -129,7 +136,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 min-h-[40px] py-1 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-3 min-w-0">
             <span className={cn('hidden md:inline font-medium tracking-wide', isShokMode ? 'text-[#E5E3DF]' : 'text-[#DFC27E]')}>
-              {isShokMode ? 'Shok Sandesh | શોક સંદેશ' : ORG_CONTACT.motto_en}
+              {isShokMode
+                ? 'Shok Sandesh | શોક સંદેશ'
+                : lang === 'gu'
+                ? 'એકતા · સહકાર · વિકાસ'
+                : ORG_CONTACT.motto_en}
             </span>
             <a href={`tel:${ORG_CONTACT.phone_raw}`} className="inline-flex items-center gap-1 hover:underline whitespace-nowrap">
               <Phone className="h-3 w-3 shrink-0" />

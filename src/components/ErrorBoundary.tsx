@@ -1,0 +1,39 @@
+import React from 'react';
+import { Button } from './ui/Primitives';
+
+interface State {
+  hasError: boolean;
+  isChunkError: boolean;
+}
+
+export class ErrorBoundary extends React.Component<{ children: React.ReactNode }, State> {
+  state: State = { hasError: false, isChunkError: false };
+
+  static getDerivedStateFromError(error: Error): State {
+    const msg = error?.message || '';
+    const isChunk =
+      msg.includes('Failed to fetch dynamically imported module') ||
+      msg.includes('Importing a module script failed') ||
+      msg.includes('Loading chunk');
+    return { hasError: true, isChunkError: isChunk };
+  }
+
+  render() {
+    if (!this.state.hasError) return this.props.children;
+    return (
+      <div className="min-h-[60vh] flex items-center justify-center px-4 py-16">
+        <div className="max-w-md w-full rounded-2xl border border-[#E5DCCB] bg-white p-8 text-center shadow-sm space-y-4">
+          <h1 className="font-display text-3xl font-semibold text-[#641E32]">
+            {this.state.isChunkError ? 'New Version Available' : 'Something went wrong'}
+          </h1>
+          <p className="text-sm text-[#5C5550] leading-relaxed">
+            {this.state.isChunkError
+              ? 'An updated version of the platform was deployed. Reload to load the latest page cleanly.'
+              : 'Please reload the page to continue safely.'}
+          </p>
+          <Button onClick={() => window.location.reload()}>Reload Page</Button>
+        </div>
+      </div>
+    );
+  }
+}

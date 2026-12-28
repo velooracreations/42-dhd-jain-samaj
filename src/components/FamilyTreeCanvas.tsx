@@ -84,8 +84,8 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
 
     const gens = Array.from(grouped.entries()).sort((a, b) => a[0] - b[0]);
 
-    const CARD_W = 248;
-    const CARD_H = 112;
+    const CARD_W = 264;
+    const CARD_H = 124;
     const GAP_X = 48;
     const GAP_Y = 84;
     const maxCols = Math.max(1, ...gens.map(([, list]) => list.length));
@@ -106,8 +106,8 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
   }, [members, approvedRels, collapsed]);
 
   const query = search.trim().toLowerCase();
-  const CARD_W = 248;
-  const CARD_H = 112;
+  const CARD_W = 264;
+  const CARD_H = 124;
 
   return (
     <div className="space-y-4">
@@ -227,7 +227,7 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
                           <Users className="h-4 w-4" />
                         </div>
                         <div className="min-w-0 flex-1">
-                          <p className="font-semibold text-sm text-[#292929] truncate">{lang === 'gu' && node.full_name_gu ? node.full_name_gu : node.full_name_en}</p>
+                          <p className="font-semibold text-sm text-[#292929] leading-snug line-clamp-2">{lang === 'gu' && node.full_name_gu ? node.full_name_gu : node.full_name_en}</p>
                           <p className="text-xs text-[#7A5B1F] truncate">{node.relation_to_head} · {node.gotra}</p>
                         </div>
                       </div>
