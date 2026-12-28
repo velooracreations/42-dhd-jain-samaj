@@ -50,28 +50,28 @@ export function DirectoryPage() {
       <Card className="p-4 sm:p-5">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <div className="relative lg:col-span-1">
-            <Search className="h-4 w-4 text-[#5C5550] absolute left-3 top-3.5" />
+            <Search className="h-4 w-4 text-[#4D5553] absolute left-3 top-3.5" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Name, Family ID, Village..."
-              className="w-full pl-9 pr-3 py-2.5 rounded-lg border border-[#D8CCB7] text-sm min-h-[44px]"
+              className="w-full pl-9 pr-3 py-2.5 rounded-lg border border-[#D6CEC0] text-sm min-h-[44px]"
             />
           </div>
-          <select value={zone} onChange={(e) => setZone(e.target.value)} className="rounded-lg border border-[#D8CCB7] px-3 py-2.5 text-sm min-h-[44px]">
+          <select value={zone} onChange={(e) => setZone(e.target.value)} className="rounded-lg border border-[#D6CEC0] px-3 py-2.5 text-sm min-h-[44px]">
             <option value="all">All 10 Zones</option>
             {OFFICIAL_ZONES.map((z) => (
               <option key={z.slug} value={z.slug}>{lang === 'gu' ? z.name_gu : z.name_en}</option>
             ))}
           </select>
-          <select value={gotra} onChange={(e) => setGotra(e.target.value)} className="rounded-lg border border-[#D8CCB7] px-3 py-2.5 text-sm min-h-[44px]">
+          <select value={gotra} onChange={(e) => setGotra(e.target.value)} className="rounded-lg border border-[#D6CEC0] px-3 py-2.5 text-sm min-h-[44px]">
             <option value="all">All Gotras</option>
             {GOTRA_LIST.map((g) => (
               <option key={g.en} value={g.en}>{lang === 'gu' ? g.gu : g.en}</option>
             ))}
           </select>
-          <select value={blood} onChange={(e) => setBlood(e.target.value)} className="rounded-lg border border-[#D8CCB7] px-3 py-2.5 text-sm min-h-[44px]">
+          <select value={blood} onChange={(e) => setBlood(e.target.value)} className="rounded-lg border border-[#D6CEC0] px-3 py-2.5 text-sm min-h-[44px]">
             <option value="all">Any Blood Group</option>
             {['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'].map((b) => (
               <option key={b} value={b}>{b}</option>
@@ -96,7 +96,7 @@ export function DirectoryPage() {
           {verified.map((m) => {
             const canSeePhone = isAdmin || m.privacy_settings.phone !== 'private';
             return (
-              <Card key={m.id} className="p-5 hover:border-[#C49A45] transition-colors flex flex-col justify-between">
+              <Card key={m.id} className="p-5 hover:border-[#B98B3E] transition-colors flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
                     <Badge tone="gold">{m.family_code}</Badge>
@@ -107,14 +107,14 @@ export function DirectoryPage() {
                       <Badge tone={m.status === 'verified' ? 'green' : 'amber'}>{m.status}</Badge>
                     </div>
                   </div>
-                  <h2 className="font-semibold text-base text-[#292929]">{m.full_name_en}</h2>
-                  <p className="text-xs text-[#7A5B1F] mt-0.5">{m.relation_to_head} · {m.gotra}</p>
-                  <div className="mt-3 space-y-1 text-xs text-[#5C5550]">
+                  <h2 className="font-semibold text-base text-[#1E2423]">{m.full_name_en}</h2>
+                  <p className="text-xs text-[#6F511C] mt-0.5">{m.relation_to_head} · {m.gotra}</p>
+                  <div className="mt-3 space-y-1 text-xs text-[#4D5553]">
                     <p><strong>Native Village:</strong> {m.native_village}</p>
                     <p><strong>Current City:</strong> {m.current_city}</p>
                     <p><strong>Education / Work:</strong> {m.education || '—'} · {m.occupation_type || '—'}</p>
                     <p className="flex items-center gap-1">
-                      <Lock className="h-3 w-3 text-[#7A5B1F]" />
+                      <Lock className="h-3 w-3 text-[#6F511C]" />
                       <span><strong>Phone:</strong> {canSeePhone ? (m.mobile_number || '—') : maskPhone(m.mobile_number)}</span>
                     </p>
                   </div>
@@ -130,7 +130,7 @@ export function DirectoryPage() {
 
       <Modal open={!!selected} onClose={() => setSelected(null)} title={selected?.full_name_en || ''}>
         {selected && (
-          <div className="space-y-3 text-sm text-[#292929]">
+          <div className="space-y-3 text-sm text-[#1E2423]">
             <div className="flex flex-wrap gap-2">
               <Badge tone="gold">Family: {selected.family_code}</Badge>
               <Badge tone="burgundy">{selected.member_code}</Badge>
@@ -149,7 +149,7 @@ export function DirectoryPage() {
               <p><strong>Phone:</strong> {isAdmin || selected.privacy_settings.phone !== 'private' ? (selected.mobile_number || '—') : 'Hidden by member preference'}</p>
             </div>
             {selected.business_name && (
-              <p className="pt-2 border-t border-[#E5DCCB]"><strong>Business / Org:</strong> {selected.business_name}</p>
+              <p className="pt-2 border-t border-[#E4DDD0]"><strong>Business / Org:</strong> {selected.business_name}</p>
             )}
           </div>
         )}

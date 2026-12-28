@@ -22,11 +22,11 @@ export class ErrorBoundary extends React.Component<{ children: React.ReactNode }
     if (!this.state.hasError) return this.props.children;
     return (
       <div className="min-h-[60vh] flex items-center justify-center px-4 py-16">
-        <div className="max-w-md w-full rounded-2xl border border-[#E5DCCB] bg-white p-8 text-center shadow-sm space-y-4">
-          <h1 className="font-display text-3xl font-semibold text-[#641E32]">
+        <div className="max-w-md w-full rounded-2xl border border-[#E4DDD0] bg-white p-8 text-center shadow-sm space-y-4">
+          <h1 className="font-display text-3xl font-semibold text-[#17413C]">
             {this.state.isChunkError ? 'New Version Available' : 'Something went wrong'}
           </h1>
-          <p className="text-sm text-[#5C5550] leading-relaxed">
+          <p className="text-sm text-[#4D5553] leading-relaxed">
             {this.state.isChunkError
               ? 'An updated version of the platform was deployed. Reload to load the latest page cleanly.'
               : 'Please reload the page to continue safely.'}

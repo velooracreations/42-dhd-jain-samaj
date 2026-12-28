@@ -39,8 +39,8 @@ function PageLoader() {
   return (
     <div className="min-h-[50vh] flex items-center justify-center px-4">
       <div className="text-center space-y-3">
-        <div className="mx-auto h-8 w-8 rounded-full border-2 border-[#C49A45] border-t-[#641E32] animate-spin" aria-hidden="true" />
-        <p className="text-sm text-[#5C5550]">Loading...</p>
+        <div className="mx-auto h-8 w-8 rounded-full border-2 border-[#B98B3E] border-t-[#17413C] animate-spin" aria-hidden="true" />
+        <p className="text-sm text-[#4D5553]">Loading...</p>
       </div>
     </div>
   );

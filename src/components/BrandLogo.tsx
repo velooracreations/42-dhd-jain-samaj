@@ -13,10 +13,10 @@ export function BrandLogo({
   const dim = size === 'sm' ? 36 : size === 'lg' ? 52 : 42;
 
   // High-contrast color matrix (every combination >= 6:1 WCAG AA/AAA!)
-  const ringColor = calm && dark ? '#D4D1CC' : calm ? '#3F3F3F' : '#C49A45';
-  const fillColor = calm && dark ? '#FFFFFF' : calm ? '#222222' : dark ? '#FAF7F0' : '#641E32';
-  const textMain = calm && dark ? 'text-white' : calm ? 'text-[#222222]' : dark ? 'text-[#FAF7F0]' : 'text-[#641E32]';
-  const textSub = calm && dark ? 'text-[#E0DDD7]' : calm ? 'text-[#555555]' : dark ? 'text-[#DFC27E]' : 'text-[#7A5B1F]';
+  const ringColor = calm && dark ? '#D4D1CC' : calm ? '#3F3F3F' : '#B98B3E';
+  const fillColor = calm && dark ? '#FFFFFF' : calm ? '#222222' : dark ? '#FCFAF5' : '#17413C';
+  const textMain = calm && dark ? 'text-white' : calm ? 'text-[#222222]' : dark ? 'text-[#FCFAF5]' : 'text-[#17413C]';
+  const textSub = calm && dark ? 'text-[#E0DDD7]' : calm ? 'text-[#555555]' : dark ? 'text-[#E6CE97]' : 'text-[#6F511C]';
 
   return (
     <div className="flex items-center gap-3 shrink-0">
@@ -35,14 +35,14 @@ export function BrandLogo({
           d="M32 13C27 21 21 26 21 34C21 40.5 25.9 45 32 45C38.1 45 43 40.5 43 34C43 26 37 21 32 13Z"
           stroke={fillColor}
           strokeWidth="2"
-          fill={calm && dark ? 'rgba(255,255,255,0.1)' : calm ? 'rgba(34,34,34,0.06)' : 'rgba(196,154,69,0.16)'}
+          fill={calm && dark ? 'rgba(255,255,255,0.1)' : calm ? 'rgba(34,34,34,0.06)' : 'rgba(185,139,62,0.16)'}
         />
         <path d="M23 48H41" stroke={ringColor} strokeWidth="2" strokeLinecap="round" />
         <text
           x="32"
           y="37"
           textAnchor="middle"
-          fontFamily="Cormorant Garamond, Georgia, serif"
+          fontFamily="Fraunces, Georgia, serif"
           fontSize="16"
           fontWeight="700"
           fill={fillColor}

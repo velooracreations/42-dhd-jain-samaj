@@ -48,29 +48,29 @@ export function LoginPage() {
     <div className="max-w-lg mx-auto px-4 py-14">
       <Card className="p-7 sm:p-9">
         <div className="text-center mb-6">
-          <div className="mx-auto mb-3 h-12 w-12 rounded-full bg-[#641E32]/10 text-[#641E32] flex items-center justify-center">
+          <div className="mx-auto mb-3 h-12 w-12 rounded-full bg-[#17413C]/10 text-[#17413C] flex items-center justify-center">
             <Lock className="h-5 w-5" />
           </div>
-          <h1 className="font-display text-3xl font-bold text-[#641E32]">
+          <h1 className="font-display text-3xl font-bold text-[#17413C]">
             {lang === 'gu' ? 'સભ્ય લૉગિન' : 'Member Login'}
           </h1>
-          <p className="mt-1 text-sm text-[#5C5550]">
+          <p className="mt-1 text-sm text-[#4D5553]">
             {lang === 'gu' ? 'ઈ-વસ્તીપત્રક, પરિવાર વૃક્ષ, લગ્ન પરિચય અને આમંત્રણો સુરક્ષિત રીતે જુઓ.' : 'Access E-Vastipatrak, Family Tree, Matrimonial, and Invitations securely.'}
           </p>
         </div>
 
-        <div className="flex rounded-lg bg-[#F3EDE0] p-1 mb-6">
+        <div className="flex rounded-lg bg-[#F2EDE2] p-1 mb-6">
           <button
             type="button"
             onClick={() => { setOtpMode(false); setError(''); }}
-            className={`flex-1 py-2 text-sm font-medium rounded-md cursor-pointer min-h-[40px] ${!otpMode ? 'bg-white text-[#641E32] shadow-sm' : 'text-[#5C5550]'}`}
+            className={`flex-1 py-2 text-sm font-medium rounded-md cursor-pointer min-h-[40px] ${!otpMode ? 'bg-white text-[#17413C] shadow-sm' : 'text-[#4D5553]'}`}
           >
             {lang === 'gu' ? 'ઈમેઈલ / પાસવર્ડ' : 'Email / Password'}
           </button>
           <button
             type="button"
             onClick={() => { setOtpMode(true); setError(''); }}
-            className={`flex-1 py-2 text-sm font-medium rounded-md cursor-pointer min-h-[40px] ${otpMode ? 'bg-white text-[#641E32] shadow-sm' : 'text-[#5C5550]'}`}
+            className={`flex-1 py-2 text-sm font-medium rounded-md cursor-pointer min-h-[40px] ${otpMode ? 'bg-white text-[#17413C] shadow-sm' : 'text-[#4D5553]'}`}
           >
             <Phone className="h-3.5 w-3.5 inline mr-1" /> {lang === 'gu' ? 'મોબાઈલ OTP' : 'Mobile OTP'}
           </button>
@@ -88,7 +88,7 @@ export function LoginPage() {
               <Input label={lang === 'gu' ? 'ઈમેઈલ' : 'Email Address'} type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
               <Input label={lang === 'gu' ? 'પાસવર્ડ' : 'Password'} type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
               <div className="text-right">
-                <Link to="/forgot-password" className="text-xs font-medium text-[#641E32] hover:underline">
+                <Link to="/forgot-password" className="text-xs font-medium text-[#17413C] hover:underline">
                   {lang === 'gu' ? 'પાસવર્ડ ભૂલી ગયા છો?' : 'Forgot password?'}
                 </Link>
               </div>
@@ -98,19 +98,19 @@ export function LoginPage() {
           )}
         </form>
 
-        <div className="mt-5 text-center text-sm text-[#5C5550]">
+        <div className="mt-5 text-center text-sm text-[#4D5553]">
           {lang === 'gu' ? 'નવા સભ્ય છો?' : 'New member?'}{' '}
-          <Link to="/register" className="font-semibold text-[#641E32] hover:underline">
+          <Link to="/register" className="font-semibold text-[#17413C] hover:underline">
             {lang === 'gu' ? 'નોંધણી કરો' : 'Register for Verification'}
           </Link>
         </div>
 
-        <div className="mt-7 pt-6 border-t border-[#E5DCCB]">
+        <div className="mt-7 pt-6 border-t border-[#E4DDD0]">
           <div className="flex items-center justify-between gap-2 mb-3">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#7A5B1F]">Verification Sandbox Preview</span>
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#6F511C]">Verification Sandbox Preview</span>
             <Badge tone="gold">No Real Data</Badge>
           </div>
-          <p className="text-xs text-[#5C5550] mb-3">
+          <p className="text-xs text-[#4D5553] mb-3">
             {lang === 'gu' ? 'સેન્ડબોક્સ મોડમાં દરેક ભૂમિકા ચકાસો:' : 'Test every protected workflow locally while Supabase SQL setup is pending:'}
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -145,23 +145,23 @@ export function ForgotPasswordPage() {
     <div className="max-w-lg mx-auto px-4 py-16">
       <Card className="p-8 space-y-5">
         <div className="text-center">
-          <div className="mx-auto mb-3 h-12 w-12 rounded-full bg-[#641E32]/10 text-[#641E32] flex items-center justify-center">
+          <div className="mx-auto mb-3 h-12 w-12 rounded-full bg-[#17413C]/10 text-[#17413C] flex items-center justify-center">
             <KeyRound className="h-5 w-5" />
           </div>
-          <h1 className="font-display text-3xl font-bold text-[#641E32]">
+          <h1 className="font-display text-3xl font-bold text-[#17413C]">
             {lang === 'gu' ? 'પાસવર્ડ રીસેટ કરો' : 'Reset Password'}
           </h1>
-          <p className="mt-2 text-sm text-[#5C5550]">
+          <p className="mt-2 text-sm text-[#4D5553]">
             Enter your registered email address to receive a secure recovery link.
           </p>
         </div>
         <form onSubmit={handleReset} className="space-y-4">
           <Input label="Email Address" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
-          {statusMsg && <p className="text-xs bg-[#F3EDE0] border border-[#D8CCB7] rounded-lg p-3 text-[#292929]">{statusMsg}</p>}
+          {statusMsg && <p className="text-xs bg-[#F2EDE2] border border-[#D6CEC0] rounded-lg p-3 text-[#1E2423]">{statusMsg}</p>}
           <Button type="submit" className="w-full">Send Recovery Link</Button>
         </form>
         <div className="text-center text-sm">
-          <Link to="/login" className="text-[#641E32] font-semibold hover:underline">Back to Login</Link>
+          <Link to="/login" className="text-[#17413C] font-semibold hover:underline">Back to Login</Link>
         </div>
       </Card>
     </div>
@@ -173,11 +173,11 @@ export function VerifyPage() {
   return (
     <div className="max-w-lg mx-auto px-4 py-20">
       <Card className="p-8 text-center space-y-4">
-        <MailCheck className="h-12 w-12 text-[#641E32] mx-auto" />
-        <h1 className="font-display text-3xl font-bold text-[#641E32]">
+        <MailCheck className="h-12 w-12 text-[#17413C] mx-auto" />
+        <h1 className="font-display text-3xl font-bold text-[#17413C]">
           {lang === 'gu' ? 'ખાતાની ચકાસણી' : 'Account Verification'}
         </h1>
-        <p className="text-sm text-[#5C5550] leading-relaxed">
+        <p className="text-sm text-[#4D5553] leading-relaxed">
           If you opened this page from a Supabase confirmation email, your email is confirmed. Membership access unlocks
           once an authorized committee administrator verifies your Samaj record.
         </p>
@@ -222,10 +222,10 @@ export function RegisterPage() {
       <div className="max-w-lg mx-auto px-4 py-20">
         <Card className="p-8 text-center">
           <CheckCircle2 className="h-12 w-12 text-emerald-700 mx-auto mb-4" />
-          <h1 className="font-display text-3xl font-bold text-[#641E32]">
+          <h1 className="font-display text-3xl font-bold text-[#17413C]">
             {lang === 'gu' ? 'નોંધણી સબમિટ થઈ' : 'Registration Submitted'}
           </h1>
-          <p className="mt-3 text-sm text-[#5C5550] leading-relaxed">
+          <p className="mt-3 text-sm text-[#4D5553] leading-relaxed">
             Your application is marked <strong>Pending Verification</strong>. An authorized committee administrator or
             designated Family Representative will review duplicate checks and approve your membership.
           </p>
@@ -243,10 +243,10 @@ export function RegisterPage() {
       <Card className="p-7 sm:p-10">
         <div className="mb-7">
           <Badge tone="gold">{lang === 'gu' ? 'સમિતિ ચકાસણી' : 'Committee-Verified Onboarding'}</Badge>
-          <h1 className="mt-3 font-display text-3xl sm:text-4xl font-bold text-[#641E32]">
+          <h1 className="mt-3 font-display text-3xl sm:text-4xl font-bold text-[#17413C]">
             {lang === 'gu' ? 'નવા સભ્યની નોંધણી' : 'New Member Registration'}
           </h1>
-          <p className="mt-2 text-sm text-[#5C5550]">
+          <p className="mt-2 text-sm text-[#4D5553]">
             All registrations remain pending until approved. Duplicate checks prevent duplicate family records.
           </p>
         </div>
@@ -280,18 +280,18 @@ export function RegisterPage() {
           </div>
           <Textarea label={lang === 'gu' ? 'રહેઠાણ સરનામું' : 'Residential Address'} value={form.address} onChange={(e) => setForm({ ...form, address: e.target.value })} required />
 
-          <div className="rounded-xl bg-[#F3EDE0] border border-[#E5DCCB] p-4 space-y-3 text-sm">
+          <div className="rounded-xl bg-[#F2EDE2] border border-[#E4DDD0] p-4 space-y-3 text-sm">
             <label className="flex items-start gap-2.5 cursor-pointer">
-              <input type="checkbox" required checked={form.dpdpConsent} onChange={(e) => setForm({ ...form, dpdpConsent: e.target.checked })} className="mt-1 h-4 w-4 accent-[#641E32]" />
+              <input type="checkbox" required checked={form.dpdpConsent} onChange={(e) => setForm({ ...form, dpdpConsent: e.target.checked })} className="mt-1 h-4 w-4 accent-[#17413C]" />
               <span>I explicitly consent under the DPDP Act to store my details for verified 42 DHD Jain Samaj community management. My phone number remains hidden by default.</span>
             </label>
             <label className="flex items-start gap-2.5 cursor-pointer">
-              <input type="checkbox" checked={form.isMinor} onChange={(e) => setForm({ ...form, isMinor: e.target.checked })} className="mt-1 h-4 w-4 accent-[#641E32]" />
+              <input type="checkbox" checked={form.isMinor} onChange={(e) => setForm({ ...form, isMinor: e.target.checked })} className="mt-1 h-4 w-4 accent-[#17413C]" />
               <span>This registration is for a minor (under 18 years).</span>
             </label>
             {form.isMinor && (
-              <label className="flex items-start gap-2.5 cursor-pointer pl-6 text-[#641E32]">
-                <input type="checkbox" required checked={form.guardianConsent} onChange={(e) => setForm({ ...form, guardianConsent: e.target.checked })} className="mt-1 h-4 w-4 accent-[#641E32]" />
+              <label className="flex items-start gap-2.5 cursor-pointer pl-6 text-[#17413C]">
+                <input type="checkbox" required checked={form.guardianConsent} onChange={(e) => setForm({ ...form, guardianConsent: e.target.checked })} className="mt-1 h-4 w-4 accent-[#17413C]" />
                 <span>I confirm parent / legal guardian consent for recording this minor's family record.</span>
               </label>
             )}

@@ -41,15 +41,15 @@ export function OrganizationPage() {
       />
 
       {/* Committee Roster Notice (honesty — no fabricated member names!) */}
-      <Card className="p-6 bg-[#F3EDE0] border-[#C49A45]/40">
+      <Card className="p-6 bg-[#F2EDE2] border-[#B98B3E]/40">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-start gap-3">
-            <ShieldCheck className="h-6 w-6 text-[#641E32] shrink-0 mt-0.5" />
+            <ShieldCheck className="h-6 w-6 text-[#17413C] shrink-0 mt-0.5" />
             <div>
-              <h2 className="font-display text-2xl font-semibold text-[#641E32]">
+              <h2 className="font-display text-2xl font-semibold text-[#17413C]">
                 {lang === 'gu' ? 'વર્તમાન સમિતિ અને ટ્રસ્ટી મંડળ' : 'Executive Committee & Trustees Roster'}
               </h2>
-              <p className="mt-1 text-sm text-[#5C5550]">
+              <p className="mt-1 text-sm text-[#4D5553]">
                 {lang === 'gu'
                   ? 'સમિતિની ચકાસણી બાદ અધિકૃત હોદ્દેદારોની યાદી અહીં પ્રકાશિત થશે.'
                   : `To uphold strict verification accuracy, committee member names and designations are managed through the Admin CMS after trust verification. Inquiries: ${ORG_CONTACT.phone} · ${ORG_CONTACT.email}.`}
@@ -66,7 +66,7 @@ export function OrganizationPage() {
       {/* Search & Filter */}
       <div className="space-y-4">
         <div className="relative max-w-md">
-          <Search className="h-4 w-4 text-[#5C5550] absolute left-3.5 top-3.5" />
+          <Search className="h-4 w-4 text-[#4D5553] absolute left-3.5 top-3.5" />
           <input
             id="org-search"
             name="org-search"
@@ -75,7 +75,7 @@ export function OrganizationPage() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={lang === 'gu' ? 'ટ્રસ્ટ, મંદિર અથવા શહેર શોધો...' : 'Search trusts, temples, or cities...'}
-            className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-[#D8CCB7] bg-white text-sm min-h-[44px]"
+            className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-[#D6CEC0] bg-white text-sm min-h-[44px]"
           />
         </div>
         <div className="flex flex-wrap gap-2">
@@ -85,8 +85,8 @@ export function OrganizationPage() {
               onClick={() => setFilter(tp.key)}
               className={`px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium border cursor-pointer ${
                 filter === tp.key
-                  ? 'bg-[#641E32] text-[#FAF7F0] border-[#641E32]'
-                  : 'bg-white text-[#5C5550] border-[#E5DCCB] hover:border-[#C49A45]'
+                  ? 'bg-[#17413C] text-[#FCFAF5] border-[#17413C]'
+                  : 'bg-white text-[#4D5553] border-[#E4DDD0] hover:border-[#B98B3E]'
               }`}
             >
               {lang === 'gu' ? tp.gu : tp.en}
@@ -98,15 +98,15 @@ export function OrganizationPage() {
       {/* Affiliated Orgs Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {list.map((org, idx) => (
-          <Card key={org.id} className="p-5 flex flex-col justify-between hover:border-[#C49A45] transition-colors">
+          <Card key={org.id} className="p-5 flex flex-col justify-between hover:border-[#B98B3E] transition-colors">
             <div>
               <div className="flex items-center justify-between gap-2 mb-3">
                 <Badge tone="gold" className="capitalize">{org.org_type.replace('_', ' ')}</Badge>
-                <span className="text-xs font-mono text-[#5C5550]">#{idx + 1}</span>
+                <span className="text-xs font-mono text-[#4D5553]">#{idx + 1}</span>
               </div>
               <div className="flex items-start gap-2.5">
-                <Building2 className="h-4 w-4 text-[#641E32] shrink-0 mt-1" />
-                <h3 className="font-semibold text-sm text-[#292929] leading-snug">
+                <Building2 className="h-4 w-4 text-[#17413C] shrink-0 mt-1" />
+                <h3 className="font-semibold text-sm text-[#1E2423] leading-snug">
                   {lang === 'gu' ? org.name_gu : org.name_en}
                 </h3>
               </div>
@@ -114,7 +114,7 @@ export function OrganizationPage() {
                 <p className="mt-2 text-xs text-[#6B625D] leading-relaxed">{org.name_gu}</p>
               )}
             </div>
-            <div className="mt-4 pt-3 border-t border-[#E5DCCB] flex items-center justify-between text-xs text-[#7A5B1F]">
+            <div className="mt-4 pt-3 border-t border-[#E4DDD0] flex items-center justify-between text-xs text-[#6F511C]">
               <span>{org.city}</span>
               <span>{org.is_verified ? 'Verified (2022 Ref)' : 'Pending'}</span>
             </div>

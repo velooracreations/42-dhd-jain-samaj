@@ -1,35 +1,36 @@
 @import "tailwindcss";
 
 @theme {
-  --color-burgundy: #641E32;
-  --color-burgundy-deep: #4A1424;
-  --color-burgundy-soft: #7E2D44;
-  --color-gold: #C49A45;
-  --color-gold-light: #DFC27E;
-  --color-gold-muted: #7A5B1F;
-  --color-ivory: #FAF7F0;
-  --color-ivory-warm: #F3EDE0;
+  --color-primary: #17413C;
+  --color-primary-deep: #0F2E2A;
+  --color-primary-soft: #2A615A;
+  --color-gold: #B98B3E;
+  --color-gold-light: #E6CE97;
+  --color-gold-muted: #6F511C;
+  --color-ivory: #FCFAF5;
+  --color-ivory-warm: #F2EDE2;
+  --color-sky-mist: #E8EFF5;
   --color-surface: #FFFFFF;
-  --color-saffron: #D99A35;
-  --color-charcoal: #292929;
-  --color-ink-muted: #5C5550;
-  --color-border-warm: #E5DCCB;
+  --color-charcoal: #1E2423;
+  --color-ink-muted: #4D5553;
+  --color-border-warm: #E4DDD0;
   --color-shok-bg: #F4F3F1;
   --color-shok-surface: #FFFFFF;
   --color-shok-ink: #222222;
   --color-shok-muted: #5A5A5A;
   --color-shok-border: #D4D1CC;
 
-  --font-serif-en: "Cormorant Garamond", Georgia, serif;
-  --font-serif-gu: "Noto Serif Gujarati", "Cormorant Garamond", serif;
-  --font-sans-en: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-sans-gu: "Noto Sans Gujarati", "Plus Jakarta Sans", sans-serif;
+  --font-serif-en: "Fraunces", Georgia, serif;
+  --font-serif-gu: "Noto Serif Gujarati", "Fraunces", serif;
+  --font-sans-en: "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans-gu: "Noto Sans Gujarati", "Inter", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 :root {
   color-scheme: light;
-  --bg: #FAF7F0;
-  --fg: #292929;
+  --bg: #FCFAF5;
+  --fg: #1E2423;
 }
 
 html {
@@ -46,6 +47,7 @@ body {
   color: var(--fg);
   font-family: var(--font-sans-en);
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
 html[lang="gu"] body {
@@ -55,11 +57,16 @@ html[lang="gu"] body {
 
 .font-display {
   font-family: var(--font-serif-en);
+  font-variation-settings: "opsz" 72, "SOFT" 40;
 }
 
 html[lang="gu"] .font-display {
   font-family: var(--font-serif-gu);
   line-height: 1.38;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
 }
 
 /* Subtle architectural Jain lotus divider pattern */
@@ -73,19 +80,30 @@ html[lang="gu"] .font-display {
   content: "";
   height: 1px;
   flex: 1;
-  background: linear-gradient(90deg, transparent, rgba(196, 154, 69, 0.55), transparent);
+  background: linear-gradient(90deg, transparent, rgba(185, 139, 62, 0.55), transparent);
 }
 
-/* Subtle heritage surface texture (non-flashy) */
+/* Subtle heritage surface texture */
 .bg-heritage-pattern {
-  background-color: #FAF7F0;
-  background-image: radial-gradient(rgba(196, 154, 69, 0.14) 1px, transparent 1px);
+  background-color: #FCFAF5;
+  background-image: radial-gradient(rgba(185, 139, 62, 0.14) 1px, transparent 1px);
   background-size: 28px 28px;
+}
+
+/* Telli-inspired dotted hairline grid for real zones & affiliated trusts */
+.hairline-trust-grid {
+  display: grid;
+  border-top: 1px dashed rgba(23, 65, 60, 0.16);
+  border-left: 1px dashed rgba(23, 65, 60, 0.16);
+}
+.hairline-trust-cell {
+  border-right: 1px dashed rgba(23, 65, 60, 0.16);
+  border-bottom: 1px dashed rgba(23, 65, 60, 0.16);
 }
 
 /* Focus rings for keyboard accessibility */
 :focus-visible {
-  outline: 2px solid #C49A45;
+  outline: 2px solid #B98B3E;
   outline-offset: 2px;
 }
 
@@ -117,14 +135,14 @@ html[lang="gu"] .font-display {
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #F3EDE0;
+  background: #F2EDE2;
 }
 ::-webkit-scrollbar-thumb {
-  background: #C49A45;
+  background: #B98B3E;
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #641E32;
+  background: #17413C;
 }
 html.shok-mode ::-webkit-scrollbar-track {
   background: #F4F3F1;
@@ -136,7 +154,7 @@ html.shok-mode ::-webkit-scrollbar-thumb:hover {
   background: #4A4A4A;
 }
 
-/* Subtle architectural fade-up replacing heavy JS animation libs */
+/* Subtle architectural fade-up */
 @keyframes heroFadeUp {
   from {
     opacity: 0;
@@ -148,7 +166,7 @@ html.shok-mode ::-webkit-scrollbar-thumb:hover {
   }
 }
 .animate-hero-in {
-  animation: heroFadeUp 0.45s ease-out both;
+  animation: heroFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Respect reduced motion preferences */

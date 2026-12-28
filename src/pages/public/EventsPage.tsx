@@ -33,18 +33,18 @@ export function EventsPage() {
                 <div className="p-6 flex-1 flex flex-col">
                   <div className="flex items-center justify-between gap-2">
                     <Badge tone="burgundy" className="capitalize">{ev.category.replace('_', ' ')}</Badge>
-                    <span className="text-xs text-[#5C5550]">{ev.registered_user_ids.length} RSVP</span>
+                    <span className="text-xs text-[#4D5553]">{ev.registered_user_ids.length} RSVP</span>
                   </div>
-                  <h2 className="mt-3 font-display text-2xl font-semibold text-[#292929]">
+                  <h2 className="mt-3 font-display text-2xl font-semibold text-[#1E2423]">
                     {lang === 'gu' ? ev.title_gu : ev.title_en}
                   </h2>
-                  <p className="mt-2 text-sm text-[#5C5550] flex-1">{lang === 'gu' ? ev.description_gu : ev.description_en}</p>
-                  <div className="mt-4 space-y-1.5 text-sm text-[#5C5550]">
-                    <p className="flex items-center gap-2"><CalendarDays className="h-4 w-4 text-[#7A5B1F]" /> {formatDate(ev.event_date, lang)}</p>
-                    <p className="flex items-center gap-2"><Clock className="h-4 w-4 text-[#7A5B1F]" /> {ev.start_time}</p>
-                    <p className="flex items-center gap-2"><MapPin className="h-4 w-4 text-[#7A5B1F]" /> {ev.venue}</p>
+                  <p className="mt-2 text-sm text-[#4D5553] flex-1">{lang === 'gu' ? ev.description_gu : ev.description_en}</p>
+                  <div className="mt-4 space-y-1.5 text-sm text-[#4D5553]">
+                    <p className="flex items-center gap-2"><CalendarDays className="h-4 w-4 text-[#6F511C]" /> {formatDate(ev.event_date, lang)}</p>
+                    <p className="flex items-center gap-2"><Clock className="h-4 w-4 text-[#6F511C]" /> {ev.start_time}</p>
+                    <p className="flex items-center gap-2"><MapPin className="h-4 w-4 text-[#6F511C]" /> {ev.venue}</p>
                   </div>
-                  <div className="mt-5 pt-4 border-t border-[#E5DCCB] flex flex-wrap gap-2">
+                  <div className="mt-5 pt-4 border-t border-[#E4DDD0] flex flex-wrap gap-2">
                     <Button size="sm" variant={registered ? 'secondary' : 'primary'} onClick={() => toggleEventRsvp(ev.id)}>
                       {registered ? <><Check className="h-4 w-4" /> Registered</> : 'RSVP Now'}
                     </Button>

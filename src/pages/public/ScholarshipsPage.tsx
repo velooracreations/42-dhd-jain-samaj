@@ -45,18 +45,18 @@ export function ScholarshipsPage() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
         <div>
           <Badge tone="gold">Jain Kelvani Mandal & Affiliated Funds</Badge>
-          <h1 className="mt-4 font-display text-4xl sm:text-5xl font-bold text-[#641E32]">
+          <h1 className="mt-4 font-display text-4xl sm:text-5xl font-bold text-[#17413C]">
             {lang === 'gu' ? 'શિક્ષણ અને શિષ્યવૃત્તિ સહાય' : 'Education & Scholarships'}
           </h1>
-          <p className="mt-4 text-base text-[#5C5550] leading-relaxed">
+          <p className="mt-4 text-base text-[#4D5553] leading-relaxed">
             Supporting meritorious and deserving students of the 42 Dasha Hummad Digambar Jain community through
             scholarships, Shield Puraskar awards, girls' education funds, and referenced external/government schemes.
           </p>
-          <p className="mt-3 text-sm text-[#7A5B1F] flex items-center gap-2">
+          <p className="mt-3 text-sm text-[#6F511C] flex items-center gap-2">
             <Lock className="h-4 w-4" /> Financial and marksheet documents are restricted exclusively to authorized trustees.
           </p>
         </div>
-        <div className="rounded-2xl overflow-hidden border border-[#E5DCCB] shadow-md">
+        <div className="rounded-2xl overflow-hidden border border-[#E4DDD0] shadow-md">
           <img src="/images/education-heritage.webp" alt="Warm scholarly library representing Jain education" loading="lazy" decoding="async" className="w-full h-72 object-cover" />
         </div>
       </div>
@@ -69,16 +69,16 @@ export function ScholarshipsPage() {
                 <Badge tone={sch.provider_type === 'government' ? 'neutral' : 'burgundy'} className="capitalize">
                   {sch.provider_type.replace('_', ' ')}
                 </Badge>
-                <GraduationCap className="h-5 w-5 text-[#7A5B1F]" />
+                <GraduationCap className="h-5 w-5 text-[#6F511C]" />
               </div>
-              <h2 className="font-display text-2xl font-semibold text-[#292929]">
+              <h2 className="font-display text-2xl font-semibold text-[#1E2423]">
                 {lang === 'gu' ? sch.title_gu : sch.title_en}
               </h2>
-              <p className="mt-2 text-sm text-[#5C5550] leading-relaxed">
+              <p className="mt-2 text-sm text-[#4D5553] leading-relaxed">
                 {lang === 'gu' ? sch.eligibility_gu : sch.eligibility_en}
               </p>
             </div>
-            <div className="mt-5 pt-4 border-t border-[#E5DCCB] flex flex-wrap gap-2">
+            <div className="mt-5 pt-4 border-t border-[#E4DDD0] flex flex-wrap gap-2">
               {sch.accepts_online_application ? (
                 <Button size="sm" onClick={() => setApplying(sch)}>
                   <FileText className="h-4 w-4" /> Apply Online
@@ -104,8 +104,8 @@ export function ScholarshipsPage() {
               .map((a) => (
                 <Card key={a.id} className="p-4 flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <p className="font-semibold text-sm text-[#292929]">{a.scholarship_title}</p>
-                    <p className="text-xs text-[#5C5550]">{a.applicant_name} · {a.course_name} · {a.academic_year}</p>
+                    <p className="font-semibold text-sm text-[#1E2423]">{a.scholarship_title}</p>
+                    <p className="text-xs text-[#4D5553]">{a.applicant_name} · {a.course_name} · {a.academic_year}</p>
                   </div>
                   <Badge tone={a.status === 'approved' ? 'green' : a.status === 'rejected' ? 'red' : 'amber'} className="capitalize">
                     {a.status.replace('_', ' ')}
@@ -132,7 +132,7 @@ export function ScholarshipsPage() {
             accept=".pdf,image/*"
             onChange={(e) => setForm({ ...form, attachment_name: e.target.files?.[0]?.name || '' })}
           />
-          <p className="text-xs text-[#5C5550]">
+          <p className="text-xs text-[#4D5553]">
             Note: In live Supabase mode, files upload directly to the private encrypted <code>application-docs</code> bucket accessible only to you and authorized Scholarship Trustees.
           </p>
           <Button type="submit" className="w-full">Submit Confidential Application</Button>

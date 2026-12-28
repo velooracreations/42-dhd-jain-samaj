@@ -28,7 +28,7 @@ export function NewsPage() {
             key={c}
             onClick={() => setCat(c)}
             className={`px-4 py-2 rounded-full text-sm font-medium border cursor-pointer ${
-              cat === c ? 'bg-[#641E32] text-[#FAF7F0] border-[#641E32]' : 'bg-white text-[#5C5550] border-[#E5DCCB]'
+              cat === c ? 'bg-[#17413C] text-[#FCFAF5] border-[#17413C]' : 'bg-white text-[#4D5553] border-[#E4DDD0]'
             }`}
           >
             {c === 'all' ? (lang === 'gu' ? 'બધી શ્રેણીઓ' : 'All Categories') : c}
@@ -48,15 +48,15 @@ export function NewsPage() {
               <div className="p-5 flex-1 flex flex-col">
                 <div className="flex items-center justify-between gap-2 text-xs">
                   <Badge tone="gold">{article.category}</Badge>
-                  <span className="text-[#5C5550]">{formatDate(article.published_at, lang)}</span>
+                  <span className="text-[#4D5553]">{formatDate(article.published_at, lang)}</span>
                 </div>
-                <h2 className="mt-3 font-display text-2xl font-semibold text-[#292929]">
+                <h2 className="mt-3 font-display text-2xl font-semibold text-[#1E2423]">
                   {lang === 'gu' ? article.title_gu : article.title_en}
                 </h2>
-                <p className="mt-2 text-sm text-[#5C5550] leading-relaxed flex-1">
+                <p className="mt-2 text-sm text-[#4D5553] leading-relaxed flex-1">
                   {lang === 'gu' ? article.summary_gu : article.summary_en}
                 </p>
-                <div className="mt-5 pt-4 border-t border-[#E5DCCB] flex items-center justify-between gap-2">
+                <div className="mt-5 pt-4 border-t border-[#E4DDD0] flex items-center justify-between gap-2">
                   <Button size="sm" onClick={() => setActive(article)}>
                     {lang === 'gu' ? 'સંપૂર્ણ વાંચો' : 'Read Article'}
                   </Button>
@@ -81,12 +81,12 @@ export function NewsPage() {
             {active.cover_image_url && (
               <img src={active.cover_image_url} alt={active.title_en} className="w-full h-64 object-cover rounded-xl" />
             )}
-            <div className="flex flex-wrap items-center gap-3 text-xs text-[#5C5550]">
+            <div className="flex flex-wrap items-center gap-3 text-xs text-[#4D5553]">
               <Badge tone="burgundy">{active.category}</Badge>
               <span>{active.author_name}</span>
               <span>· {formatDate(active.published_at, lang)}</span>
             </div>
-            <div className="prose max-w-none text-sm sm:text-base text-[#292929] leading-relaxed whitespace-pre-line">
+            <div className="prose max-w-none text-sm sm:text-base text-[#1E2423] leading-relaxed whitespace-pre-line">
               {lang === 'gu' ? active.body_gu : active.body_en}
             </div>
           </div>

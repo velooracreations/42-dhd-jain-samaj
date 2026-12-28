@@ -115,11 +115,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <div className={cn('min-h-screen flex flex-col', isShokMode ? 'bg-[#F4F3F1] text-[#222222]' : 'bg-[#FAF7F0] text-[#292929]')}>
+    <div className={cn('min-h-screen flex flex-col', isShokMode ? 'bg-[#F4F3F1] text-[#222222]' : 'bg-[#FCFAF5] text-[#1E2423]')}>
       {/* Keyboard Skip Link */}
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[70] focus:rounded-lg focus:bg-[#641E32] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[70] focus:rounded-lg focus:bg-[#17413C] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
       >
         Skip to main content
       </a>
@@ -130,12 +130,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
           'no-print text-xs border-b',
           isShokMode
             ? 'bg-[#2A2A2A] text-[#E5E3DF] border-[#3F3F3F]'
-            : 'bg-[#4A1424] text-[#F3EDE0] border-[#641E32]'
+            : 'bg-[#0F2E2A] text-[#F2EDE2] border-[#17413C]'
         )}
       >
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 min-h-[40px] py-1 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-3 min-w-0">
-            <span className={cn('hidden md:inline font-medium tracking-wide', isShokMode ? 'text-[#E5E3DF]' : 'text-[#DFC27E]')}>
+            <span className={cn('hidden md:inline font-medium tracking-wide', isShokMode ? 'text-[#E5E3DF]' : 'text-[#E6CE97]')}>
               {isShokMode
                 ? 'Shok Sandesh | શોક સંદેશ'
                 : lang === 'gu'
@@ -162,7 +162,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               {seniorFont ? t(lang, 'seniorTextOff') : t(lang, 'seniorTextOn')}
             </button>
             <div className="inline-flex items-center rounded bg-white/10 p-0.5" role="group" aria-label="Language switcher">
-              <Globe className={cn('h-3 w-3 mx-1', isShokMode ? 'text-[#E5E3DF]' : 'text-[#DFC27E]')} aria-hidden="true" />
+              <Globe className={cn('h-3 w-3 mx-1', isShokMode ? 'text-[#E5E3DF]' : 'text-[#E6CE97]')} aria-hidden="true" />
               <button
                 type="button"
                 onClick={() => setLang('en')}
@@ -173,8 +173,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   lang === 'en'
                     ? isShokMode
                       ? 'bg-white text-[#222222]'
-                      : 'bg-[#C49A45] text-[#292929]'
-                    : 'text-[#F3EDE0] hover:text-white'
+                      : 'bg-[#B98B3E] text-[#1E2423]'
+                    : 'text-[#F2EDE2] hover:text-white'
                 )}
               >
                 EN
@@ -189,8 +189,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   lang === 'gu'
                     ? isShokMode
                       ? 'bg-white text-[#222222]'
-                      : 'bg-[#C49A45] text-[#292929]'
-                    : 'text-[#F3EDE0] hover:text-white'
+                      : 'bg-[#B98B3E] text-[#1E2423]'
+                    : 'text-[#F2EDE2] hover:text-white'
                 )}
               >
                 ગુ
@@ -206,7 +206,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           'no-print sticky top-0 z-40 border-b backdrop-blur-md',
           isShokMode
             ? 'bg-white/95 border-[#D4D1CC]'
-            : 'bg-[#FAF7F0]/95 border-[#E5DCCB]'
+            : 'bg-[#FCFAF5]/95 border-[#E4DDD0]'
         )}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between gap-4">
@@ -229,7 +229,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                     onClick={() => setOpenMenu(openMenu === group.label ? null : group.label)}
                     className={cn(
                       'inline-flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium transition-colors cursor-pointer whitespace-nowrap min-h-[40px]',
-                      isShokMode ? 'hover:bg-[#E9E7E3] text-[#222222]' : 'hover:bg-[#F3EDE0] text-[#292929]'
+                      isShokMode ? 'hover:bg-[#E9E7E3] text-[#222222]' : 'hover:bg-[#F2EDE2] text-[#1E2423]'
                     )}
                     aria-expanded={openMenu === group.label}
                     aria-haspopup="menu"
@@ -239,7 +239,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   </button>
                   {openMenu === group.label && (
                     <div className="absolute left-0 top-full pt-1 w-56 z-50" role="menu">
-                      <div className={cn('rounded-xl bg-white border shadow-lg p-1.5', isShokMode ? 'border-[#D4D1CC]' : 'border-[#E5DCCB]')}>
+                      <div className={cn('rounded-xl bg-white border shadow-lg p-1.5', isShokMode ? 'border-[#D4D1CC]' : 'border-[#E4DDD0]')}>
                         {group.children.map((child) => (
                           <Link
                             key={child.to}
@@ -251,8 +251,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
                               location.pathname === child.to
                                 ? isShokMode
                                   ? 'bg-[#E9E7E3] text-[#222222]'
-                                  : 'bg-[#641E32]/10 text-[#641E32]'
-                                : 'text-[#292929] hover:bg-[#F3EDE0]'
+                                  : 'bg-[#17413C]/10 text-[#17413C]'
+                                : 'text-[#1E2423] hover:bg-[#F2EDE2]'
                             )}
                           >
                             {child.label}
@@ -271,8 +271,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
                     location.pathname === group.to
                       ? isShokMode
                         ? 'bg-[#E9E7E3] text-[#222222]'
-                        : 'text-[#641E32] bg-[#641E32]/10'
-                      : 'text-[#292929] hover:bg-[#F3EDE0]'
+                        : 'text-[#17413C] bg-[#17413C]/10'
+                      : 'text-[#1E2423] hover:bg-[#F2EDE2]'
                   )}
                 >
                   {group.label}
@@ -291,10 +291,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
                     'inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium border whitespace-nowrap min-h-[40px]',
                     isShokMode
                       ? 'border-[#CFCBC4] bg-white hover:bg-[#E9E7E3] text-[#222222]'
-                      : 'border-[#E5DCCB] bg-white hover:bg-[#F3EDE0] text-[#292929]'
+                      : 'border-[#E4DDD0] bg-white hover:bg-[#F2EDE2] text-[#1E2423]'
                   )}
                 >
-                  <LayoutDashboard className={cn('h-4 w-4', isShokMode ? 'text-[#222222]' : 'text-[#641E32]')} />
+                  <LayoutDashboard className={cn('h-4 w-4', isShokMode ? 'text-[#222222]' : 'text-[#17413C]')} />
                   <span>{t(lang, 'navDashboard')}</span>
                 </Link>
                 {isAdmin && (
@@ -304,7 +304,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                       'inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium border whitespace-nowrap min-h-[40px]',
                       isShokMode
                         ? 'bg-[#E9E7E3] text-[#222222] border-[#CFCBC4] hover:bg-[#DCDAD5]'
-                        : 'bg-[#C49A45]/20 text-[#641E32] border-[#C49A45]/50 hover:bg-[#C49A45]/30'
+                        : 'bg-[#B98B3E]/20 text-[#17413C] border-[#B98B3E]/50 hover:bg-[#B98B3E]/30'
                     )}
                   >
                     <Shield className="h-4 w-4" />
@@ -316,7 +316,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   onClick={handleLogout}
                   title={t(lang, 'navLogout')}
                   aria-label={t(lang, 'navLogout')}
-                  className="p-2.5 rounded-lg text-[#5C5550] hover:bg-[#F3EDE0] cursor-pointer min-h-[40px] min-w-[40px] flex items-center justify-center"
+                  className="p-2.5 rounded-lg text-[#4D5553] hover:bg-[#F2EDE2] cursor-pointer min-h-[40px] min-w-[40px] flex items-center justify-center"
                 >
                   <LogOut className="h-4 w-4" />
                 </button>
@@ -328,7 +328,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   'inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors whitespace-nowrap min-h-[42px]',
                   isShokMode
                     ? 'bg-[#222222] text-white hover:bg-[#3A3A3A]'
-                    : 'bg-[#641E32] text-[#FAF7F0] hover:bg-[#4A1424]'
+                    : 'bg-[#17413C] text-[#FCFAF5] hover:bg-[#0F2E2A]'
                 )}
               >
                 {t(lang, 'navLogin')}
@@ -344,8 +344,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
             className={cn(
-              'lg:hidden p-2 rounded-lg border bg-white text-[#292929] cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center',
-              isShokMode ? 'border-[#CFCBC4]' : 'border-[#E5DCCB]'
+              'lg:hidden p-2 rounded-lg border bg-white text-[#1E2423] cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center',
+              isShokMode ? 'border-[#CFCBC4]' : 'border-[#E4DDD0]'
             )}
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -358,17 +358,17 @@ export function Layout({ children }: { children: React.ReactNode }) {
             id="mobile-nav-drawer"
             className={cn(
               'lg:hidden border-t max-h-[82vh] overflow-y-auto px-4 py-4 space-y-4',
-              isShokMode ? 'border-[#D4D1CC] bg-[#F4F3F1]' : 'border-[#E5DCCB] bg-[#FAF7F0]'
+              isShokMode ? 'border-[#D4D1CC] bg-[#F4F3F1]' : 'border-[#E4DDD0] bg-[#FCFAF5]'
             )}
           >
             <div className="grid grid-cols-2 gap-2">
-              <Link to="/directory" onClick={() => setMobileOpen(false)} className={cn('flex items-center gap-2 p-3 rounded-lg bg-white border text-sm font-medium', isShokMode ? 'border-[#CFCBC4] text-[#222222]' : 'border-[#E5DCCB] text-[#641E32]')}>
+              <Link to="/directory" onClick={() => setMobileOpen(false)} className={cn('flex items-center gap-2 p-3 rounded-lg bg-white border text-sm font-medium', isShokMode ? 'border-[#CFCBC4] text-[#222222]' : 'border-[#E4DDD0] text-[#17413C]')}>
                 <Users className="h-4 w-4 shrink-0" /> {t(lang, 'quickVastipatrak')}
               </Link>
-              <Link to="/matrimonial" onClick={() => setMobileOpen(false)} className={cn('flex items-center gap-2 p-3 rounded-lg bg-white border text-sm font-medium', isShokMode ? 'border-[#CFCBC4] text-[#222222]' : 'border-[#E5DCCB] text-[#641E32]')}>
+              <Link to="/matrimonial" onClick={() => setMobileOpen(false)} className={cn('flex items-center gap-2 p-3 rounded-lg bg-white border text-sm font-medium', isShokMode ? 'border-[#CFCBC4] text-[#222222]' : 'border-[#E4DDD0] text-[#17413C]')}>
                 <Heart className="h-4 w-4 shrink-0" /> {t(lang, 'quickMatrimonial')}
               </Link>
-              <Link to="/invitations/new" onClick={() => setMobileOpen(false)} className={cn('flex items-center gap-2 p-3 rounded-lg bg-white border text-sm font-medium', isShokMode ? 'border-[#CFCBC4] text-[#222222]' : 'border-[#E5DCCB] text-[#641E32]')}>
+              <Link to="/invitations/new" onClick={() => setMobileOpen(false)} className={cn('flex items-center gap-2 p-3 rounded-lg bg-white border text-sm font-medium', isShokMode ? 'border-[#CFCBC4] text-[#222222]' : 'border-[#E4DDD0] text-[#17413C]')}>
                 <CalendarPlus className="h-4 w-4 shrink-0" /> {t(lang, 'quickInvitation')}
               </Link>
               <Link to="/shok-sandesh" onClick={() => setMobileOpen(false)} className="flex items-center gap-2 p-3 rounded-lg bg-[#E9E7E3] border border-[#CFCBC4] text-sm font-medium text-[#222222]">
@@ -376,12 +376,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
               </Link>
             </div>
 
-            <div className={cn('divide-y', isShokMode ? 'divide-[#D4D1CC]' : 'divide-[#E5DCCB]')}>
+            <div className={cn('divide-y', isShokMode ? 'divide-[#D4D1CC]' : 'divide-[#E4DDD0]')}>
               {navGroups.map((group) => (
                 <div key={group.label} className="py-2">
                   {group.children ? (
                     <>
-                      <p className={cn('text-xs font-semibold uppercase tracking-wider px-2 mb-1', isShokMode ? 'text-[#555555]' : 'text-[#7A5B1F]')}>
+                      <p className={cn('text-xs font-semibold uppercase tracking-wider px-2 mb-1', isShokMode ? 'text-[#555555]' : 'text-[#6F511C]')}>
                         {group.label}
                       </p>
                       <div className="grid grid-cols-1 gap-0.5">
@@ -390,7 +390,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                             key={c.to}
                             to={c.to}
                             onClick={() => setMobileOpen(false)}
-                            className="px-3 py-2.5 rounded-lg text-sm font-medium text-[#292929] hover:bg-white/80 min-h-[44px] flex items-center"
+                            className="px-3 py-2.5 rounded-lg text-sm font-medium text-[#1E2423] hover:bg-white/80 min-h-[44px] flex items-center"
                           >
                             {c.label}
                           </Link>
@@ -401,7 +401,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                     <Link
                       to={group.to!}
                       onClick={() => setMobileOpen(false)}
-                      className={cn('px-3 py-2.5 rounded-lg text-sm font-semibold min-h-[44px] flex items-center', isShokMode ? 'text-[#222222]' : 'text-[#641E32]')}
+                      className={cn('px-3 py-2.5 rounded-lg text-sm font-semibold min-h-[44px] flex items-center', isShokMode ? 'text-[#222222]' : 'text-[#17413C]')}
                     >
                       {group.label}
                     </Link>
@@ -413,15 +413,15 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <div className="pt-2 flex flex-col gap-2">
               {state.session ? (
                 <>
-                  <Link to="/dashboard" onClick={() => setMobileOpen(false)} className={cn('flex items-center justify-center gap-2 py-3 rounded-lg font-semibold text-sm min-h-[44px]', isShokMode ? 'bg-[#222222] text-white' : 'bg-[#641E32] text-[#FAF7F0]')}>
+                  <Link to="/dashboard" onClick={() => setMobileOpen(false)} className={cn('flex items-center justify-center gap-2 py-3 rounded-lg font-semibold text-sm min-h-[44px]', isShokMode ? 'bg-[#222222] text-white' : 'bg-[#17413C] text-[#FCFAF5]')}>
                     <LayoutDashboard className="h-4 w-4" /> {t(lang, 'navDashboard')}
                   </Link>
                   {isAdmin && (
-                    <Link to="/admin" onClick={() => setMobileOpen(false)} className={cn('flex items-center justify-center gap-2 py-3 rounded-lg font-semibold text-sm min-h-[44px]', isShokMode ? 'bg-[#E9E7E3] text-[#222222] border border-[#CFCBC4]' : 'bg-[#C49A45] text-[#292929]')}>
+                    <Link to="/admin" onClick={() => setMobileOpen(false)} className={cn('flex items-center justify-center gap-2 py-3 rounded-lg font-semibold text-sm min-h-[44px]', isShokMode ? 'bg-[#E9E7E3] text-[#222222] border border-[#CFCBC4]' : 'bg-[#B98B3E] text-[#1E2423]')}>
                       <Shield className="h-4 w-4" /> {t(lang, 'navAdmin')}
                     </Link>
                   )}
-                  <Link to="/settings" onClick={() => setMobileOpen(false)} className="flex items-center justify-center gap-2 py-2.5 rounded-lg border border-[#D8CCB7] bg-white text-sm font-medium min-h-[44px]">
+                  <Link to="/settings" onClick={() => setMobileOpen(false)} className="flex items-center justify-center gap-2 py-2.5 rounded-lg border border-[#D6CEC0] bg-white text-sm font-medium min-h-[44px]">
                     <Settings className="h-4 w-4" /> {lang === 'gu' ? 'ગોપનીયતા અને સેટિંગ્સ' : 'Privacy & Settings'}
                   </Link>
                   <button type="button" onClick={handleLogout} className="py-2.5 rounded-lg border border-red-200 text-red-700 text-sm font-medium cursor-pointer min-h-[44px]">
@@ -429,7 +429,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   </button>
                 </>
               ) : (
-                <Link to="/login" onClick={() => setMobileOpen(false)} className={cn('flex items-center justify-center py-3 rounded-lg font-semibold text-sm min-h-[44px]', isShokMode ? 'bg-[#222222] text-white' : 'bg-[#641E32] text-[#FAF7F0]')}>
+                <Link to="/login" onClick={() => setMobileOpen(false)} className={cn('flex items-center justify-center py-3 rounded-lg font-semibold text-sm min-h-[44px]', isShokMode ? 'bg-[#222222] text-white' : 'bg-[#17413C] text-[#FCFAF5]')}>
                   {t(lang, 'navLogin')}
                 </Link>
               )}
@@ -440,13 +440,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
       {/* Honest Database Connectivity Indicator */}
       {state.dbStatus === 'schema_pending' && !isShokMode && (
-        <div className="no-print bg-[#F3EDE0] border-b border-[#D8CCB7] px-4 py-2 text-xs text-[#4E4742]">
+        <div className="no-print bg-[#F2EDE2] border-b border-[#D6CEC0] px-4 py-2 text-xs text-[#424A48]">
           <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
             <span className="inline-flex items-center gap-2">
-              <Database className="h-3.5 w-3.5 text-[#7A5B1F] shrink-0" />
+              <Database className="h-3.5 w-3.5 text-[#6F511C] shrink-0" />
               <span>{t(lang, 'sandboxBanner')}</span>
             </span>
-            <Link to="/admin" className="font-semibold text-[#641E32] underline underline-offset-2 whitespace-nowrap">
+            <Link to="/admin" className="font-semibold text-[#17413C] underline underline-offset-2 whitespace-nowrap">
               {lang === 'gu' ? 'સેટઅપ માર્ગદર્શિકા' : 'View Setup Guide'}
             </Link>
           </div>
@@ -464,7 +464,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           'no-print mt-16 border-t',
           isShokMode
             ? 'bg-[#2A2A2A] text-[#E5E3DF] border-[#3F3F3F]'
-            : 'bg-[#4A1424] text-[#F3EDE0] border-[#C49A45]/40'
+            : 'bg-[#0F2E2A] text-[#F2EDE2] border-[#B98B3E]/40'
         )}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
@@ -474,16 +474,16 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <p className="text-sm text-[#E5E3DF] leading-relaxed">
                 {lang === 'gu' ? ORG_CONTACT.full_trust_gu : ORG_CONTACT.full_trust_en}
               </p>
-              <p className={cn('text-xs italic', isShokMode ? 'text-[#D4D1CC]' : 'text-[#DFC27E]')}>
+              <p className={cn('text-xs italic', isShokMode ? 'text-[#D4D1CC]' : 'text-[#E6CE97]')}>
                 "{lang === 'gu' ? ORG_CONTACT.principle_gu : ORG_CONTACT.principle_en}"
               </p>
             </div>
 
             <div>
-              <h3 className={cn('font-display text-lg font-semibold mb-4', isShokMode ? 'text-white' : 'text-[#DFC27E]')}>
+              <h3 className={cn('font-display text-lg font-semibold mb-4', isShokMode ? 'text-white' : 'text-[#E6CE97]')}>
                 {t(lang, 'footerLinks')}
               </h3>
-              <ul className="space-y-2.5 text-sm text-[#F3EDE0]/95">
+              <ul className="space-y-2.5 text-sm text-[#F2EDE2]/95">
                 <li><Link to="/about" className="hover:underline">{t(lang, 'navAbout')}</Link></li>
                 <li><Link to="/organization" className="hover:underline">{t(lang, 'navOrganization')}</Link></li>
                 <li><Link to="/news" className="hover:underline">{t(lang, 'navNews')}</Link></li>
@@ -494,10 +494,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </div>
 
             <div>
-              <h3 className={cn('font-display text-lg font-semibold mb-4', isShokMode ? 'text-white' : 'text-[#DFC27E]')}>
+              <h3 className={cn('font-display text-lg font-semibold mb-4', isShokMode ? 'text-white' : 'text-[#E6CE97]')}>
                 {t(lang, 'footerServices')}
               </h3>
-              <ul className="space-y-2.5 text-sm text-[#F3EDE0]/95">
+              <ul className="space-y-2.5 text-sm text-[#F2EDE2]/95">
                 <li><Link to="/directory" className="hover:underline">{t(lang, 'navDirectory')}</Link></li>
                 <li><Link to="/family-tree" className="hover:underline">{t(lang, 'navFamilyTree')}</Link></li>
                 <li><Link to="/matrimonial" className="hover:underline">{t(lang, 'navMatrimonial')}</Link></li>
@@ -508,19 +508,19 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </div>
 
             <div className="space-y-3">
-              <h3 className={cn('font-display text-lg font-semibold mb-4', isShokMode ? 'text-white' : 'text-[#DFC27E]')}>
+              <h3 className={cn('font-display text-lg font-semibold mb-4', isShokMode ? 'text-white' : 'text-[#E6CE97]')}>
                 {t(lang, 'footerContact')}
               </h3>
-              <p className="flex items-start gap-2.5 text-sm text-[#F3EDE0]/95">
-                <MapPin className={cn('h-4 w-4 mt-1 shrink-0', isShokMode ? 'text-[#D4D1CC]' : 'text-[#DFC27E]')} />
+              <p className="flex items-start gap-2.5 text-sm text-[#F2EDE2]/95">
+                <MapPin className={cn('h-4 w-4 mt-1 shrink-0', isShokMode ? 'text-[#D4D1CC]' : 'text-[#E6CE97]')} />
                 <span>{lang === 'gu' ? ORG_CONTACT.address_gu : ORG_CONTACT.address_en}</span>
               </p>
-              <a href={`tel:${ORG_CONTACT.phone_raw}`} className="flex items-center gap-2.5 text-sm text-[#F3EDE0]/95 hover:underline">
-                <Phone className={cn('h-4 w-4', isShokMode ? 'text-[#D4D1CC]' : 'text-[#DFC27E]')} />
+              <a href={`tel:${ORG_CONTACT.phone_raw}`} className="flex items-center gap-2.5 text-sm text-[#F2EDE2]/95 hover:underline">
+                <Phone className={cn('h-4 w-4', isShokMode ? 'text-[#D4D1CC]' : 'text-[#E6CE97]')} />
                 <span>{ORG_CONTACT.phone}</span>
               </a>
-              <a href={`mailto:${ORG_CONTACT.email}`} className="flex items-center gap-2.5 text-sm text-[#F3EDE0]/95 hover:underline">
-                <Mail className={cn('h-4 w-4', isShokMode ? 'text-[#D4D1CC]' : 'text-[#DFC27E]')} />
+              <a href={`mailto:${ORG_CONTACT.email}`} className="flex items-center gap-2.5 text-sm text-[#F2EDE2]/95 hover:underline">
+                <Mail className={cn('h-4 w-4', isShokMode ? 'text-[#D4D1CC]' : 'text-[#E6CE97]')} />
                 <span>{ORG_CONTACT.email}</span>
               </a>
             </div>
@@ -551,8 +551,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
               toast.tone === 'error'
                 ? 'bg-[#8F1D2C] text-white border-[#6E1521]'
                 : toast.tone === 'info'
-                ? 'bg-[#292929] text-[#FAF7F0] border-[#4A4A4A]'
-                : 'bg-[#641E32] text-[#FAF7F0] border-[#C49A45]/60'
+                ? 'bg-[#1E2423] text-[#FCFAF5] border-[#4A4A4A]'
+                : 'bg-[#17413C] text-[#FCFAF5] border-[#B98B3E]/60'
             )}
           >
             {toast.text}

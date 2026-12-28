@@ -55,16 +55,16 @@ export function GalleryPage() {
             type="button"
             key={a.id}
             onClick={() => setSelected(a)}
-            className="text-left rounded-xl bg-white border border-[#E5DCCB] shadow-[0_2px_12px_rgba(41,41,41,0.04)] overflow-hidden cursor-pointer group hover:border-[#C49A45] transition-colors"
+            className="text-left rounded-xl bg-white border border-[#E4DDD0] shadow-[0_2px_12px_rgba(41,41,41,0.04)] overflow-hidden cursor-pointer group hover:border-[#B98B3E] transition-colors"
           >
             <div className="overflow-hidden h-64">
               <img src={a.src} alt={a.title_en} loading="lazy" decoding="async" className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500" />
             </div>
             <div className="p-5">
-              <h2 className="font-display text-2xl font-semibold text-[#641E32]">
+              <h2 className="font-display text-2xl font-semibold text-[#17413C]">
                 {lang === 'gu' ? a.title_gu : a.title_en}
               </h2>
-              <p className="mt-1 text-sm text-[#5C5550]">{a.caption_en}</p>
+              <p className="mt-1 text-sm text-[#4D5553]">{a.caption_en}</p>
             </div>
           </button>
         ))}
@@ -74,7 +74,7 @@ export function GalleryPage() {
         {selected && (
           <div className="space-y-4">
             <img src={selected.src} alt={selected.title_en} className="w-full rounded-xl object-cover" />
-            <p className="text-sm text-[#5C5550]">{selected.caption_en}</p>
+            <p className="text-sm text-[#4D5553]">{selected.caption_en}</p>
           </div>
         )}
       </Modal>

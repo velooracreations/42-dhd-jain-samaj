@@ -12,15 +12,15 @@ export function AboutPage() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
         <div>
           <Badge tone="gold">{ORG_CONTACT.motto_en}</Badge>
-          <h1 className="mt-4 font-display text-4xl sm:text-5xl font-bold text-[#641E32] leading-tight">
+          <h1 className="mt-4 font-display text-4xl sm:text-5xl font-bold text-[#17413C] leading-tight">
             {lang === 'gu' ? 'આપણો વારસો, આપણી એકતા' : 'Our Samaj Heritage & Vision'}
           </h1>
-          <p className="mt-4 text-base text-[#5C5550] leading-relaxed">
+          <p className="mt-4 text-base text-[#4D5553] leading-relaxed">
             {lang === 'gu' ? ORG_CONTACT.full_trust_gu : ORG_CONTACT.full_trust_en} serves the 42 Dasha Hummad
             Digambar Jain community across Gujarat, Maharashtra, and global cities — uniting families, supporting
             education, preserving genealogy, and fostering community welfare.
           </p>
-          <p className="mt-3 text-base text-[#5C5550] leading-relaxed">
+          <p className="mt-3 text-base text-[#4D5553] leading-relaxed">
             Our platform honors the values of Ahimsa, Seva, Trust, and Transparency. Every member record, invitation,
             condolence notice, and matrimonial profile is governed by committee verification and DPDP privacy standards.
           </p>
@@ -29,7 +29,7 @@ export function AboutPage() {
             <Link to="/register"><Button variant="outline">Join Digital Portal</Button></Link>
           </div>
         </div>
-        <div className="rounded-2xl overflow-hidden border border-[#E5DCCB] shadow-md">
+        <div className="rounded-2xl overflow-hidden border border-[#E4DDD0] shadow-md">
           <img src="/images/community-gathering.webp" alt="Sunlit Jain community heritage hall" loading="lazy" decoding="async" className="w-full h-80 lg:h-96 object-cover" />
         </div>
       </div>
@@ -45,11 +45,11 @@ export function AboutPage() {
           const Icon = p.icon;
           return (
             <Card key={p.title} className="p-6">
-              <div className="h-10 w-10 rounded-lg bg-[#641E32]/10 text-[#641E32] flex items-center justify-center mb-4">
+              <div className="h-10 w-10 rounded-lg bg-[#17413C]/10 text-[#17413C] flex items-center justify-center mb-4">
                 <Icon className="h-5 w-5" />
               </div>
-              <h2 className="font-display text-xl font-semibold text-[#292929]">{p.title}</h2>
-              <p className="mt-2 text-sm text-[#5C5550] leading-relaxed">{p.desc}</p>
+              <h2 className="font-display text-xl font-semibold text-[#1E2423]">{p.title}</h2>
+              <p className="mt-2 text-sm text-[#4D5553] leading-relaxed">{p.desc}</p>
             </Card>
           );
         })}
@@ -64,12 +64,12 @@ export function AboutPage() {
         />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
           {OFFICIAL_ZONES.map((z) => (
-            <Card key={z.slug} className="p-4 hover:border-[#C49A45] transition-colors">
-              <h3 className="font-semibold text-[#641E32]">{lang === 'gu' ? z.name_gu : z.name_en}</h3>
-              <p className="mt-2 text-xs text-[#5C5550]">
+            <Card key={z.slug} className="p-4 hover:border-[#B98B3E] transition-colors">
+              <h3 className="font-semibold text-[#17413C]">{lang === 'gu' ? z.name_gu : z.name_en}</h3>
+              <p className="mt-2 text-xs text-[#4D5553]">
                 2022 Book: <strong>{z.historical_2022_families}</strong> families
               </p>
-              <p className="text-xs text-[#5C5550]">
+              <p className="text-xs text-[#4D5553]">
                 <strong>{z.historical_2022_members}</strong> members
               </p>
             </Card>

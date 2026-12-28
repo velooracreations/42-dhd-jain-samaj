@@ -118,7 +118,7 @@ export function MatrimonialPage() {
             key={tItem.id}
             onClick={() => setTab(tItem.id as typeof tab)}
             className={`px-4 py-2 rounded-full text-sm font-medium border cursor-pointer ${
-              tab === tItem.id ? 'bg-[#641E32] text-[#FAF7F0] border-[#641E32]' : 'bg-white text-[#5C5550] border-[#E5DCCB]'
+              tab === tItem.id ? 'bg-[#17413C] text-[#FCFAF5] border-[#17413C]' : 'bg-white text-[#4D5553] border-[#E4DDD0]'
             }`}
           >
             {tItem.label}
@@ -141,12 +141,12 @@ export function MatrimonialPage() {
                     <Badge tone={intr.status === 'accepted' ? 'green' : intr.status === 'rejected' ? 'red' : 'amber'} className="capitalize">
                       {intr.status}
                     </Badge>
-                    <p className="mt-2 font-semibold text-sm text-[#292929]">
+                    <p className="mt-2 font-semibold text-sm text-[#1E2423]">
                       {isIncoming
                         ? `From: ${sender?.full_name || intr.sender_profile_id}`
                         : `To: ${target?.full_name || intr.target_profile_id} (${target?.profile_code || 'Profile'})`}
                     </p>
-                    {intr.message && <p className="text-xs text-[#5C5550] mt-1">"{intr.message}"</p>}
+                    {intr.message && <p className="text-xs text-[#4D5553] mt-1">"{intr.message}"</p>}
                   </div>
                   {intr.status === 'pending' && intr.target_profile_id === myProfileId && (
                     <div className="flex gap-2">
@@ -166,15 +166,15 @@ export function MatrimonialPage() {
         <>
           {/* Filters */}
           <Card className="p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-            <select value={gender} onChange={(e) => setGender(e.target.value as typeof gender)} className="rounded-lg border border-[#D8CCB7] px-3 py-2.5 text-sm min-h-[44px]">
+            <select value={gender} onChange={(e) => setGender(e.target.value as typeof gender)} className="rounded-lg border border-[#D6CEC0] px-3 py-2.5 text-sm min-h-[44px]">
               <option value="all">Brides & Grooms</option>
               <option value="bride">Bride</option>
               <option value="groom">Groom</option>
             </select>
-            <input type="text" placeholder="City..." value={city} onChange={(e) => setCity(e.target.value)} className="rounded-lg border border-[#D8CCB7] px-3 py-2.5 text-sm min-h-[44px]" />
-            <input type="text" placeholder="Education..." value={edu} onChange={(e) => setEdu(e.target.value)} className="rounded-lg border border-[#D8CCB7] px-3 py-2.5 text-sm min-h-[44px]" />
-            <input type="number" min={18} max={60} value={minAge} onChange={(e) => setMinAge(Number(e.target.value))} className="rounded-lg border border-[#D8CCB7] px-3 py-2.5 text-sm min-h-[44px]" aria-label="Min Age" />
-            <input type="number" min={18} max={75} value={maxAge} onChange={(e) => setMaxAge(Number(e.target.value))} className="rounded-lg border border-[#D8CCB7] px-3 py-2.5 text-sm min-h-[44px]" aria-label="Max Age" />
+            <input type="text" placeholder="City..." value={city} onChange={(e) => setCity(e.target.value)} className="rounded-lg border border-[#D6CEC0] px-3 py-2.5 text-sm min-h-[44px]" />
+            <input type="text" placeholder="Education..." value={edu} onChange={(e) => setEdu(e.target.value)} className="rounded-lg border border-[#D6CEC0] px-3 py-2.5 text-sm min-h-[44px]" />
+            <input type="number" min={18} max={60} value={minAge} onChange={(e) => setMinAge(Number(e.target.value))} className="rounded-lg border border-[#D6CEC0] px-3 py-2.5 text-sm min-h-[44px]" aria-label="Min Age" />
+            <input type="number" min={18} max={75} value={maxAge} onChange={(e) => setMaxAge(Number(e.target.value))} className="rounded-lg border border-[#D6CEC0] px-3 py-2.5 text-sm min-h-[44px]" aria-label="Max Age" />
           </Card>
 
           {visible.length === 0 ? (
@@ -200,20 +200,20 @@ export function MatrimonialPage() {
                           {p.status === 'verified' && <ShieldCheck className="h-4 w-4 text-emerald-700" />}
                         </div>
                       </div>
-                      <h2 className="font-display text-2xl font-semibold text-[#292929]">{p.full_name}</h2>
-                      <p className="text-xs text-[#7A5B1F] mt-0.5">{age} yrs · {p.height_cm} cm · {p.marital_status}</p>
-                      <div className="mt-4 space-y-1.5 text-sm text-[#5C5550]">
+                      <h2 className="font-display text-2xl font-semibold text-[#1E2423]">{p.full_name}</h2>
+                      <p className="text-xs text-[#6F511C] mt-0.5">{age} yrs · {p.height_cm} cm · {p.marital_status}</p>
+                      <div className="mt-4 space-y-1.5 text-sm text-[#4D5553]">
                         <p><strong>Education:</strong> {p.qualification}</p>
                         <p><strong>Profession:</strong> {p.occupation}</p>
                         <p><strong>City / Native:</strong> {p.current_city} · {p.native_village}</p>
                         <p><strong>Gotra:</strong> {p.gotra}</p>
                         <p className="flex items-center gap-1.5 text-xs pt-1">
-                          {showPhone ? <Phone className="h-3.5 w-3.5 text-emerald-700" /> : <Lock className="h-3.5 w-3.5 text-[#7A5B1F]" />}
+                          {showPhone ? <Phone className="h-3.5 w-3.5 text-emerald-700" /> : <Lock className="h-3.5 w-3.5 text-[#6F511C]" />}
                           <span>{showPhone ? p.contact_phone : 'Phone Hidden (Requires Mutual Consent)'}</span>
                         </p>
                       </div>
                     </div>
-                    <div className="mt-5 pt-4 border-t border-[#E5DCCB] flex gap-2">
+                    <div className="mt-5 pt-4 border-t border-[#E4DDD0] flex gap-2">
                       <Button size="sm" className="flex-1" onClick={() => setSelected(p)}>View & Connect</Button>
                       <Button size="sm" variant={saved ? 'gold' : 'secondary'} onClick={() => toggleShortlist(p.id)} aria-label="Save to shortlist">
                         <Bookmark className="h-4 w-4" />
@@ -230,7 +230,7 @@ export function MatrimonialPage() {
       {/* Profile Detail + Express Interest */}
       <Modal open={!!selected} onClose={() => setSelected(null)} title={selected?.full_name || ''} wide>
         {selected && (
-          <div className="space-y-4 text-sm text-[#292929]">
+          <div className="space-y-4 text-sm text-[#1E2423]">
             <div className="flex flex-wrap gap-2">
               <Badge tone="gold">{selected.profile_code}</Badge>
               <Badge tone="burgundy" className="capitalize">{selected.gender}</Badge>
@@ -244,12 +244,12 @@ export function MatrimonialPage() {
               <p><strong>Siblings:</strong> {selected.siblings_summary || '—'}</p>
               <p><strong>Preferred Locations:</strong> {selected.preferred_location || '—'}</p>
             </div>
-            {selected.family_background && <p className="text-[#5C5550] bg-[#F3EDE0] p-3 rounded-lg">{selected.family_background}</p>}
+            {selected.family_background && <p className="text-[#4D5553] bg-[#F2EDE2] p-3 rounded-lg">{selected.family_background}</p>}
 
-            <div className="border-t border-[#E5DCCB] pt-4 space-y-3">
+            <div className="border-t border-[#E4DDD0] pt-4 space-y-3">
               <Textarea label="Private Family Introduction Message" value={interestMsg} onChange={(e) => setInterestMsg(e.target.value)} placeholder="Namaste / Jai Jinendra..." />
-              <label className="flex items-center gap-2 text-xs text-[#5C5550] cursor-pointer">
-                <input type="checkbox" checked={shareOnSend} onChange={(e) => setShareOnSend(e.target.checked)} className="accent-[#641E32]" />
+              <label className="flex items-center gap-2 text-xs text-[#4D5553] cursor-pointer">
+                <input type="checkbox" checked={shareOnSend} onChange={(e) => setShareOnSend(e.target.checked)} className="accent-[#17413C]" />
                 Share my contact details ONLY if they accept this interest request.
               </label>
               <div className="flex flex-wrap gap-2">

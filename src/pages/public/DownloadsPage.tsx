@@ -33,7 +33,7 @@ export function DownloadsPage() {
 
       <div className="space-y-4">
         <div className="relative max-w-md">
-          <Search className="h-4 w-4 text-[#5C5550] absolute left-3.5 top-3.5" />
+          <Search className="h-4 w-4 text-[#4D5553] absolute left-3.5 top-3.5" />
           <input
             id="downloads-search"
             name="downloads-search"
@@ -42,7 +42,7 @@ export function DownloadsPage() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={lang === 'gu' ? 'ફોર્મ અથવા દસ્તાવેજ શોધો...' : 'Search forms or documents...'}
-            className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-[#D8CCB7] bg-white text-sm min-h-[44px]"
+            className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-[#D6CEC0] bg-white text-sm min-h-[44px]"
           />
         </div>
         <div className="flex flex-wrap gap-2">
@@ -51,7 +51,7 @@ export function DownloadsPage() {
               key={c.key}
               onClick={() => setCat(c.key)}
               className={`px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium border cursor-pointer ${
-                cat === c.key ? 'bg-[#641E32] text-[#FAF7F0] border-[#641E32]' : 'bg-white text-[#5C5550] border-[#E5DCCB]'
+                cat === c.key ? 'bg-[#17413C] text-[#FCFAF5] border-[#17413C]' : 'bg-white text-[#4D5553] border-[#E4DDD0]'
               }`}
             >
               {lang === 'gu' ? c.gu : c.en}
@@ -74,18 +74,18 @@ export function DownloadsPage() {
                   </Badge>
                 </div>
                 <div className="flex items-start gap-3">
-                  <FileText className="h-5 w-5 text-[#641E32] shrink-0 mt-1" />
+                  <FileText className="h-5 w-5 text-[#17413C] shrink-0 mt-1" />
                   <div>
-                    <h2 className="font-semibold text-base text-[#292929]">
+                    <h2 className="font-semibold text-base text-[#1E2423]">
                       {lang === 'gu' ? doc.title_gu : doc.title_en}
                     </h2>
-                    <p className="mt-1.5 text-sm text-[#5C5550] leading-relaxed">
+                    <p className="mt-1.5 text-sm text-[#4D5553] leading-relaxed">
                       {lang === 'gu' ? doc.description_gu : doc.description_en}
                     </p>
                   </div>
                 </div>
               </div>
-              <div className="mt-5 pt-4 border-t border-[#E5DCCB] flex flex-wrap gap-2">
+              <div className="mt-5 pt-4 border-t border-[#E4DDD0] flex flex-wrap gap-2">
                 <Button size="sm" variant="secondary" disabled={locked} onClick={() => setPreview(doc)}>
                   {locked ? 'Login to View' : 'Details / Preview'}
                 </Button>
@@ -102,9 +102,9 @@ export function DownloadsPage() {
 
       <Modal open={!!preview} onClose={() => setPreview(null)} title={preview ? preview.title_en : ''}>
         {preview && (
-          <div className="space-y-4 text-sm text-[#5C5550]">
+          <div className="space-y-4 text-sm text-[#4D5553]">
             <p>{lang === 'gu' ? preview.description_gu : preview.description_en}</p>
-            <p className="rounded-lg bg-[#F3EDE0] border border-[#E5DCCB] p-4">
+            <p className="rounded-lg bg-[#F2EDE2] border border-[#E4DDD0] p-4">
               <strong>Storage Status:</strong> Authorized administrators upload official PDFs into Supabase Storage bucket <code>public-media</code> (or member-gated paths). Original printed PDFs from the existing portal remain accessible via the source link until re-uploaded and version-stamped by the committee.
             </p>
           </div>

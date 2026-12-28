@@ -37,28 +37,28 @@ export function FamilyPage() {
       </div>
 
       {/* Digital QR Family Identity Card */}
-      <Card className="print-card overflow-hidden border-2 border-[#C49A45]/50">
-        <div className="bg-[#641E32] text-[#FAF7F0] px-6 py-4 flex items-center justify-between gap-4">
+      <Card className="print-card overflow-hidden border-2 border-[#B98B3E]/50">
+        <div className="bg-[#17413C] text-[#FCFAF5] px-6 py-4 flex items-center justify-between gap-4">
           <div>
-            <p className="text-[11px] uppercase tracking-[0.18em] text-[#DFC27E]">{ORG_CONTACT.motto_en}</p>
+            <p className="text-[11px] uppercase tracking-[0.18em] text-[#E6CE97]">{ORG_CONTACT.motto_en}</p>
             <h2 className="font-display text-2xl font-bold">{ORG_CONTACT.name_en}</h2>
           </div>
-          <span className="inline-flex items-center rounded-full border border-[#DFC27E]/60 bg-white/15 px-3 py-1 text-xs font-semibold text-[#FAF7F0]">
+          <span className="inline-flex items-center rounded-full border border-[#E6CE97]/60 bg-white/15 px-3 py-1 text-xs font-semibold text-[#FCFAF5]">
             {family.family_code}
           </span>
         </div>
-        <div className="p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-8 bg-[#FAF7F0]">
-          <div className="rounded-xl bg-white p-4 border border-[#E5DCCB] shadow-sm shrink-0">
-            <QRCodeSVG value={qrPayload} size={148} fgColor="#641E32" bgColor="#FFFFFF" />
+        <div className="p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-8 bg-[#FCFAF5]">
+          <div className="rounded-xl bg-white p-4 border border-[#E4DDD0] shadow-sm shrink-0">
+            <QRCodeSVG value={qrPayload} size={148} fgColor="#17413C" bgColor="#FFFFFF" />
           </div>
-          <div className="space-y-2 text-sm text-[#292929] flex-1">
-            <h3 className="font-display text-2xl font-semibold text-[#641E32]">{family.head_name_en}</h3>
+          <div className="space-y-2 text-sm text-[#1E2423] flex-1">
+            <h3 className="font-display text-2xl font-semibold text-[#17413C]">{family.head_name_en}</h3>
             <p><strong>Gotra:</strong> {family.gotra} · <strong>Native Village:</strong> {family.native_village}</p>
             <p><strong>City / Area:</strong> {family.current_city} ({family.sub_area})</p>
             {family.sasara_full_name && (
               <p><strong>Sasara / In-Laws:</strong> {family.sasara_full_name} {family.sasara_village ? `(${family.sasara_village})` : ''}</p>
             )}
-            <p className="text-xs text-[#5C5550] pt-2">
+            <p className="text-xs text-[#4D5553] pt-2">
               Scanning this QR verifies membership inside the authenticated portal. Private contact numbers are never embedded inside the QR payload.
             </p>
           </div>
@@ -67,15 +67,15 @@ export function FamilyPage() {
 
       {/* Family Members List */}
       <Card className="p-6">
-        <h3 className="font-display text-2xl font-semibold text-[#641E32] mb-4 flex items-center gap-2">
+        <h3 className="font-display text-2xl font-semibold text-[#17413C] mb-4 flex items-center gap-2">
           <Users className="h-5 w-5" /> Linked Members ({familyMembers.length})
         </h3>
-        <div className="divide-y divide-[#E5DCCB]">
+        <div className="divide-y divide-[#E4DDD0]">
           {familyMembers.map((m) => (
             <div key={m.id} className="py-3 flex flex-wrap items-center justify-between gap-2 text-sm">
               <div>
-                <p className="font-semibold text-[#292929]">{m.full_name_en}</p>
-                <p className="text-xs text-[#5C5550]">{m.relation_to_head} · {m.education || '—'} · {m.occupation_type || '—'}</p>
+                <p className="font-semibold text-[#1E2423]">{m.full_name_en}</p>
+                <p className="text-xs text-[#4D5553]">{m.relation_to_head} · {m.education || '—'} · {m.occupation_type || '—'}</p>
               </div>
               <div className="flex items-center gap-2">
                 {m.blood_group !== 'unknown' && <Badge tone="burgundy">{m.blood_group}</Badge>}

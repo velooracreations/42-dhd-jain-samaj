@@ -12,11 +12,11 @@ export function Button({
   size?: 'sm' | 'md' | 'lg';
 }) {
   const variants = {
-    primary: 'bg-[#641E32] text-[#FAF7F0] hover:bg-[#4A1424] shadow-sm border border-[#641E32]',
-    secondary: 'bg-[#F3EDE0] text-[#292929] hover:bg-[#E5DCCB] border border-[#D8CCB7]',
-    gold: 'bg-[#C49A45] text-[#292929] hover:bg-[#B28836] font-semibold shadow-sm border border-[#C49A45]',
-    outline: 'bg-transparent text-[#641E32] border border-[#641E32] hover:bg-[#641E32] hover:text-[#FAF7F0]',
-    ghost: 'bg-transparent text-[#292929] hover:bg-[#F3EDE0]',
+    primary: 'bg-[#17413C] text-[#FCFAF5] hover:bg-[#0F2E2A] shadow-sm border border-[#17413C]',
+    secondary: 'bg-[#F2EDE2] text-[#1E2423] hover:bg-[#E4DDD0] border border-[#D6CEC0]',
+    gold: 'bg-[#B98B3E] text-[#1E2423] hover:bg-[#A07630] font-semibold shadow-sm border border-[#B98B3E]',
+    outline: 'bg-transparent text-[#17413C] border border-[#17413C] hover:bg-[#17413C] hover:text-[#FCFAF5]',
+    ghost: 'bg-transparent text-[#1E2423] hover:bg-[#F2EDE2]',
     danger: 'bg-[#8F1D2C] text-white hover:bg-[#6E1521]',
     shok: 'bg-[#222222] text-white hover:bg-[#3A3A3A] border border-[#222222]',
   };
@@ -42,7 +42,7 @@ export function Card({ className, ...props }: React.HTMLAttributes<HTMLDivElemen
   return (
     <div
       className={cn(
-        'rounded-xl bg-white border border-[#E5DCCB] shadow-[0_2px_12px_rgba(41,41,41,0.04)]',
+        'rounded-xl bg-white border border-[#E4DDD0] shadow-[0_2px_12px_rgba(41,41,41,0.04)]',
         className
       )}
       {...props}
@@ -58,11 +58,11 @@ export function Badge({
   tone?: 'burgundy' | 'gold' | 'green' | 'amber' | 'neutral' | 'red' | 'shok';
 }) {
   const tones = {
-    burgundy: 'bg-[#641E32]/10 text-[#641E32] border-[#641E32]/20',
-    gold: 'bg-[#C49A45]/15 text-[#6E5118] border-[#C49A45]/40',
+    burgundy: 'bg-[#17413C]/10 text-[#17413C] border-[#17413C]/20',
+    gold: 'bg-[#B98B3E]/15 text-[#5E4315] border-[#B98B3E]/40',
     green: 'bg-emerald-50 text-emerald-800 border-emerald-200',
     amber: 'bg-amber-50 text-amber-900 border-amber-300',
-    neutral: 'bg-[#F3EDE0] text-[#4E4742] border-[#D8CCB7]',
+    neutral: 'bg-[#F2EDE2] text-[#424A48] border-[#D6CEC0]',
     red: 'bg-red-50 text-red-800 border-red-200',
     shok: 'bg-[#E9E7E3] text-[#222222] border-[#CFCBC4]',
   };
@@ -100,7 +100,7 @@ export function SectionHeading({
         <p
           className={cn(
             'text-xs font-semibold uppercase tracking-[0.18em] mb-2',
-            calm ? 'text-[#555555]' : 'text-[#7A5B1F]'
+            calm ? 'text-[#555555]' : 'text-[#6F511C]'
           )}
         >
           {eyebrow}
@@ -110,18 +110,18 @@ export function SectionHeading({
         className={cn(
           'font-display font-semibold tracking-tight',
           as === 'h1' ? 'text-4xl sm:text-5xl' : 'text-3xl sm:text-4xl',
-          calm ? 'text-[#222222]' : 'text-[#641E32]'
+          calm ? 'text-[#222222]' : 'text-[#17413C]'
         )}
       >
         {title}
       </Tag>
       {align === 'center' && !calm && (
         <div className="ornament-rule max-w-[160px] mx-auto my-3">
-          <span className="h-1.5 w-1.5 rotate-45 bg-[#C49A45]" aria-hidden="true" />
+          <span className="h-1.5 w-1.5 rotate-45 bg-[#B98B3E]" aria-hidden="true" />
         </div>
       )}
       {subtitle && (
-        <p className={cn('mt-2 text-base leading-relaxed', calm ? 'text-[#555555]' : 'text-[#5C5550]')}>
+        <p className={cn('mt-2 text-base leading-relaxed', calm ? 'text-[#555555]' : 'text-[#4D5553]')}>
           {subtitle}
         </p>
       )}
@@ -140,7 +140,7 @@ export function Input({
   return (
     <div className="space-y-1.5">
       {label && (
-        <label htmlFor={inputId} className="block text-sm font-medium text-[#292929]">
+        <label htmlFor={inputId} className="block text-sm font-medium text-[#1E2423]">
           {label}
           {props.required && <span className="text-[#8F1D2C] ml-0.5">*</span>}
         </label>
@@ -148,7 +148,7 @@ export function Input({
       <input
         id={inputId}
         className={cn(
-          'w-full rounded-lg border border-[#D8CCB7] bg-white px-3.5 py-2.5 text-sm text-[#292929] placeholder:text-[#6B625D] focus:border-[#641E32] focus:ring-2 focus:ring-[#C49A45]/30 outline-none min-h-[44px]',
+          'w-full rounded-lg border border-[#D6CEC0] bg-white px-3.5 py-2.5 text-sm text-[#1E2423] placeholder:text-[#6B625D] focus:border-[#17413C] focus:ring-2 focus:ring-[#B98B3E]/30 outline-none min-h-[44px]',
           className
         )}
         {...props}
@@ -169,7 +169,7 @@ export function Select({
   return (
     <div className="space-y-1.5">
       {label && (
-        <label htmlFor={selectId} className="block text-sm font-medium text-[#292929]">
+        <label htmlFor={selectId} className="block text-sm font-medium text-[#1E2423]">
           {label}
           {props.required && <span className="text-[#8F1D2C] ml-0.5">*</span>}
         </label>
@@ -177,7 +177,7 @@ export function Select({
       <select
         id={selectId}
         className={cn(
-          'w-full rounded-lg border border-[#D8CCB7] bg-white px-3.5 py-2.5 text-sm text-[#292929] focus:border-[#641E32] focus:ring-2 focus:ring-[#C49A45]/30 outline-none min-h-[44px]',
+          'w-full rounded-lg border border-[#D6CEC0] bg-white px-3.5 py-2.5 text-sm text-[#1E2423] focus:border-[#17413C] focus:ring-2 focus:ring-[#B98B3E]/30 outline-none min-h-[44px]',
           className
         )}
         {...props}
@@ -199,7 +199,7 @@ export function Textarea({
   return (
     <div className="space-y-1.5">
       {label && (
-        <label htmlFor={areaId} className="block text-sm font-medium text-[#292929]">
+        <label htmlFor={areaId} className="block text-sm font-medium text-[#1E2423]">
           {label}
           {props.required && <span className="text-[#8F1D2C] ml-0.5">*</span>}
         </label>
@@ -207,7 +207,7 @@ export function Textarea({
       <textarea
         id={areaId}
         className={cn(
-          'w-full rounded-lg border border-[#D8CCB7] bg-white px-3.5 py-2.5 text-sm text-[#292929] placeholder:text-[#6B625D] focus:border-[#641E32] focus:ring-2 focus:ring-[#C49A45]/30 outline-none min-h-[96px]',
+          'w-full rounded-lg border border-[#D6CEC0] bg-white px-3.5 py-2.5 text-sm text-[#1E2423] placeholder:text-[#6B625D] focus:border-[#17413C] focus:ring-2 focus:ring-[#B98B3E]/30 outline-none min-h-[96px]',
           className
         )}
         {...props}
@@ -261,13 +261,13 @@ export function Modal({
     >
       <div
         className={cn(
-          'relative w-full rounded-2xl bg-[#FAF7F0] border border-[#E5DCCB] shadow-2xl max-h-[90vh] overflow-y-auto',
+          'relative w-full rounded-2xl bg-[#FCFAF5] border border-[#E4DDD0] shadow-2xl max-h-[90vh] overflow-y-auto',
           wide ? 'max-w-3xl' : 'max-w-xl'
         )}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-[#E5DCCB] bg-[#FAF7F0]/95 backdrop-blur px-6 py-4">
-          <h3 id={titleId} className="font-display text-2xl font-semibold text-[#641E32]">
+        <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-[#E4DDD0] bg-[#FCFAF5]/95 backdrop-blur px-6 py-4">
+          <h3 id={titleId} className="font-display text-2xl font-semibold text-[#17413C]">
             {title}
           </h3>
           <button
@@ -275,7 +275,7 @@ export function Modal({
             ref={closeBtnRef}
             onClick={onClose}
             aria-label="Close modal"
-            className="rounded-lg p-2 text-[#5C5550] hover:bg-[#E5DCCB]/60 cursor-pointer min-h-[40px] min-w-[40px] flex items-center justify-center"
+            className="rounded-lg p-2 text-[#4D5553] hover:bg-[#E4DDD0]/60 cursor-pointer min-h-[40px] min-w-[40px] flex items-center justify-center"
           >
             <X className="h-5 w-5" />
           </button>
@@ -298,12 +298,12 @@ export function EmptyState({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="rounded-2xl border border-dashed border-[#D8CCB7] bg-white/90 p-10 text-center">
-      <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[#F3EDE0] text-[#641E32]">
+    <div className="rounded-2xl border border-dashed border-[#D6CEC0] bg-white/90 p-10 text-center">
+      <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[#F2EDE2] text-[#17413C]">
         <Icon className="h-6 w-6" />
       </div>
-      <h3 className="font-display text-xl font-semibold text-[#292929]">{title}</h3>
-      <p className="mt-2 max-w-md mx-auto text-sm text-[#5C5550] leading-relaxed">{description}</p>
+      <h3 className="font-display text-xl font-semibold text-[#1E2423]">{title}</h3>
+      <p className="mt-2 max-w-md mx-auto text-sm text-[#4D5553] leading-relaxed">{description}</p>
       {action && <div className="mt-5 flex justify-center">{action}</div>}
     </div>
   );
