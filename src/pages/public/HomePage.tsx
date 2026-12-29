@@ -43,90 +43,87 @@ export function HomePage() {
 
   return (
     <div className="bg-[#FCFAF5] text-[#19201F]">
-      {/* 1. EDITORIAL HERITAGE HERO — Uncluttered, open typography over feathered watercolor */}
+      {/* 1. EDITORIAL HERITAGE HERO — Watercolor artwork behind upper text, clear horizon below */}
       <section className="relative bg-[#FCFAF5] overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-6 sm:pt-20 sm:pb-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
-            <div className="lg:col-span-7 animate-hero-in">
-              <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#6F511C] mb-5">
-                {lang === 'gu'
-                  ? 'શ્રી બેતાલીસ દશા હુમ્મડ દિગંબર જૈન ચોખલા પંચ'
-                  : 'Est. Community Trust · Gujarat & Maharashtra'}
-              </p>
-              <h1 className="font-display text-4xl sm:text-6xl lg:text-[66px] font-medium tracking-[-0.025em] leading-[1.06] text-[#0F2E2A]">
-                {lang === 'gu' ? (
-                  <>
-                    પરિવારોને જોડતો,
-                    <br />
-                    વારસાને જાળવતો સેતુ.
-                  </>
-                ) : (
-                  <>
-                    Connecting Families,
-                    <br />
-                    Preserving Heritage.
-                  </>
-                )}
-              </h1>
-            </div>
+        <div className="relative min-h-[500px] sm:min-h-[560px] lg:min-h-[620px] flex flex-col justify-between">
+          {/* Full-bleed background illustration sitting behind the hero typography */}
+          <img
+            src="/images/hero-vignette.webp"
+            alt="Watercolor landscape of white marble Digambar Jain temple domes in Gujarat and a multi-generational family walking toward sunrise"
+            fetchPriority="high"
+            decoding="async"
+            className="absolute inset-0 h-full w-full object-cover object-bottom mix-blend-multiply pointer-events-none select-none"
+          />
+          {/* Subtle top alabaster wash keeps upper sky typography effortlessly crisp while leaving temple & family clear */}
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background:
+                'linear-gradient(180deg, rgba(252,250,245,0.88) 0%, rgba(252,250,245,0.68) 40%, rgba(252,250,245,0.12) 72%, rgba(252,250,245,0.0) 100%)',
+            }}
+            aria-hidden="true"
+          />
 
-            <div className="lg:col-span-5 lg:pb-2 animate-hero-in space-y-6">
-              <p className="text-base sm:text-[17px] text-[#4C5452] leading-[1.68] max-w-md">
-                {lang === 'gu'
-                  ? '૪૨ દશા હુમ્મડ દિગંબર જૈન સમાજનું સત્તાવાર ડિજિટલ પ્લેટફોર્મ — ઈ‑વસ્તીપત્રક, પરિવાર વૃક્ષ, લગ્ન પરિચય, આમંત્રણો અને શૈક્ષણિક સહાય માટે એક જ વિશ્વસનીય સ્થળ.'
-                  : 'The official digital registry and community house of the 42 Dasha Hummad Digambar Jain Samaj — built to keep verified family records, lineage, matrimonial introductions, and welfare notices accessible across generations.'}
-              </p>
-              <div className="flex flex-wrap items-center gap-4">
-                <Link to="/directory">
-                  <Button size="lg">
-                    {lang === 'gu' ? 'ઈ‑વસ્તીપત્રક ખોલો' : 'Enter E‑Vastipatrak'}
-                    <ArrowRight className="h-4 w-4" />
-                  </Button>
-                </Link>
-                <Link
-                  to="/login"
-                  className="text-sm font-medium text-[#17413C] border-b border-[#17413C]/40 hover:border-[#17413C] pb-0.5 transition-colors"
-                >
-                  {t(lang, 'heroCtaLogin')}
-                </Link>
-                <Link
-                  to="/matrimonial"
-                  className="text-sm font-medium text-[#4C5452] hover:text-[#17413C] transition-colors"
-                >
-                  {lang === 'gu' ? 'લગ્ન પરિચય' : 'Matrimonial'}
-                </Link>
+          <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 lg:pt-20 pb-36 sm:pb-48 lg:pb-56">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-end">
+              <div className="lg:col-span-7 animate-hero-in">
+                <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#6F511C] mb-4">
+                  {lang === 'gu'
+                    ? 'શ્રી બેતાલીસ દશા હુમ્મડ દિગંબર જૈન ચોખલા પંચ'
+                    : 'Est. Community Trust · Gujarat & Maharashtra'}
+                </p>
+                <h1 className="font-display text-4xl sm:text-6xl lg:text-[66px] font-medium tracking-[-0.025em] leading-[1.06] text-[#0F2E2A]">
+                  {lang === 'gu' ? (
+                    <>
+                      પરિવારોને જોડતો,
+                      <br />
+                      વારસાને જાળવતો સેતુ.
+                    </>
+                  ) : (
+                    <>
+                      Connecting Families,
+                      <br />
+                      Preserving Heritage.
+                    </>
+                  )}
+                </h1>
+              </div>
+
+              <div className="lg:col-span-5 lg:pb-2 animate-hero-in space-y-5">
+                <p className="text-base sm:text-[17px] text-[#283130] leading-[1.68] max-w-md">
+                  {lang === 'gu'
+                    ? '૪૨ દશા હુમ્મડ દિગંબર જૈન સમાજનું સત્તાવાર ડિજિટલ પ્લેટફોર્મ — ઈ‑વસ્તીપત્રક, પરિવાર વૃક્ષ, લગ્ન પરિચય, આમંત્રણો અને શૈક્ષણિક સહાય માટે એક જ વિશ્વસનીય સ્થળ.'
+                    : 'The official digital registry and community house of the 42 Dasha Hummad Digambar Jain Samaj — built to keep verified family records, lineage, matrimonial introductions, and welfare notices accessible across generations.'}
+                </p>
+                <div className="flex flex-wrap items-center gap-4">
+                  <Link to="/directory">
+                    <Button size="lg">
+                      {lang === 'gu' ? 'ઈ‑વસ્તીપત્રક ખોલો' : 'Enter E‑Vastipatrak'}
+                      <ArrowRight className="h-4 w-4" />
+                    </Button>
+                  </Link>
+                  <Link
+                    to="/login"
+                    className="text-sm font-medium text-[#17413C] border-b border-[#17413C]/50 hover:border-[#17413C] pb-0.5 transition-colors"
+                  >
+                    {t(lang, 'heroCtaLogin')}
+                  </Link>
+                  <Link
+                    to="/matrimonial"
+                    className="text-sm font-medium text-[#283130] hover:text-[#17413C] transition-colors"
+                  >
+                    {lang === 'gu' ? 'લગ્ન પરિચય' : 'Matrimonial'}
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
-
-          {/* Full-width editorial watercolor artwork with quiet caption line */}
-          <figure className="mt-10 sm:mt-14">
-            <div className="relative overflow-hidden bg-[#FCFAF5]">
-              <img
-                src="/images/hero-vignette.webp"
-                alt="Watercolor landscape of white marble Digambar Jain temple domes in Gujarat and a multi-generational family walking toward sunrise"
-                fetchPriority="high"
-                decoding="async"
-                className="w-full h-[220px] sm:h-[320px] lg:h-[400px] object-cover object-center mix-blend-multiply"
-                style={{
-                  WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, #000 10%, #000 94%, transparent 100%)',
-                  maskImage: 'linear-gradient(to bottom, transparent 0%, #000 10%, #000 94%, transparent 100%)',
-                }}
-              />
-            </div>
-            <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-[#4C5452]">
-              <span>{lang === 'gu' ? ORG_CONTACT.full_trust_gu : ORG_CONTACT.full_trust_en}</span>
-              <span className="uppercase tracking-[0.12em] text-[#6F511C]">
-                {lang === 'gu' ? 'એકતા · સહકાર · વિકાસ' : 'Unity · Cooperation · Growth'}
-              </span>
-            </figcaption>
-          </figure>
         </div>
 
-        {/* 2. HAIRLINE HORIZONTAL DIRECTORY BAR (Newspaper / Institutional Navigation — zero pills!) */}
+        {/* 2. HAIRLINE HORIZONTAL DIRECTORY BAR */}
         <nav
           aria-label={lang === 'gu' ? 'ઝડપી સેવાઓ' : 'Quick service index'}
-          className="border-y border-[#DBD4C6] bg-[#F3EEE3]/65"
+          className="relative z-10 border-y border-[#DBD4C6] bg-[#FCFAF5]/95 backdrop-blur-sm"
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex items-center overflow-x-auto divide-x divide-[#DBD4C6] -mx-4 px-4 sm:mx-0 sm:px-0">
@@ -134,7 +131,7 @@ export function HomePage() {
                 <Link
                   key={item.to}
                   to={item.to}
-                  className="whitespace-nowrap px-4 sm:px-5 py-4 text-xs sm:text-sm font-medium text-[#19201F] hover:text-[#17413C] hover:bg-white/60 transition-colors first:pl-0 sm:first:pl-2 flex items-center gap-1.5"
+                  className="whitespace-nowrap px-4 sm:px-5 py-4 text-xs sm:text-sm font-medium text-[#19201F] hover:text-[#17413C] hover:bg-[#F3EEE3]/70 transition-colors first:pl-0 sm:first:pl-2 flex items-center gap-1.5"
                 >
                   <span>{item.label}</span>
                   <ArrowUpRight className="h-3 w-3 text-[#6F511C] opacity-70" aria-hidden="true" />
