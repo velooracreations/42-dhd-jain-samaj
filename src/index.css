@@ -14,10 +14,10 @@
   --color-muted: #5E534C;
   --color-hairline: rgba(28, 22, 20, 0.09);
 
-  --font-display-en: "Playfair Display", Georgia, serif;
-  --font-display-gu: "Noto Serif Gujarati", "Playfair Display", serif;
-  --font-sans-en: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-sans-gu: "Noto Sans Gujarati", "Plus Jakarta Sans", sans-serif;
+  --font-display-en: "Lora", Georgia, serif;
+  --font-display-gu: "Noto Serif Gujarati", "Lora", serif;
+  --font-sans-en: "Hind Vadodara", system-ui, -apple-system, sans-serif;
+  --font-sans-gu: "Hind Vadodara", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 }
 
