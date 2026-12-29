@@ -87,10 +87,10 @@ export function AboutPage() {
                   <td className="py-3.5 pr-4 text-xs font-mono text-[#6F511C]">{String(i + 1).padStart(2, '0')}</td>
                   <td className="py-3.5 pr-4 font-medium text-[#19201F]">
                     {lang === 'gu' ? z.name_gu : z.name_en}
-                    {lang === 'en' && <span className="ml-2 text-xs text-[#4C5452]">{z.name_gu}</span>}
+                    {lang === 'en' && <span className="hidden sm:inline ml-2 text-xs text-[#4C5452]">{z.name_gu}</span>}
                   </td>
-                  <td className="py-3.5 pr-4 text-right font-mono text-sm text-[#19201F]">{z.historical_2022_families}</td>
-                  <td className="py-3.5 text-right font-mono text-sm text-[#4C5452]">{z.historical_2022_members}</td>
+                  <td className="py-3.5 pr-3 text-right font-mono text-sm text-[#19201F] whitespace-nowrap">{z.historical_2022_families}</td>
+                  <td className="py-3.5 text-right font-mono text-sm text-[#4C5452] whitespace-nowrap">{z.historical_2022_members}</td>
                 </tr>
               ))}
               <tr className="bg-[#F3EEE3] font-semibold">

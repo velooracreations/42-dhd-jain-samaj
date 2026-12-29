@@ -89,8 +89,26 @@ export function OrganizationPage() {
         </div>
       </div>
 
-      {/* Authentic Architectural Directory Table */}
-      <div className="overflow-x-auto">
+      {/* Mobile Stacked List (zero horizontal scroll on phones) */}
+      <div className="sm:hidden border-t border-[#DBD4C6] divide-y divide-[#DBD4C6]">
+        {list.map((org, idx) => (
+          <div key={org.id} className="py-4 space-y-1.5">
+            <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-[#6F511C]">
+              <span>{String(idx + 1).padStart(2, '0')} · {org.org_type.replace('_', ' ')}</span>
+              <span className="text-[#19201F]">{org.city}</span>
+            </div>
+            <p className="font-medium text-sm text-[#19201F] leading-snug">
+              {lang === 'gu' ? org.name_gu : org.name_en}
+            </p>
+            {lang === 'en' && (
+              <p className="text-xs text-[#4C5452] leading-relaxed">{org.name_gu}</p>
+            )}
+          </div>
+        ))}
+      </div>
+
+      {/* Authentic Architectural Directory Table (Tablet & Desktop) */}
+      <div className="hidden sm:block overflow-x-auto">
         <table className="w-full text-left border-collapse">
           <thead>
             <tr className="border-b border-[#19201F]/20 text-[11px] font-mono uppercase tracking-[0.12em] text-[#4C5452]">

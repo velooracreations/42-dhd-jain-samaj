@@ -43,20 +43,28 @@ export function HomePage() {
 
   return (
     <div className="bg-[#FCFAF5] text-[#19201F]">
-      {/* 1. EDITORIAL HERITAGE HERO — Watercolor artwork behind upper text, clear horizon below */}
+      {/* 1. EDITORIAL HERITAGE HERO — Mobile-first framing & clear background artwork */}
       <section className="relative bg-[#FCFAF5] overflow-hidden">
-        <div className="relative min-h-[500px] sm:min-h-[560px] lg:min-h-[620px] flex flex-col justify-between">
+        <div className="relative min-h-[520px] sm:min-h-[560px] lg:min-h-[620px] flex flex-col justify-between">
           {/* Full-bleed background illustration sitting behind the hero typography */}
           <img
             src="/images/hero-vignette.webp"
             alt="Watercolor landscape of white marble Digambar Jain temple domes in Gujarat and a multi-generational family walking toward sunrise"
             fetchPriority="high"
             decoding="async"
-            className="absolute inset-0 h-full w-full object-cover object-bottom mix-blend-multiply pointer-events-none select-none"
+            className="absolute inset-0 h-full w-full object-cover object-[42%_bottom] sm:object-bottom mix-blend-multiply pointer-events-none select-none"
           />
-          {/* Subtle top alabaster wash keeps upper sky typography effortlessly crisp while leaving temple & family clear */}
+          {/* Stronger alabaster top wash on mobile for crisp readability, gentler on desktop */}
           <div
-            className="absolute inset-0 pointer-events-none"
+            className="absolute inset-0 pointer-events-none sm:hidden"
+            style={{
+              background:
+                'linear-gradient(180deg, rgba(252,250,245,0.95) 0%, rgba(252,250,245,0.88) 46%, rgba(252,250,245,0.22) 76%, rgba(252,250,245,0.0) 100%)',
+            }}
+            aria-hidden="true"
+          />
+          <div
+            className="absolute inset-0 pointer-events-none hidden sm:block"
             style={{
               background:
                 'linear-gradient(180deg, rgba(252,250,245,0.88) 0%, rgba(252,250,245,0.68) 40%, rgba(252,250,245,0.12) 72%, rgba(252,250,245,0.0) 100%)',
@@ -64,15 +72,15 @@ export function HomePage() {
             aria-hidden="true"
           />
 
-          <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 lg:pt-20 pb-36 sm:pb-48 lg:pb-56">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-end">
+          <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-9 sm:pt-16 lg:pt-20 pb-40 sm:pb-48 lg:pb-56">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-12 items-end">
               <div className="lg:col-span-7 animate-hero-in">
-                <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#6F511C] mb-4">
+                <p className="text-[11px] font-mono uppercase tracking-[0.14em] sm:tracking-[0.18em] text-[#6F511C] mb-3 sm:mb-4">
                   {lang === 'gu'
                     ? 'શ્રી બેતાલીસ દશા હુમ્મડ દિગંબર જૈન ચોખલા પંચ'
                     : 'Est. Community Trust · Gujarat & Maharashtra'}
                 </p>
-                <h1 className="font-display text-4xl sm:text-6xl lg:text-[66px] font-medium tracking-[-0.025em] leading-[1.06] text-[#0F2E2A]">
+                <h1 className="font-display text-[34px] sm:text-6xl lg:text-[66px] font-medium tracking-[-0.025em] leading-[1.08] text-[#0F2E2A]">
                   {lang === 'gu' ? (
                     <>
                       પરિવારોને જોડતો,
@@ -90,51 +98,55 @@ export function HomePage() {
               </div>
 
               <div className="lg:col-span-5 lg:pb-2 animate-hero-in space-y-5">
-                <p className="text-base sm:text-[17px] text-[#283130] leading-[1.68] max-w-md">
+                <p className="text-[15px] sm:text-[17px] text-[#283130] leading-[1.65] max-w-md">
                   {lang === 'gu'
-                    ? '૪૨ દશા હુમ્મડ દિગંબર જૈન સમાજનું સત્તાવાર ડિજિટલ પ્લેટફોર્મ — ઈ‑વસ્તીપત્રક, પરિવાર વૃક્ષ, લગ્ન પરિચય, આમંત્રણો અને શૈક્ષણિક સહાય માટે એક જ વિશ્વસનીય સ્થળ.'
+                    ? '૪૨ દશા હુમ્મડ દિગંબર જૈન સમાજનું સત્તાવાર ડિજિટલ પ્લેટફોર્મ — ઈ\u2011વસ્તીપત્રક, પરિવાર વૃક્ષ, લગ્ન પરિચય, આમંત્રણો અને શૈક્ષણિક સહાય માટે એક જ વિશ્વસનીય સ્થળ.'
                     : 'The official digital registry and community house of the 42 Dasha Hummad Digambar Jain Samaj — built to keep verified family records, lineage, matrimonial introductions, and welfare notices accessible across generations.'}
                 </p>
-                <div className="flex flex-wrap items-center gap-4">
-                  <Link to="/directory">
-                    <Button size="lg">
-                      {lang === 'gu' ? 'ઈ‑વસ્તીપત્રક ખોલો' : 'Enter E‑Vastipatrak'}
+                <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-4">
+                  <Link to="/directory" className="w-full sm:w-auto">
+                    <Button size="lg" className="w-full sm:w-auto">
+                      {lang === 'gu' ? 'ઈ\u2011વસ્તીપત્રક ખોલો' : 'Enter E\u2011Vastipatrak'}
                       <ArrowRight className="h-4 w-4" />
                     </Button>
                   </Link>
-                  <Link
-                    to="/login"
-                    className="text-sm font-medium text-[#17413C] border-b border-[#17413C]/50 hover:border-[#17413C] pb-0.5 transition-colors"
-                  >
-                    {t(lang, 'heroCtaLogin')}
-                  </Link>
-                  <Link
-                    to="/matrimonial"
-                    className="text-sm font-medium text-[#283130] hover:text-[#17413C] transition-colors"
-                  >
-                    {lang === 'gu' ? 'લગ્ન પરિચય' : 'Matrimonial'}
-                  </Link>
+                  <div className="flex items-center justify-center sm:justify-start gap-6 pt-1 sm:pt-0">
+                    <Link
+                      to="/login"
+                      className="text-sm font-medium text-[#17413C] border-b border-[#17413C]/50 hover:border-[#17413C] py-1 transition-colors"
+                    >
+                      {t(lang, 'heroCtaLogin')}
+                    </Link>
+                    <Link
+                      to="/matrimonial"
+                      className="text-sm font-medium text-[#283130] hover:text-[#17413C] py-1 transition-colors"
+                    >
+                      {lang === 'gu' ? 'લગ્ન પરિચય' : 'Matrimonial'}
+                    </Link>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        {/* 2. HAIRLINE HORIZONTAL DIRECTORY BAR */}
+        {/* 2. SERVICE DIRECTORY BAR — Touch-friendly 2-col grid on mobile, ruled horizontal bar on desktop */}
         <nav
           aria-label={lang === 'gu' ? 'ઝડપી સેવાઓ' : 'Quick service index'}
           className="relative z-10 border-y border-[#DBD4C6] bg-[#FCFAF5]/95 backdrop-blur-sm"
         >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex items-center overflow-x-auto divide-x divide-[#DBD4C6] -mx-4 px-4 sm:mx-0 sm:px-0">
-              {indexLinks.map((item) => (
+          <div className="max-w-7xl mx-auto px-0 md:px-6 lg:px-8">
+            <div className="grid grid-cols-2 md:flex md:items-center divide-x divide-y md:divide-y-0 divide-[#DBD4C6]">
+              {indexLinks.map((item, idx) => (
                 <Link
                   key={item.to}
                   to={item.to}
-                  className="whitespace-nowrap px-4 sm:px-5 py-4 text-xs sm:text-sm font-medium text-[#19201F] hover:text-[#17413C] hover:bg-[#F3EEE3]/70 transition-colors first:pl-0 sm:first:pl-2 flex items-center gap-1.5"
+                  className={`whitespace-nowrap px-4 md:px-5 py-3.5 md:py-4 text-sm font-medium text-[#19201F] hover:text-[#17413C] hover:bg-[#F3EEE3]/70 transition-colors flex items-center justify-between md:justify-start gap-1.5 min-h-[48px] ${
+                    idx === indexLinks.length - 1 ? 'col-span-2 md:col-span-1' : ''
+                  }`}
                 >
                   <span>{item.label}</span>
-                  <ArrowUpRight className="h-3 w-3 text-[#6F511C] opacity-70" aria-hidden="true" />
+                  <ArrowUpRight className="h-3.5 w-3.5 text-[#6F511C] opacity-75 shrink-0" aria-hidden="true" />
                 </Link>
               ))}
             </div>
@@ -143,7 +155,7 @@ export function HomePage() {
       </section>
 
       {/* 3. ASYMMETRIC EDITORIAL SPREAD — Featured Update & Community Dispatches */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-24">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#DBD4C6]">
           <div>
             <p className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#6F511C]">
@@ -401,7 +413,7 @@ export function HomePage() {
       </section>
 
       {/* 5. ARCHITECTURAL INSTITUTIONAL REGISTRY — 22 Affiliated Trusts (clean ledger, zero icon boxes) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           <div className="lg:col-span-4 space-y-4">
             <p className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#6F511C]">

@@ -17,6 +17,8 @@ import {
   Settings,
   Database,
   Globe,
+  Home,
+  GitBranch,
 } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { useApp } from '@/context/AppContext';
@@ -133,7 +135,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             : 'bg-[#0F2E2A] text-[#F2EDE2] border-[#17413C]'
         )}
       >
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 min-h-[40px] py-1 flex flex-wrap items-center justify-between gap-2">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 min-h-[42px] py-1 flex items-center justify-between gap-2">
           <div className="flex items-center gap-3 min-w-0">
             <span className={cn('hidden md:inline font-medium tracking-wide', isShokMode ? 'text-[#E5E3DF]' : 'text-[#E6CE97]')}>
               {isShokMode
@@ -142,7 +144,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 ? 'એકતા · સહકાર · વિકાસ'
                 : ORG_CONTACT.motto_en}
             </span>
-            <a href={`tel:${ORG_CONTACT.phone_raw}`} className="inline-flex items-center gap-1 hover:underline whitespace-nowrap">
+            <a href={`tel:${ORG_CONTACT.phone_raw}`} className="inline-flex items-center gap-1 hover:underline whitespace-nowrap text-[11px] sm:text-xs">
               <Phone className="h-3 w-3 shrink-0" />
               <span>{ORG_CONTACT.phone}</span>
             </a>
@@ -151,15 +153,16 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <span>{ORG_CONTACT.email}</span>
             </a>
           </div>
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               type="button"
               onClick={toggleSeniorFont}
               aria-pressed={seniorFont}
               aria-label={seniorFont ? 'Switch to normal text size' : 'Switch to larger text size for senior citizens'}
-              className="px-2.5 py-1.5 rounded bg-white/10 hover:bg-white/20 text-[11px] font-medium cursor-pointer min-h-[32px]"
+              className="px-2 sm:px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-[11px] font-medium cursor-pointer min-h-[32px] whitespace-nowrap"
             >
-              {seniorFont ? t(lang, 'seniorTextOff') : t(lang, 'seniorTextOn')}
+              <span className="sm:hidden">{seniorFont ? 'A' : 'A+'}</span>
+              <span className="hidden sm:inline">{seniorFont ? t(lang, 'seniorTextOff') : t(lang, 'seniorTextOn')}</span>
             </button>
             <div className="inline-flex items-center rounded bg-white/10 p-0.5" role="group" aria-label="Language switcher">
               <Globe className={cn('h-3 w-3 mx-1', isShokMode ? 'text-[#E5E3DF]' : 'text-[#E6CE97]')} aria-hidden="true" />
@@ -458,10 +461,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
         {children}
       </main>
 
-      {/* Footer — High-contrast monochrome on Shok Sandesh, rich institutional burgundy elsewhere */}
+      {/* Footer — High-contrast monochrome on Shok Sandesh, rich institutional forest elsewhere */}
       <footer
         className={cn(
-          'no-print mt-0 border-t',
+          'no-print mt-0 border-t pb-20 md:pb-0',
           isShokMode
             ? 'bg-[#1F1F1F] text-[#E5E3DF] border-[#3A3A3A]'
             : 'bg-[#0F2E2A] text-[#F2EDE2] border-white/10'
@@ -540,8 +543,52 @@ export function Layout({ children }: { children: React.ReactNode }) {
         </div>
       </footer>
 
+      {/* Sticky Mobile Bottom Navigation Bar (one-tap access for Android & iPhone) */}
+      <nav
+        aria-label="Mobile quick navigation"
+        className={cn(
+          'no-print md:hidden fixed bottom-0 inset-x-0 z-40 border-t backdrop-blur-md pb-[env(safe-area-inset-bottom)]',
+          isShokMode
+            ? 'bg-white/95 border-[#D2CFC9]'
+            : 'bg-[#FCFAF5]/95 border-[#DBD4C6]'
+        )}
+      >
+        <div className="grid grid-cols-5 h-16">
+          {[
+            { to: '/', label: lang === 'gu' ? 'હોમ' : 'Home', icon: Home },
+            { to: '/directory', label: lang === 'gu' ? 'વસ્તીપત્રક' : 'Directory', icon: Users },
+            { to: '/family-tree', label: lang === 'gu' ? 'વૃક્ષ' : 'Tree', icon: GitBranch },
+            { to: '/matrimonial', label: lang === 'gu' ? 'લગ્ન' : 'Matrimony', icon: Heart },
+            { to: '/shok-sandesh', label: lang === 'gu' ? 'શોક' : 'Shok', icon: Flame },
+          ].map((item) => {
+            const Icon = item.icon;
+            const active =
+              item.to === '/'
+                ? location.pathname === '/'
+                : location.pathname.startsWith(item.to);
+            return (
+              <Link
+                key={item.to}
+                to={item.to}
+                className={cn(
+                  'flex flex-col items-center justify-center gap-1 text-[10px] font-medium transition-colors min-h-[48px]',
+                  active
+                    ? isShokMode
+                      ? 'text-[#1F1F1F] font-semibold'
+                      : 'text-[#17413C] font-semibold'
+                    : 'text-[#4C5452]'
+                )}
+              >
+                <Icon className="h-5 w-5" />
+                <span className="truncate max-w-[68px]">{item.label}</span>
+              </Link>
+            );
+          })}
+        </div>
+      </nav>
+
       {/* Toasts */}
-      <div className="no-print fixed bottom-5 right-5 z-[60] flex flex-col gap-2 max-w-sm">
+      <div className="no-print fixed bottom-20 md:bottom-5 right-4 left-4 sm:left-auto z-[60] flex flex-col gap-2 max-w-sm sm:w-full">
         {toasts.map((toast) => (
           <div
             key={toast.id}
