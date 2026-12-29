@@ -1,29 +1,33 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  ArrowRight,
+  ArrowUpRight,
   Users,
   GitBranch,
   Heart,
   MailOpen,
   Flame,
-  CalendarDays,
   GraduationCap,
   Download,
-  Building2,
+  CalendarDays,
   MapPin,
   Share2,
-  Bell,
 } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import { t } from '@/lib/i18n';
 import { HISTORICAL_2022_SUMMARY, OFFICIAL_ZONES, ORG_CONTACT } from '@/lib/verifiedData';
 import { buildGoogleCalendarUrl, buildWhatsAppUrl, formatDate, formatInvitationWhatsApp } from '@/lib/utils';
-import { Button } from '@/components/ui/Primitives';
+import { useReveal } from '@/lib/useReveal';
+import { IslandLink } from '@/components/ui/Primitives';
 
 export function HomePage() {
   const { lang, state } = useApp();
-  const [noticeTab, setNoticeTab] = useState<'all' | 'notices' | 'education' | 'shok'>('all');
+  const [noticeFilter, setNoticeFilter] = useState<'all' | 'notices' | 'education' | 'shok'>('all');
+
+  const bentoReveal = useReveal();
+  const impactReveal = useReveal();
+  const storiesReveal = useReveal();
+  const trustReveal = useReveal();
 
   const approvedInvitations = state.invitations.filter((i) => i.status === 'approved' && i.visibility === 'public');
   const approvedShok = state.shokSandesh.filter((s) => s.status === 'approved' && s.visibility === 'public');
@@ -34,23 +38,12 @@ export function HomePage() {
   const verifiedMembersCount = state.members.filter((m) => m.status === 'verified').length;
   const verifiedMatCount = state.matrimonialProfiles.filter((p) => p.status === 'verified').length;
 
-  const services = [
-    { label: lang === 'gu' ? 'ઈ‑વસ્તીપત્રક' : 'E‑Vastipatrak', sub: lang === 'gu' ? 'પરિવાર ડિરેક્ટરી' : 'Member Directory', to: '/directory', icon: Users },
-    { label: lang === 'gu' ? 'પરિવાર વૃક્ષ' : 'Family Tree', sub: lang === 'gu' ? 'બહુ-પેઢી વંશાવળી' : 'Multi-Gen Lineage', to: '/family-tree', icon: GitBranch },
-    { label: lang === 'gu' ? 'લગ્ન પરિચય' : 'Matrimonial', sub: lang === 'gu' ? 'ખાનગી અને ચકાસાયેલ' : 'Verified & Private', to: '/matrimonial', icon: Heart },
-    { label: lang === 'gu' ? 'આમંત્રણો' : 'Invitations', sub: lang === 'gu' ? 'RSVP અને શેર' : 'Share & RSVP', to: '/invitations', icon: MailOpen },
-    { label: lang === 'gu' ? 'શોક સંદેશ' : 'Shok Sandesh', sub: lang === 'gu' ? 'બેસણું સૂચનાઓ' : 'Condolence Notices', to: '/shok-sandesh', icon: Flame, calm: true },
-    { label: lang === 'gu' ? 'કાર્યક્રમો' : 'Events', sub: lang === 'gu' ? 'સમાજ કેલેન્ડર' : 'Samaj Calendar', to: '/events', icon: CalendarDays },
-    { label: lang === 'gu' ? 'શિષ્યવૃત્તિ' : 'Scholarships', sub: lang === 'gu' ? 'કેળવણી અને સહાય' : 'Education & Aid', to: '/scholarships', icon: GraduationCap },
-    { label: lang === 'gu' ? 'ડાઉનલોડ' : 'Downloads', sub: lang === 'gu' ? 'ફોર્મ અને PDF' : 'Forms & Bandharan', to: '/downloads', icon: Download },
-  ];
-
-  const noticeItems =
-    noticeTab === 'all'
+  const filteredNotices =
+    noticeFilter === 'all'
       ? publishedNews
-      : noticeTab === 'notices'
+      : noticeFilter === 'notices'
       ? publishedNews.filter((n) => n.category === 'Important Announcements')
-      : noticeTab === 'education'
+      : noticeFilter === 'education'
       ? publishedNews.filter((n) => n.category === 'Educational Updates')
       : [];
 
@@ -58,419 +51,530 @@ export function HomePage() {
   const maxZoneFam = topZones[0]?.historical_2022_families || 354;
 
   return (
-    <div className="bg-white text-[#211B19]">
-      {/* 1. MODERN INSTITUTIONAL SPLIT HERO — Clean photography, concise mobile copy */}
-      <section className="bg-[#F8F5F0] border-b border-[#E6DED4]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-14 lg:py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            {/* Left Copy Column */}
-            <div className="lg:col-span-6 space-y-4 sm:space-y-5 animate-hero-in">
-              <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#8B3A2B]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#C59643]" aria-hidden="true" />
-                <span>{lang === 'gu' ? '૪૨ દ.હુ. જૈન ચોખલા પંચ' : '42 DHD Jain Chokhla Panch'}</span>
-              </p>
+    <div className="bg-[#F7F3EC] text-[#1C1614]">
+      {/* =====================================================================
+          1. FULL-BLEED CINEMATIC ARCHITECTURAL HERO (100dvh-safe, zero clutter)
+      ===================================================================== */}
+      <section className="relative min-h-[82dvh] sm:min-h-[92dvh] w-full flex flex-col justify-end overflow-hidden bg-[#1C1614]">
+        <img
+          src="/images/hero-prestige.webp"
+          alt="White Makrana marble Digambar Jain temple courtyard glowing softly at twilight"
+          fetchPriority="high"
+          decoding="async"
+          className="absolute inset-0 h-full w-full object-cover object-center"
+        />
+        {/* Rich directional architectural vignette keeping spires glowing & lower-left text razor sharp */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              'linear-gradient(to top, rgba(22,16,13,0.92) 0%, rgba(22,16,13,0.52) 42%, rgba(22,16,13,0.18) 72%, rgba(22,16,13,0.34) 100%)',
+          }}
+          aria-hidden="true"
+        />
 
-              <h1 className="font-display text-3xl sm:text-5xl lg:text-[54px] font-bold tracking-[-0.02em] leading-[1.1] text-[#211B19]">
+        <div className="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 pt-28 pb-12 sm:pb-16 lg:pb-20">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-10">
+            <div className="max-w-3xl animate-hero-in">
+              <span className="inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur-md ring-1 ring-white/20 px-4 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-[#E8CCA0]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#C49A52]" aria-hidden="true" />
+                <span>{lang === 'gu' ? '૪૨ દશા હુમ્મડ દિ. જૈન ચોખલા પંચ' : 'Shree 42 DHD Jain Chokhla Panch'}</span>
+              </span>
+
+              <h1 className="mt-5 font-display text-[42px] sm:text-6xl lg:text-[78px] font-medium tracking-[-0.025em] leading-[1.03] text-[#FAF7F2]">
                 {lang === 'gu' ? (
                   <>
                     પરિવારોને જોડતો,
                     <br />
-                    વારસાને જાળવતો સેતુ.
+                    <span className="italic text-[#E8CCA0]">વારસાને</span> જાળવતો સેતુ.
                   </>
                 ) : (
                   <>
-                    Connecting Families,
+                    Connecting Families.
                     <br />
-                    Preserving Heritage.
+                    <span className="italic text-[#E8CCA0]">Preserving</span> Heritage.
                   </>
                 )}
               </h1>
 
-              {/* Ultra-concise on mobile, complete institutional intro on sm+ */}
-              <p className="sm:hidden text-[15px] text-[#5A504B] leading-relaxed">
+              {/* Short on mobile, calm single line on desktop */}
+              <p className="mt-4 sm:mt-5 max-w-lg text-[15px] sm:text-lg text-white/80 leading-relaxed font-normal">
                 {lang === 'gu'
-                  ? 'સમાજના પરિવારો, વંશાવળી અને સેવાઓ માટેનું સત્તાવાર ડિજિટલ મંચ.'
-                  : 'Official digital platform for families, lineage, and Samaj services.'}
-              </p>
-              <p className="hidden sm:block text-base lg:text-[17px] text-[#5A504B] leading-relaxed max-w-xl">
-                {lang === 'gu'
-                  ? 'શ્રી બેતાલીસ દશા હુમ્મડ દિગંબર જૈન ચોખલા પંચ — ઈ\u2011વસ્તીપત્રક, પરિવાર વૃક્ષ, લગ્ન પરિચય, આમંત્રણો અને શૈક્ષણિક સહાય માટે એક જ વિશ્વસનીય ડિજિટલ મંચ.'
-                  : 'The unified community portal of Shree Betalis Dasha Hummad Digamber Jain Chokhla Panch — built for verified family records, lineage, matrimonial, invitations, and education.'}
+                  ? 'ઈ\u2011વસ્તીપત્રક, પરિવાર વૃક્ષ, લગ્ન પરિચય અને સમાજ સેવા માટેનું સત્તાવાર ડિજિટલ ઘર.'
+                  : 'One trusted digital sanctuary for E\u2011Vastipatrak, lineage, matrimonial, and Samaj seva.'}
               </p>
 
-              <div className="pt-1 flex flex-row flex-wrap gap-3">
-                <Link to="/directory" className="flex-1 sm:flex-none">
-                  <Button size="lg" className="w-full sm:w-auto">
-                    {lang === 'gu' ? 'ઈ\u2011વસ્તીપત્રક' : 'E\u2011Vastipatrak'}
-                    <ArrowRight className="h-4 w-4" />
-                  </Button>
-                </Link>
-                <Link to="/login" className="flex-1 sm:flex-none">
-                  <Button variant="outline" size="lg" className="w-full sm:w-auto bg-white">
-                    {t(lang, 'heroCtaLogin')}
-                  </Button>
-                </Link>
-              </div>
-
-              {/* Clean mini trust strip (desktop & tablet only to keep mobile crisp) */}
-              <div className="hidden sm:flex flex-wrap items-center gap-x-6 gap-y-2 pt-3 border-t border-[#E6DED4] text-xs font-medium text-[#5A504B]">
-                <span><strong className="text-[#211B19] font-mono">10</strong> {lang === 'gu' ? 'સત્તાવાર ઝોન' : 'Official Zones'}</span>
-                <span><strong className="text-[#211B19] font-mono">22</strong> {lang === 'gu' ? 'સંલગ્ન ટ્રસ્ટો' : 'Affiliated Trusts'}</span>
-                <span><strong className="text-[#211B19] font-mono">1,001</strong> {lang === 'gu' ? 'પરિવારો (૨૦૨૨ બુક)' : 'Families (2022 Book)'}</span>
-              </div>
-            </div>
-
-            {/* Right Real Photography Column */}
-            <div className="lg:col-span-6">
-              <div className="relative rounded-2xl overflow-hidden border border-[#E6DED4] bg-white shadow-[0_12px_36px_rgba(33,27,25,0.08)]">
-                <img
-                  src="/images/hero-heritage.webp"
-                  alt="White marble Digambar Jain temple archway at golden sunrise"
-                  fetchPriority="high"
-                  decoding="async"
-                  className="w-full aspect-[16/10] lg:aspect-[5/4] object-cover"
-                />
-                <div className="px-4 py-3 sm:px-5 sm:py-3.5 bg-white border-t border-[#E6DED4] flex items-center justify-between gap-3 text-xs">
-                  <span className="font-medium text-[#211B19] truncate">
-                    {lang === 'gu' ? ORG_CONTACT.full_trust_gu : 'Shree 42 DHD Jain Mumukshu Samaj Trust'}
-                  </span>
-                  <span className="font-mono text-[#825D1F] uppercase tracking-wider shrink-0">
-                    {lang === 'gu' ? 'અમદાવાદ' : 'Ahmedabad HQ'}
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. SYMMETRIC 8-TILE SERVICE HUB (2×4 compact mobile, 4×2 desktop) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
-        <div className="flex items-end justify-between gap-4 mb-5 sm:mb-8">
-          <div>
-            <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#825D1F]">
-              {lang === 'gu' ? 'ઝડપી સેવાઓ' : 'Portal Services'}
-            </p>
-            <h2 className="mt-1 font-display text-2xl sm:text-3xl font-bold text-[#211B19]">
-              {lang === 'gu' ? 'ડિજિટલ સેવા કેન્દ્ર' : 'Community Services'}
-            </h2>
-          </div>
-          <Link to="/about" className="hidden sm:inline-flex items-center gap-1 text-sm font-semibold text-[#8B3A2B] hover:underline">
-            {lang === 'gu' ? 'સમાજ પરિચય' : 'About Samaj'} <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-          {services.map((svc) => {
-            const Icon = svc.icon;
-            return (
-              <Link
-                key={svc.to}
-                to={svc.to}
-                className="group rounded-xl bg-white border border-[#E6DED4] p-4 sm:p-5 hover:border-[#8B3A2B] hover:shadow-[0_6px_20px_rgba(139,58,43,0.08)] transition-all flex items-center sm:items-start gap-3 min-h-[68px] sm:min-h-[96px]"
-              >
-                <div
-                  className={`h-10 w-10 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
-                    svc.calm
-                      ? 'bg-[#EBEAE6] text-[#1F1F1F]'
-                      : 'bg-[#8B3A2B]/[0.08] text-[#8B3A2B] group-hover:bg-[#8B3A2B] group-hover:text-white'
-                  }`}
+              <div className="mt-7 sm:mt-9 flex flex-wrap items-center gap-3.5">
+                <IslandLink to="/directory" tone="light">
+                  {lang === 'gu' ? 'ઈ\u2011વસ્તીપત્રક ખોલો' : 'Enter E\u2011Vastipatrak'}
+                </IslandLink>
+                <Link
+                  to="/login"
+                  className="inline-flex items-center rounded-full px-6 py-3 text-sm font-semibold text-white ring-1 ring-white/30 hover:bg-white/10 transition-colors min-h-[48px]"
                 >
-                  <Icon className="h-5 w-5" />
-                </div>
-                <div className="min-w-0">
-                  <h3 className="font-semibold text-sm sm:text-base text-[#211B19] leading-snug">
-                    {svc.label}
-                  </h3>
-                  <p className="hidden sm:block mt-0.5 text-xs text-[#5A504B]">{svc.sub}</p>
-                </div>
-              </Link>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* 3. LIVE NOTICE BOARD + FEATURED STORY (Asymmetric Modern Portal Split) */}
-      <section className="bg-[#F8F5F0] border-y border-[#E6DED4] py-12 sm:py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
-          {/* Notice Board Panel */}
-          <div className="lg:col-span-5 flex flex-col">
-            <div className="rounded-2xl overflow-hidden bg-white border border-[#E6DED4] flex-1 flex flex-col">
-              <div className="bg-[#8B3A2B] text-white px-5 py-4 flex items-center justify-between gap-2">
-                <h2 className="font-display text-lg font-semibold flex items-center gap-2">
-                  <Bell className="h-4 w-4 text-[#E9CA88]" />
-                  <span>{lang === 'gu' ? 'તાજેતરની સૂચનાઓ' : 'Notice Board'}</span>
-                </h2>
-                <Link to="/news" className="text-xs font-medium text-[#E9CA88] hover:underline">
-                  {t(lang, 'viewAll')}
+                  {t(lang, 'heroCtaLogin')}
                 </Link>
               </div>
+            </div>
 
-              <div className="flex border-b border-[#E6DED4] bg-[#F8F5F0]/60 text-xs font-medium overflow-x-auto">
-                {[
-                  { id: 'all', label: lang === 'gu' ? 'બધું' : 'All' },
-                  { id: 'notices', label: lang === 'gu' ? 'નોટિસ' : 'Notices' },
-                  { id: 'education', label: lang === 'gu' ? 'શિક્ષણ' : 'Education' },
-                  { id: 'shok', label: lang === 'gu' ? 'શોક સંદેશ' : 'Shok' },
-                ].map((tab) => (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => setNoticeTab(tab.id as typeof noticeTab)}
-                    className={`flex-1 whitespace-nowrap px-3 py-2.5 border-b-2 cursor-pointer transition-colors ${
-                      noticeTab === tab.id
-                        ? 'border-[#8B3A2B] text-[#8B3A2B] bg-white'
-                        : 'border-transparent text-[#5A504B] hover:text-[#211B19]'
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
-                ))}
-              </div>
-
-              <div className="divide-y divide-[#E6DED4] p-2 sm:p-3 flex-1">
-                {noticeTab === 'shok' ? (
-                  approvedShok.length > 0 ? (
-                    approvedShok.map((item) => (
-                      <Link key={item.id} to={`/shok-sandesh/${item.slug}`} className="block p-3 rounded-lg hover:bg-[#F8F5F0]">
-                        <p className="text-xs font-mono text-[#555555]">{formatDate(item.date_of_passing, lang)}</p>
-                        <p className="mt-0.5 text-sm font-semibold text-[#1F1F1F]">
-                          {lang === 'gu' && item.deceased_name_gu ? item.deceased_name_gu : item.deceased_name_en}
-                        </p>
-                      </Link>
-                    ))
-                  ) : (
-                    <div className="p-5 text-center space-y-2">
-                      <p className="text-sm text-[#5A504B]">
-                        {lang === 'gu' ? 'કોઈ પ્રકાશિત શોક સંદેશ નથી.' : 'No verified condolence notices published.'}
-                      </p>
-                      <Link to="/shok-sandesh" className="inline-block text-xs font-semibold text-[#8B3A2B] hover:underline">
-                        {lang === 'gu' ? 'શોક સંદેશ ખોલો →' : 'Open Shok Sandesh →'}
-                      </Link>
-                    </div>
-                  )
-                ) : noticeItems.length > 0 ? (
-                  noticeItems.map((n) => (
-                    <Link key={n.id} to="/news" className="block p-3 rounded-lg hover:bg-[#F8F5F0] transition-colors">
-                      <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-[#825D1F]">
-                        <span className="truncate">{n.category}</span>
-                        <span className="text-[#5A504B] shrink-0">{formatDate(n.published_at, lang)}</span>
-                      </div>
-                      <h3 className="mt-1 text-sm font-semibold text-[#211B19] leading-snug">
-                        {lang === 'gu' ? n.title_gu : n.title_en}
-                      </h3>
-                      <p className="hidden sm:block mt-1 text-xs text-[#5A504B] line-clamp-2">
-                        {lang === 'gu' ? n.summary_gu : n.summary_en}
-                      </p>
-                    </Link>
-                  ))
-                ) : (
-                  <p className="p-5 text-sm text-[#5A504B] text-center">{t(lang, 'noRecords')}</p>
-                )}
-              </div>
+            {/* Subtle Architectural Heritage Index (bottom-right desktop) */}
+            <div className="hidden lg:flex flex-col items-end gap-1.5 text-right text-xs font-mono text-white/75 animate-hero-in pb-1">
+              <span className="text-[#E8CCA0] uppercase tracking-[0.18em]">
+                {ORG_CONTACT.motto_en}
+              </span>
+              <span>
+                {OFFICIAL_ZONES.length} Zones · 22 Trusts · {HISTORICAL_2022_SUMMARY.total_families.toLocaleString()} Families (2022)
+              </span>
             </div>
           </div>
+        </div>
+      </section>
 
-          {/* Featured News Cards */}
-          <div className="lg:col-span-7 space-y-5">
-            <div className="flex items-end justify-between gap-4">
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#211B19]">
-                {lang === 'gu' ? 'સમાજ સમાચાર' : 'Community News'}
+      {/* =====================================================================
+          2. ASYMMETRICAL DOUBLE-BEZEL BENTO (Signature Agency Ecosystem)
+      ===================================================================== */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-8 py-20 sm:py-28 lg:py-32">
+        <div ref={bentoReveal.ref} className={bentoReveal.className}>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
+            <div>
+              <span className="inline-block rounded-full bg-[#1C1614]/[0.05] ring-1 ring-[#1C1614]/[0.07] px-3.5 py-1 text-[10px] font-mono uppercase tracking-[0.2em] text-[#7A5820] mb-4">
+                {lang === 'gu' ? 'ડિજિટલ સેવાઓ' : 'The Ecosystem'}
+              </span>
+              <h2 className="font-display text-3xl sm:text-5xl font-medium tracking-[-0.025em] leading-[1.08] text-[#1C1614]">
+                {lang === 'gu' ? 'એક સમાજ. દરેક સેવા.' : 'One Samaj. Every Essential.'}
               </h2>
-              <Link to="/news" className="text-sm font-semibold text-[#8B3A2B] hover:underline shrink-0">
-                {t(lang, 'viewAll')} →
-              </Link>
             </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {publishedNews.slice(0, 2).map((n) => (
-                <article key={n.id} className="rounded-2xl overflow-hidden bg-white border border-[#E6DED4] flex flex-col">
-                  {n.cover_image_url && (
-                    <img
-                      src={n.cover_image_url}
-                      alt={lang === 'gu' ? n.title_gu : n.title_en}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full aspect-[16/10] object-cover"
-                    />
-                  )}
-                  <div className="p-4 sm:p-5 flex-1 flex flex-col">
-                    <p className="text-[11px] font-mono text-[#825D1F]">{formatDate(n.published_at, lang)}</p>
-                    <h3 className="mt-1.5 font-display text-lg font-semibold text-[#211B19] leading-snug">
-                      {lang === 'gu' ? n.title_gu : n.title_en}
-                    </h3>
-                    <p className="hidden sm:block mt-2 text-sm text-[#5A504B] line-clamp-2 flex-1">
-                      {lang === 'gu' ? n.summary_gu : n.summary_en}
-                    </p>
-                    <Link to="/news" className="mt-3 text-xs font-semibold text-[#8B3A2B] hover:underline inline-flex items-center gap-1">
-                      {t(lang, 'readMore')} <ArrowRight className="h-3.5 w-3.5" />
-                    </Link>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. UPCOMING EVENTS & RECENT INVITATIONS (Compact clean split) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
-          <div>
-            <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#E6DED4] mb-4">
-              <h2 className="font-display text-2xl font-bold text-[#211B19]">{t(lang, 'sectionEventsTitle')}</h2>
-              <Link to="/events" className="text-sm font-semibold text-[#8B3A2B] hover:underline">{t(lang, 'viewAll')}</Link>
-            </div>
-            {publishedEvents.length > 0 ? (
-              <div className="space-y-3">
-                {publishedEvents.slice(0, 3).map((ev) => (
-                  <div key={ev.id} className="rounded-xl bg-[#F8F5F0] border border-[#E6DED4] p-4 flex items-start justify-between gap-3">
-                    <div className="min-w-0">
-                      <p className="text-xs font-mono text-[#8B3A2B]">{formatDate(ev.event_date, lang)} · {ev.start_time}</p>
-                      <h3 className="mt-1 font-semibold text-sm sm:text-base text-[#211B19]">{lang === 'gu' ? ev.title_gu : ev.title_en}</h3>
-                      <p className="mt-0.5 text-xs text-[#5A504B] flex items-center gap-1"><MapPin className="h-3.5 w-3.5 shrink-0" /> {ev.venue}</p>
-                    </div>
-                    <a
-                      href={buildGoogleCalendarUrl({ title: ev.title_en, details: ev.description_en, location: ev.venue, date: ev.event_date, startTime: ev.start_time })}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-xs font-semibold text-[#8B3A2B] hover:underline shrink-0"
-                    >
-                      + Cal
-                    </a>
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <div className="rounded-xl bg-[#F8F5F0] border border-[#E6DED4] p-5 flex items-center justify-between gap-4">
-                <p className="text-sm text-[#5A504B]">{lang === 'gu' ? 'કોઈ આગામી કાર્યક્રમ નથી.' : 'No upcoming events published.'}</p>
-                <Link to="/events" className="text-sm font-semibold text-[#8B3A2B] shrink-0">{lang === 'gu' ? 'જુઓ →' : 'Calendar →'}</Link>
-              </div>
-            )}
-          </div>
-
-          <div>
-            <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#E6DED4] mb-4">
-              <h2 className="font-display text-2xl font-bold text-[#211B19]">{t(lang, 'sectionInvitationsTitle')}</h2>
-              <Link to="/invitations/new" className="text-sm font-semibold text-[#8B3A2B] hover:underline">
-                {lang === 'gu' ? '+ મોકલો' : '+ Submit'}
-              </Link>
-            </div>
-            {approvedInvitations.length > 0 ? (
-              <div className="space-y-3">
-                {approvedInvitations.slice(0, 3).map((inv) => {
-                  const url = `${window.location.origin}/invitations/${inv.slug}`;
-                  const wa = buildWhatsAppUrl(
-                    formatInvitationWhatsApp(
-                      { title: inv.title_en, eventDate: inv.event_date, eventTime: inv.event_time, venue: inv.venue, hostName: inv.host_name, url },
-                      lang
-                    )
-                  );
-                  return (
-                    <div key={inv.id} className="rounded-xl bg-[#F8F5F0] border border-[#E6DED4] p-4 flex items-start justify-between gap-3">
-                      <div className="min-w-0">
-                        <p className="text-xs font-mono text-[#825D1F]">{formatDate(inv.event_date, lang)} · {inv.city}</p>
-                        <Link to={`/invitations/${inv.slug}`} className="mt-1 block font-semibold text-sm sm:text-base text-[#211B19] hover:text-[#8B3A2B]">
-                          {lang === 'gu' && inv.title_gu ? inv.title_gu : inv.title_en}
-                        </Link>
-                      </div>
-                      <a href={wa} target="_blank" rel="noreferrer" className="text-xs font-semibold text-[#8B3A2B] inline-flex items-center gap-1 shrink-0">
-                        <Share2 className="h-3.5 w-3.5" /> WA
-                      </a>
-                    </div>
-                  );
-                })}
-              </div>
-            ) : (
-              <div className="rounded-xl bg-[#F8F5F0] border border-[#E6DED4] p-5 flex items-center justify-between gap-4">
-                <p className="text-sm text-[#5A504B]">{lang === 'gu' ? 'કોઈ જાહેર આમંત્રણ નથી.' : 'No public invitations yet.'}</p>
-                <Link to="/invitations/new" className="text-sm font-semibold text-[#8B3A2B] shrink-0">{lang === 'gu' ? 'મોકલો →' : 'Share →'}</Link>
-              </div>
-            )}
-          </div>
-        </div>
-      </section>
-
-      {/* 5. AFFILIATED TRUSTS PREVIEW (Compact 4 on mobile, 6 on desktop) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 sm:pb-16">
-        <div className="flex items-end justify-between gap-4 mb-5">
-          <div>
-            <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#825D1F]">
-              {lang === 'gu' ? 'સંસ્થાઓ' : 'Institutions'}
+            <p className="hidden md:block text-sm text-[#5E534C] max-w-xs leading-relaxed">
+              {lang === 'gu'
+                ? 'સુરક્ષિત, દ્વિભાષી અને સમિતિ દ્વારા ચકાસાયેલ સેવાઓ.'
+                : 'Private, bilingual, and committee-verified tools built for generations.'}
             </p>
-            <h2 className="mt-1 font-display text-2xl sm:text-3xl font-bold text-[#211B19]">
-              {lang === 'gu' ? '૨૨ સંલગ્ન ટ્રસ્ટો' : 'Affiliated Trusts'}
-            </h2>
           </div>
-          <Link to="/organization" className="text-sm font-semibold text-[#8B3A2B] hover:underline shrink-0">
-            {lang === 'gu' ? 'તમામ ૨૨ →' : 'All 22 →'}
-          </Link>
-        </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          {state.orgs.slice(0, 6).map((org, idx) => (
-            <div
-              key={org.id}
-              className={`rounded-xl border border-[#E6DED4] bg-white p-4 items-start gap-3 ${idx >= 4 ? 'hidden sm:flex' : 'flex'}`}
-            >
-              <Building2 className="h-4 w-4 text-[#8B3A2B] shrink-0 mt-1" />
-              <div className="min-w-0">
-                <h3 className="text-sm font-semibold text-[#211B19] leading-snug line-clamp-2">
-                  {lang === 'gu' ? org.name_gu : org.name_en}
-                </h3>
-                <p className="mt-1 text-xs font-mono text-[#825D1F]">{org.city}</p>
+          {/* Asymmetrical Bento Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6">
+            {/* Tile 1: E-Vastipatrak (Wide Feature — col-span-8) */}
+            <Link to="/directory" className="group md:col-span-8 bezel-outer block transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] hover:-translate-y-1">
+              <div className="bezel-inner h-full overflow-hidden grid grid-cols-1 sm:grid-cols-12">
+                <div className="sm:col-span-7 p-7 sm:p-10 flex flex-col justify-between gap-6">
+                  <div>
+                    <div className="h-11 w-11 rounded-full bg-[#8F3B29]/[0.09] text-[#8F3B29] flex items-center justify-center mb-6">
+                      <Users className="h-5 w-5" strokeWidth={1.35} />
+                    </div>
+                    <h3 className="font-display text-3xl sm:text-4xl font-medium text-[#1C1614]">
+                      {lang === 'gu' ? 'ઈ\u2011વસ્તીપત્રક' : 'Digital E\u2011Vastipatrak'}
+                    </h3>
+                    <p className="mt-2.5 text-sm sm:text-base text-[#5E534C] leading-relaxed">
+                      {lang === 'gu'
+                        ? 'નામ, ગોત્ર, વતન, શહેર અથવા બ્લડ ગ્રુપ દ્વારા ચકાસાયેલ પરિવારો શોધો.'
+                        : 'Search families by name, village, gotra, city, or blood group with strict privacy masks.'}
+                    </p>
+                  </div>
+                  <div className="flex items-center justify-between pt-4 border-t border-[#1C1614]/[0.07]">
+                    <span className="text-xs font-mono text-[#7A5820]">
+                      {verifiedMembersCount} Verified · {OFFICIAL_ZONES.length} Zones
+                    </span>
+                    <span className="h-9 w-9 rounded-full bg-[#1C1614] text-[#F7F3EC] flex items-center justify-center transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                      <ArrowUpRight className="h-4 w-4" strokeWidth={1.6} />
+                    </span>
+                  </div>
+                </div>
+                <div className="sm:col-span-5 relative min-h-[200px] sm:min-h-full overflow-hidden">
+                  <img
+                    src="/images/community-gathering.webp"
+                    alt="Warm heritage hall representing the Jain community"
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-105"
+                  />
+                </div>
               </div>
+            </Link>
+
+            {/* Tile 2: Matrimonial (Obsidian Luxury Dark Tile — col-span-4) */}
+            <Link to="/matrimonial" className="group md:col-span-4 bezel-outer block transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] hover:-translate-y-1">
+              <div className="bezel-inner-dark h-full p-7 sm:p-9 flex flex-col justify-between gap-8">
+                <div>
+                  <div className="flex items-center justify-between mb-8">
+                    <div className="h-11 w-11 rounded-full bg-white/10 text-[#E8CCA0] flex items-center justify-center">
+                      <Heart className="h-5 w-5" strokeWidth={1.35} />
+                    </div>
+                    <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-[#E8CCA0]">Private</span>
+                  </div>
+                  <h3 className="font-display text-3xl font-medium text-white leading-tight">
+                    {lang === 'gu' ? 'લગ્ન પરિચય' : 'Jain Matrimonial'}
+                  </h3>
+                  <p className="mt-2.5 text-sm text-white/70 leading-relaxed">
+                    {lang === 'gu'
+                      ? 'ફોન નંબર ગુપ્ત. બંને પક્ષની સંમતિ પછી જ સંપર્ક.'
+                      : 'Hidden contact defaults. Details unlock only upon mutual consent.'}
+                  </p>
+                </div>
+                <div className="flex items-center justify-between pt-4 border-t border-white/12">
+                  <span className="text-xs font-mono text-[#E8CCA0]">{verifiedMatCount} Active</span>
+                  <span className="h-9 w-9 rounded-full bg-white/12 text-white flex items-center justify-center transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                    <ArrowUpRight className="h-4 w-4" strokeWidth={1.6} />
+                  </span>
+                </div>
+              </div>
+            </Link>
+
+            {/* Tile 3: Family Tree */}
+            <Link to="/family-tree" className="group md:col-span-4 bezel-outer block transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] hover:-translate-y-1">
+              <div className="bezel-inner h-full p-7 flex flex-col justify-between gap-6">
+                <div>
+                  <div className="h-10 w-10 rounded-full bg-[#1C1614]/[0.05] text-[#1C1614] flex items-center justify-center mb-5">
+                    <GitBranch className="h-5 w-5" strokeWidth={1.35} />
+                  </div>
+                  <h3 className="font-display text-2xl font-medium text-[#1C1614]">
+                    {lang === 'gu' ? 'પરિવાર વૃક્ષ' : 'Family Tree'}
+                  </h3>
+                  <p className="mt-2 text-sm text-[#5E534C]">
+                    {lang === 'gu' ? 'બહુ-પેઢી વંશાવળી અને PDF એક્સપોર્ટ.' : 'Interactive lineage graph with zoom & PDF export.'}
+                  </p>
+                </div>
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.1em] text-[#8F3B29]">
+                  {lang === 'gu' ? 'ખોલો' : 'Explore'} <ArrowUpRight className="h-3.5 w-3.5" />
+                </span>
+              </div>
+            </Link>
+
+            {/* Tile 4: Digital Invitations */}
+            <Link to="/invitations" className="group md:col-span-4 bezel-outer block transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] hover:-translate-y-1">
+              <div className="bezel-inner h-full p-7 flex flex-col justify-between gap-6">
+                <div>
+                  <div className="h-10 w-10 rounded-full bg-[#C49A52]/[0.16] text-[#6E4D18] flex items-center justify-center mb-5">
+                    <MailOpen className="h-5 w-5" strokeWidth={1.35} />
+                  </div>
+                  <h3 className="font-display text-2xl font-medium text-[#1C1614]">
+                    {lang === 'gu' ? 'આમંત્રણ પત્રિકા' : 'Invitations'}
+                  </h3>
+                  <p className="mt-2 text-sm text-[#5E534C]">
+                    {lang === 'gu' ? 'RSVP અને WhatsApp શેરિંગ સાથે.' : 'Unique share links, RSVP & WhatsApp cards.'}
+                  </p>
+                </div>
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.1em] text-[#8F3B29]">
+                  {lang === 'gu' ? 'જુઓ / મોકલો' : 'View & Share'} <ArrowUpRight className="h-3.5 w-3.5" />
+                </span>
+              </div>
+            </Link>
+
+            {/* Tile 5: Shok Sandesh (Calm Monochrome Stone) */}
+            <Link to="/shok-sandesh" className="group md:col-span-4 bezel-outer block transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] hover:-translate-y-1">
+              <div className="bezel-inner-calm h-full p-7 flex flex-col justify-between gap-6">
+                <div>
+                  <div className="h-10 w-10 rounded-full bg-black/[0.06] text-[#1F1F1F] flex items-center justify-center mb-5">
+                    <Flame className="h-5 w-5" strokeWidth={1.35} />
+                  </div>
+                  <h3 className="font-display text-2xl font-medium text-[#1F1F1F]">
+                    {lang === 'gu' ? 'શોક સંદેશ' : 'Shok Sandesh'}
+                  </h3>
+                  <p className="mt-2 text-sm text-[#555555]">
+                    {lang === 'gu' ? 'ચકાસાયેલ બેસણું અને શ્રદ્ધાંજલિ સૂચનાઓ.' : 'Dignified, ad-free verified condolence notices.'}
+                  </p>
+                </div>
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.1em] text-[#1F1F1F]">
+                  {lang === 'gu' ? 'વિભાગ ખોલો' : 'Open Desk'} <ArrowUpRight className="h-3.5 w-3.5" />
+                </span>
+              </div>
+            </Link>
+
+            {/* Tile 6: Scholarships (col-span-6 with warm photo strip) */}
+            <Link to="/scholarships" className="group md:col-span-6 bezel-outer block transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] hover:-translate-y-1">
+              <div className="bezel-inner h-full overflow-hidden grid grid-cols-1 sm:grid-cols-12">
+                <div className="sm:col-span-7 p-7 flex flex-col justify-between gap-5">
+                  <div>
+                    <GraduationCap className="h-5 w-5 text-[#8F3B29] mb-4" strokeWidth={1.4} />
+                    <h3 className="font-display text-2xl font-medium text-[#1C1614]">
+                      {lang === 'gu' ? 'શિક્ષણ અને શિષ્યવૃત્તિ' : 'Education & Scholarships'}
+                    </h3>
+                    <p className="mt-2 text-sm text-[#5E534C]">
+                      {lang === 'gu' ? 'કેળવણી મંડળ, તલોદ ફંડ, JITO અને MYSY.' : 'Kelvani Mandal, Talod Funds, JITO & MYSY.'}
+                    </p>
+                  </div>
+                  <span className="text-xs font-semibold uppercase tracking-[0.1em] text-[#8F3B29]">Apply / Details →</span>
+                </div>
+                <div className="sm:col-span-5 min-h-[150px] overflow-hidden">
+                  <img
+                    src="/images/education-heritage.webp"
+                    alt="Warm scholarly library representing Jain education"
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                </div>
+              </div>
+            </Link>
+
+            {/* Tile 7: Downloads & Events quick split (col-span-6) */}
+            <div className="md:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
+              <Link to="/downloads" className="group bezel-outer block transition-transform duration-700 hover:-translate-y-1">
+                <div className="bezel-inner h-full p-7 flex flex-col justify-between gap-5">
+                  <div>
+                    <Download className="h-5 w-5 text-[#1C1614] mb-4" strokeWidth={1.4} />
+                    <h3 className="font-display text-2xl font-medium text-[#1C1614]">
+                      {lang === 'gu' ? 'ડાઉનલોડ' : 'Downloads'}
+                    </h3>
+                    <p className="mt-1.5 text-sm text-[#5E534C]">
+                      {lang === 'gu' ? 'બંધારણ અને ફોર્મ' : 'Forms & Bandharan'}
+                    </p>
+                  </div>
+                  <span className="text-xs font-semibold uppercase tracking-[0.1em] text-[#8F3B29]">Archive →</span>
+                </div>
+              </Link>
+              <Link to="/events" className="group bezel-outer block transition-transform duration-700 hover:-translate-y-1">
+                <div className="bezel-inner h-full p-7 flex flex-col justify-between gap-5">
+                  <div>
+                    <CalendarDays className="h-5 w-5 text-[#1C1614] mb-4" strokeWidth={1.4} />
+                    <h3 className="font-display text-2xl font-medium text-[#1C1614]">
+                      {lang === 'gu' ? 'કાર્યક્રમો' : 'Events'}
+                    </h3>
+                    <p className="mt-1.5 text-sm text-[#5E534C]">
+                      {publishedEvents.length} {lang === 'gu' ? 'પ્રકાશિત' : 'Scheduled'}
+                    </p>
+                  </div>
+                  <span className="text-xs font-semibold uppercase tracking-[0.1em] text-[#8F3B29]">Calendar →</span>
+                </div>
+              </Link>
             </div>
-          ))}
+          </div>
         </div>
       </section>
 
-      {/* 6. DEEP SANDSTONE VERIFIED STATISTICS BAND */}
-      <section className="bg-[#5C2218] text-white py-12 sm:py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-4 sm:gap-6">
+      {/* =====================================================================
+          3. OBSIDIAN IMPACT BAND — Architectural numerals & 2022 zone distribution
+      ===================================================================== */}
+      <section className="bg-[#1C1614] text-[#F7F3EC] py-20 sm:py-28">
+        <div ref={impactReveal.ref} className={`max-w-7xl mx-auto px-5 sm:px-8 space-y-16 ${impactReveal.className}`}>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-white/10 pb-8">
+            <div>
+              <span className="inline-block rounded-full bg-white/10 px-3.5 py-1 text-[10px] font-mono uppercase tracking-[0.2em] text-[#E8CCA0] mb-4">
+                {lang === 'gu' ? 'પારદર્શક આંકડા' : 'Community Scale'}
+              </span>
+              <h2 className="font-display text-3xl sm:text-5xl font-medium text-white">
+                {lang === 'gu' ? 'વિશ્વસનીય વારસો, ચકાસાયેલ ડેટા.' : 'Rooted in Trust. Built for Generations.'}
+              </h2>
+            </div>
+            <p className="text-xs font-mono text-white/60 max-w-xs leading-relaxed">
+              Live DB: {verifiedFamiliesCount} families · {verifiedMembersCount} members. Zero fabricated counts.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10">
             {[
-              { label: lang === 'gu' ? 'પરિવારો' : 'Verified Families', value: verifiedFamiliesCount },
-              { label: lang === 'gu' ? 'સભ્યો' : 'Verified Members', value: verifiedMembersCount },
-              { label: lang === 'gu' ? 'લગ્ન પ્રોફાઇલ' : 'Matrimonial', value: verifiedMatCount },
-              { label: lang === 'gu' ? 'સમાજ ઝોન' : 'Zones', value: OFFICIAL_ZONES.length },
-              { label: lang === 'gu' ? 'કાર્યક્રમો' : 'Events', value: publishedEvents.length },
-            ].map((stat, idx) => (
-              <div
-                key={stat.label}
-                className={`rounded-xl border border-white/15 bg-white/[0.06] p-4 text-center ${idx === 4 ? 'col-span-2 md:col-span-1' : ''}`}
-              >
-                <div className="font-display text-3xl sm:text-4xl font-bold text-[#E9CA88] tabular-nums">
-                  {stat.value}
+              { num: OFFICIAL_ZONES.length, label: lang === 'gu' ? 'સત્તાવાર ઝોન' : 'Official Zones' },
+              { num: state.orgs.length, label: lang === 'gu' ? 'સંલગ્ન ટ્રસ્ટો' : 'Affiliated Trusts' },
+              { num: HISTORICAL_2022_SUMMARY.total_families.toLocaleString(), label: lang === 'gu' ? 'પરિવારો (૨૦૨૨ બુક)' : 'Families (2022 Ref)' },
+              { num: HISTORICAL_2022_SUMMARY.total_members.toLocaleString(), label: lang === 'gu' ? 'સભ્યો (૨૦૨૨ બુક)' : 'Members (2022 Ref)' },
+            ].map((stat) => (
+              <div key={stat.label} className="space-y-2 border-l border-white/15 pl-5 sm:pl-6">
+                <div className="font-display text-4xl sm:text-6xl font-normal text-[#E8CCA0] tabular-nums">
+                  {stat.num}
                 </div>
-                <div className="mt-1 text-xs text-[#F1DFD6]">{stat.label}</div>
+                <p className="text-xs font-mono uppercase tracking-[0.12em] text-white/70">
+                  {stat.label}
+                </p>
               </div>
             ))}
           </div>
 
-          <div className="pt-6 border-t border-white/15 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-            <div className="lg:col-span-5">
-              <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#E9CA88]">
-                {t(lang, 'historicalLabel')}
-              </p>
-              <p className="mt-1 text-sm text-[#F1DFD6]">
-                <strong className="text-white">{HISTORICAL_2022_SUMMARY.total_families.toLocaleString()}</strong>{' '}
-                {lang === 'gu' ? 'પરિવારો' : 'families'} ·{' '}
-                <strong className="text-white">{HISTORICAL_2022_SUMMARY.total_members.toLocaleString()}</strong>{' '}
-                {lang === 'gu' ? 'સભ્યો (૨૦૨૨ પુસ્તક સંદર્ભ)' : 'members (2022 book reference)'}
-              </p>
-            </div>
-            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-xs">
-              {topZones.map((z, idx) => (
-                <div key={z.slug} className={`items-center gap-3 ${idx >= 4 ? 'hidden sm:flex' : 'flex'}`}>
-                  <span className="w-24 truncate text-[#F8F5F0]">{lang === 'gu' ? z.name_gu : z.name_en}</span>
-                  <div className="flex-1 h-1.5 rounded-full bg-white/15 overflow-hidden">
-                    <div className="h-full bg-[#C59643]" style={{ width: `${Math.max(10, Math.round((z.historical_2022_families / maxZoneFam) * 100))}%` }} />
-                  </div>
-                  <span className="w-8 text-right font-mono text-[#E9CA88]">{z.historical_2022_families}</span>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-4 pt-6 border-t border-white/10">
+            {topZones.map((z) => (
+              <div key={z.slug} className="flex items-center gap-4 text-xs">
+                <span className="w-28 truncate text-white/85">{lang === 'gu' ? z.name_gu : z.name_en}</span>
+                <div className="flex-1 h-[2px] bg-white/15">
+                  <div
+                    className="h-full bg-[#C49A52]"
+                    style={{ width: `${Math.max(10, Math.round((z.historical_2022_families / maxZoneFam) * 100))}%` }}
+                  />
                 </div>
+                <span className="w-8 text-right font-mono text-[#E8CCA0]">{z.historical_2022_families}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          4. EDITORIAL STORIES, NOTICES & INVITATIONS (Spacious magazine rhythm)
+      ===================================================================== */}
+      <section className="max-w-7xl mx-auto px-5 sm:px-8 py-20 sm:py-28 lg:py-32">
+        <div ref={storiesReveal.ref} className={storiesReveal.className}>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 border-b border-[#1C1614]/12 pb-6 mb-12">
+            <div>
+              <span className="inline-block rounded-full bg-[#1C1614]/[0.05] px-3.5 py-1 text-[10px] font-mono uppercase tracking-[0.2em] text-[#7A5820] mb-3">
+                {lang === 'gu' ? 'અપડેટ્સ' : 'Journal & Notices'}
+              </span>
+              <h2 className="font-display text-3xl sm:text-5xl font-medium text-[#1C1614]">
+                {lang === 'gu' ? 'તાજેતરના સમાચાર અને સૂચનાઓ' : 'Latest Dispatches'}
+              </h2>
+            </div>
+            <div className="flex flex-wrap gap-5 text-sm">
+              {[
+                { id: 'all', label: lang === 'gu' ? 'બધું' : 'All' },
+                { id: 'notices', label: lang === 'gu' ? 'સૂચના' : 'Notices' },
+                { id: 'education', label: lang === 'gu' ? 'શિક્ષણ' : 'Education' },
+                { id: 'shok', label: lang === 'gu' ? 'શોક સંદેશ' : 'Shok' },
+              ].map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setNoticeFilter(tab.id as typeof noticeFilter)}
+                  className={`pb-1.5 border-b-2 text-sm font-medium transition-colors cursor-pointer ${
+                    noticeFilter === tab.id
+                      ? 'border-[#8F3B29] text-[#1C1614]'
+                      : 'border-transparent text-[#5E534C] hover:text-[#1C1614]'
+                  }`}
+                >
+                  {tab.label}
+                </button>
               ))}
             </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
+            {/* Left Featured */}
+            {publishedNews[0] && (
+              <article className="lg:col-span-7 group">
+                <Link to="/news" className="block bezel-outer">
+                  <div className="bezel-inner overflow-hidden">
+                    {publishedNews[0].cover_image_url && (
+                      <img
+                        src={publishedNews[0].cover_image_url}
+                        alt={publishedNews[0].title_en}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full aspect-[16/10] object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                      />
+                    )}
+                    <div className="p-7 sm:p-9">
+                      <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#7A5820]">
+                        {publishedNews[0].category} · {formatDate(publishedNews[0].published_at, lang)}
+                      </p>
+                      <h3 className="mt-3 font-display text-2xl sm:text-4xl font-medium text-[#1C1614] leading-tight">
+                        {lang === 'gu' ? publishedNews[0].title_gu : publishedNews[0].title_en}
+                      </h3>
+                      <p className="mt-3 text-sm sm:text-base text-[#5E534C] leading-relaxed line-clamp-2 sm:line-clamp-3">
+                        {lang === 'gu' ? publishedNews[0].summary_gu : publishedNews[0].summary_en}
+                      </p>
+                    </div>
+                  </div>
+                </Link>
+              </article>
+            )}
+
+            {/* Right Clean Ledger */}
+            <div className="lg:col-span-5 divide-y divide-[#1C1614]/12 border-t border-[#1C1614]/12 lg:border-t-0">
+              {noticeFilter === 'shok' ? (
+                approvedShok.length > 0 ? (
+                  approvedShok.map((s) => (
+                    <Link key={s.id} to={`/shok-sandesh/${s.slug}`} className="block py-6 group">
+                      <p className="text-xs font-mono text-[#555555]">{formatDate(s.date_of_passing, lang)}</p>
+                      <h3 className="mt-1.5 font-display text-2xl font-medium text-[#1F1F1F] group-hover:underline">
+                        {lang === 'gu' && s.deceased_name_gu ? s.deceased_name_gu : s.deceased_name_en}
+                      </h3>
+                    </Link>
+                  ))
+                ) : (
+                  <p className="py-8 text-sm text-[#5E534C]">No verified condolence notices published.</p>
+                )
+              ) : (
+                filteredNotices.map((n) => (
+                  <Link key={n.id} to="/news" className="block py-6 group">
+                    <p className="text-[11px] font-mono text-[#7A5820]">{formatDate(n.published_at, lang)}</p>
+                    <h3 className="mt-1.5 font-display text-xl sm:text-2xl font-medium text-[#1C1614] group-hover:text-[#8F3B29] transition-colors">
+                      {lang === 'gu' ? n.title_gu : n.title_en}
+                    </h3>
+                  </Link>
+                ))
+              )}
+
+              {/* Upcoming Invitations / Events compact link */}
+              {approvedInvitations.slice(0, 1).map((inv) => {
+                const url = `${window.location.origin}/invitations/${inv.slug}`;
+                return (
+                  <div key={inv.id} className="py-6 flex items-center justify-between gap-4">
+                    <div>
+                      <p className="text-[11px] font-mono text-[#7A5820]">INVITATION · {formatDate(inv.event_date, lang)}</p>
+                      <Link to={`/invitations/${inv.slug}`} className="font-display text-xl font-medium text-[#1C1614] hover:text-[#8F3B29]">
+                        {lang === 'gu' && inv.title_gu ? inv.title_gu : inv.title_en}
+                      </Link>
+                    </div>
+                    <a
+                      href={buildWhatsAppUrl(formatInvitationWhatsApp({ title: inv.title_en, eventDate: inv.event_date, eventTime: inv.event_time, venue: inv.venue, hostName: inv.host_name, url }, lang))}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="h-9 w-9 rounded-full bg-[#1C1614]/[0.06] flex items-center justify-center shrink-0"
+                      aria-label="Share on WhatsApp"
+                    >
+                      <Share2 className="h-4 w-4" strokeWidth={1.5} />
+                    </a>
+                  </div>
+                );
+              })}
+
+              {publishedEvents.slice(0, 1).map((ev) => (
+                <div key={ev.id} className="py-6 flex items-start justify-between gap-4">
+                  <div>
+                    <p className="text-[11px] font-mono text-[#7A5820]">EVENT · {formatDate(ev.event_date, lang)}</p>
+                    <p className="font-display text-xl font-medium text-[#1C1614]">{ev.title_en}</p>
+                    <p className="text-xs text-[#5E534C] flex items-center gap-1 mt-1"><MapPin className="h-3.5 w-3.5" /> {ev.venue}</p>
+                  </div>
+                  <a
+                    href={buildGoogleCalendarUrl({ title: ev.title_en, details: ev.description_en, location: ev.venue, date: ev.event_date, startTime: ev.start_time })}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-xs font-semibold text-[#8F3B29] shrink-0"
+                  >
+                    + Cal
+                  </a>
+                </div>
+              ))}
+
+              <div className="pt-8">
+                <IslandLink to="/news" tone="dark">
+                  {lang === 'gu' ? 'તમામ સમાચાર જુઓ' : 'Read All Dispatches'}
+                </IslandLink>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          5. AFFILIATED INSTITUTIONS (Clean open archive preview)
+      ===================================================================== */}
+      <section className="bg-[#EDE7DC] py-20 sm:py-28">
+        <div ref={trustReveal.ref} className={`max-w-7xl mx-auto px-5 sm:px-8 ${trustReveal.className}`}>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div>
+              <span className="inline-block rounded-full bg-[#1C1614]/[0.06] px-3.5 py-1 text-[10px] font-mono uppercase tracking-[0.2em] text-[#7A5820] mb-4">
+                {lang === 'gu' ? 'સંલગ્ન સંસ્થાઓ' : 'Institutional Family'}
+              </span>
+              <h2 className="font-display text-3xl sm:text-5xl font-medium text-[#1C1614]">
+                {lang === 'gu' ? '૨૨ ટ્રસ્ટો, મંદિરો અને ફોરમ.' : '22 Affiliated Trusts & Institutions.'}
+              </h2>
+            </div>
+            <IslandLink to="/organization" tone="sandstone">
+              {lang === 'gu' ? 'સંપૂર્ણ યાદી જુઓ' : 'Explore All 22'}
+            </IslandLink>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-14 border-t border-[#1C1614]/15 divide-y md:divide-y-0 divide-[#1C1614]/15">
+            {state.orgs.slice(0, 8).map((org, idx) => (
+              <div
+                key={org.id}
+                className={`py-5 md:border-b md:border-[#1C1614]/15 items-baseline justify-between gap-4 ${idx >= 4 ? 'hidden md:flex' : 'flex'}`}
+              >
+                <div className="flex items-baseline gap-4 min-w-0">
+                  <span className="text-xs font-mono text-[#7A5820] shrink-0">{String(idx + 1).padStart(2, '0')}</span>
+                  <h3 className="font-medium text-sm sm:text-base text-[#1C1614] leading-snug line-clamp-2">
+                    {lang === 'gu' ? org.name_gu : org.name_en}
+                  </h3>
+                </div>
+                <span className="text-xs font-mono text-[#5E534C] shrink-0">{org.city}</span>
+              </div>
+            ))}
           </div>
         </div>
       </section>

@@ -13,10 +13,10 @@ export function BrandLogo({
   const dim = size === 'sm' ? 36 : size === 'lg' ? 52 : 42;
 
   // High-contrast color matrix (every combination >= 6:1 WCAG AA/AAA!)
-  const ringColor = calm && dark ? '#D4D1CC' : calm ? '#3F3F3F' : '#C59643';
-  const fillColor = calm && dark ? '#FFFFFF' : calm ? '#222222' : dark ? '#FFFFFF' : '#8B3A2B';
-  const textMain = calm && dark ? 'text-white' : calm ? 'text-[#222222]' : dark ? 'text-[#FFFFFF]' : 'text-[#8B3A2B]';
-  const textSub = calm && dark ? 'text-[#E0DDD7]' : calm ? 'text-[#555555]' : dark ? 'text-[#E9CA88]' : 'text-[#825D1F]';
+  const ringColor = calm && dark ? '#D4D1CC' : calm ? '#3F3F3F' : '#C49A52';
+  const fillColor = calm && dark ? '#FFFFFF' : calm ? '#222222' : dark ? '#FFFFFF' : '#8F3B29';
+  const textMain = calm && dark ? 'text-white' : calm ? 'text-[#222222]' : dark ? 'text-[#FFFFFF]' : 'text-[#8F3B29]';
+  const textSub = calm && dark ? 'text-[#E0DDD7]' : calm ? 'text-[#555555]' : dark ? 'text-[#E8CCA0]' : 'text-[#7A5820]';
 
   return (
     <div className="flex items-center gap-3 shrink-0">
@@ -42,7 +42,7 @@ export function BrandLogo({
           x="32"
           y="37"
           textAnchor="middle"
-          fontFamily="Outfit, Georgia, serif"
+          fontFamily="Playfair Display, Georgia, serif"
           fontSize="16"
           fontWeight="700"
           fill={fillColor}

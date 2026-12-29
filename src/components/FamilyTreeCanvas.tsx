@@ -112,9 +112,9 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
   return (
     <div className="space-y-4">
       {/* Toolbar */}
-      <div className="no-print flex flex-wrap items-center justify-between gap-3 rounded-xl bg-white border border-[#E6DED4] p-3">
+      <div className="no-print flex flex-wrap items-center justify-between gap-3 rounded-xl bg-white border border-[#E2DBD0] p-3">
         <div className="relative flex-1 min-w-[200px] max-w-sm">
-          <Search className="h-4 w-4 text-[#5A504B] absolute left-3 top-3" />
+          <Search className="h-4 w-4 text-[#5E534C] absolute left-3 top-3" />
           <input
             type="text"
             value={search}
@@ -128,7 +128,7 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
           <Button size="sm" variant="secondary" onClick={() => setZoom((z) => Math.max(0.65, Number((z - 0.1).toFixed(2))))} aria-label="Zoom out">
             <ZoomOut className="h-4 w-4" />
           </Button>
-          <span className="text-xs font-mono text-[#5A504B] w-11 text-center">{Math.round(zoom * 100)}%</span>
+          <span className="text-xs font-mono text-[#5E534C] w-11 text-center">{Math.round(zoom * 100)}%</span>
           <Button size="sm" variant="secondary" onClick={() => setZoom((z) => Math.min(1.35, Number((z + 0.1).toFixed(2))))} aria-label="Zoom in">
             <ZoomIn className="h-4 w-4" />
           </Button>
@@ -145,7 +145,7 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
       </div>
 
       {/* Non-clipping zoomable SVG + Card graph viewport */}
-      <div className="print-card overflow-auto rounded-2xl border border-[#E6DED4] bg-heritage-pattern p-4 sm:p-6">
+      <div className="print-card overflow-auto rounded-2xl border border-[#E2DBD0] bg-heritage-pattern p-4 sm:p-6">
         <div style={{ width: svgWidth * zoom, height: svgHeight * zoom, margin: '0 auto', position: 'relative' }}>
           <div style={{ width: svgWidth, height: svgHeight, transform: `scale(${zoom})`, transformOrigin: 'top left', position: 'relative' }}>
             {/* Real Relationship Connector Lines */}
@@ -162,7 +162,7 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
                     y1={y}
                     x2={pb.x + CARD_W / 2}
                     y2={y}
-                    stroke="#C59643"
+                    stroke="#C49A52"
                     strokeWidth="2.5"
                     strokeDasharray="6 4"
                   />
@@ -182,7 +182,7 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
                     key={`pc-${i}`}
                     d={`M ${x1} ${y1} C ${x1} ${midY}, ${x2} ${midY}, ${x2} ${y2}`}
                     fill="none"
-                    stroke="#8B3A2B"
+                    stroke="#8F3B29"
                     strokeWidth="2"
                     strokeOpacity="0.65"
                   />
@@ -197,7 +197,7 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
               return (
                 <span
                   key={`gl-${genIdx}`}
-                  className="absolute left-2 text-[11px] font-semibold uppercase tracking-wider text-[#825D1F] bg-[#FFFFFF] px-2 py-0.5 rounded border border-[#E6DED4]"
+                  className="absolute left-2 text-[11px] font-semibold uppercase tracking-wider text-[#7A5820] bg-[#FFFFFF] px-2 py-0.5 rounded border border-[#E2DBD0]"
                   style={{ top: first.y - 22 }}
                 >
                   {lang === 'gu' ? `પેઢી ${genIdx + 1}` : `Gen ${genIdx + 1}`}
@@ -217,21 +217,21 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
                     <button
                       type="button"
                       onClick={() => setSelected(node)}
-                      className={`w-full text-left rounded-xl bg-white border p-3.5 shadow-[0_2px_10px_rgba(41,41,41,0.06)] transition-all hover:border-[#8B3A2B] cursor-pointer ${
-                        isMatch ? 'ring-2 ring-[#C59643] border-[#8B3A2B] bg-[#FFFBF2]' : 'border-[#E6DED4]'
+                      className={`w-full text-left rounded-xl bg-white border p-3.5 shadow-[0_2px_10px_rgba(41,41,41,0.06)] transition-all hover:border-[#8F3B29] cursor-pointer ${
+                        isMatch ? 'ring-2 ring-[#C49A52] border-[#8F3B29] bg-[#FFFBF2]' : 'border-[#E2DBD0]'
                       }`}
                       style={{ height: CARD_H }}
                     >
                       <div className="flex items-start gap-2.5">
-                        <div className="h-9 w-9 rounded-full bg-[#8B3A2B]/10 text-[#8B3A2B] flex items-center justify-center shrink-0">
+                        <div className="h-9 w-9 rounded-full bg-[#8F3B29]/10 text-[#8F3B29] flex items-center justify-center shrink-0">
                           <Users className="h-4 w-4" />
                         </div>
                         <div className="min-w-0 flex-1">
-                          <p className="font-semibold text-sm text-[#211B19] leading-snug line-clamp-2">{lang === 'gu' && node.full_name_gu ? node.full_name_gu : node.full_name_en}</p>
-                          <p className="text-xs text-[#825D1F] truncate">{node.relation_to_head} · {node.gotra}</p>
+                          <p className="font-semibold text-sm text-[#1C1614] leading-snug line-clamp-2">{lang === 'gu' && node.full_name_gu ? node.full_name_gu : node.full_name_en}</p>
+                          <p className="text-xs text-[#7A5820] truncate">{node.relation_to_head} · {node.gotra}</p>
                         </div>
                       </div>
-                      <div className="mt-3 pt-2 border-t border-[#F8F5F0] flex items-center justify-between gap-1 text-[11px] text-[#5A504B]">
+                      <div className="mt-3 pt-2 border-t border-[#F7F3EC] flex items-center justify-between gap-1 text-[11px] text-[#5E534C]">
                         <span className="truncate">{node.native_village}</span>
                         <span className="truncate">{node.current_city}</span>
                         {(isAdmin || node.privacy_settings.blood_group !== 'private') && node.blood_group !== 'unknown' && (
@@ -243,7 +243,7 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
                       <button
                         type="button"
                         onClick={() => setCollapsed((prev) => ({ ...prev, [node.id]: !prev[node.id] }))}
-                        className="no-print mt-1 inline-flex items-center gap-1 rounded-full bg-[#8B3A2B] text-[#FFFFFF] px-2.5 py-0.5 text-[11px] font-medium cursor-pointer"
+                        className="no-print mt-1 inline-flex items-center gap-1 rounded-full bg-[#8F3B29] text-[#FFFFFF] px-2.5 py-0.5 text-[11px] font-medium cursor-pointer"
                       >
                         {collapsed[node.id] ? <ChevronRight className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
                         {collapsed[node.id] ? (lang === 'gu' ? 'ખોલો' : 'Expand') : (lang === 'gu' ? 'સંકોચો' : 'Collapse')}
@@ -259,7 +259,7 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
 
       <Modal open={!!selected} onClose={() => setSelected(null)} title={selected?.full_name_en || ''}>
         {selected && (
-          <div className="space-y-3 text-sm text-[#211B19]">
+          <div className="space-y-3 text-sm text-[#1C1614]">
             <div className="flex flex-wrap gap-2">
               <Badge tone="burgundy">{selected.member_code}</Badge>
               <Badge tone="gold">{selected.gotra}</Badge>
@@ -276,7 +276,7 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
               <p><strong>Occupation:</strong> {selected.occupation_type || '—'}</p>
             </div>
             {selected.business_name && (
-              <p className="pt-2 border-t border-[#E6DED4]"><strong>Business / Org:</strong> {selected.business_name} ({selected.business_address})</p>
+              <p className="pt-2 border-t border-[#E2DBD0]"><strong>Business / Org:</strong> {selected.business_name} ({selected.business_address})</p>
             )}
           </div>
         )}

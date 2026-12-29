@@ -67,12 +67,12 @@ export function InvitationsPage() {
 
     return (
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6">
-        <Link to="/invitations" className="no-print inline-flex items-center gap-1.5 text-sm font-medium text-[#8B3A2B] hover:underline">
+        <Link to="/invitations" className="no-print inline-flex items-center gap-1.5 text-sm font-medium text-[#8F3B29] hover:underline">
           <ArrowLeft className="h-4 w-4" /> All Invitations
         </Link>
 
         {/* Invitation Artwork Card */}
-        <article className="print-card relative overflow-hidden rounded-2xl border-2 border-[#C59643]/60 bg-[#FFFFFF] shadow-xl">
+        <article className="print-card relative overflow-hidden rounded-2xl border-2 border-[#C49A52]/60 bg-[#FFFFFF] shadow-xl">
           <div className="relative p-8 sm:p-14 text-center">
             <img
               src="/images/invitation-motif.webp"
@@ -80,48 +80,48 @@ export function InvitationsPage() {
               aria-hidden="true"
               className="absolute inset-0 h-full w-full object-cover opacity-55 pointer-events-none"
             />
-            <div className="relative z-10 max-w-2xl mx-auto bg-[#FFFFFF]/88 backdrop-blur-[2px] rounded-xl p-6 sm:p-10 border border-[#C59643]/35">
+            <div className="relative z-10 max-w-2xl mx-auto bg-[#FFFFFF]/88 backdrop-blur-[2px] rounded-xl p-6 sm:p-10 border border-[#C49A52]/35">
               <div className="flex flex-wrap items-center justify-center gap-2 mb-4">
                 <Badge tone="gold" className="capitalize">{inv.category.replace('_', ' ')}</Badge>
                 {inv.status !== 'approved' && <Badge tone="amber">Pending Verification</Badge>}
                 <Badge tone="burgundy">{getCountdownLabel(inv.event_date)}</Badge>
               </div>
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#825D1F]">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#7A5820]">
                 ॥ શ્રી જિનેન્દ્રાય નમઃ ॥
               </p>
-              <h1 className="mt-3 font-display text-3xl sm:text-5xl font-bold text-[#8B3A2B]">
+              <h1 className="mt-3 font-display text-3xl sm:text-5xl font-bold text-[#8F3B29]">
                 {lang === 'gu' && inv.title_gu ? inv.title_gu : inv.title_en}
               </h1>
-              <p className="mt-4 text-base text-[#211B19] leading-relaxed">
+              <p className="mt-4 text-base text-[#1C1614] leading-relaxed">
                 {lang === 'gu' && inv.description_gu ? inv.description_gu : inv.description_en}
               </p>
 
               <div className="ornament-rule my-6 max-w-xs mx-auto">
-                <span className="h-2 w-2 rotate-45 bg-[#C59643]" />
+                <span className="h-2 w-2 rotate-45 bg-[#C49A52]" />
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm text-[#211B19]">
-                <div className="rounded-lg bg-white/90 border border-[#E6DED4] p-3">
-                  <CalendarDays className="h-4 w-4 text-[#8B3A2B] mx-auto mb-1" />
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm text-[#1C1614]">
+                <div className="rounded-lg bg-white/90 border border-[#E2DBD0] p-3">
+                  <CalendarDays className="h-4 w-4 text-[#8F3B29] mx-auto mb-1" />
                   <p className="font-semibold">{formatDate(inv.event_date, lang)}</p>
                 </div>
-                <div className="rounded-lg bg-white/90 border border-[#E6DED4] p-3">
-                  <Clock className="h-4 w-4 text-[#8B3A2B] mx-auto mb-1" />
+                <div className="rounded-lg bg-white/90 border border-[#E2DBD0] p-3">
+                  <Clock className="h-4 w-4 text-[#8F3B29] mx-auto mb-1" />
                   <p className="font-semibold">{inv.event_time || 'As scheduled'}</p>
                 </div>
-                <div className="rounded-lg bg-white/90 border border-[#E6DED4] p-3">
-                  <MapPin className="h-4 w-4 text-[#8B3A2B] mx-auto mb-1" />
+                <div className="rounded-lg bg-white/90 border border-[#E2DBD0] p-3">
+                  <MapPin className="h-4 w-4 text-[#8F3B29] mx-auto mb-1" />
                   <p className="font-semibold">{inv.city}</p>
                 </div>
               </div>
 
-              <p className="mt-5 text-sm text-[#5A504B]">
+              <p className="mt-5 text-sm text-[#5E534C]">
                 <strong>Venue:</strong> {inv.venue}
               </p>
-              <p className="mt-2 text-sm text-[#8B3A2B] font-semibold">
+              <p className="mt-2 text-sm text-[#8F3B29] font-semibold">
                 With regards: {inv.host_name}
               </p>
-              <p className="mt-1 text-xs text-[#5A504B]">
+              <p className="mt-1 text-xs text-[#5E534C]">
                 Contact: {inv.contact_person} · {inv.contact_phone}
               </p>
             </div>
@@ -154,7 +154,7 @@ export function InvitationsPage() {
 
         {/* RSVP Form */}
         <Card className="no-print p-6">
-          <h2 className="font-display text-2xl font-semibold text-[#8B3A2B]">RSVP Attendance ({inv.rsvps.length})</h2>
+          <h2 className="font-display text-2xl font-semibold text-[#8F3B29]">RSVP Attendance ({inv.rsvps.length})</h2>
           <form onSubmit={handleRsvp} className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Input label="Guest / Family Name" value={guestName} onChange={(e) => setGuestName(e.target.value)} required />
             <Input label="Total Guests" type="number" min={1} max={25} value={guestCount} onChange={(e) => setGuestCount(Number(e.target.value))} required />
@@ -203,21 +203,21 @@ export function InvitationsPage() {
               )
             );
             return (
-              <Card key={inv.id} className="overflow-hidden flex flex-col border-[#C59643]/35">
-                <div className="h-2 bg-[#8B3A2B]" />
+              <Card key={inv.id} className="overflow-hidden flex flex-col border-[#C49A52]/35">
+                <div className="h-2 bg-[#8F3B29]" />
                 <div className="p-6 flex-1 flex flex-col">
                   <div className="flex items-center justify-between gap-2">
                     <Badge tone="gold" className="capitalize">{inv.category.replace('_', ' ')}</Badge>
-                    <span className="text-xs text-[#5A504B]">{inv.rsvps.length} RSVPs</span>
+                    <span className="text-xs text-[#5E534C]">{inv.rsvps.length} RSVPs</span>
                   </div>
-                  <h2 className="mt-3 font-display text-2xl font-semibold text-[#8B3A2B]">
+                  <h2 className="mt-3 font-display text-2xl font-semibold text-[#8F3B29]">
                     {lang === 'gu' && inv.title_gu ? inv.title_gu : inv.title_en}
                   </h2>
-                  <p className="mt-2 text-sm text-[#5A504B] flex-1">{inv.host_name}</p>
-                  <p className="mt-2 text-xs text-[#5A504B] flex items-center gap-1.5">
-                    <CalendarDays className="h-3.5 w-3.5 text-[#825D1F]" /> {formatDate(inv.event_date, lang)} · {inv.city}
+                  <p className="mt-2 text-sm text-[#5E534C] flex-1">{inv.host_name}</p>
+                  <p className="mt-2 text-xs text-[#5E534C] flex items-center gap-1.5">
+                    <CalendarDays className="h-3.5 w-3.5 text-[#7A5820]" /> {formatDate(inv.event_date, lang)} · {inv.city}
                   </p>
-                  <div className="mt-5 pt-4 border-t border-[#E6DED4] flex gap-2">
+                  <div className="mt-5 pt-4 border-t border-[#E2DBD0] flex gap-2">
                     <Link to={`/invitations/${inv.slug}`} className="flex-1"><Button size="sm" className="w-full">Open Card</Button></Link>
                     <a href={wa} target="_blank" rel="noreferrer"><Button size="sm" variant="secondary"><Share2 className="h-4 w-4" /></Button></a>
                   </div>

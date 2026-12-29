@@ -1,35 +1,30 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #8B3A2B;
-  --color-primary-deep: #5C2218;
-  --color-primary-soft: #702C20;
-  --color-gold: #C59643;
-  --color-gold-light: #E9CA88;
-  --color-gold-muted: #825D1F;
-  --color-ivory: #FFFFFF;
-  --color-ivory-warm: #F8F5F0;
+  --color-obsidian: #1C1614;
+  --color-obsidian-soft: #2D2420;
+  --color-sandstone: #8F3B29;
+  --color-sandstone-deep: #6E2A1C;
+  --color-foil: #C49A52;
+  --color-foil-light: #E8CCA0;
+  --color-foil-ink: #7A5820;
+  --color-paper: #F7F3EC;
+  --color-paper-deep: #EDE7DC;
   --color-surface: #FFFFFF;
-  --color-charcoal: #211B19;
-  --color-ink-muted: #5A504B;
-  --color-border-warm: #E6DED4;
-  --color-shok-bg: #F4F3F1;
-  --color-shok-surface: #FFFFFF;
-  --color-shok-ink: #1F1F1F;
-  --color-shok-muted: #555555;
-  --color-shok-border: #D2CFC9;
+  --color-muted: #5E534C;
+  --color-hairline: rgba(28, 22, 20, 0.09);
 
-  --font-display-en: "Outfit", "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-display-gu: "Noto Sans Gujarati", "Outfit", sans-serif;
+  --font-display-en: "Playfair Display", Georgia, serif;
+  --font-display-gu: "Noto Serif Gujarati", "Playfair Display", serif;
   --font-sans-en: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-sans-gu: "Noto Sans Gujarati", "Plus Jakarta Sans", sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 }
 
 :root {
   color-scheme: light;
-  --bg: #FFFFFF;
-  --fg: #211B19;
+  --bg: #F7F3EC;
+  --fg: #1C1614;
 }
 
 html {
@@ -48,6 +43,21 @@ body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+/* Tactile fixed film-grain paper overlay (GPU-safe, pointer-events-none) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+html.shok-mode body::before {
+  opacity: 0;
 }
 
 html[lang="gu"] body {
@@ -69,8 +79,51 @@ html[lang="gu"] .font-display {
   font-variant-numeric: tabular-nums;
 }
 
+/* Double-Bezel (Doppelrand) Machined Card Architecture */
+.bezel-outer {
+  border-radius: 2rem;
+  padding: 6px;
+  background: rgba(28, 22, 20, 0.045);
+  box-shadow: inset 0 0 0 1px rgba(28, 22, 20, 0.065);
+}
+.bezel-inner {
+  border-radius: calc(2rem - 6px);
+  background: #FFFFFF;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 10px 30px -14px rgba(28, 22, 20, 0.12);
+}
+.bezel-inner-dark {
+  border-radius: calc(2rem - 6px);
+  background: #1C1614;
+  color: #F7F3EC;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 18px 42px -16px rgba(28, 22, 20, 0.35);
+}
+.bezel-inner-calm {
+  border-radius: calc(2rem - 6px);
+  background: #F0EFEA;
+  color: #1F1F1F;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+/* Fluid Scroll Reveal Choreography (GPU-safe transform + opacity) */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.85s cubic-bezier(0.32, 0.72, 0, 1),
+    transform 0.85s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Focus rings */
 :focus-visible {
-  outline: 2px solid #C59643;
+  outline: 2px solid #C49A52;
   outline-offset: 2px;
 }
 
@@ -78,7 +131,8 @@ html[lang="gu"] .font-display {
   header,
   footer,
   nav,
-  .no-print {
+  .no-print,
+  body::before {
     display: none !important;
   }
   body {
@@ -93,33 +147,27 @@ html[lang="gu"] .font-display {
 }
 
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #F8F5F0;
+  background: #EDE7DC;
 }
 ::-webkit-scrollbar-thumb {
-  background: #C9BEB2;
+  background: #B9ADA1;
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #8B3A2B;
-}
-html.shok-mode ::-webkit-scrollbar-track {
-  background: #F4F3F1;
+  background: #1C1614;
 }
 html.shok-mode ::-webkit-scrollbar-thumb {
   background: #8C8A85;
 }
-html.shok-mode ::-webkit-scrollbar-thumb:hover {
-  background: #4A4A4A;
-}
 
-@keyframes portalReveal {
+@keyframes heroRise {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(22px);
   }
   to {
     opacity: 1;
@@ -127,10 +175,14 @@ html.shok-mode ::-webkit-scrollbar-thumb:hover {
   }
 }
 .animate-hero-in {
-  animation: portalReveal 0.4s ease-out both;
+  animation: heroRise 0.85s cubic-bezier(0.32, 0.72, 0, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

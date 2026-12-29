@@ -2,23 +2,18 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   ChevronDown,
-  Menu,
-  X,
   Phone,
   Mail,
   MapPin,
   Shield,
   Users,
   Heart,
-  CalendarPlus,
   Flame,
   LogOut,
   LayoutDashboard,
-  Settings,
-  Database,
-  Globe,
   Home,
   GitBranch,
+  ArrowUpRight,
 } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { useApp } from '@/context/AppContext';
@@ -40,6 +35,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const navRef = useRef<HTMLElement>(null);
 
+  const isHome = location.pathname === '/';
   const isShokMode = location.pathname.startsWith('/shok-sandesh');
   const isAdmin = ['super_admin', 'main_admin', 'committee_admin', 'content_editor'].includes(
     state.session?.role || ''
@@ -51,6 +47,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
       document.documentElement.classList.remove('shok-mode');
     };
   }, [isShokMode]);
+
+  useEffect(() => {
+    document.body.style.overflow = mobileOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [mobileOpen]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -73,7 +76,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
   }, []);
 
   const navGroups: NavItem[] = [
-    { label: t(lang, 'navHome'), to: '/' },
     {
       label: t(lang, 'navAboutGroup'),
       children: [
@@ -117,67 +119,87 @@ export function Layout({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <div className={cn('min-h-screen flex flex-col', isShokMode ? 'bg-[#F4F3F1] text-[#222222]' : 'bg-[#FFFFFF] text-[#211B19]')}>
-      {/* Keyboard Skip Link */}
+    <div className={cn('min-h-[100dvh] flex flex-col', isShokMode ? 'bg-[#F4F3F1] text-[#1F1F1F]' : 'bg-[#F7F3EC] text-[#1C1614]')}>
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[70] focus:rounded-lg focus:bg-[#8B3A2B] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:rounded-full focus:bg-[#1C1614] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
       >
         Skip to main content
       </a>
 
-      {/* Top Institutional Bar */}
-      <div
-        className={cn(
-          'no-print text-xs border-b',
-          isShokMode
-            ? 'bg-[#2A2A2A] text-[#E5E3DF] border-[#3F3F3F]'
-            : 'bg-[#5C2218] text-[#F8F5F0] border-[#8B3A2B]'
-        )}
-      >
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 min-h-[42px] py-1 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-3 min-w-0">
-            <span className={cn('hidden md:inline font-medium tracking-wide', isShokMode ? 'text-[#E5E3DF]' : 'text-[#E9CA88]')}>
-              {isShokMode
-                ? 'Shok Sandesh | શોક સંદેશ'
-                : lang === 'gu'
-                ? 'એકતા · સહકાર · વિકાસ'
-                : ORG_CONTACT.motto_en}
-            </span>
-            <a href={`tel:${ORG_CONTACT.phone_raw}`} className="inline-flex items-center gap-1 hover:underline whitespace-nowrap text-[11px] sm:text-xs">
-              <Phone className="h-3 w-3 shrink-0" />
-              <span>{ORG_CONTACT.phone}</span>
-            </a>
-            <a href={`mailto:${ORG_CONTACT.email}`} className="hidden sm:inline-flex items-center gap-1 hover:underline truncate">
-              <Mail className="h-3 w-3 shrink-0" />
-              <span>{ORG_CONTACT.email}</span>
-            </a>
-          </div>
+      {/* FLUID FLOATING ISLAND NAVBAR (detached glass pill, zero glued top bar clutter!) */}
+      <header className="no-print fixed top-3 sm:top-4 inset-x-0 z-40 px-3 sm:px-6 pointer-events-none">
+        <div
+          className={cn(
+            'pointer-events-auto max-w-6xl mx-auto rounded-full backdrop-blur-2xl px-3.5 sm:px-5 h-[58px] sm:h-[62px] flex items-center justify-between gap-3 transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]',
+            isShokMode
+              ? 'bg-white/90 ring-1 ring-[#1F1F1F]/12 shadow-[0_8px_30px_rgba(0,0,0,0.06)]'
+              : 'bg-white/85 ring-1 ring-[#1C1614]/[0.09] shadow-[0_10px_36px_-12px_rgba(28,22,20,0.16)]'
+          )}
+        >
+          <Link to="/" onClick={() => setMobileOpen(false)} className="pl-1 shrink-0">
+            <BrandLogo calm={isShokMode} size="sm" />
+          </Link>
+
+          {/* Desktop Center Nav */}
+          <nav ref={navRef} className="hidden lg:flex items-center gap-0.5" aria-label="Main navigation">
+            {navGroups.map((group) => (
+              <div
+                key={group.label}
+                className="relative"
+                onMouseEnter={() => setOpenMenu(group.label)}
+                onMouseLeave={() => setOpenMenu(null)}
+              >
+                <button
+                  type="button"
+                  onClick={() => setOpenMenu(openMenu === group.label ? null : group.label)}
+                  className="inline-flex items-center gap-1 px-3.5 py-2 rounded-full text-[13px] font-medium text-[#1C1614]/85 hover:text-[#1C1614] hover:bg-[#1C1614]/[0.05] transition-colors cursor-pointer whitespace-nowrap"
+                  aria-expanded={openMenu === group.label}
+                  aria-haspopup="menu"
+                >
+                  {group.label}
+                  <ChevronDown className="h-3.5 w-3.5 opacity-60" strokeWidth={1.6} aria-hidden="true" />
+                </button>
+                {openMenu === group.label && (
+                  <div className="absolute left-1/2 -translate-x-1/2 top-full pt-2.5 w-56 z-50" role="menu">
+                    <div className="rounded-2xl bg-white/95 backdrop-blur-xl ring-1 ring-[#1C1614]/10 shadow-[0_20px_50px_-15px_rgba(28,22,20,0.22)] p-1.5">
+                      {group.children!.map((child) => (
+                        <Link
+                          key={child.to}
+                          to={child.to}
+                          role="menuitem"
+                          onClick={() => setOpenMenu(null)}
+                          className={cn(
+                            'block px-3.5 py-2.5 rounded-xl text-[13px] font-medium transition-colors',
+                            location.pathname === child.to
+                              ? isShokMode
+                                ? 'bg-[#EBEAE6] text-[#1F1F1F]'
+                                : 'bg-[#1C1614] text-[#F7F3EC]'
+                              : 'text-[#1C1614] hover:bg-[#F7F3EC]'
+                          )}
+                        >
+                          {child.label}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            ))}
+          </nav>
+
+          {/* Right Utilities */}
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={toggleSeniorFont}
-              aria-pressed={seniorFont}
-              aria-label={seniorFont ? 'Switch to normal text size' : 'Switch to larger text size for senior citizens'}
-              className="px-2 sm:px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-[11px] font-medium cursor-pointer min-h-[32px] whitespace-nowrap"
-            >
-              <span className="sm:hidden">{seniorFont ? 'A' : 'A+'}</span>
-              <span className="hidden sm:inline">{seniorFont ? t(lang, 'seniorTextOff') : t(lang, 'seniorTextOn')}</span>
-            </button>
-            <div className="inline-flex items-center rounded bg-white/10 p-0.5" role="group" aria-label="Language switcher">
-              <Globe className={cn('h-3 w-3 mx-1', isShokMode ? 'text-[#E5E3DF]' : 'text-[#E9CA88]')} aria-hidden="true" />
+            <div className="inline-flex items-center rounded-full bg-[#1C1614]/[0.05] p-0.5" role="group" aria-label="Language switcher">
               <button
                 type="button"
                 onClick={() => setLang('en')}
                 aria-pressed={lang === 'en'}
-                aria-label="English"
                 className={cn(
-                  'px-3 py-1 rounded text-[11px] font-semibold cursor-pointer min-h-[28px]',
+                  'px-2.5 py-1 rounded-full text-[11px] font-semibold cursor-pointer transition-colors',
                   lang === 'en'
-                    ? isShokMode
-                      ? 'bg-white text-[#222222]'
-                      : 'bg-[#C59643] text-[#211B19]'
-                    : 'text-[#F8F5F0] hover:text-white'
+                    ? isShokMode ? 'bg-[#1F1F1F] text-white' : 'bg-[#1C1614] text-[#F7F3EC]'
+                    : 'text-[#5E534C] hover:text-[#1C1614]'
                 )}
               >
                 EN
@@ -186,402 +208,251 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 type="button"
                 onClick={() => setLang('gu')}
                 aria-pressed={lang === 'gu'}
-                aria-label="Gujarati"
                 className={cn(
-                  'px-3 py-1 rounded text-[11px] font-semibold cursor-pointer min-h-[28px]',
+                  'px-2.5 py-1 rounded-full text-[11px] font-semibold cursor-pointer transition-colors',
                   lang === 'gu'
-                    ? isShokMode
-                      ? 'bg-white text-[#222222]'
-                      : 'bg-[#C59643] text-[#211B19]'
-                    : 'text-[#F8F5F0] hover:text-white'
+                    ? isShokMode ? 'bg-[#1F1F1F] text-white' : 'bg-[#1C1614] text-[#F7F3EC]'
+                    : 'text-[#5E534C] hover:text-[#1C1614]'
                 )}
               >
                 ગુ
               </button>
             </div>
+
+            {/* Desktop Member / Admin Pill */}
+            <div className="hidden lg:flex items-center gap-1.5">
+              {state.session ? (
+                <>
+                  <Link
+                    to="/dashboard"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-[13px] font-medium bg-[#EDE7DC] text-[#1C1614] hover:bg-[#E2DBD0]"
+                  >
+                    <LayoutDashboard className="h-3.5 w-3.5" strokeWidth={1.6} />
+                    <span>{t(lang, 'navDashboard')}</span>
+                  </Link>
+                  {isAdmin && (
+                    <Link
+                      to="/admin"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-[13px] font-medium bg-[#8F3B29] text-white hover:bg-[#6E2A1C]"
+                    >
+                      <Shield className="h-3.5 w-3.5" strokeWidth={1.6} />
+                      <span>{t(lang, 'navAdmin')}</span>
+                    </Link>
+                  )}
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    aria-label={t(lang, 'navLogout')}
+                    className="h-9 w-9 rounded-full text-[#5E534C] hover:bg-[#1C1614]/8 flex items-center justify-center cursor-pointer"
+                  >
+                    <LogOut className="h-4 w-4" strokeWidth={1.6} />
+                  </button>
+                </>
+              ) : (
+                <Link
+                  to="/login"
+                  className={cn(
+                    'group inline-flex items-center gap-2.5 rounded-full pl-4 pr-1.5 py-1.5 text-[13px] font-semibold transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]',
+                    isShokMode
+                      ? 'bg-[#1F1F1F] text-white hover:bg-[#383838]'
+                      : 'bg-[#1C1614] text-[#F7F3EC] hover:bg-[#2D2420]'
+                  )}
+                >
+                  <span>{t(lang, 'navLogin')}</span>
+                  <span className="h-7 w-7 rounded-full bg-white/15 flex items-center justify-center transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                    <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.8} />
+                  </span>
+                </Link>
+              )}
+            </div>
+
+            {/* Morphing Hamburger → X Trigger (Mobile/Tablet) */}
+            <button
+              type="button"
+              onClick={() => setMobileOpen(!mobileOpen)}
+              aria-label="Toggle menu"
+              aria-expanded={mobileOpen}
+              className="lg:hidden relative h-10 w-10 rounded-full bg-[#1C1614] text-[#F7F3EC] flex items-center justify-center cursor-pointer shrink-0"
+            >
+              <span className={cn('absolute h-[1.5px] w-4 bg-current transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]', mobileOpen ? 'rotate-45 translate-y-0' : '-translate-y-[4px]')} />
+              <span className={cn('absolute h-[1.5px] w-4 bg-current transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]', mobileOpen ? '-rotate-45 translate-y-0' : 'translate-y-[4px]')} />
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* SCREEN-FILLING GLASS OVERLAY MENU (Mobile & Tablet) */}
+      <div
+        className={cn(
+          'no-print fixed inset-0 z-30 lg:hidden backdrop-blur-3xl bg-[#1C1614]/94 text-[#F7F3EC] transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] overflow-y-auto pt-24 pb-28 px-6',
+          mobileOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+        )}
+        aria-hidden={!mobileOpen}
+      >
+        <div className="max-w-md mx-auto space-y-8">
+          <div className="flex flex-col space-y-1">
+            {[
+              { label: t(lang, 'navHome'), to: '/' },
+              { label: t(lang, 'navDirectory'), to: '/directory' },
+              { label: t(lang, 'navFamilyTree'), to: '/family-tree' },
+              { label: t(lang, 'navMatrimonial'), to: '/matrimonial' },
+              { label: t(lang, 'navInvitations'), to: '/invitations' },
+              { label: t(lang, 'navShokSandesh'), to: '/shok-sandesh' },
+              { label: t(lang, 'navOrganization'), to: '/organization' },
+              { label: t(lang, 'navScholarships'), to: '/scholarships' },
+              { label: t(lang, 'navDownloads'), to: '/downloads' },
+              { label: t(lang, 'navContact'), to: '/contact' },
+            ].map((item, idx) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                onClick={() => setMobileOpen(false)}
+                style={{ transitionDelay: mobileOpen ? `${idx * 35}ms` : '0ms' }}
+                className={cn(
+                  'py-2.5 border-b border-white/10 font-display text-2xl font-medium flex items-center justify-between transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]',
+                  mobileOpen ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
+                )}
+              >
+                <span>{item.label}</span>
+                <ArrowUpRight className="h-4 w-4 text-[#E8CCA0]" strokeWidth={1.4} />
+              </Link>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3 pt-2">
+            {state.session ? (
+              <>
+                <Link to="/dashboard" onClick={() => setMobileOpen(false)} className="flex-1 text-center py-3 rounded-full bg-[#F7F3EC] text-[#1C1614] text-sm font-semibold">
+                  {t(lang, 'navDashboard')}
+                </Link>
+                <button type="button" onClick={handleLogout} className="px-5 py-3 rounded-full ring-1 ring-white/25 text-sm font-medium">
+                  {t(lang, 'navLogout')}
+                </button>
+              </>
+            ) : (
+              <Link to="/login" onClick={() => setMobileOpen(false)} className="w-full text-center py-3.5 rounded-full bg-[#E8CCA0] text-[#1C1614] text-sm font-semibold">
+                {t(lang, 'navLogin')}
+              </Link>
+            )}
+            <button
+              type="button"
+              onClick={toggleSeniorFont}
+              className="w-full py-2.5 rounded-full ring-1 ring-white/20 text-xs text-white/80"
+            >
+              {seniorFont ? t(lang, 'seniorTextOff') : t(lang, 'seniorTextOn')}
+            </button>
           </div>
         </div>
       </div>
 
-      {/* Main Navigation Header */}
-      <header
-        className={cn(
-          'no-print sticky top-0 z-40 border-b backdrop-blur-md',
-          isShokMode
-            ? 'bg-white/95 border-[#D4D1CC]'
-            : 'bg-[#FFFFFF]/95 border-[#E6DED4]'
-        )}
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[70px] flex items-center justify-between gap-4">
-          <Link to="/" className="py-1" onClick={() => setMobileOpen(false)}>
-            <BrandLogo calm={isShokMode} />
-          </Link>
-
-          {/* Desktop Nav */}
-          <nav ref={navRef} className="hidden lg:flex items-center gap-1" aria-label="Main navigation">
-            {navGroups.map((group) =>
-              group.children ? (
-                <div
-                  key={group.label}
-                  className="relative"
-                  onMouseEnter={() => setOpenMenu(group.label)}
-                  onMouseLeave={() => setOpenMenu(null)}
-                >
-                  <button
-                    type="button"
-                    onClick={() => setOpenMenu(openMenu === group.label ? null : group.label)}
-                    className={cn(
-                      'inline-flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium transition-colors cursor-pointer whitespace-nowrap min-h-[40px]',
-                      isShokMode ? 'hover:bg-[#E9E7E3] text-[#222222]' : 'hover:bg-[#F8F5F0] text-[#211B19]'
-                    )}
-                    aria-expanded={openMenu === group.label}
-                    aria-haspopup="menu"
-                  >
-                    {group.label}
-                    <ChevronDown className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
-                  </button>
-                  {openMenu === group.label && (
-                    <div className="absolute left-0 top-full pt-1 w-56 z-50" role="menu">
-                      <div className={cn('rounded-xl bg-white border shadow-lg p-1.5', isShokMode ? 'border-[#D4D1CC]' : 'border-[#E6DED4]')}>
-                        {group.children.map((child) => (
-                          <Link
-                            key={child.to}
-                            to={child.to}
-                            role="menuitem"
-                            onClick={() => setOpenMenu(null)}
-                            className={cn(
-                              'block px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors',
-                              location.pathname === child.to
-                                ? isShokMode
-                                  ? 'bg-[#E9E7E3] text-[#222222]'
-                                  : 'bg-[#8B3A2B]/10 text-[#8B3A2B]'
-                                : 'text-[#211B19] hover:bg-[#F8F5F0]'
-                            )}
-                          >
-                            {child.label}
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              ) : (
-                <Link
-                  key={group.to}
-                  to={group.to!}
-                  className={cn(
-                    'px-3 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap min-h-[40px] inline-flex items-center',
-                    location.pathname === group.to
-                      ? isShokMode
-                        ? 'bg-[#E9E7E3] text-[#222222]'
-                        : 'text-[#8B3A2B] bg-[#8B3A2B]/10'
-                      : 'text-[#211B19] hover:bg-[#F8F5F0]'
-                  )}
-                >
-                  {group.label}
-                </Link>
-              )
-            )}
-          </nav>
-
-          {/* Desktop Auth Actions */}
-          <div className="hidden lg:flex items-center gap-2 shrink-0">
-            {state.session ? (
-              <>
-                <Link
-                  to="/dashboard"
-                  className={cn(
-                    'inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium border whitespace-nowrap min-h-[40px]',
-                    isShokMode
-                      ? 'border-[#CFCBC4] bg-white hover:bg-[#E9E7E3] text-[#222222]'
-                      : 'border-[#E6DED4] bg-white hover:bg-[#F8F5F0] text-[#211B19]'
-                  )}
-                >
-                  <LayoutDashboard className={cn('h-4 w-4', isShokMode ? 'text-[#222222]' : 'text-[#8B3A2B]')} />
-                  <span>{t(lang, 'navDashboard')}</span>
-                </Link>
-                {isAdmin && (
-                  <Link
-                    to="/admin"
-                    className={cn(
-                      'inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium border whitespace-nowrap min-h-[40px]',
-                      isShokMode
-                        ? 'bg-[#E9E7E3] text-[#222222] border-[#CFCBC4] hover:bg-[#DCDAD5]'
-                        : 'bg-[#C59643]/20 text-[#8B3A2B] border-[#C59643]/50 hover:bg-[#C59643]/30'
-                    )}
-                  >
-                    <Shield className="h-4 w-4" />
-                    <span>{t(lang, 'navAdmin')}</span>
-                  </Link>
-                )}
-                <button
-                  type="button"
-                  onClick={handleLogout}
-                  title={t(lang, 'navLogout')}
-                  aria-label={t(lang, 'navLogout')}
-                  className="p-2.5 rounded-lg text-[#5A504B] hover:bg-[#F8F5F0] cursor-pointer min-h-[40px] min-w-[40px] flex items-center justify-center"
-                >
-                  <LogOut className="h-4 w-4" />
-                </button>
-              </>
-            ) : (
-              <Link
-                to="/login"
-                className={cn(
-                  'inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap min-h-[40px]',
-                  isShokMode
-                    ? 'bg-[#1F1F1F] text-white hover:bg-[#3A3A3A]'
-                    : 'bg-[#8B3A2B] text-[#FFFFFF] hover:bg-[#5C2218]'
-                )}
-              >
-                {t(lang, 'navLogin')}
-              </Link>
-            )}
-          </div>
-
-          {/* Mobile Drawer Trigger */}
-          <button
-            type="button"
-            onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label="Toggle navigation menu"
-            aria-expanded={mobileOpen}
-            aria-controls="mobile-nav-drawer"
-            className={cn(
-              'lg:hidden p-2 rounded-lg border bg-white text-[#211B19] cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center',
-              isShokMode ? 'border-[#CFCBC4]' : 'border-[#E6DED4]'
-            )}
-          >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
-        </div>
-
-        {/* Mobile Drawer */}
-        {mobileOpen && (
-          <div
-            id="mobile-nav-drawer"
-            className={cn(
-              'lg:hidden border-t max-h-[82vh] overflow-y-auto px-4 py-4 space-y-4',
-              isShokMode ? 'border-[#D4D1CC] bg-[#F4F3F1]' : 'border-[#E6DED4] bg-[#FFFFFF]'
-            )}
-          >
-            <div className="grid grid-cols-2 gap-2">
-              <Link to="/directory" onClick={() => setMobileOpen(false)} className={cn('flex items-center gap-2 p-3 rounded-lg bg-white border text-sm font-medium', isShokMode ? 'border-[#CFCBC4] text-[#222222]' : 'border-[#E6DED4] text-[#8B3A2B]')}>
-                <Users className="h-4 w-4 shrink-0" /> {t(lang, 'quickVastipatrak')}
-              </Link>
-              <Link to="/matrimonial" onClick={() => setMobileOpen(false)} className={cn('flex items-center gap-2 p-3 rounded-lg bg-white border text-sm font-medium', isShokMode ? 'border-[#CFCBC4] text-[#222222]' : 'border-[#E6DED4] text-[#8B3A2B]')}>
-                <Heart className="h-4 w-4 shrink-0" /> {t(lang, 'quickMatrimonial')}
-              </Link>
-              <Link to="/invitations/new" onClick={() => setMobileOpen(false)} className={cn('flex items-center gap-2 p-3 rounded-lg bg-white border text-sm font-medium', isShokMode ? 'border-[#CFCBC4] text-[#222222]' : 'border-[#E6DED4] text-[#8B3A2B]')}>
-                <CalendarPlus className="h-4 w-4 shrink-0" /> {t(lang, 'quickInvitation')}
-              </Link>
-              <Link to="/shok-sandesh" onClick={() => setMobileOpen(false)} className="flex items-center gap-2 p-3 rounded-lg bg-[#E9E7E3] border border-[#CFCBC4] text-sm font-medium text-[#222222]">
-                <Flame className="h-4 w-4 shrink-0" /> {t(lang, 'quickShok')}
-              </Link>
-            </div>
-
-            <div className={cn('divide-y', isShokMode ? 'divide-[#D4D1CC]' : 'divide-[#E6DED4]')}>
-              {navGroups.map((group) => (
-                <div key={group.label} className="py-2">
-                  {group.children ? (
-                    <>
-                      <p className={cn('text-xs font-semibold uppercase tracking-wider px-2 mb-1', isShokMode ? 'text-[#555555]' : 'text-[#825D1F]')}>
-                        {group.label}
-                      </p>
-                      <div className="grid grid-cols-1 gap-0.5">
-                        {group.children.map((c) => (
-                          <Link
-                            key={c.to}
-                            to={c.to}
-                            onClick={() => setMobileOpen(false)}
-                            className="px-3 py-2.5 rounded-lg text-sm font-medium text-[#211B19] hover:bg-white/80 min-h-[44px] flex items-center"
-                          >
-                            {c.label}
-                          </Link>
-                        ))}
-                      </div>
-                    </>
-                  ) : (
-                    <Link
-                      to={group.to!}
-                      onClick={() => setMobileOpen(false)}
-                      className={cn('px-3 py-2.5 rounded-lg text-sm font-semibold min-h-[44px] flex items-center', isShokMode ? 'text-[#222222]' : 'text-[#8B3A2B]')}
-                    >
-                      {group.label}
-                    </Link>
-                  )}
-                </div>
-              ))}
-            </div>
-
-            <div className="pt-2 flex flex-col gap-2">
-              {state.session ? (
-                <>
-                  <Link to="/dashboard" onClick={() => setMobileOpen(false)} className={cn('flex items-center justify-center gap-2 py-3 rounded-lg font-semibold text-sm min-h-[44px]', isShokMode ? 'bg-[#222222] text-white' : 'bg-[#8B3A2B] text-[#FFFFFF]')}>
-                    <LayoutDashboard className="h-4 w-4" /> {t(lang, 'navDashboard')}
-                  </Link>
-                  {isAdmin && (
-                    <Link to="/admin" onClick={() => setMobileOpen(false)} className={cn('flex items-center justify-center gap-2 py-3 rounded-lg font-semibold text-sm min-h-[44px]', isShokMode ? 'bg-[#E9E7E3] text-[#222222] border border-[#CFCBC4]' : 'bg-[#C59643] text-[#211B19]')}>
-                      <Shield className="h-4 w-4" /> {t(lang, 'navAdmin')}
-                    </Link>
-                  )}
-                  <Link to="/settings" onClick={() => setMobileOpen(false)} className="flex items-center justify-center gap-2 py-2.5 rounded-lg border border-[#DDD3C7] bg-white text-sm font-medium min-h-[44px]">
-                    <Settings className="h-4 w-4" /> {lang === 'gu' ? 'ગોપનીયતા અને સેટિંગ્સ' : 'Privacy & Settings'}
-                  </Link>
-                  <button type="button" onClick={handleLogout} className="py-2.5 rounded-lg border border-red-200 text-red-700 text-sm font-medium cursor-pointer min-h-[44px]">
-                    {t(lang, 'navLogout')}
-                  </button>
-                </>
-              ) : (
-                <Link to="/login" onClick={() => setMobileOpen(false)} className={cn('flex items-center justify-center py-3 rounded-lg font-semibold text-sm min-h-[44px]', isShokMode ? 'bg-[#222222] text-white' : 'bg-[#8B3A2B] text-[#FFFFFF]')}>
-                  {t(lang, 'navLogin')}
-                </Link>
-              )}
-            </div>
-          </div>
-        )}
-      </header>
-
-      {/* Compact Single-Line Database Setup Notice (zero mobile hero bloat) */}
-      {state.dbStatus === 'schema_pending' && !isShokMode && (
-        <div className="no-print bg-[#F8F5F0] border-b border-[#DDD3C7] px-4 py-1.5 text-[11px] sm:text-xs text-[#4D4440]">
-          <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
-            <span className="inline-flex items-center gap-1.5 truncate">
-              <Database className="h-3.5 w-3.5 text-[#825D1F] shrink-0" />
-              <span className="sm:hidden truncate">{lang === 'gu' ? 'સેન્ડબોક્સ મોડ — SQL બાકી છે' : 'Sandbox mode — SQL pending'}</span>
-              <span className="hidden sm:inline">{t(lang, 'sandboxBanner')}</span>
-            </span>
-            <Link to="/admin" className="font-semibold text-[#8B3A2B] underline underline-offset-2 whitespace-nowrap shrink-0">
-              {lang === 'gu' ? 'સેટઅપ' : 'Setup'}
-            </Link>
-          </div>
-        </div>
-      )}
-
-      {/* Main Content */}
-      <main id="main-content" className="flex-1">
+      {/* Main Content (top padding automatically accounts for floating island header on inner pages; Home hero is full-bleed!) */}
+      <main id="main-content" className={cn('flex-1', isHome ? '' : 'pt-20 sm:pt-24')}>
         {children}
       </main>
 
-      {/* Footer — High-contrast monochrome on Shok Sandesh, rich institutional forest elsewhere */}
+      {/* Architectural Dark Footer */}
       <footer
         className={cn(
-          'no-print mt-0 border-t pb-20 md:pb-0',
-          isShokMode
-            ? 'bg-[#1F1F1F] text-[#E5E3DF] border-[#3A3A3A]'
-            : 'bg-[#5C2218] text-[#F8F5F0] border-white/10'
+          'no-print pb-24 md:pb-0',
+          isShokMode ? 'bg-[#1F1F1F] text-[#E5E3DF]' : 'bg-[#1C1614] text-[#EDE7DC]'
         )}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-            <div className="space-y-4">
-              <BrandLogo calm={isShokMode} dark={true} />
-              <p className="text-sm text-[#E5E3DF] leading-relaxed">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12">
+            <div className="lg:col-span-5 space-y-5">
+              <BrandLogo calm={isShokMode} dark={true} size="lg" />
+              <p className="text-sm text-[#CFC6BA] leading-relaxed max-w-sm">
                 {lang === 'gu' ? ORG_CONTACT.full_trust_gu : ORG_CONTACT.full_trust_en}
               </p>
-              <p className={cn('text-xs italic', isShokMode ? 'text-[#D4D1CC]' : 'text-[#E9CA88]')}>
-                "{lang === 'gu' ? ORG_CONTACT.principle_gu : ORG_CONTACT.principle_en}"
+              <p className={cn('text-xs font-mono uppercase tracking-[0.14em]', isShokMode ? 'text-[#B8B5B0]' : 'text-[#E8CCA0]')}>
+                {ORG_CONTACT.motto_en}
               </p>
             </div>
 
-            <div>
-              <h3 className={cn('font-display text-lg font-semibold mb-4', isShokMode ? 'text-white' : 'text-[#E9CA88]')}>
+            <div className="lg:col-span-2">
+              <h3 className={cn('text-xs font-mono uppercase tracking-[0.16em] mb-4', isShokMode ? 'text-white' : 'text-[#E8CCA0]')}>
                 {t(lang, 'footerLinks')}
               </h3>
-              <ul className="space-y-2.5 text-sm text-[#F8F5F0]/95">
-                <li><Link to="/about" className="hover:underline">{t(lang, 'navAbout')}</Link></li>
-                <li><Link to="/organization" className="hover:underline">{t(lang, 'navOrganization')}</Link></li>
-                <li><Link to="/news" className="hover:underline">{t(lang, 'navNews')}</Link></li>
-                <li><Link to="/events" className="hover:underline">{t(lang, 'navEvents')}</Link></li>
-                <li><Link to="/scholarships" className="hover:underline">{t(lang, 'navScholarships')}</Link></li>
-                <li><Link to="/downloads" className="hover:underline">{t(lang, 'navDownloads')}</Link></li>
+              <ul className="space-y-3 text-sm text-[#DDD5C9]">
+                <li><Link to="/about" className="hover:text-white transition-colors">{t(lang, 'navAbout')}</Link></li>
+                <li><Link to="/organization" className="hover:text-white transition-colors">{t(lang, 'navOrganization')}</Link></li>
+                <li><Link to="/news" className="hover:text-white transition-colors">{t(lang, 'navNews')}</Link></li>
+                <li><Link to="/events" className="hover:text-white transition-colors">{t(lang, 'navEvents')}</Link></li>
+                <li><Link to="/scholarships" className="hover:text-white transition-colors">{t(lang, 'navScholarships')}</Link></li>
+                <li><Link to="/downloads" className="hover:text-white transition-colors">{t(lang, 'navDownloads')}</Link></li>
               </ul>
             </div>
 
-            <div>
-              <h3 className={cn('font-display text-lg font-semibold mb-4', isShokMode ? 'text-white' : 'text-[#E9CA88]')}>
+            <div className="lg:col-span-2">
+              <h3 className={cn('text-xs font-mono uppercase tracking-[0.16em] mb-4', isShokMode ? 'text-white' : 'text-[#E8CCA0]')}>
                 {t(lang, 'footerServices')}
               </h3>
-              <ul className="space-y-2.5 text-sm text-[#F8F5F0]/95">
-                <li><Link to="/directory" className="hover:underline">{t(lang, 'navDirectory')}</Link></li>
-                <li><Link to="/family-tree" className="hover:underline">{t(lang, 'navFamilyTree')}</Link></li>
-                <li><Link to="/matrimonial" className="hover:underline">{t(lang, 'navMatrimonial')}</Link></li>
-                <li><Link to="/invitations" className="hover:underline">{t(lang, 'navInvitations')}</Link></li>
-                <li><Link to="/shok-sandesh" className="hover:underline">{t(lang, 'navShokSandesh')}</Link></li>
-                <li><Link to="/login" className="hover:underline">{t(lang, 'navLogin')}</Link></li>
+              <ul className="space-y-3 text-sm text-[#DDD5C9]">
+                <li><Link to="/directory" className="hover:text-white transition-colors">{t(lang, 'navDirectory')}</Link></li>
+                <li><Link to="/family-tree" className="hover:text-white transition-colors">{t(lang, 'navFamilyTree')}</Link></li>
+                <li><Link to="/matrimonial" className="hover:text-white transition-colors">{t(lang, 'navMatrimonial')}</Link></li>
+                <li><Link to="/invitations" className="hover:text-white transition-colors">{t(lang, 'navInvitations')}</Link></li>
+                <li><Link to="/shok-sandesh" className="hover:text-white transition-colors">{t(lang, 'navShokSandesh')}</Link></li>
+                <li><Link to="/admin" className="hover:text-white transition-colors">{t(lang, 'navAdmin')}</Link></li>
               </ul>
             </div>
 
-            <div className="space-y-3">
-              <h3 className={cn('font-display text-lg font-semibold mb-4', isShokMode ? 'text-white' : 'text-[#E9CA88]')}>
+            <div className="lg:col-span-3 space-y-3.5 text-sm text-[#DDD5C9]">
+              <h3 className={cn('text-xs font-mono uppercase tracking-[0.16em] mb-4', isShokMode ? 'text-white' : 'text-[#E8CCA0]')}>
                 {t(lang, 'footerContact')}
               </h3>
-              <p className="flex items-start gap-2.5 text-sm text-[#F8F5F0]/95">
-                <MapPin className={cn('h-4 w-4 mt-1 shrink-0', isShokMode ? 'text-[#D4D1CC]' : 'text-[#E9CA88]')} />
+              <p className="flex items-start gap-2.5">
+                <MapPin className="h-4 w-4 mt-1 shrink-0 text-[#E8CCA0]" strokeWidth={1.4} />
                 <span>{lang === 'gu' ? ORG_CONTACT.address_gu : ORG_CONTACT.address_en}</span>
               </p>
-              <a href={`tel:${ORG_CONTACT.phone_raw}`} className="flex items-center gap-2.5 text-sm text-[#F8F5F0]/95 hover:underline">
-                <Phone className={cn('h-4 w-4', isShokMode ? 'text-[#D4D1CC]' : 'text-[#E9CA88]')} />
+              <a href={`tel:${ORG_CONTACT.phone_raw}`} className="flex items-center gap-2.5 hover:text-white">
+                <Phone className="h-4 w-4 text-[#E8CCA0]" strokeWidth={1.4} />
                 <span>{ORG_CONTACT.phone}</span>
               </a>
-              <a href={`mailto:${ORG_CONTACT.email}`} className="flex items-center gap-2.5 text-sm text-[#F8F5F0]/95 hover:underline">
-                <Mail className={cn('h-4 w-4', isShokMode ? 'text-[#D4D1CC]' : 'text-[#E9CA88]')} />
+              <a href={`mailto:${ORG_CONTACT.email}`} className="flex items-center gap-2.5 hover:text-white">
+                <Mail className="h-4 w-4 text-[#E8CCA0]" strokeWidth={1.4} />
                 <span>{ORG_CONTACT.email}</span>
               </a>
             </div>
           </div>
 
-          <div className="mt-10 pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#E5E3DF]">
-            <p>
-              © {new Date().getFullYear()} {lang === 'gu' ? ORG_CONTACT.full_trust_gu : ORG_CONTACT.full_trust_en}.{' '}
-              {lang === 'gu' ? 'સર્વ હક્કો અનામત.' : 'All rights reserved.'}
-            </p>
-            <div className="flex items-center gap-4">
-              <Link to="/contact#privacy" className="hover:underline">{t(lang, 'footerPrivacy')}</Link>
-              <Link to="/contact#terms" className="hover:underline">{t(lang, 'footerTerms')}</Link>
-              <Link to="/contact#dpdp" className="hover:underline">{t(lang, 'footerDpdp')}</Link>
+          <div className="mt-14 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#B9ADA1]">
+            <p>© {new Date().getFullYear()} {ORG_CONTACT.full_trust_en}.</p>
+            <div className="flex items-center gap-5">
+              <Link to="/contact#privacy" className="hover:text-white">{t(lang, 'footerPrivacy')}</Link>
+              <Link to="/contact#terms" className="hover:text-white">{t(lang, 'footerTerms')}</Link>
+              <Link to="/contact#dpdp" className="hover:text-white">{t(lang, 'footerDpdp')}</Link>
             </div>
           </div>
         </div>
       </footer>
 
-      {/* Sticky Mobile Bottom Navigation Bar (one-tap access for Android & iPhone) */}
+      {/* Slim Floating Bottom Dock on Mobile (< md) */}
       <nav
-        aria-label="Mobile quick navigation"
-        className={cn(
-          'no-print md:hidden fixed bottom-0 inset-x-0 z-40 border-t backdrop-blur-md pb-[env(safe-area-inset-bottom)]',
-          isShokMode
-            ? 'bg-white/95 border-[#D2CFC9]'
-            : 'bg-[#FFFFFF]/95 border-[#E6DED4]'
-        )}
+        aria-label="Mobile quick dock"
+        className="no-print md:hidden fixed bottom-3 inset-x-3 z-40 pb-[env(safe-area-inset-bottom)]"
       >
-        <div className="grid grid-cols-5 h-16">
+        <div className="max-w-sm mx-auto rounded-full bg-[#1C1614]/92 backdrop-blur-2xl ring-1 ring-white/15 shadow-[0_14px_34px_rgba(0,0,0,0.28)] grid grid-cols-5 px-1.5 py-1.5">
           {[
             { to: '/', label: lang === 'gu' ? 'હોમ' : 'Home', icon: Home },
-            { to: '/directory', label: lang === 'gu' ? 'વસ્તીપત્રક' : 'Directory', icon: Users },
+            { to: '/directory', label: lang === 'gu' ? 'ડિરે.' : 'Directory', icon: Users },
             { to: '/family-tree', label: lang === 'gu' ? 'વૃક્ષ' : 'Tree', icon: GitBranch },
-            { to: '/matrimonial', label: lang === 'gu' ? 'લગ્ન' : 'Matrimony', icon: Heart },
+            { to: '/matrimonial', label: lang === 'gu' ? 'લગ્ન' : 'Match', icon: Heart },
             { to: '/shok-sandesh', label: lang === 'gu' ? 'શોક' : 'Shok', icon: Flame },
           ].map((item) => {
             const Icon = item.icon;
-            const active =
-              item.to === '/'
-                ? location.pathname === '/'
-                : location.pathname.startsWith(item.to);
+            const active = item.to === '/' ? location.pathname === '/' : location.pathname.startsWith(item.to);
             return (
               <Link
                 key={item.to}
                 to={item.to}
                 className={cn(
-                  'flex flex-col items-center justify-center gap-1 text-[10px] font-medium transition-colors min-h-[48px]',
-                  active
-                    ? isShokMode
-                      ? 'text-[#1F1F1F] font-semibold'
-                      : 'text-[#8B3A2B] font-semibold'
-                    : 'text-[#5A504B]'
+                  'flex flex-col items-center justify-center gap-0.5 rounded-full py-1.5 text-[10px] font-medium transition-colors',
+                  active ? 'bg-white/15 text-[#E8CCA0]' : 'text-white/70 hover:text-white'
                 )}
               >
-                <Icon className="h-5 w-5" />
-                <span className="truncate max-w-[68px]">{item.label}</span>
+                <Icon className="h-4 w-4" strokeWidth={1.5} />
+                <span>{item.label}</span>
               </Link>
             );
           })}
@@ -589,18 +460,16 @@ export function Layout({ children }: { children: React.ReactNode }) {
       </nav>
 
       {/* Toasts */}
-      <div className="no-print fixed bottom-20 md:bottom-5 right-4 left-4 sm:left-auto z-[60] flex flex-col gap-2 max-w-sm sm:w-full">
+      <div className="no-print fixed bottom-24 md:bottom-6 right-5 z-[60] flex flex-col gap-2 max-w-sm">
         {toasts.map((toast) => (
           <div
             key={toast.id}
             role="status"
             className={cn(
-              'rounded-xl px-4 py-3 text-sm font-medium shadow-lg border',
+              'rounded-2xl px-4 py-3 text-sm font-medium shadow-xl ring-1',
               toast.tone === 'error'
-                ? 'bg-[#8F1D2C] text-white border-[#6E1521]'
-                : toast.tone === 'info'
-                ? 'bg-[#211B19] text-[#FFFFFF] border-[#4A4A4A]'
-                : 'bg-[#8B3A2B] text-[#FFFFFF] border-[#C59643]/60'
+                ? 'bg-[#8F1D2C] text-white ring-red-900'
+                : 'bg-[#1C1614] text-[#F7F3EC] ring-white/15'
             )}
           >
             {toast.text}

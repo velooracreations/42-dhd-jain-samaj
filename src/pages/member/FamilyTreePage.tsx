@@ -81,7 +81,7 @@ export function FamilyTreePage() {
               <option key={m.id} value={m.id}>{m.full_name_en}</option>
             ))}
           </Select>
-          <p className="text-xs text-[#5A504B]">
+          <p className="text-xs text-[#5E534C]">
             Changes submitted by members or Family Representatives stay pending until approved by an authorized Administrator.
           </p>
           <Button type="submit" className="w-full">Submit Relationship</Button>
