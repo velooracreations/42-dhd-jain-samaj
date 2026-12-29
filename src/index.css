@@ -1,35 +1,35 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #1B2A4A;
-  --color-primary-deep: #111B30;
-  --color-primary-soft: #2B406B;
-  --color-gold: #B8863B;
-  --color-gold-light: #E8CE9B;
-  --color-gold-muted: #755219;
-  --color-ivory: #FAF8F3;
-  --color-ivory-warm: #F2EEE6;
+  --color-primary: #8B3A2B;
+  --color-primary-deep: #5C2218;
+  --color-primary-soft: #702C20;
+  --color-gold: #C59643;
+  --color-gold-light: #E9CA88;
+  --color-gold-muted: #825D1F;
+  --color-ivory: #FFFFFF;
+  --color-ivory-warm: #F8F5F0;
   --color-surface: #FFFFFF;
-  --color-charcoal: #1A1D24;
-  --color-ink-muted: #515866;
-  --color-border-warm: #DDD7CC;
+  --color-charcoal: #211B19;
+  --color-ink-muted: #5A504B;
+  --color-border-warm: #E6DED4;
   --color-shok-bg: #F4F3F1;
   --color-shok-surface: #FFFFFF;
   --color-shok-ink: #1F1F1F;
   --color-shok-muted: #555555;
   --color-shok-border: #D2CFC9;
 
-  --font-serif-en: "Fraunces", Georgia, serif;
-  --font-serif-gu: "Noto Serif Gujarati", "Fraunces", serif;
-  --font-sans-en: "Inter", system-ui, -apple-system, sans-serif;
-  --font-sans-gu: "Noto Sans Gujarati", "Inter", sans-serif;
+  --font-display-en: "Outfit", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-display-gu: "Noto Sans Gujarati", "Outfit", sans-serif;
+  --font-sans-en: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans-gu: "Noto Sans Gujarati", "Plus Jakarta Sans", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 :root {
   color-scheme: light;
-  --bg: #FAF8F3;
-  --fg: #1A1D24;
+  --bg: #FFFFFF;
+  --fg: #211B19;
 }
 
 html {
@@ -56,13 +56,12 @@ html[lang="gu"] body {
 }
 
 .font-display {
-  font-family: var(--font-serif-en);
-  font-variation-settings: "opsz" 72, "SOFT" 20;
+  font-family: var(--font-display-en);
 }
 
 html[lang="gu"] .font-display {
-  font-family: var(--font-serif-gu);
-  line-height: 1.38;
+  font-family: var(--font-display-gu);
+  line-height: 1.32;
 }
 
 .font-mono {
@@ -71,7 +70,7 @@ html[lang="gu"] .font-display {
 }
 
 :focus-visible {
-  outline: 2px solid #B8863B;
+  outline: 2px solid #C59643;
   outline-offset: 2px;
 }
 
@@ -94,17 +93,18 @@ html[lang="gu"] .font-display {
 }
 
 ::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #F2EEE6;
+  background: #F8F5F0;
 }
 ::-webkit-scrollbar-thumb {
-  background: #BFB8AA;
+  background: #C9BEB2;
+  border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #1B2A4A;
+  background: #8B3A2B;
 }
 html.shok-mode ::-webkit-scrollbar-track {
   background: #F4F3F1;
@@ -116,7 +116,7 @@ html.shok-mode ::-webkit-scrollbar-thumb:hover {
   background: #4A4A4A;
 }
 
-@keyframes subtleReveal {
+@keyframes portalReveal {
   from {
     opacity: 0;
     transform: translateY(10px);
@@ -127,7 +127,7 @@ html.shok-mode ::-webkit-scrollbar-thumb:hover {
   }
 }
 .animate-hero-in {
-  animation: subtleReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: portalReveal 0.4s ease-out both;
 }
 
 @media (prefers-reduced-motion: reduce) {
