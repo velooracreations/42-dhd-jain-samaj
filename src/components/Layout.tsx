@@ -133,8 +133,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
           className={cn(
             'pointer-events-auto max-w-6xl mx-auto rounded-full backdrop-blur-2xl px-3.5 sm:px-5 h-[58px] sm:h-[62px] flex items-center justify-between gap-3 transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]',
             isShokMode
-              ? 'bg-white/90 ring-1 ring-[#1F1F1F]/12 shadow-[0_8px_30px_rgba(0,0,0,0.06)]'
-              : 'bg-white/85 ring-1 ring-[#1C1614]/[0.09] shadow-[0_10px_36px_-12px_rgba(28,22,20,0.16)]'
+              ? 'bg-white/95 ring-1 ring-[#1F1F1F]/15 shadow-[0_8px_28px_rgba(0,0,0,0.08)]'
+              : 'bg-white/95 ring-1 ring-[#1C1614]/[0.12] shadow-[0_10px_34px_-12px_rgba(28,22,20,0.2)]'
           )}
         >
           <Link to="/" onClick={() => setMobileOpen(false)} className="pl-1 shrink-0">
@@ -153,7 +153,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 <button
                   type="button"
                   onClick={() => setOpenMenu(openMenu === group.label ? null : group.label)}
-                  className="inline-flex items-center gap-1 px-3.5 py-2 rounded-full text-[13px] font-medium text-[#1C1614]/85 hover:text-[#1C1614] hover:bg-[#1C1614]/[0.05] transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center gap-1 px-3.5 py-2 rounded-full text-sm font-medium text-[#1C1614] hover:bg-[#1C1614]/[0.06] transition-colors cursor-pointer whitespace-nowrap"
                   aria-expanded={openMenu === group.label}
                   aria-haspopup="menu"
                 >
@@ -199,7 +199,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   'px-2.5 py-1 rounded-full text-[11px] font-semibold cursor-pointer transition-colors',
                   lang === 'en'
                     ? isShokMode ? 'bg-[#1F1F1F] text-white' : 'bg-[#1C1614] text-[#F7F3EC]'
-                    : 'text-[#5E534C] hover:text-[#1C1614]'
+                    : 'text-[#433A34] hover:text-[#1C1614]'
                 )}
               >
                 EN
@@ -212,7 +212,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   'px-2.5 py-1 rounded-full text-[11px] font-semibold cursor-pointer transition-colors',
                   lang === 'gu'
                     ? isShokMode ? 'bg-[#1F1F1F] text-white' : 'bg-[#1C1614] text-[#F7F3EC]'
-                    : 'text-[#5E534C] hover:text-[#1C1614]'
+                    : 'text-[#433A34] hover:text-[#1C1614]'
                 )}
               >
                 ગુ
@@ -243,7 +243,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                     type="button"
                     onClick={handleLogout}
                     aria-label={t(lang, 'navLogout')}
-                    className="h-9 w-9 rounded-full text-[#5E534C] hover:bg-[#1C1614]/8 flex items-center justify-center cursor-pointer"
+                    className="h-9 w-9 rounded-full text-[#433A34] hover:bg-[#1C1614]/8 flex items-center justify-center cursor-pointer"
                   >
                     <LogOut className="h-4 w-4" strokeWidth={1.6} />
                   </button>
@@ -361,7 +361,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12">
             <div className="lg:col-span-5 space-y-5">
               <BrandLogo calm={isShokMode} dark={true} size="lg" />
-              <p className="text-sm text-[#CFC6BA] leading-relaxed max-w-sm">
+              <p className="text-sm text-[#EDE7DC] leading-relaxed max-w-sm">
                 {lang === 'gu' ? ORG_CONTACT.full_trust_gu : ORG_CONTACT.full_trust_en}
               </p>
               <p className={cn('text-xs font-mono uppercase tracking-[0.14em]', isShokMode ? 'text-[#B8B5B0]' : 'text-[#E8CCA0]')}>
@@ -373,7 +373,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <h3 className={cn('text-xs font-mono uppercase tracking-[0.16em] mb-4', isShokMode ? 'text-white' : 'text-[#E8CCA0]')}>
                 {t(lang, 'footerLinks')}
               </h3>
-              <ul className="space-y-3 text-sm text-[#DDD5C9]">
+              <ul className="space-y-3 text-sm text-[#F2ECE3]">
                 <li><Link to="/about" className="hover:text-white transition-colors">{t(lang, 'navAbout')}</Link></li>
                 <li><Link to="/organization" className="hover:text-white transition-colors">{t(lang, 'navOrganization')}</Link></li>
                 <li><Link to="/news" className="hover:text-white transition-colors">{t(lang, 'navNews')}</Link></li>
@@ -387,7 +387,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <h3 className={cn('text-xs font-mono uppercase tracking-[0.16em] mb-4', isShokMode ? 'text-white' : 'text-[#E8CCA0]')}>
                 {t(lang, 'footerServices')}
               </h3>
-              <ul className="space-y-3 text-sm text-[#DDD5C9]">
+              <ul className="space-y-3 text-sm text-[#F2ECE3]">
                 <li><Link to="/directory" className="hover:text-white transition-colors">{t(lang, 'navDirectory')}</Link></li>
                 <li><Link to="/family-tree" className="hover:text-white transition-colors">{t(lang, 'navFamilyTree')}</Link></li>
                 <li><Link to="/matrimonial" className="hover:text-white transition-colors">{t(lang, 'navMatrimonial')}</Link></li>
@@ -397,7 +397,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               </ul>
             </div>
 
-            <div className="lg:col-span-3 space-y-3.5 text-sm text-[#DDD5C9]">
+            <div className="lg:col-span-3 space-y-3.5 text-sm text-[#F2ECE3]">
               <h3 className={cn('text-xs font-mono uppercase tracking-[0.16em] mb-4', isShokMode ? 'text-white' : 'text-[#E8CCA0]')}>
                 {t(lang, 'footerContact')}
               </h3>
@@ -416,7 +416,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </div>
           </div>
 
-          <div className="mt-14 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#B9ADA1]">
+          <div className="mt-14 pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#E2DBD0]">
             <p>© {new Date().getFullYear()} {ORG_CONTACT.full_trust_en}.</p>
             <div className="flex items-center gap-5">
               <Link to="/contact#privacy" className="hover:text-white">{t(lang, 'footerPrivacy')}</Link>
@@ -447,7 +447,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 key={item.to}
                 to={item.to}
                 className={cn(
-                  'flex flex-col items-center justify-center gap-0.5 rounded-full py-1.5 text-[10px] font-medium transition-colors',
+                  'flex flex-col items-center justify-center gap-0.5 rounded-full py-1.5 text-xs font-medium transition-colors',
                   active ? 'bg-white/15 text-[#E8CCA0]' : 'text-white/70 hover:text-white'
                 )}
               >

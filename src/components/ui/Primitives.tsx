@@ -116,7 +116,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1 rounded-full ring-1 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em]',
+        'inline-flex items-center gap-1 rounded-full ring-1 px-3 py-1 text-xs font-semibold tracking-[0.04em]',
         tones[tone],
         className
       )}
@@ -146,10 +146,10 @@ export function SectionHeading({
       {eyebrow && (
         <span
           className={cn(
-            'inline-block rounded-full px-3.5 py-1 text-[10px] font-mono font-medium uppercase tracking-[0.2em] mb-4',
+            'inline-block rounded-full px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.12em] mb-4',
             calm
-              ? 'bg-[#EBEAE6] text-[#4A4A4A]'
-              : 'bg-[#1C1614]/[0.05] text-[#7A5820] ring-1 ring-[#1C1614]/[0.07]'
+              ? 'bg-[#EBEAE6] text-[#333333]'
+              : 'bg-[#1C1614]/[0.06] text-[#6E4D18] ring-1 ring-[#1C1614]/[0.08]'
           )}
         >
           {eyebrow}
@@ -157,7 +157,7 @@ export function SectionHeading({
       )}
       <Tag
         className={cn(
-          'font-display font-medium tracking-[-0.025em] leading-[1.08]',
+          'font-display font-semibold tracking-[-0.02em] leading-[1.12]',
           as === 'h1' ? 'text-4xl sm:text-5xl lg:text-6xl' : 'text-3xl sm:text-4xl lg:text-5xl',
           calm ? 'text-[#1F1F1F]' : 'text-[#1C1614]'
         )}
@@ -165,7 +165,7 @@ export function SectionHeading({
         {title}
       </Tag>
       {subtitle && (
-        <p className={cn('mt-4 text-base sm:text-lg leading-relaxed', calm ? 'text-[#555555]' : 'text-[#5E534C]')}>
+        <p className={cn('mt-4 text-base sm:text-lg leading-relaxed', calm ? 'text-[#444444]' : 'text-[#433A34]')}>
           {subtitle}
         </p>
       )}
@@ -320,7 +320,7 @@ export function Modal({
               ref={closeBtnRef}
               onClick={onClose}
               aria-label="Close modal"
-              className="rounded-full p-2.5 text-[#5E534C] hover:bg-[#1C1614]/8 cursor-pointer min-h-[40px] min-w-[40px] flex items-center justify-center"
+              className="rounded-full p-2.5 text-[#433A34] hover:bg-[#1C1614]/8 cursor-pointer min-h-[40px] min-w-[40px] flex items-center justify-center"
             >
               <X className="h-5 w-5" strokeWidth={1.6} />
             </button>
@@ -352,7 +352,7 @@ export function EmptyState({
           </div>
           <div>
             <h3 className="font-display text-xl font-medium text-[#1C1614]">{title}</h3>
-            <p className="mt-1.5 text-sm text-[#5E534C] leading-relaxed">{description}</p>
+            <p className="mt-1.5 text-sm text-[#433A34] leading-relaxed">{description}</p>
           </div>
         </div>
         {action && <div className="shrink-0">{action}</div>}

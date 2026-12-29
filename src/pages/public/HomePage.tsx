@@ -63,12 +63,12 @@ export function HomePage() {
           decoding="async"
           className="absolute inset-0 h-full w-full object-cover object-center"
         />
-        {/* Rich directional architectural vignette keeping spires glowing & lower-left text razor sharp */}
+        {/* Stronger directional dark scrim so EVERY hero word is crystal-clear */}
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              'linear-gradient(to top, rgba(22,16,13,0.92) 0%, rgba(22,16,13,0.52) 42%, rgba(22,16,13,0.18) 72%, rgba(22,16,13,0.34) 100%)',
+              'linear-gradient(to top, rgba(16,11,9,0.96) 0%, rgba(16,11,9,0.82) 40%, rgba(16,11,9,0.34) 72%, rgba(16,11,9,0.38) 100%)',
           }}
           aria-hidden="true"
         />
@@ -76,29 +76,28 @@ export function HomePage() {
         <div className="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 pt-28 pb-12 sm:pb-16 lg:pb-20">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-10">
             <div className="max-w-3xl animate-hero-in">
-              <span className="inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur-md ring-1 ring-white/20 px-4 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-[#E8CCA0]">
+              <span className="inline-flex items-center gap-2 rounded-full bg-[#1C1614]/75 backdrop-blur-md ring-1 ring-[#E8CCA0]/40 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#F2DCAE]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#C49A52]" aria-hidden="true" />
                 <span>{lang === 'gu' ? '૪૨ દશા હુમ્મડ દિ. જૈન ચોખલા પંચ' : 'Shree 42 DHD Jain Chokhla Panch'}</span>
               </span>
 
-              <h1 className="mt-5 font-display text-[42px] sm:text-6xl lg:text-[78px] font-medium tracking-[-0.025em] leading-[1.03] text-[#FAF7F2]">
+              <h1 className="mt-5 font-display text-[40px] sm:text-6xl lg:text-[74px] font-semibold tracking-[-0.015em] leading-[1.06] text-white [text-shadow:0_2px_18px_rgba(0,0,0,0.45)]">
                 {lang === 'gu' ? (
                   <>
                     પરિવારોને જોડતો,
                     <br />
-                    <span className="italic text-[#E8CCA0]">વારસાને</span> જાળવતો સેતુ.
+                    <span className="text-[#F2DCAE]">વારસાને</span> જાળવતો સેતુ.
                   </>
                 ) : (
                   <>
                     Connecting Families.
                     <br />
-                    <span className="italic text-[#E8CCA0]">Preserving</span> Heritage.
+                    <span className="text-[#F2DCAE]">Preserving</span> Heritage.
                   </>
                 )}
               </h1>
 
-              {/* Short on mobile, calm single line on desktop */}
-              <p className="mt-4 sm:mt-5 max-w-lg text-[15px] sm:text-lg text-white/80 leading-relaxed font-normal">
+              <p className="mt-4 sm:mt-5 max-w-xl text-base sm:text-lg text-[#F7F3EC] leading-relaxed font-normal [text-shadow:0_1px_10px_rgba(0,0,0,0.5)]">
                 {lang === 'gu'
                   ? 'ઈ\u2011વસ્તીપત્રક, પરિવાર વૃક્ષ, લગ્ન પરિચય અને સમાજ સેવા માટેનું સત્તાવાર ડિજિટલ ઘર.'
                   : 'One trusted digital sanctuary for E\u2011Vastipatrak, lineage, matrimonial, and Samaj seva.'}
@@ -110,16 +109,15 @@ export function HomePage() {
                 </IslandLink>
                 <Link
                   to="/login"
-                  className="inline-flex items-center rounded-full px-6 py-3 text-sm font-semibold text-white ring-1 ring-white/30 hover:bg-white/10 transition-colors min-h-[48px]"
+                  className="inline-flex items-center rounded-full px-6 py-3 text-sm font-semibold text-white bg-[#1C1614]/65 ring-1 ring-white/45 hover:bg-[#1C1614]/85 transition-colors min-h-[48px]"
                 >
                   {t(lang, 'heroCtaLogin')}
                 </Link>
               </div>
             </div>
 
-            {/* Subtle Architectural Heritage Index (bottom-right desktop) */}
-            <div className="hidden lg:flex flex-col items-end gap-1.5 text-right text-xs font-mono text-white/75 animate-hero-in pb-1">
-              <span className="text-[#E8CCA0] uppercase tracking-[0.18em]">
+            <div className="hidden lg:flex flex-col items-end gap-1.5 text-right text-xs font-mono text-[#F7F3EC] animate-hero-in pb-1 [text-shadow:0_1px_8px_rgba(0,0,0,0.6)]">
+              <span className="text-[#F2DCAE] font-medium uppercase tracking-[0.16em]">
                 {ORG_CONTACT.motto_en}
               </span>
               <span>
@@ -137,14 +135,14 @@ export function HomePage() {
         <div ref={bentoReveal.ref} className={bentoReveal.className}>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
             <div>
-              <span className="inline-block rounded-full bg-[#1C1614]/[0.05] ring-1 ring-[#1C1614]/[0.07] px-3.5 py-1 text-[10px] font-mono uppercase tracking-[0.2em] text-[#7A5820] mb-4">
+              <span className="inline-block rounded-full bg-[#1C1614]/[0.05] ring-1 ring-[#1C1614]/[0.07] px-3.5 py-1 text-xs font-mono uppercase tracking-[0.2em] text-[#7A5820] mb-4">
                 {lang === 'gu' ? 'ડિજિટલ સેવાઓ' : 'The Ecosystem'}
               </span>
               <h2 className="font-display text-3xl sm:text-5xl font-medium tracking-[-0.025em] leading-[1.08] text-[#1C1614]">
                 {lang === 'gu' ? 'એક સમાજ. દરેક સેવા.' : 'One Samaj. Every Essential.'}
               </h2>
             </div>
-            <p className="hidden md:block text-sm text-[#5E534C] max-w-xs leading-relaxed">
+            <p className="hidden md:block text-sm text-[#433A34] max-w-xs leading-relaxed">
               {lang === 'gu'
                 ? 'સુરક્ષિત, દ્વિભાષી અને સમિતિ દ્વારા ચકાસાયેલ સેવાઓ.'
                 : 'Private, bilingual, and committee-verified tools built for generations.'}
@@ -164,7 +162,7 @@ export function HomePage() {
                     <h3 className="font-display text-3xl sm:text-4xl font-medium text-[#1C1614]">
                       {lang === 'gu' ? 'ઈ\u2011વસ્તીપત્રક' : 'Digital E\u2011Vastipatrak'}
                     </h3>
-                    <p className="mt-2.5 text-sm sm:text-base text-[#5E534C] leading-relaxed">
+                    <p className="mt-2.5 text-sm sm:text-base text-[#433A34] leading-relaxed">
                       {lang === 'gu'
                         ? 'નામ, ગોત્ર, વતન, શહેર અથવા બ્લડ ગ્રુપ દ્વારા ચકાસાયેલ પરિવારો શોધો.'
                         : 'Search families by name, village, gotra, city, or blood group with strict privacy masks.'}
@@ -199,12 +197,12 @@ export function HomePage() {
                     <div className="h-11 w-11 rounded-full bg-white/10 text-[#E8CCA0] flex items-center justify-center">
                       <Heart className="h-5 w-5" strokeWidth={1.35} />
                     </div>
-                    <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-[#E8CCA0]">Private</span>
+                    <span className="text-xs font-mono uppercase tracking-[0.18em] text-[#E8CCA0]">Private</span>
                   </div>
                   <h3 className="font-display text-3xl font-medium text-white leading-tight">
                     {lang === 'gu' ? 'લગ્ન પરિચય' : 'Jain Matrimonial'}
                   </h3>
-                  <p className="mt-2.5 text-sm text-white/70 leading-relaxed">
+                  <p className="mt-2.5 text-sm text-[#EFE9DE] leading-relaxed">
                     {lang === 'gu'
                       ? 'ફોન નંબર ગુપ્ત. બંને પક્ષની સંમતિ પછી જ સંપર્ક.'
                       : 'Hidden contact defaults. Details unlock only upon mutual consent.'}
@@ -229,7 +227,7 @@ export function HomePage() {
                   <h3 className="font-display text-2xl font-medium text-[#1C1614]">
                     {lang === 'gu' ? 'પરિવાર વૃક્ષ' : 'Family Tree'}
                   </h3>
-                  <p className="mt-2 text-sm text-[#5E534C]">
+                  <p className="mt-2 text-sm text-[#433A34]">
                     {lang === 'gu' ? 'બહુ-પેઢી વંશાવળી અને PDF એક્સપોર્ટ.' : 'Interactive lineage graph with zoom & PDF export.'}
                   </p>
                 </div>
@@ -249,7 +247,7 @@ export function HomePage() {
                   <h3 className="font-display text-2xl font-medium text-[#1C1614]">
                     {lang === 'gu' ? 'આમંત્રણ પત્રિકા' : 'Invitations'}
                   </h3>
-                  <p className="mt-2 text-sm text-[#5E534C]">
+                  <p className="mt-2 text-sm text-[#433A34]">
                     {lang === 'gu' ? 'RSVP અને WhatsApp શેરિંગ સાથે.' : 'Unique share links, RSVP & WhatsApp cards.'}
                   </p>
                 </div>
@@ -288,7 +286,7 @@ export function HomePage() {
                     <h3 className="font-display text-2xl font-medium text-[#1C1614]">
                       {lang === 'gu' ? 'શિક્ષણ અને શિષ્યવૃત્તિ' : 'Education & Scholarships'}
                     </h3>
-                    <p className="mt-2 text-sm text-[#5E534C]">
+                    <p className="mt-2 text-sm text-[#433A34]">
                       {lang === 'gu' ? 'કેળવણી મંડળ, તલોદ ફંડ, JITO અને MYSY.' : 'Kelvani Mandal, Talod Funds, JITO & MYSY.'}
                     </p>
                   </div>
@@ -315,7 +313,7 @@ export function HomePage() {
                     <h3 className="font-display text-2xl font-medium text-[#1C1614]">
                       {lang === 'gu' ? 'ડાઉનલોડ' : 'Downloads'}
                     </h3>
-                    <p className="mt-1.5 text-sm text-[#5E534C]">
+                    <p className="mt-1.5 text-sm text-[#433A34]">
                       {lang === 'gu' ? 'બંધારણ અને ફોર્મ' : 'Forms & Bandharan'}
                     </p>
                   </div>
@@ -329,7 +327,7 @@ export function HomePage() {
                     <h3 className="font-display text-2xl font-medium text-[#1C1614]">
                       {lang === 'gu' ? 'કાર્યક્રમો' : 'Events'}
                     </h3>
-                    <p className="mt-1.5 text-sm text-[#5E534C]">
+                    <p className="mt-1.5 text-sm text-[#433A34]">
                       {publishedEvents.length} {lang === 'gu' ? 'પ્રકાશિત' : 'Scheduled'}
                     </p>
                   </div>
@@ -348,14 +346,14 @@ export function HomePage() {
         <div ref={impactReveal.ref} className={`max-w-7xl mx-auto px-5 sm:px-8 space-y-16 ${impactReveal.className}`}>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-white/10 pb-8">
             <div>
-              <span className="inline-block rounded-full bg-white/10 px-3.5 py-1 text-[10px] font-mono uppercase tracking-[0.2em] text-[#E8CCA0] mb-4">
+              <span className="inline-block rounded-full bg-white/10 px-3.5 py-1 text-xs font-mono uppercase tracking-[0.2em] text-[#E8CCA0] mb-4">
                 {lang === 'gu' ? 'પારદર્શક આંકડા' : 'Community Scale'}
               </span>
               <h2 className="font-display text-3xl sm:text-5xl font-medium text-white">
                 {lang === 'gu' ? 'વિશ્વસનીય વારસો, ચકાસાયેલ ડેટા.' : 'Rooted in Trust. Built for Generations.'}
               </h2>
             </div>
-            <p className="text-xs font-mono text-white/60 max-w-xs leading-relaxed">
+            <p className="text-xs font-mono text-[#EFE9DE] max-w-xs leading-relaxed">
               Live DB: {verifiedFamiliesCount} families · {verifiedMembersCount} members. Zero fabricated counts.
             </p>
           </div>
@@ -371,7 +369,7 @@ export function HomePage() {
                 <div className="font-display text-4xl sm:text-6xl font-normal text-[#E8CCA0] tabular-nums">
                   {stat.num}
                 </div>
-                <p className="text-xs font-mono uppercase tracking-[0.12em] text-white/70">
+                <p className="text-xs font-mono uppercase tracking-[0.12em] text-[#EFE9DE]">
                   {stat.label}
                 </p>
               </div>
@@ -381,7 +379,7 @@ export function HomePage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-4 pt-6 border-t border-white/10">
             {topZones.map((z) => (
               <div key={z.slug} className="flex items-center gap-4 text-xs">
-                <span className="w-28 truncate text-white/85">{lang === 'gu' ? z.name_gu : z.name_en}</span>
+                <span className="w-28 truncate text-[#F7F3EC]">{lang === 'gu' ? z.name_gu : z.name_en}</span>
                 <div className="flex-1 h-[2px] bg-white/15">
                   <div
                     className="h-full bg-[#C49A52]"
@@ -402,7 +400,7 @@ export function HomePage() {
         <div ref={storiesReveal.ref} className={storiesReveal.className}>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 border-b border-[#1C1614]/12 pb-6 mb-12">
             <div>
-              <span className="inline-block rounded-full bg-[#1C1614]/[0.05] px-3.5 py-1 text-[10px] font-mono uppercase tracking-[0.2em] text-[#7A5820] mb-3">
+              <span className="inline-block rounded-full bg-[#1C1614]/[0.05] px-3.5 py-1 text-xs font-mono uppercase tracking-[0.2em] text-[#7A5820] mb-3">
                 {lang === 'gu' ? 'અપડેટ્સ' : 'Journal & Notices'}
               </span>
               <h2 className="font-display text-3xl sm:text-5xl font-medium text-[#1C1614]">
@@ -423,7 +421,7 @@ export function HomePage() {
                   className={`pb-1.5 border-b-2 text-sm font-medium transition-colors cursor-pointer ${
                     noticeFilter === tab.id
                       ? 'border-[#8F3B29] text-[#1C1614]'
-                      : 'border-transparent text-[#5E534C] hover:text-[#1C1614]'
+                      : 'border-transparent text-[#433A34] hover:text-[#1C1614]'
                   }`}
                 >
                   {tab.label}
@@ -454,7 +452,7 @@ export function HomePage() {
                       <h3 className="mt-3 font-display text-2xl sm:text-4xl font-medium text-[#1C1614] leading-tight">
                         {lang === 'gu' ? publishedNews[0].title_gu : publishedNews[0].title_en}
                       </h3>
-                      <p className="mt-3 text-sm sm:text-base text-[#5E534C] leading-relaxed line-clamp-2 sm:line-clamp-3">
+                      <p className="mt-3 text-sm sm:text-base text-[#433A34] leading-relaxed line-clamp-2 sm:line-clamp-3">
                         {lang === 'gu' ? publishedNews[0].summary_gu : publishedNews[0].summary_en}
                       </p>
                     </div>
@@ -476,7 +474,7 @@ export function HomePage() {
                     </Link>
                   ))
                 ) : (
-                  <p className="py-8 text-sm text-[#5E534C]">No verified condolence notices published.</p>
+                  <p className="py-8 text-sm text-[#433A34]">No verified condolence notices published.</p>
                 )
               ) : (
                 filteredNotices.map((n) => (
@@ -518,7 +516,7 @@ export function HomePage() {
                   <div>
                     <p className="text-[11px] font-mono text-[#7A5820]">EVENT · {formatDate(ev.event_date, lang)}</p>
                     <p className="font-display text-xl font-medium text-[#1C1614]">{ev.title_en}</p>
-                    <p className="text-xs text-[#5E534C] flex items-center gap-1 mt-1"><MapPin className="h-3.5 w-3.5" /> {ev.venue}</p>
+                    <p className="text-xs text-[#433A34] flex items-center gap-1 mt-1"><MapPin className="h-3.5 w-3.5" /> {ev.venue}</p>
                   </div>
                   <a
                     href={buildGoogleCalendarUrl({ title: ev.title_en, details: ev.description_en, location: ev.venue, date: ev.event_date, startTime: ev.start_time })}
@@ -548,7 +546,7 @@ export function HomePage() {
         <div ref={trustReveal.ref} className={`max-w-7xl mx-auto px-5 sm:px-8 ${trustReveal.className}`}>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
-              <span className="inline-block rounded-full bg-[#1C1614]/[0.06] px-3.5 py-1 text-[10px] font-mono uppercase tracking-[0.2em] text-[#7A5820] mb-4">
+              <span className="inline-block rounded-full bg-[#1C1614]/[0.06] px-3.5 py-1 text-xs font-mono uppercase tracking-[0.2em] text-[#7A5820] mb-4">
                 {lang === 'gu' ? 'સંલગ્ન સંસ્થાઓ' : 'Institutional Family'}
               </span>
               <h2 className="font-display text-3xl sm:text-5xl font-medium text-[#1C1614]">
@@ -572,7 +570,7 @@ export function HomePage() {
                     {lang === 'gu' ? org.name_gu : org.name_en}
                   </h3>
                 </div>
-                <span className="text-xs font-mono text-[#5E534C] shrink-0">{org.city}</span>
+                <span className="text-xs font-mono text-[#433A34] shrink-0">{org.city}</span>
               </div>
             ))}
           </div>
