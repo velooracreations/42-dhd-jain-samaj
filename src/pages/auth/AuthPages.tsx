@@ -1,20 +1,132 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Shield, Lock, CheckCircle2, Phone, KeyRound, MailCheck } from 'lucide-react';
+import { Shield, Lock, CheckCircle2, Phone, KeyRound, MailCheck, Copy, Check, ArrowRight, UserPlus, FlaskConical } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
+import type { AppRole } from '@/lib/types';
 import { GOTRA_LIST, OFFICIAL_ZONES } from '@/lib/verifiedData';
 import { Badge, Button, Card, Input, Select, Textarea } from '@/components/ui/Primitives';
 
+interface DemoAccount {
+  id: string;
+  label: string;
+  labelGu: string;
+  role: AppRole;
+  email: string;
+  password: string;
+  name: string;
+  redirect: string;
+  description: string;
+}
+
+const DEMO_ACCOUNTS: DemoAccount[] = [
+  {
+    id: 'admin',
+    label: 'Super Admin',
+    labelGu: 'સુપર એડમિન',
+    role: 'super_admin',
+    email: 'admin@demo.42dhd.local',
+    password: 'Admin@1234',
+    name: 'Demo Super Admin [TEST]',
+    redirect: '/admin',
+    description: 'Approvals, events, news, CSV import & audit logs',
+  },
+  {
+    id: 'member',
+    label: 'Verified Member',
+    labelGu: 'ચકાસાયેલ સભ્ય',
+    role: 'verified_member',
+    email: 'member@demo.42dhd.local',
+    password: 'Member@1234',
+    name: 'Demo Verified Member [TEST]',
+    redirect: '/dashboard',
+    description: 'Directory, family QR card, matrimonial & invitations',
+  },
+  {
+    id: 'rep',
+    label: 'Family Rep',
+    labelGu: 'પરિવાર પ્રતિનિધિ',
+    role: 'family_rep',
+    email: 'rep@demo.42dhd.local',
+    password: 'Rep@1234',
+    name: 'Demo Family Rep [TEST]',
+    redirect: '/family-tree',
+    description: 'Manage family tree branch & member updates',
+  },
+];
+
+const EMPTY_REGISTER_FORM = {
+  fullName: '',
+  email: '',
+  mobile: '',
+  dob: '',
+  gender: 'male' as 'male' | 'female' | 'other',
+  fatherName: '',
+  motherName: '',
+  nativeVillage: '',
+  currentCity: '',
+  zoneSlug: 'ahmedabad',
+  gotra: 'Uttareshwar',
+  familyCode: '',
+  address: '',
+  dpdpConsent: false,
+  isMinor: false,
+  guardianConsent: false,
+};
+
+const DUMMY_REGISTER_FORM = {
+  fullName: '[TEST] Aarav Jain',
+  email: 'test.member@demo.42dhd.local',
+  mobile: '+91 90000 12345',
+  dob: '1996-05-15',
+  gender: 'male' as 'male' | 'female' | 'other',
+  fatherName: '[TEST] Rajeshbhai Jain',
+  motherName: '[TEST] Sunitaben Jain',
+  nativeVillage: 'Mahiyal',
+  currentCity: 'Ahmedabad',
+  zoneSlug: 'ahmedabad',
+  gotra: 'Uttareshwar',
+  familyCode: 'TEST-F001',
+  address: '[TEST] 101 Sample Residency, Near Rannapark, Naranpura, Ahmedabad - 380013',
+  dpdpConsent: true,
+  isMinor: false,
+  guardianConsent: false,
+};
+
 export function LoginPage() {
-  const { lang, state, loginSandbox, loginWithSupabase, notify } = useApp();
+  const { lang, state, loginSandbox, loginWithSupabase, loadSandboxPreviewData, notify } = useApp();
   const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [otpMode, setOtpMode] = useState(false);
   const [mobile, setMobile] = useState('');
+  const [otpCode, setOtpCode] = useState('');
   const [otpSent, setOtpSent] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
+
+  const ensureSandboxFixtures = () => {
+    if (state.members.length === 0) {
+      loadSandboxPreviewData();
+    }
+  };
+
+  const signInDemo = (account: DemoAccount) => {
+    ensureSandboxFixtures();
+    loginSandbox(account.role, account.email, account.name);
+    navigate(account.redirect);
+  };
+
+  const copyCredential = async (key: string, value: string) => {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopiedKey(key);
+      notify(lang === 'gu' ? 'કૉપિ થઈ ગયું.' : `Copied: ${value}`, 'info');
+      window.setTimeout(() => setCopiedKey((curr) => (curr === key ? null : curr)), 1800);
+    } catch {
+      notify('Unable to copy automatically — please select and copy the text.', 'error');
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -22,31 +134,52 @@ export function LoginPage() {
     if (otpMode) {
       if (!otpSent) {
         setOtpSent(true);
-        notify(lang === 'gu' ? 'OTP Supabase SMS પ્રદાતા સાથે જોડાયા બાદ મોકલાશે.' : 'OTP flow routes to Supabase Auth SMS provider once configured.', 'info');
+        notify(
+          lang === 'gu'
+            ? 'સેન્ડબોક્સ મોડ: ચકાસણી માટે કોઈપણ 6 અંકનો OTP દાખલ કરો (દા.ત. 123456).'
+            : 'Sandbox mode: enter any 6-digit code (e.g. 123456) to verify.',
+          'info'
+        );
       } else {
-        loginSandbox('verified_member', `${mobile}@otp.preview`, 'Verified OTP Member (Sandbox)');
+        if (!/^\d{6}$/.test(otpCode.trim())) {
+          setError(lang === 'gu' ? 'કૃપા કરીને 6 અંકનો OTP દાખલ કરો.' : 'Please enter a 6-digit OTP code (e.g. 123456).');
+          return;
+        }
+        ensureSandboxFixtures();
+        loginSandbox('verified_member', `${mobile.replace(/\s+/g, '') || 'demo'}@otp.demo.local`, 'Verified OTP Member [TEST]');
         navigate('/dashboard');
       }
       return;
     }
+
+    // Check dummy sandbox credentials first so portal verification always works
+    const normalizedEmail = email.trim().toLowerCase();
+    const demoMatch = DEMO_ACCOUNTS.find(
+      (acc) => acc.email.toLowerCase() === normalizedEmail && acc.password === password
+    );
+    if (demoMatch) {
+      signInDemo(demoMatch);
+      return;
+    }
+
     if (state.dbStatus === 'live') {
       setLoading(true);
-      const res = await loginWithSupabase(email, password);
+      const res = await loginWithSupabase(email.trim(), password);
       setLoading(false);
       if (res.ok) navigate('/dashboard');
       else setError(res.message);
     } else {
       setError(
         lang === 'gu'
-          ? 'Supabase SQL ટેબલ હજી સેટ થયા નથી. પરીક્ષણ માટે નીચેના સેન્ડબોક્સ બટન વાપરો.'
-          : 'Supabase Auth tables are not initialized yet. Use the labeled Verification Sandbox buttons below to test roles safely.'
+          ? 'આ ઈમેઈલ/પાસવર્ડ મેળ ખાતા નથી. ચકાસણી માટે નીચેના ડમી લૉગિન ID વાપરો અથવા સીધું Login દબાવો.'
+          : 'Invalid credentials for sandbox mode. Enter one of the Dummy Verification IDs listed below or click its Login button.'
       );
     }
   };
 
   return (
-    <div className="max-w-lg mx-auto px-4 py-14">
-      <Card className="p-7 sm:p-9">
+    <div className="max-w-xl mx-auto px-4 py-12 sm:py-16">
+      <Card className="p-6 sm:p-9">
         <div className="text-center mb-6">
           <div className="mx-auto mb-3 h-12 w-12 rounded-full bg-[#8F3B29]/10 text-[#8F3B29] flex items-center justify-center">
             <Lock className="h-5 w-5" />
@@ -54,23 +187,25 @@ export function LoginPage() {
           <h1 className="font-display text-3xl font-bold text-[#8F3B29]">
             {lang === 'gu' ? 'સભ્ય લૉગિન' : 'Member Login'}
           </h1>
-          <p className="mt-1 text-sm text-[#5E534C]">
-            {lang === 'gu' ? 'ઈ-વસ્તીપત્રક, પરિવાર વૃક્ષ, લગ્ન પરિચય અને આમંત્રણો સુરક્ષિત રીતે જુઓ.' : 'Access E-Vastipatrak, Family Tree, Matrimonial, and Invitations securely.'}
+          <p className="mt-1.5 text-sm text-[#433A34]">
+            {lang === 'gu'
+              ? 'ઈ-વસ્તીપત્રક, પરિવાર વૃક્ષ, લગ્ન પરિચય અને આમંત્રણો સુરક્ષિત રીતે જુઓ.'
+              : 'Access E-Vastipatrak, Family Tree, Matrimonial, and Invitations securely.'}
           </p>
         </div>
 
-        <div className="flex rounded-lg bg-[#F7F3EC] p-1 mb-6">
+        <div className="flex rounded-lg bg-[#F7F3EC] border border-[#E2DBD0] p-1 mb-6">
           <button
             type="button"
             onClick={() => { setOtpMode(false); setError(''); }}
-            className={`flex-1 py-2 text-sm font-medium rounded-md cursor-pointer min-h-[40px] ${!otpMode ? 'bg-white text-[#8F3B29] shadow-sm' : 'text-[#5E534C]'}`}
+            className={`flex-1 py-2 text-sm font-medium rounded-md cursor-pointer min-h-[40px] ${!otpMode ? 'bg-white text-[#8F3B29] shadow-sm' : 'text-[#433A34]'}`}
           >
             {lang === 'gu' ? 'ઈમેઈલ / પાસવર્ડ' : 'Email / Password'}
           </button>
           <button
             type="button"
             onClick={() => { setOtpMode(true); setError(''); }}
-            className={`flex-1 py-2 text-sm font-medium rounded-md cursor-pointer min-h-[40px] ${otpMode ? 'bg-white text-[#8F3B29] shadow-sm' : 'text-[#5E534C]'}`}
+            className={`flex-1 py-2 text-sm font-medium rounded-md cursor-pointer min-h-[40px] ${otpMode ? 'bg-white text-[#8F3B29] shadow-sm' : 'text-[#433A34]'}`}
           >
             <Phone className="h-3.5 w-3.5 inline mr-1" /> {lang === 'gu' ? 'મોબાઈલ OTP' : 'Mobile OTP'}
           </button>
@@ -79,50 +214,153 @@ export function LoginPage() {
         <form onSubmit={handleSubmit} className="space-y-4">
           {otpMode ? (
             <>
-              <Input label={lang === 'gu' ? 'નોંધાયેલ મોબાઈલ નંબર' : 'Registered Mobile Number'} type="tel" placeholder="+91 98XXXXXXXX" value={mobile} onChange={(e) => setMobile(e.target.value)} required />
-              {otpSent && <Input label={lang === 'gu' ? '6 અંકનો OTP (સેન્ડબોક્સ)' : 'Enter 6-Digit OTP (Sandbox Preview)'} placeholder="123456" required />}
-              <Button type="submit" className="w-full">{otpSent ? (lang === 'gu' ? 'ચકાસો અને લૉગિન કરો' : 'Verify & Sign In') : (lang === 'gu' ? 'OTP મોકલો' : 'Send OTP')}</Button>
+              <Input
+                label={lang === 'gu' ? 'નોંધાયેલ મોબાઈલ નંબર' : 'Registered Mobile Number'}
+                type="tel"
+                placeholder="+91 90000 12345"
+                value={mobile}
+                onChange={(e) => setMobile(e.target.value)}
+                required
+              />
+              {otpSent && (
+                <div className="space-y-1.5">
+                  <Input
+                    label={lang === 'gu' ? '6 અંકનો OTP (સેન્ડબોક્સ)' : 'Enter 6-Digit OTP (Sandbox Preview)'}
+                    placeholder="123456"
+                    value={otpCode}
+                    onChange={(e) => setOtpCode(e.target.value)}
+                    maxLength={6}
+                    required
+                  />
+                  <p className="text-xs text-[#433A34]">
+                    {lang === 'gu' ? 'પરીક્ષણ માટે કોઈપણ 6 અંક દાખલ કરો (દા.ત. 123456).' : 'Use any 6-digit code such as 123456 for sandbox verification.'}
+                  </p>
+                </div>
+              )}
+              {error && <p className="text-xs text-red-900 bg-red-50 border border-red-200 rounded-lg p-3">{error}</p>}
+              <Button type="submit" className="w-full">
+                {otpSent ? (lang === 'gu' ? 'ચકાસો અને લૉગિન કરો' : 'Verify & Sign In') : (lang === 'gu' ? 'OTP મોકલો' : 'Send OTP')}
+              </Button>
             </>
           ) : (
             <>
-              <Input label={lang === 'gu' ? 'ઈમેઈલ' : 'Email Address'} type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
-              <Input label={lang === 'gu' ? 'પાસવર્ડ' : 'Password'} type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+              <Input
+                label={lang === 'gu' ? 'ઈમેઈલ' : 'Email Address'}
+                type="email"
+                placeholder="admin@demo.42dhd.local"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+              />
+              <Input
+                label={lang === 'gu' ? 'પાસવર્ડ' : 'Password'}
+                type="password"
+                placeholder="••••••••"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+              />
               <div className="text-right">
                 <Link to="/forgot-password" className="text-xs font-medium text-[#8F3B29] hover:underline">
                   {lang === 'gu' ? 'પાસવર્ડ ભૂલી ગયા છો?' : 'Forgot password?'}
                 </Link>
               </div>
-              {error && <p className="text-xs text-red-800 bg-red-50 border border-red-200 rounded-lg p-3">{error}</p>}
-              <Button type="submit" className="w-full" disabled={loading}>{loading ? 'Signing in...' : (lang === 'gu' ? 'લૉગિન કરો' : 'Sign In')}</Button>
+              {error && <p className="text-xs text-red-900 bg-red-50 border border-red-200 rounded-lg p-3">{error}</p>}
+              <Button type="submit" className="w-full" disabled={loading}>
+                {loading ? 'Signing in...' : (lang === 'gu' ? 'લૉગિન કરો' : 'Sign In')}
+              </Button>
             </>
           )}
         </form>
 
-        <div className="mt-5 text-center text-sm text-[#5E534C]">
+        <div className="mt-5 text-center text-sm text-[#433A34]">
           {lang === 'gu' ? 'નવા સભ્ય છો?' : 'New member?'}{' '}
           <Link to="/register" className="font-semibold text-[#8F3B29] hover:underline">
-            {lang === 'gu' ? 'નોંધણી કરો' : 'Register for Verification'}
+            {lang === 'gu' ? 'નોંધણી કરો (ડમી વિકલ્પ ઉપલબ્ધ)' : 'Register for Verification (Dummy Fill Available)'}
           </Link>
         </div>
 
         <div className="mt-7 pt-6 border-t border-[#E2DBD0]">
-          <div className="flex items-center justify-between gap-2 mb-3">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#7A5820]">Verification Sandbox Preview</span>
-            <Badge tone="gold">No Real Data</Badge>
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#1C1614]">
+              <FlaskConical className="h-3.5 w-3.5 text-[#8F3B29]" />
+              {lang === 'gu' ? 'પોર્ટલ ચકાસણી માટે ડમી લૉગિન ID' : 'Portal Verification — Dummy Login IDs'}
+            </span>
+            <Badge tone="gold">Sandbox • No Real Data</Badge>
           </div>
-          <p className="text-xs text-[#5E534C] mb-3">
-            {lang === 'gu' ? 'સેન્ડબોક્સ મોડમાં દરેક ભૂમિકા ચકાસો:' : 'Test every protected workflow locally while Supabase SQL setup is pending:'}
+          <p className="text-xs text-[#433A34] mb-4 leading-relaxed">
+            {lang === 'gu'
+              ? 'ઉપરના ફોર્મમાં ID/પાસવર્ડ દાખલ કરો અથવા સીધું Login બટન દબાવો. [TEST] ડેટા આપમેળે લોડ થશે.'
+              : 'Type any ID & password into the form above, or click Login directly. Sample [TEST] records auto-load if empty.'}
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <Button size="sm" variant="secondary" onClick={() => { loginSandbox('verified_member'); navigate('/dashboard'); }}>
-              Verified Member
-            </Button>
-            <Button size="sm" variant="secondary" onClick={() => { loginSandbox('family_rep'); navigate('/family-tree'); }}>
-              Family Rep
-            </Button>
-            <Button size="sm" variant="outline" onClick={() => { loginSandbox('super_admin'); navigate('/admin'); }}>
-              <Shield className="h-3.5 w-3.5" /> Admin
-            </Button>
+
+          <div className="space-y-3">
+            {DEMO_ACCOUNTS.map((acc) => {
+              const emailCopied = copiedKey === `${acc.id}-email`;
+              const passCopied = copiedKey === `${acc.id}-pass`;
+              return (
+                <div
+                  key={acc.id}
+                  className="rounded-xl border border-[#DDD3C7] bg-[#F7F3EC] p-3.5 sm:p-4 flex flex-col gap-3"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <span className="text-sm font-bold text-[#1C1614]">
+                          {lang === 'gu' ? acc.labelGu : acc.label}
+                        </span>
+                        <Badge tone={acc.role === 'super_admin' ? 'burgundy' : 'neutral'}>
+                          {acc.role.replace('_', ' ')}
+                        </Badge>
+                      </div>
+                      <p className="text-xs text-[#433A34] mt-0.5">{acc.description}</p>
+                    </div>
+                    <Button
+                      size="sm"
+                      variant={acc.role === 'super_admin' ? 'primary' : 'outline'}
+                      onClick={() => signInDemo(acc)}
+                    >
+                      {acc.role === 'super_admin' && <Shield className="h-3.5 w-3.5" />}
+                      {lang === 'gu' ? 'લૉગિન' : 'Login'}
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Button>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                    <div className="flex items-center justify-between gap-2 rounded-lg bg-white border border-[#E2DBD0] px-2.5 py-1.5">
+                      <div className="min-w-0">
+                        <span className="block text-[#433A34] font-medium">Email ID</span>
+                        <code className="font-mono text-[#1C1614] break-all">{acc.email}</code>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => copyCredential(`${acc.id}-email`, acc.email)}
+                        className="shrink-0 p-1.5 rounded-md text-[#433A34] hover:text-[#1C1614] hover:bg-[#F7F3EC] cursor-pointer"
+                        aria-label={`Copy ${acc.label} email`}
+                        title="Copy email"
+                      >
+                        {emailCopied ? <Check className="h-3.5 w-3.5 text-emerald-700" /> : <Copy className="h-3.5 w-3.5" />}
+                      </button>
+                    </div>
+                    <div className="flex items-center justify-between gap-2 rounded-lg bg-white border border-[#E2DBD0] px-2.5 py-1.5">
+                      <div className="min-w-0">
+                        <span className="block text-[#433A34] font-medium">Password</span>
+                        <code className="font-mono text-[#1C1614]">{acc.password}</code>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => copyCredential(`${acc.id}-pass`, acc.password)}
+                        className="shrink-0 p-1.5 rounded-md text-[#433A34] hover:text-[#1C1614] hover:bg-[#F7F3EC] cursor-pointer"
+                        aria-label={`Copy ${acc.label} password`}
+                        title="Copy password"
+                      >
+                        {passCopied ? <Check className="h-3.5 w-3.5 text-emerald-700" /> : <Copy className="h-3.5 w-3.5" />}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </Card>
@@ -151,7 +389,7 @@ export function ForgotPasswordPage() {
           <h1 className="font-display text-3xl font-bold text-[#8F3B29]">
             {lang === 'gu' ? 'પાસવર્ડ રીસેટ કરો' : 'Reset Password'}
           </h1>
-          <p className="mt-2 text-sm text-[#5E534C]">
+          <p className="mt-2 text-sm text-[#433A34]">
             Enter your registered email address to receive a secure recovery link.
           </p>
         </div>
@@ -177,7 +415,7 @@ export function VerifyPage() {
         <h1 className="font-display text-3xl font-bold text-[#8F3B29]">
           {lang === 'gu' ? 'ખાતાની ચકાસણી' : 'Account Verification'}
         </h1>
-        <p className="text-sm text-[#5E534C] leading-relaxed">
+        <p className="text-sm text-[#433A34] leading-relaxed">
           If you opened this page from a Supabase confirmation email, your email is confirmed. Membership access unlocks
           once an authorized committee administrator verifies your Samaj record.
         </p>
@@ -188,26 +426,27 @@ export function VerifyPage() {
 }
 
 export function RegisterPage() {
-  const { lang, registerMember } = useApp();
+  const { lang, registerMember, loginSandbox, notify } = useApp();
+  const navigate = useNavigate();
   const [submitted, setSubmitted] = useState(false);
-  const [form, setForm] = useState({
-    fullName: '',
-    email: '',
-    mobile: '',
-    dob: '',
-    gender: 'male' as 'male' | 'female' | 'other',
-    fatherName: '',
-    motherName: '',
-    nativeVillage: '',
-    currentCity: '',
-    zoneSlug: 'ahmedabad',
-    gotra: 'Uttareshwar',
-    familyCode: '',
-    address: '',
-    dpdpConsent: false,
-    isMinor: false,
-    guardianConsent: false,
-  });
+  const [dummyFilled, setDummyFilled] = useState(false);
+  const [form, setForm] = useState(EMPTY_REGISTER_FORM);
+
+  const fillDummyData = () => {
+    setForm(DUMMY_REGISTER_FORM);
+    setDummyFilled(true);
+    notify(
+      lang === 'gu'
+        ? 'ચકાસણી માટે [TEST] ડમી વિગતો ભરાઈ ગઈ છે.'
+        : 'Filled [TEST] dummy registration data for verification.',
+      'info'
+    );
+  };
+
+  const clearForm = () => {
+    setForm(EMPTY_REGISTER_FORM);
+    setDummyFilled(false);
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -217,21 +456,44 @@ export function RegisterPage() {
     setSubmitted(true);
   };
 
+  const openAdminToApprove = () => {
+    const adminAcc = DEMO_ACCOUNTS[0];
+    loginSandbox(adminAcc.role, adminAcc.email, adminAcc.name);
+    navigate('/admin');
+  };
+
   if (submitted) {
     return (
-      <div className="max-w-lg mx-auto px-4 py-20">
-        <Card className="p-8 text-center">
+      <div className="max-w-lg mx-auto px-4 py-16 sm:py-20">
+        <Card className="p-7 sm:p-9 text-center">
           <CheckCircle2 className="h-12 w-12 text-emerald-700 mx-auto mb-4" />
           <h1 className="font-display text-3xl font-bold text-[#8F3B29]">
             {lang === 'gu' ? 'નોંધણી સબમિટ થઈ' : 'Registration Submitted'}
           </h1>
-          <p className="mt-3 text-sm text-[#5E534C] leading-relaxed">
+          <p className="mt-3 text-sm text-[#433A34] leading-relaxed">
             Your application is marked <strong>Pending Verification</strong>. An authorized committee administrator or
             designated Family Representative will review duplicate checks and approve your membership.
           </p>
-          <div className="mt-6 flex justify-center gap-3">
-            <Link to="/"><Button>Return Home</Button></Link>
-            <Link to="/login"><Button variant="outline">Back to Login</Button></Link>
+          <div className="mt-5 rounded-xl bg-[#F7F3EC] border border-[#DDD3C7] p-4 text-left text-xs space-y-1.5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-semibold text-[#1C1614]">{form.fullName}</span>
+              <Badge tone="gold">Pending Verification</Badge>
+            </div>
+            <p className="font-mono text-[#433A34] break-all">{form.email}</p>
+            <p className="text-[#433A34]">
+              {form.currentCity} · {form.gotra} · {form.familyCode || 'New Family'}
+            </p>
+          </div>
+          <div className="mt-6 flex flex-col gap-2.5">
+            <Button size="lg" className="w-full" onClick={openAdminToApprove}>
+              <Shield className="h-4 w-4" />
+              {lang === 'gu' ? 'મંજૂર કરવા માટે એડમિન પેનલ ખોલો' : 'Login as Admin to Approve'}
+              <ArrowRight className="h-4 w-4" />
+            </Button>
+            <div className="flex flex-wrap justify-center gap-3 pt-1">
+              <Link to="/"><Button variant="outline" size="sm">Return Home</Button></Link>
+              <Link to="/login"><Button variant="secondary" size="sm">Back to Login</Button></Link>
+            </div>
           </div>
         </Card>
       </div>
@@ -239,16 +501,45 @@ export function RegisterPage() {
   }
 
   return (
-    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-14">
-      <Card className="p-7 sm:p-10">
-        <div className="mb-7">
+    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12 sm:py-14">
+      <Card className="p-6 sm:p-10">
+        <div className="mb-6">
           <Badge tone="gold">{lang === 'gu' ? 'સમિતિ ચકાસણી' : 'Committee-Verified Onboarding'}</Badge>
           <h1 className="mt-3 font-display text-3xl sm:text-4xl font-bold text-[#8F3B29]">
             {lang === 'gu' ? 'નવા સભ્યની નોંધણી' : 'New Member Registration'}
           </h1>
-          <p className="mt-2 text-sm text-[#5E534C]">
+          <p className="mt-2 text-sm text-[#433A34]">
             All registrations remain pending until approved. Duplicate checks prevent duplicate family records.
           </p>
+        </div>
+
+        <div className="mb-7 rounded-xl border border-[#DDD3C7] bg-[#F7F3EC] p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div className="space-y-0.5">
+            <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#1C1614]">
+              <FlaskConical className="h-3.5 w-3.5 text-[#8F3B29]" />
+              {lang === 'gu' ? 'ડમી નોંધણી ચકાસણી' : 'Verification Sandbox Registration'}
+            </div>
+            <p className="text-xs text-[#433A34]">
+              {lang === 'gu'
+                ? 'એક ક્લિકથી [TEST] વિગતો ભરીને Register → Pending → Admin Approve પ્રક્રિયા ચકાસો.'
+                : 'Auto-fill labeled [TEST] values in one click to verify the Register → Pending → Admin Approve workflow.'}
+            </p>
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            <Button type="button" size="sm" variant="primary" onClick={fillDummyData}>
+              <UserPlus className="h-3.5 w-3.5" />
+              {lang === 'gu' ? 'ડમી ડેટા ભરો' : 'Fill Dummy Data'}
+            </Button>
+            {dummyFilled && (
+              <button
+                type="button"
+                onClick={clearForm}
+                className="text-xs font-semibold text-[#433A34] hover:text-[#1C1614] underline px-2 py-1 cursor-pointer"
+              >
+                Clear
+              </button>
+            )}
+          </div>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-5">
@@ -262,7 +553,7 @@ export function RegisterPage() {
               <option value="female">{lang === 'gu' ? 'સ્ત્રી' : 'Female'}</option>
               <option value="other">{lang === 'gu' ? 'અન્ય' : 'Other'}</option>
             </Select>
-            <Input label={lang === 'gu' ? 'કુટુંબ ક્રમ (હોય તો)' : 'Family Reference ID (if existing)'} placeholder="e.g. F-0954" value={form.familyCode} onChange={(e) => setForm({ ...form, familyCode: e.target.value })} />
+            <Input label={lang === 'gu' ? 'કુટુંબ ક્રમ (હોય તો)' : 'Family Reference ID (if existing)'} placeholder="e.g. TEST-F001" value={form.familyCode} onChange={(e) => setForm({ ...form, familyCode: e.target.value })} />
             <Input label={lang === 'gu' ? 'પિતાનું નામ' : "Father's Name"} value={form.fatherName} onChange={(e) => setForm({ ...form, fatherName: e.target.value })} required />
             <Input label={lang === 'gu' ? 'માતાનું નામ' : "Mother's Name"} value={form.motherName} onChange={(e) => setForm({ ...form, motherName: e.target.value })} required />
             <Input label={lang === 'gu' ? 'મૂળ વતન' : 'Native Village (મૂળ વતન)'} value={form.nativeVillage} onChange={(e) => setForm({ ...form, nativeVillage: e.target.value })} required />
@@ -280,7 +571,7 @@ export function RegisterPage() {
           </div>
           <Textarea label={lang === 'gu' ? 'રહેઠાણ સરનામું' : 'Residential Address'} value={form.address} onChange={(e) => setForm({ ...form, address: e.target.value })} required />
 
-          <div className="rounded-xl bg-[#F7F3EC] border border-[#E2DBD0] p-4 space-y-3 text-sm">
+          <div className="rounded-xl bg-[#F7F3EC] border border-[#E2DBD0] p-4 space-y-3 text-sm text-[#1C1614]">
             <label className="flex items-start gap-2.5 cursor-pointer">
               <input type="checkbox" required checked={form.dpdpConsent} onChange={(e) => setForm({ ...form, dpdpConsent: e.target.checked })} className="mt-1 h-4 w-4 accent-[#8F3B29]" />
               <span>I explicitly consent under the DPDP Act to store my details for verified 42 DHD Jain Samaj community management. My phone number remains hidden by default.</span>
