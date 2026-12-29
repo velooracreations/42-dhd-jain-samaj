@@ -1,18 +1,18 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #17413C;
-  --color-primary-deep: #0F2E2A;
-  --color-primary-soft: #2A615A;
-  --color-gold: #B98B3E;
-  --color-gold-light: #E6CE97;
-  --color-gold-muted: #6F511C;
-  --color-ivory: #FCFAF5;
-  --color-ivory-warm: #F3EEE3;
+  --color-primary: #1B2A4A;
+  --color-primary-deep: #111B30;
+  --color-primary-soft: #2B406B;
+  --color-gold: #B8863B;
+  --color-gold-light: #E8CE9B;
+  --color-gold-muted: #755219;
+  --color-ivory: #FAF8F3;
+  --color-ivory-warm: #F2EEE6;
   --color-surface: #FFFFFF;
-  --color-charcoal: #19201F;
-  --color-ink-muted: #4C5452;
-  --color-border-warm: #DBD4C6;
+  --color-charcoal: #1A1D24;
+  --color-ink-muted: #515866;
+  --color-border-warm: #DDD7CC;
   --color-shok-bg: #F4F3F1;
   --color-shok-surface: #FFFFFF;
   --color-shok-ink: #1F1F1F;
@@ -28,8 +28,8 @@
 
 :root {
   color-scheme: light;
-  --bg: #FCFAF5;
-  --fg: #19201F;
+  --bg: #FAF8F3;
+  --fg: #1A1D24;
 }
 
 html {
@@ -70,19 +70,11 @@ html[lang="gu"] .font-display {
   font-variant-numeric: tabular-nums;
 }
 
-/* Crisp editorial rule */
-.editorial-rule {
-  height: 1px;
-  background-color: #DBD4C6;
-}
-
-/* Focus rings for keyboard accessibility */
 :focus-visible {
-  outline: 2px solid #B98B3E;
+  outline: 2px solid #B8863B;
   outline-offset: 2px;
 }
 
-/* Print stylesheets for Family Tree PDF Export, QR Card & Shok Sandesh Notice */
 @media print {
   header,
   footer,
@@ -101,19 +93,18 @@ html[lang="gu"] .font-display {
   }
 }
 
-/* Restrained scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #F3EEE3;
+  background: #F2EEE6;
 }
 ::-webkit-scrollbar-thumb {
-  background: #B9B09F;
+  background: #BFB8AA;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #17413C;
+  background: #1B2A4A;
 }
 html.shok-mode ::-webkit-scrollbar-track {
   background: #F4F3F1;
@@ -136,7 +127,7 @@ html.shok-mode ::-webkit-scrollbar-thumb:hover {
   }
 }
 .animate-hero-in {
-  animation: subtleReveal 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: subtleReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {

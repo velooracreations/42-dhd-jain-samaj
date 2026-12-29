@@ -89,9 +89,9 @@ export function SubmitInvitationPage() {
             <Button type="submit" size="lg" className="w-full">Submit for Committee Approval</Button>
           </form>
         </Card>
-        <Card className="p-5 bg-[#F2EDE2] h-fit">
-          <h2 className="font-display text-xl font-semibold text-[#17413C] mb-3">WhatsApp Share Preview</h2>
-          <pre className="whitespace-pre-wrap text-xs font-sans text-[#1E2423] bg-white rounded-lg p-3.5 border border-[#E4DDD0] leading-relaxed">
+        <Card className="p-5 bg-[#F2EEE6] h-fit">
+          <h2 className="font-display text-xl font-semibold text-[#1B2A4A] mb-3">WhatsApp Share Preview</h2>
+          <pre className="whitespace-pre-wrap text-xs font-sans text-[#1A1D24] bg-white rounded-lg p-3.5 border border-[#DDD7CC] leading-relaxed">
             {previewText}
           </pre>
         </Card>

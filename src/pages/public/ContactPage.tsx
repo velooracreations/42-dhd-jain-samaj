@@ -29,19 +29,19 @@ export function ContactPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         <Card className="p-8 space-y-5">
-          <h2 className="font-display text-2xl font-semibold text-[#17413C]">
+          <h2 className="font-display text-2xl font-semibold text-[#1B2A4A]">
             {lang === 'gu' ? ORG_CONTACT.full_trust_gu : ORG_CONTACT.full_trust_en}
           </h2>
-          <div className="space-y-4 text-sm text-[#1E2423]">
+          <div className="space-y-4 text-sm text-[#1A1D24]">
             <p className="flex items-start gap-3">
-              <MapPin className="h-5 w-5 text-[#6F511C] shrink-0 mt-0.5" />
+              <MapPin className="h-5 w-5 text-[#755219] shrink-0 mt-0.5" />
               <span>{lang === 'gu' ? ORG_CONTACT.address_gu : ORG_CONTACT.address_en}</span>
             </p>
-            <a href={`tel:${ORG_CONTACT.phone_raw}`} className="flex items-center gap-3 hover:text-[#17413C] font-medium">
-              <Phone className="h-5 w-5 text-[#6F511C]" /> {ORG_CONTACT.phone}
+            <a href={`tel:${ORG_CONTACT.phone_raw}`} className="flex items-center gap-3 hover:text-[#1B2A4A] font-medium">
+              <Phone className="h-5 w-5 text-[#755219]" /> {ORG_CONTACT.phone}
             </a>
-            <a href={`mailto:${ORG_CONTACT.email}`} className="flex items-center gap-3 hover:text-[#17413C] font-medium">
-              <Mail className="h-5 w-5 text-[#6F511C]" /> {ORG_CONTACT.email}
+            <a href={`mailto:${ORG_CONTACT.email}`} className="flex items-center gap-3 hover:text-[#1B2A4A] font-medium">
+              <Mail className="h-5 w-5 text-[#755219]" /> {ORG_CONTACT.email}
             </a>
           </div>
           <a href={ORG_CONTACT.maps_url} target="_blank" rel="noreferrer" className="inline-block">
@@ -50,7 +50,7 @@ export function ContactPage() {
         </Card>
 
         <Card className="p-8">
-          <h2 className="font-display text-2xl font-semibold text-[#17413C] mb-4">
+          <h2 className="font-display text-2xl font-semibold text-[#1B2A4A] mb-4">
             {lang === 'gu' ? 'સંદેશ મોકલો' : 'Send an Inquiry'}
           </h2>
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -64,30 +64,30 @@ export function ContactPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <Card id="privacy" className="p-6 scroll-mt-24">
-          <div className="flex items-center gap-2 text-[#17413C] font-semibold mb-2">
+          <div className="flex items-center gap-2 text-[#1B2A4A] font-semibold mb-2">
             <Shield className="h-4 w-4" /> {lang === 'gu' ? 'ગોપનીયતા નીતિ' : 'Privacy Policy'}
           </div>
-          <p className="text-sm text-[#4D5553] leading-relaxed">
+          <p className="text-sm text-[#515866] leading-relaxed">
             Public visitors never have access to private member phone numbers, residential addresses, family trees, or
             matrimonial profiles. All private sections enforce PostgreSQL Row Level Security (RLS), authentication, and{' '}
             <code>noindex</code> headers.
           </p>
         </Card>
         <Card id="terms" className="p-6 scroll-mt-24">
-          <div className="flex items-center gap-2 text-[#17413C] font-semibold mb-2">
+          <div className="flex items-center gap-2 text-[#1B2A4A] font-semibold mb-2">
             <Shield className="h-4 w-4" /> {lang === 'gu' ? 'નિયમો અને શરતો' : 'Terms & Conditions'}
           </div>
-          <p className="text-sm text-[#4D5553] leading-relaxed">
+          <p className="text-sm text-[#515866] leading-relaxed">
             Community data is strictly for Samaj networking, education, family connection, invitations, and verified
             matrimonial introductions. Scraping, unsolicited bulk messaging, or republishing member contacts is
             prohibited.
           </p>
         </Card>
         <Card id="dpdp" className="p-6 scroll-mt-24">
-          <div className="flex items-center gap-2 text-[#17413C] font-semibold mb-2">
+          <div className="flex items-center gap-2 text-[#1B2A4A] font-semibold mb-2">
             <Shield className="h-4 w-4" /> {lang === 'gu' ? 'DPDP સંમતિ' : 'DPDP Act Consent'}
           </div>
-          <p className="text-sm text-[#4D5553] leading-relaxed">
+          <p className="text-sm text-[#515866] leading-relaxed">
             Data collection requires explicit consent, and guardian consent is required for minors. Verified members may
             submit correction, export, or deletion requests anytime inside Account Privacy Settings.
           </p>

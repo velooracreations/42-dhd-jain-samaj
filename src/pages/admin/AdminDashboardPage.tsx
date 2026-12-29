@@ -261,27 +261,27 @@ export function AdminDashboardPage() {
       </div>
 
       {/* Role-gated Tabs */}
-      <div className="flex flex-wrap gap-2 border-b border-[#E4DDD0] pb-3">
-        <button type="button" onClick={() => setTab('overview')} className={`px-4 py-2 rounded-lg text-sm font-medium cursor-pointer min-h-[40px] ${tab === 'overview' ? 'bg-[#17413C] text-[#FCFAF5]' : 'bg-white border border-[#E4DDD0] text-[#1E2423]'}`}>
+      <div className="flex flex-wrap gap-2 border-b border-[#DDD7CC] pb-3">
+        <button type="button" onClick={() => setTab('overview')} className={`px-4 py-2 rounded-lg text-sm font-medium cursor-pointer min-h-[40px] ${tab === 'overview' ? 'bg-[#1B2A4A] text-[#FAF8F3]' : 'bg-white border border-[#DDD7CC] text-[#1A1D24]'}`}>
           Overview & Setup
         </button>
         {canApprove && (
-          <button type="button" onClick={() => setTab('approvals')} className={`px-4 py-2 rounded-lg text-sm font-medium cursor-pointer min-h-[40px] ${tab === 'approvals' ? 'bg-[#17413C] text-[#FCFAF5]' : 'bg-white border border-[#E4DDD0] text-[#1E2423]'}`}>
+          <button type="button" onClick={() => setTab('approvals')} className={`px-4 py-2 rounded-lg text-sm font-medium cursor-pointer min-h-[40px] ${tab === 'approvals' ? 'bg-[#1B2A4A] text-[#FAF8F3]' : 'bg-white border border-[#DDD7CC] text-[#1A1D24]'}`}>
             Approvals ({totalPending})
           </button>
         )}
         {canImportOrBank && (
-          <button type="button" onClick={() => setTab('import')} className={`px-4 py-2 rounded-lg text-sm font-medium cursor-pointer min-h-[40px] ${tab === 'import' ? 'bg-[#17413C] text-[#FCFAF5]' : 'bg-white border border-[#E4DDD0] text-[#1E2423]'}`}>
+          <button type="button" onClick={() => setTab('import')} className={`px-4 py-2 rounded-lg text-sm font-medium cursor-pointer min-h-[40px] ${tab === 'import' ? 'bg-[#1B2A4A] text-[#FAF8F3]' : 'bg-white border border-[#DDD7CC] text-[#1A1D24]'}`}>
             CSV Importer
           </button>
         )}
         {canCms && (
-          <button type="button" onClick={() => setTab('cms')} className={`px-4 py-2 rounded-lg text-sm font-medium cursor-pointer min-h-[40px] ${tab === 'cms' ? 'bg-[#17413C] text-[#FCFAF5]' : 'bg-white border border-[#E4DDD0] text-[#1E2423]'}`}>
+          <button type="button" onClick={() => setTab('cms')} className={`px-4 py-2 rounded-lg text-sm font-medium cursor-pointer min-h-[40px] ${tab === 'cms' ? 'bg-[#1B2A4A] text-[#FAF8F3]' : 'bg-white border border-[#DDD7CC] text-[#1A1D24]'}`}>
             CMS & Events
           </button>
         )}
         {canImportOrBank && (
-          <button type="button" onClick={() => setTab('audit')} className={`px-4 py-2 rounded-lg text-sm font-medium cursor-pointer min-h-[40px] ${tab === 'audit' ? 'bg-[#17413C] text-[#FCFAF5]' : 'bg-white border border-[#E4DDD0] text-[#1E2423]'}`}>
+          <button type="button" onClick={() => setTab('audit')} className={`px-4 py-2 rounded-lg text-sm font-medium cursor-pointer min-h-[40px] ${tab === 'audit' ? 'bg-[#1B2A4A] text-[#FAF8F3]' : 'bg-white border border-[#DDD7CC] text-[#1A1D24]'}`}>
             Audit & Inquiries ({state.auditLogs.length})
           </button>
         )}
@@ -299,22 +299,22 @@ export function AdminDashboardPage() {
               { label: 'Flagged Profiles', val: pendingReports.length },
             ].map((k) => (
               <Card key={k.label} className="p-5">
-                <p className="text-xs text-[#4D5553]">{k.label}</p>
-                <p className="mt-1 font-display text-3xl font-bold text-[#17413C]">{k.val}</p>
+                <p className="text-xs text-[#515866]">{k.label}</p>
+                <p className="mt-1 font-display text-3xl font-bold text-[#1B2A4A]">{k.val}</p>
               </Card>
             ))}
           </div>
 
-          <Card className="p-6 bg-[#F2EDE2] border-[#B98B3E]/45 space-y-3">
+          <Card className="p-6 bg-[#F2EEE6] border-[#B8863B]/45 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-display text-2xl font-semibold text-[#17413C] flex items-center gap-2">
+              <h2 className="font-display text-2xl font-semibold text-[#1B2A4A] flex items-center gap-2">
                 <Shield className="h-5 w-5" /> Supabase Production Database Checklist
               </h2>
               <Badge tone={state.dbStatus === 'live' ? 'green' : 'amber'}>
                 {state.dbStatus === 'live' ? 'Live Connected' : 'SQL Migration Pending'}
               </Badge>
             </div>
-            <ol className="list-decimal list-inside text-sm text-[#1E2423] space-y-1.5">
+            <ol className="list-decimal list-inside text-sm text-[#1A1D24] space-y-1.5">
               <li>Open Supabase SQL Editor for project <code>gjldldvmhhfjprxfayti</code> (<code>42jainsetu@gmail.com</code>).</li>
               <li>Run <code>supabase/schema.sql</code> (39 relational tables + enums + trigram/FK indexes).</li>
               <li>Run <code>supabase/rls.sql</code> (hardened RLS policies, guard triggers, masked directory RPC & Storage buckets).</li>
@@ -324,20 +324,20 @@ export function AdminDashboardPage() {
           </Card>
 
           <Card className="p-6">
-            <h2 className="font-display text-2xl font-semibold text-[#17413C]">
+            <h2 className="font-display text-2xl font-semibold text-[#1B2A4A]">
               Historical 2022 Printed Vastipatrak Distribution (Families by Zone)
             </h2>
-            <p className="text-xs text-[#4D5553] mb-5">
+            <p className="text-xs text-[#515866] mb-5">
               Reference data from Aug 2022 Supplement Page 7 (1,001 total families). Not live DB member counts.
             </p>
             <div className="h-72 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={chartData}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E4DDD0" />
-                  <XAxis dataKey="zone" tick={{ fontSize: 12, fill: '#1E2423' }} />
-                  <YAxis tick={{ fontSize: 12, fill: '#1E2423' }} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#DDD7CC" />
+                  <XAxis dataKey="zone" tick={{ fontSize: 12, fill: '#1A1D24' }} />
+                  <YAxis tick={{ fontSize: 12, fill: '#1A1D24' }} />
                   <Tooltip />
-                  <Bar dataKey="families" fill="#17413C" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="families" fill="#1B2A4A" radius={[6, 6, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -348,9 +348,9 @@ export function AdminDashboardPage() {
       {tab === 'approvals' && canApprove && (
         <div className="space-y-6">
           <Card className="p-6 space-y-3">
-            <h2 className="font-display text-2xl font-semibold text-[#17413C] flex items-center gap-2"><Users className="h-5 w-5" /> Pending Members ({pendingMembers.length})</h2>
-            {pendingMembers.length === 0 ? <p className="text-sm text-[#4D5553]">All clear.</p> : pendingMembers.map((m) => (
-              <div key={m.id} className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E4DDD0] pt-3 text-sm">
+            <h2 className="font-display text-2xl font-semibold text-[#1B2A4A] flex items-center gap-2"><Users className="h-5 w-5" /> Pending Members ({pendingMembers.length})</h2>
+            {pendingMembers.length === 0 ? <p className="text-sm text-[#515866]">All clear.</p> : pendingMembers.map((m) => (
+              <div key={m.id} className="flex flex-wrap items-center justify-between gap-3 border-t border-[#DDD7CC] pt-3 text-sm">
                 <div><strong>{m.full_name_en}</strong> · {m.native_village} → {m.current_city}</div>
                 <div className="flex gap-2">
                   <Button size="sm" onClick={() => updateMemberStatus(m.id, 'verified')}><Check className="h-4 w-4" /> Approve</Button>
@@ -361,9 +361,9 @@ export function AdminDashboardPage() {
           </Card>
 
           <Card className="p-6 space-y-3">
-            <h2 className="font-display text-2xl font-semibold text-[#17413C]">Invitations ({pendingInv.length}) & Shok Sandesh ({pendingShok.length})</h2>
+            <h2 className="font-display text-2xl font-semibold text-[#1B2A4A]">Invitations ({pendingInv.length}) & Shok Sandesh ({pendingShok.length})</h2>
             {pendingInv.map((inv) => (
-              <div key={inv.id} className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E4DDD0] pt-3 text-sm">
+              <div key={inv.id} className="flex flex-wrap items-center justify-between gap-3 border-t border-[#DDD7CC] pt-3 text-sm">
                 <div><Badge tone="gold">Invitation</Badge> <strong>{inv.title_en}</strong> · {inv.host_name}</div>
                 <div className="flex gap-2">
                   <Button size="sm" onClick={() => updateInvitationStatus(inv.id, 'approved')}>Approve</Button>
@@ -372,7 +372,7 @@ export function AdminDashboardPage() {
               </div>
             ))}
             {pendingShok.map((sh) => (
-              <div key={sh.id} className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E4DDD0] pt-3 text-sm">
+              <div key={sh.id} className="flex flex-wrap items-center justify-between gap-3 border-t border-[#DDD7CC] pt-3 text-sm">
                 <div><Badge tone="shok">Shok Sandesh</Badge> <strong>{sh.deceased_name_en}</strong> · {sh.family_name}</div>
                 <div className="flex gap-2">
                   <Button size="sm" variant="shok" onClick={() => updateShokStatus(sh.id, 'approved')}>Verify & Publish</Button>
@@ -380,15 +380,15 @@ export function AdminDashboardPage() {
                 </div>
               </div>
             ))}
-            {pendingInv.length === 0 && pendingShok.length === 0 && <p className="text-sm text-[#4D5553]">All clear.</p>}
+            {pendingInv.length === 0 && pendingShok.length === 0 && <p className="text-sm text-[#515866]">All clear.</p>}
           </Card>
 
           <Card className="p-6 space-y-3">
-            <h2 className="font-display text-2xl font-semibold text-[#17413C]">
+            <h2 className="font-display text-2xl font-semibold text-[#1B2A4A]">
               Matrimonial ({pendingMat.length}), Reports ({pendingReports.length}), Tree ({pendingRels.length}), Scholarships ({pendingApps.length}), DPDP ({pendingDpdp.length})
             </h2>
             {pendingReports.map((rep) => (
-              <div key={rep.id} className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E4DDD0] pt-3 text-sm">
+              <div key={rep.id} className="flex flex-wrap items-center justify-between gap-3 border-t border-[#DDD7CC] pt-3 text-sm">
                 <div><Badge tone="red">Flagged Profile</Badge> <strong>{rep.reported_profile_code}</strong> — {rep.reason}</div>
                 <div className="flex gap-2">
                   <Button size="sm" variant="danger" onClick={() => resolveMatrimonialReport(rep.id, 'suspend')}>Suspend Profile</Button>
@@ -397,19 +397,19 @@ export function AdminDashboardPage() {
               </div>
             ))}
             {pendingMat.map((p) => (
-              <div key={p.id} className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E4DDD0] pt-3 text-sm">
+              <div key={p.id} className="flex flex-wrap items-center justify-between gap-3 border-t border-[#DDD7CC] pt-3 text-sm">
                 <div><Badge tone="burgundy">Matrimonial</Badge> <strong>{p.full_name}</strong> ({p.profile_code})</div>
                 <Button size="sm" onClick={() => updateMatrimonialStatus(p.id, 'verified')}>Verify</Button>
               </div>
             ))}
             {pendingRels.map((r) => (
-              <div key={r.id} className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E4DDD0] pt-3 text-sm">
+              <div key={r.id} className="flex flex-wrap items-center justify-between gap-3 border-t border-[#DDD7CC] pt-3 text-sm">
                 <div><Badge tone="gold">Tree Edge</Badge> {r.relation}</div>
                 <Button size="sm" onClick={() => approveRelationship(r.id)}>Approve Edge</Button>
               </div>
             ))}
             {pendingApps.map((a) => (
-              <div key={a.id} className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E4DDD0] pt-3 text-sm">
+              <div key={a.id} className="flex flex-wrap items-center justify-between gap-3 border-t border-[#DDD7CC] pt-3 text-sm">
                 <div><Badge tone="neutral">Scholarship</Badge> <strong>{a.applicant_name}</strong> · {a.scholarship_title}</div>
                 <div className="flex gap-2">
                   <Button size="sm" onClick={() => updateScholarshipStatus(a.id, 'approved')}>Approve</Button>
@@ -418,7 +418,7 @@ export function AdminDashboardPage() {
               </div>
             ))}
             {pendingDpdp.map((d) => (
-              <div key={d.id} className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E4DDD0] pt-3 text-sm">
+              <div key={d.id} className="flex flex-wrap items-center justify-between gap-3 border-t border-[#DDD7CC] pt-3 text-sm">
                 <div><Badge tone="amber">DPDP {d.request_type}</Badge> {d.details}</div>
                 <div className="flex gap-2">
                   <Button size="sm" onClick={() => resolveDataRequest(d.id, 'approved')}>Approve</Button>
@@ -427,7 +427,7 @@ export function AdminDashboardPage() {
               </div>
             ))}
             {pendingMat.length === 0 && pendingReports.length === 0 && pendingRels.length === 0 && pendingApps.length === 0 && pendingDpdp.length === 0 && (
-              <p className="text-sm text-[#4D5553]">All clear.</p>
+              <p className="text-sm text-[#515866]">All clear.</p>
             )}
           </Card>
         </div>
@@ -436,21 +436,21 @@ export function AdminDashboardPage() {
       {tab === 'import' && canImportOrBank && (
         <Card className="p-6 space-y-5">
           <div className="flex items-start gap-3">
-            <Upload className="h-6 w-6 text-[#17413C] mt-1" />
+            <Upload className="h-6 w-6 text-[#1B2A4A] mt-1" />
             <div>
-              <h2 className="font-display text-2xl font-semibold text-[#17413C]">Vastipatrak CSV Staging Importer</h2>
-              <p className="text-sm text-[#4D5553]">
+              <h2 className="font-display text-2xl font-semibold text-[#1B2A4A]">Vastipatrak CSV Staging Importer</h2>
+              <p className="text-sm text-[#515866]">
                 Upload verified CSV exports extracted offline from the 334-page Vastipatrak PDF. Automatically creates
                 matching family records and flags duplicates before committing as <strong>Pending</strong>.
               </p>
             </div>
           </div>
-          <input type="file" accept=".csv" onChange={handleCsvUpload} aria-label="Upload Vastipatrak CSV" className="block w-full text-sm file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-[#17413C] file:text-white cursor-pointer" />
+          <input type="file" accept=".csv" onChange={handleCsvUpload} aria-label="Upload Vastipatrak CSV" className="block w-full text-sm file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-[#1B2A4A] file:text-white cursor-pointer" />
           {staged.length > 0 && (
             <div className="space-y-3">
-              <div className="overflow-x-auto border border-[#E4DDD0] rounded-xl">
+              <div className="overflow-x-auto border border-[#DDD7CC] rounded-xl">
                 <table className="w-full text-xs text-left">
-                  <thead className="bg-[#F2EDE2] text-[#1E2423]">
+                  <thead className="bg-[#F2EEE6] text-[#1A1D24]">
                     <tr>
                       <th className="p-2.5">Name</th>
                       <th className="p-2.5">Family ID</th>
@@ -459,7 +459,7 @@ export function AdminDashboardPage() {
                       <th className="p-2.5">Duplicate Score</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E4DDD0]">
+                  <tbody className="divide-y divide-[#DDD7CC]">
                     {staged.map((s, idx) => (
                       <tr key={idx} className={s.dupScore >= 0.7 ? 'bg-red-50' : ''}>
                         <td className="p-2.5 font-medium">{s.fullName}</td>
@@ -482,7 +482,7 @@ export function AdminDashboardPage() {
         <div className="space-y-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <Card className="p-6">
-              <h2 className="font-display text-2xl font-semibold text-[#17413C] mb-4 flex items-center gap-2"><FileText className="h-5 w-5" /> Publish Bilingual News</h2>
+              <h2 className="font-display text-2xl font-semibold text-[#1B2A4A] mb-4 flex items-center gap-2"><FileText className="h-5 w-5" /> Publish Bilingual News</h2>
               <form onSubmit={handleAddNews} className="space-y-3">
                 <Input label="Title (English)" value={newsForm.title_en} onChange={(e) => setNewsForm({ ...newsForm, title_en: e.target.value })} required />
                 <Input label="Title (Gujarati)" value={newsForm.title_gu} onChange={(e) => setNewsForm({ ...newsForm, title_gu: e.target.value })} />
@@ -501,7 +501,7 @@ export function AdminDashboardPage() {
             </Card>
 
             <Card className="p-6">
-              <h2 className="font-display text-2xl font-semibold text-[#17413C] mb-4 flex items-center gap-2"><CalendarPlus className="h-5 w-5" /> Publish Community Event</h2>
+              <h2 className="font-display text-2xl font-semibold text-[#1B2A4A] mb-4 flex items-center gap-2"><CalendarPlus className="h-5 w-5" /> Publish Community Event</h2>
               <form onSubmit={handleAddEvent} className="space-y-3">
                 <Input label="Event Title (EN)" value={eventForm.title_en} onChange={(e) => setEventForm({ ...eventForm, title_en: e.target.value })} required />
                 <Input label="Event Title (GU)" value={eventForm.title_gu} onChange={(e) => setEventForm({ ...eventForm, title_gu: e.target.value })} />
@@ -518,18 +518,18 @@ export function AdminDashboardPage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <Card className="p-6 space-y-3">
-              <h3 className="font-display text-xl font-semibold text-[#17413C]">Published Articles ({state.news.length})</h3>
+              <h3 className="font-display text-xl font-semibold text-[#1B2A4A]">Published Articles ({state.news.length})</h3>
               {state.news.map((n) => (
-                <div key={n.id} className="flex items-center justify-between gap-2 border-t border-[#E4DDD0] pt-2.5 text-sm">
+                <div key={n.id} className="flex items-center justify-between gap-2 border-t border-[#DDD7CC] pt-2.5 text-sm">
                   <span className="truncate">{n.title_en}</span>
                   <Button size="sm" variant="ghost" className="text-red-700" onClick={() => deleteNewsArticle(n.id)}>Delete</Button>
                 </div>
               ))}
             </Card>
             <Card className="p-6 space-y-3">
-              <h3 className="font-display text-xl font-semibold text-[#17413C]">Published Events ({state.events.length})</h3>
-              {state.events.length === 0 ? <p className="text-sm text-[#4D5553]">No events published.</p> : state.events.map((ev) => (
-                <div key={ev.id} className="flex items-center justify-between gap-2 border-t border-[#E4DDD0] pt-2.5 text-sm">
+              <h3 className="font-display text-xl font-semibold text-[#1B2A4A]">Published Events ({state.events.length})</h3>
+              {state.events.length === 0 ? <p className="text-sm text-[#515866]">No events published.</p> : state.events.map((ev) => (
+                <div key={ev.id} className="flex items-center justify-between gap-2 border-t border-[#DDD7CC] pt-2.5 text-sm">
                   <span className="truncate">{ev.title_en}</span>
                   <Button size="sm" variant="ghost" className="text-red-700" onClick={() => deleteEvent(ev.id)}>Delete</Button>
                 </div>
@@ -539,11 +539,11 @@ export function AdminDashboardPage() {
 
           {canImportOrBank && (
             <Card className="p-6 space-y-4">
-              <h2 className="font-display text-2xl font-semibold text-[#17413C] flex items-center gap-2"><Lock className="h-5 w-5" /> Trust Governance Settings</h2>
-              <div className="rounded-xl bg-[#F2EDE2] p-4 flex flex-wrap items-center justify-between gap-4 text-sm">
+              <h2 className="font-display text-2xl font-semibold text-[#1B2A4A] flex items-center gap-2"><Lock className="h-5 w-5" /> Trust Governance Settings</h2>
+              <div className="rounded-xl bg-[#F2EEE6] p-4 flex flex-wrap items-center justify-between gap-4 text-sm">
                 <div>
                   <p className="font-semibold">Public Affiliated Trust Bank Details</p>
-                  <p className="text-xs text-[#4D5553]">Keep OFF until the committee formally approves online display of Aug 2022 supplement bank account numbers.</p>
+                  <p className="text-xs text-[#515866]">Keep OFF until the committee formally approves online display of Aug 2022 supplement bank account numbers.</p>
                 </div>
                 <Button size="sm" variant={state.publicBankDetailsEnabled ? 'primary' : 'outline'} onClick={togglePublicBankDetails}>
                   {state.publicBankDetailsEnabled ? 'Enabled' : 'Gated OFF'}
@@ -557,9 +557,9 @@ export function AdminDashboardPage() {
       {tab === 'audit' && canImportOrBank && (
         <div className="space-y-6">
           <Card className="p-6 overflow-x-auto">
-            <h2 className="font-display text-2xl font-semibold text-[#17413C] mb-4">Contact Inquiries ({state.contactInquiries.length})</h2>
-            {state.contactInquiries.length === 0 ? <p className="text-sm text-[#4D5553]">No inquiries submitted yet.</p> : (
-              <div className="divide-y divide-[#E4DDD0] text-sm">
+            <h2 className="font-display text-2xl font-semibold text-[#1B2A4A] mb-4">Contact Inquiries ({state.contactInquiries.length})</h2>
+            {state.contactInquiries.length === 0 ? <p className="text-sm text-[#515866]">No inquiries submitted yet.</p> : (
+              <div className="divide-y divide-[#DDD7CC] text-sm">
                 {state.contactInquiries.map((inq) => (
                   <div key={inq.id} className="py-3">
                     <strong>{inq.name}</strong> ({inq.contact}) — {inq.message}
@@ -570,12 +570,12 @@ export function AdminDashboardPage() {
           </Card>
 
           <Card className="p-6 overflow-x-auto">
-            <h2 className="font-display text-2xl font-semibold text-[#17413C] mb-4">Immutable Audit Log</h2>
+            <h2 className="font-display text-2xl font-semibold text-[#1B2A4A] mb-4">Immutable Audit Log</h2>
             {state.auditLogs.length === 0 ? (
-              <p className="text-sm text-[#4D5553]">No audit events recorded yet.</p>
+              <p className="text-sm text-[#515866]">No audit events recorded yet.</p>
             ) : (
               <table className="w-full text-xs text-left">
-                <thead className="bg-[#F2EDE2]">
+                <thead className="bg-[#F2EEE6]">
                   <tr>
                     <th className="p-2.5">Timestamp</th>
                     <th className="p-2.5">Actor</th>
@@ -583,7 +583,7 @@ export function AdminDashboardPage() {
                     <th className="p-2.5">Summary</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E4DDD0]">
+                <tbody className="divide-y divide-[#DDD7CC]">
                   {state.auditLogs.map((log) => (
                     <tr key={log.id}>
                       <td className="p-2.5 font-mono">{new Date(log.created_at).toLocaleString()}</td>
