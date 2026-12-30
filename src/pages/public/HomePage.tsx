@@ -55,7 +55,7 @@ export function HomePage() {
       {/* =====================================================================
           1. FULL-BLEED CINEMATIC ARCHITECTURAL HERO (100dvh-safe, zero clutter)
       ===================================================================== */}
-      <section className="relative min-h-[82dvh] sm:min-h-[92dvh] w-full flex flex-col justify-end overflow-hidden bg-[#1C1614]">
+      <section className="relative min-h-[78dvh] md:min-h-[70dvh] lg:min-h-[90dvh] w-full flex flex-col justify-end overflow-hidden bg-[#1C1614]">
         <img
           src="/images/hero-prestige.webp"
           alt="White Makrana marble Digambar Jain temple courtyard glowing softly at twilight"
@@ -116,7 +116,7 @@ export function HomePage() {
               </div>
             </div>
 
-            <div className="hidden lg:flex flex-col items-end gap-1.5 text-right text-xs font-mono text-[#F7F3EC] animate-hero-in pb-1 [text-shadow:0_1px_8px_rgba(0,0,0,0.6)]">
+            <div className="hidden md:flex flex-col items-start lg:items-end gap-1.5 text-left lg:text-right text-xs font-mono text-[#F7F3EC] animate-hero-in pb-1 [text-shadow:0_1px_8px_rgba(0,0,0,0.6)]">
               <span className="text-[#F2DCAE] font-medium uppercase tracking-[0.16em]">
                 {ORG_CONTACT.motto_en}
               </span>
@@ -149,10 +149,10 @@ export function HomePage() {
             </p>
           </div>
 
-          {/* Asymmetrical Bento Grid */}
+          {/* Asymmetrical Bento Grid (1-col mobile, spacious 2-col tablet portrait, 8/4+4/4/4+6/6 desktop) */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6">
-            {/* Tile 1: E-Vastipatrak (Wide Feature — col-span-8) */}
-            <Link to="/directory" className="group md:col-span-8 bezel-outer block transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] hover:-translate-y-1">
+            {/* Tile 1: E-Vastipatrak (Full-width tablet, col-span-8 desktop) */}
+            <Link to="/directory" className="group md:col-span-12 lg:col-span-8 bezel-outer block transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] hover:-translate-y-1">
               <div className="bezel-inner h-full overflow-hidden grid grid-cols-1 sm:grid-cols-12">
                 <div className="sm:col-span-7 p-7 sm:p-10 flex flex-col justify-between gap-6">
                   <div>
@@ -189,8 +189,8 @@ export function HomePage() {
               </div>
             </Link>
 
-            {/* Tile 2: Matrimonial (Obsidian Luxury Dark Tile — col-span-4) */}
-            <Link to="/matrimonial" className="group md:col-span-4 bezel-outer block transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] hover:-translate-y-1">
+            {/* Tile 2: Matrimonial (Obsidian Luxury Dark Tile — col-span-6 tablet, col-span-4 desktop) */}
+            <Link to="/matrimonial" className="group md:col-span-6 lg:col-span-4 bezel-outer block transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] hover:-translate-y-1">
               <div className="bezel-inner-dark h-full p-7 sm:p-9 flex flex-col justify-between gap-8">
                 <div>
                   <div className="flex items-center justify-between mb-8">
@@ -218,7 +218,7 @@ export function HomePage() {
             </Link>
 
             {/* Tile 3: Family Tree */}
-            <Link to="/family-tree" className="group md:col-span-4 bezel-outer block transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] hover:-translate-y-1">
+            <Link to="/family-tree" className="group md:col-span-6 lg:col-span-4 bezel-outer block transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] hover:-translate-y-1">
               <div className="bezel-inner h-full p-7 flex flex-col justify-between gap-6">
                 <div>
                   <div className="h-10 w-10 rounded-full bg-[#1C1614]/[0.05] text-[#1C1614] flex items-center justify-center mb-5">
@@ -238,7 +238,7 @@ export function HomePage() {
             </Link>
 
             {/* Tile 4: Digital Invitations */}
-            <Link to="/invitations" className="group md:col-span-4 bezel-outer block transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] hover:-translate-y-1">
+            <Link to="/invitations" className="group md:col-span-6 lg:col-span-4 bezel-outer block transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] hover:-translate-y-1">
               <div className="bezel-inner h-full p-7 flex flex-col justify-between gap-6">
                 <div>
                   <div className="h-10 w-10 rounded-full bg-[#C49A52]/[0.16] text-[#6E4D18] flex items-center justify-center mb-5">
@@ -258,7 +258,7 @@ export function HomePage() {
             </Link>
 
             {/* Tile 5: Shok Sandesh (Calm Monochrome Stone) */}
-            <Link to="/shok-sandesh" className="group md:col-span-4 bezel-outer block transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] hover:-translate-y-1">
+            <Link to="/shok-sandesh" className="group md:col-span-6 lg:col-span-4 bezel-outer block transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] hover:-translate-y-1">
               <div className="bezel-inner-calm h-full p-7 flex flex-col justify-between gap-6">
                 <div>
                   <div className="h-10 w-10 rounded-full bg-black/[0.06] text-[#1F1F1F] flex items-center justify-center mb-5">
@@ -277,8 +277,8 @@ export function HomePage() {
               </div>
             </Link>
 
-            {/* Tile 6: Scholarships (col-span-6 with warm photo strip) */}
-            <Link to="/scholarships" className="group md:col-span-6 bezel-outer block transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] hover:-translate-y-1">
+            {/* Tile 6: Scholarships (full-width tablet, col-span-6 desktop with warm photo strip) */}
+            <Link to="/scholarships" className="group md:col-span-12 lg:col-span-6 bezel-outer block transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] hover:-translate-y-1">
               <div className="bezel-inner h-full overflow-hidden grid grid-cols-1 sm:grid-cols-12">
                 <div className="sm:col-span-7 p-7 flex flex-col justify-between gap-5">
                   <div>
@@ -304,8 +304,8 @@ export function HomePage() {
               </div>
             </Link>
 
-            {/* Tile 7: Downloads & Events quick split (col-span-6) */}
-            <div className="md:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
+            {/* Tile 7: Downloads & Events quick split (full-width tablet, col-span-6 desktop) */}
+            <div className="md:col-span-12 lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
               <Link to="/downloads" className="group bezel-outer block transition-transform duration-700 hover:-translate-y-1">
                 <div className="bezel-inner h-full p-7 flex flex-col justify-between gap-5">
                   <div>
@@ -558,7 +558,7 @@ export function HomePage() {
             </IslandLink>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-14 border-t border-[#1C1614]/15 divide-y md:divide-y-0 divide-[#1C1614]/15">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 lg:gap-x-14 border-t border-[#1C1614]/15 divide-y md:divide-y-0 divide-[#1C1614]/15">
             {state.orgs.slice(0, 8).map((org, idx) => (
               <div
                 key={org.id}

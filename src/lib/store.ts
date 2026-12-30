@@ -83,9 +83,9 @@ const INITIAL_NEWS: NewsArticle[] = [
     summary_gu:
       'જૈન કેળવણી મંડળ, તલોદ સ્કોલરશીપ ફંડ, સ્ત્રી કેળવણી ફંડ તથા JITO, MYSY અને NMMS જેવી યોજનાઓની એક જ સ્થળે માહિતી.',
     body_en:
-      'All educational assistance notices, Shield Puraskar forms, and renewal guidelines previously hosted on 42dhdjainsamaj.com are organized in our Education & Scholarships section. Verified students will be able to submit supporting documents privately to authorized trustees once PDF cycles open.',
+      'All educational assistance notices, Shield Puraskar forms, and renewal guidelines are organized inside our Education & Scholarships section. Verified students will be able to submit supporting documents privately to authorized trustees once approved PDF cycles are uploaded.',
     body_gu:
-      'અગાઉ 42dhdjainsamaj.com પર ઉપલબ્ધ તમામ શૈક્ષણિક સહાય સૂચનાઓ અને શીલ્ડ પુરસ્કાર ફોર્મ હવે શિક્ષણ અને શિષ્યવૃત્તિ વિભાગમાં વ્યવસ્થિત કરવામાં આવ્યા છે.',
+      'તમામ શૈક્ષણિક સહાય સૂચનાઓ અને શીલ્ડ પુરસ્કાર ફોર્મની વિગતો શિક્ષણ અને શિષ્યવૃત્તિ વિભાગમાં વ્યવસ્થિત કરવામાં આવી છે.',
     cover_image_url: '/images/education-heritage.webp',
     author_name: 'Education & Welfare Desk',
     is_featured: false,

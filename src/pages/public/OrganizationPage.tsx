@@ -74,7 +74,7 @@ export function OrganizationPage() {
             </button>
           ))}
         </div>
-        <div className="relative w-full md:w-72 shrink-0">
+        <div className="relative w-full md:w-64 lg:w-72 shrink-0">
           <Search className="h-4 w-4 text-[#5E534C] absolute left-3 top-3" />
           <input
             id="org-search"

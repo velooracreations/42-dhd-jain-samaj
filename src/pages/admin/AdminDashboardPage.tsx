@@ -260,28 +260,28 @@ export function AdminDashboardPage() {
         )}
       </div>
 
-      {/* Role-gated Tabs */}
-      <div className="flex flex-wrap gap-2 border-b border-[#E2DBD0] pb-3">
-        <button type="button" onClick={() => setTab('overview')} className={`px-4 py-2 rounded-lg text-sm font-medium cursor-pointer min-h-[40px] ${tab === 'overview' ? 'bg-[#8F3B29] text-[#FFFFFF]' : 'bg-white border border-[#E2DBD0] text-[#1C1614]'}`}>
+      {/* Role-gated Tabs (smooth horizontal scroll on narrow mobile/tablet screens) */}
+      <div className="flex flex-nowrap overflow-x-auto gap-2 border-b border-[#E2DBD0] pb-3 -mx-1 px-1">
+        <button type="button" onClick={() => setTab('overview')} className={`shrink-0 whitespace-nowrap px-4 py-2 rounded-lg text-sm font-medium cursor-pointer min-h-[40px] ${tab === 'overview' ? 'bg-[#8F3B29] text-[#FFFFFF]' : 'bg-white border border-[#E2DBD0] text-[#1C1614]'}`}>
           Overview & Setup
         </button>
         {canApprove && (
-          <button type="button" onClick={() => setTab('approvals')} className={`px-4 py-2 rounded-lg text-sm font-medium cursor-pointer min-h-[40px] ${tab === 'approvals' ? 'bg-[#8F3B29] text-[#FFFFFF]' : 'bg-white border border-[#E2DBD0] text-[#1C1614]'}`}>
+          <button type="button" onClick={() => setTab('approvals')} className={`shrink-0 whitespace-nowrap px-4 py-2 rounded-lg text-sm font-medium cursor-pointer min-h-[40px] ${tab === 'approvals' ? 'bg-[#8F3B29] text-[#FFFFFF]' : 'bg-white border border-[#E2DBD0] text-[#1C1614]'}`}>
             Approvals ({totalPending})
           </button>
         )}
         {canImportOrBank && (
-          <button type="button" onClick={() => setTab('import')} className={`px-4 py-2 rounded-lg text-sm font-medium cursor-pointer min-h-[40px] ${tab === 'import' ? 'bg-[#8F3B29] text-[#FFFFFF]' : 'bg-white border border-[#E2DBD0] text-[#1C1614]'}`}>
+          <button type="button" onClick={() => setTab('import')} className={`shrink-0 whitespace-nowrap px-4 py-2 rounded-lg text-sm font-medium cursor-pointer min-h-[40px] ${tab === 'import' ? 'bg-[#8F3B29] text-[#FFFFFF]' : 'bg-white border border-[#E2DBD0] text-[#1C1614]'}`}>
             CSV Importer
           </button>
         )}
         {canCms && (
-          <button type="button" onClick={() => setTab('cms')} className={`px-4 py-2 rounded-lg text-sm font-medium cursor-pointer min-h-[40px] ${tab === 'cms' ? 'bg-[#8F3B29] text-[#FFFFFF]' : 'bg-white border border-[#E2DBD0] text-[#1C1614]'}`}>
+          <button type="button" onClick={() => setTab('cms')} className={`shrink-0 whitespace-nowrap px-4 py-2 rounded-lg text-sm font-medium cursor-pointer min-h-[40px] ${tab === 'cms' ? 'bg-[#8F3B29] text-[#FFFFFF]' : 'bg-white border border-[#E2DBD0] text-[#1C1614]'}`}>
             CMS & Events
           </button>
         )}
         {canImportOrBank && (
-          <button type="button" onClick={() => setTab('audit')} className={`px-4 py-2 rounded-lg text-sm font-medium cursor-pointer min-h-[40px] ${tab === 'audit' ? 'bg-[#8F3B29] text-[#FFFFFF]' : 'bg-white border border-[#E2DBD0] text-[#1C1614]'}`}>
+          <button type="button" onClick={() => setTab('audit')} className={`shrink-0 whitespace-nowrap px-4 py-2 rounded-lg text-sm font-medium cursor-pointer min-h-[40px] ${tab === 'audit' ? 'bg-[#8F3B29] text-[#FFFFFF]' : 'bg-white border border-[#E2DBD0] text-[#1C1614]'}`}>
             Audit & Inquiries ({state.auditLogs.length})
           </button>
         )}

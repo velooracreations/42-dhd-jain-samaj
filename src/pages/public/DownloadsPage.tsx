@@ -29,7 +29,7 @@ export function DownloadsPage() {
           as="h1"
           eyebrow={lang === 'gu' ? 'ફોર્મ અને દસ્તાવેજો' : 'Document Archive'}
           title={lang === 'gu' ? 'ડાઉનલોડ સેન્ટર' : 'Download Center'}
-          subtitle="Migrated categories from 42dhdjainsamaj.com (Kelvani, Jivan Surbhi, Kutumb Suraksha, Vardhman Utkarsh, Arthik/Medical Sahay, Bandharan)."
+          subtitle="Organized document categories (Kelvani, Jivan Surbhi, Kutumb Suraksha, Vardhman Utkarsh, Arthik/Medical Sahay, Bandharan) ready for direct committee uploads. No documents are taken from external websites."
         />
       </div>
 
@@ -105,7 +105,7 @@ export function DownloadsPage() {
           <div className="space-y-4 text-sm text-[#5E534C]">
             <p>{lang === 'gu' ? preview.description_gu : preview.description_en}</p>
             <p className="bg-[#F7F3EC] border-l-2 border-[#8F3B29] p-4 text-[#1C1614]">
-              <strong>Storage Status:</strong> Authorized administrators upload official PDFs into Supabase Storage bucket <code>public-media</code> (or member-gated paths). Original printed PDFs from the existing portal remain accessible via the source link until re-uploaded and version-stamped by the committee.
+              <strong>Storage Status:</strong> Authorized administrators upload official committee-approved PDFs directly into Supabase Storage (<code>public-media</code> or member-gated paths). No files are imported or downloaded from external websites.
             </p>
           </div>
         )}

@@ -118,8 +118,8 @@ export const SCHOLARSHIP_CATALOG: ScholarshipItem[] = [
     title_en: 'JITO Scholarship & Higher Education Assistance',
     title_gu: 'જીટો (JITO) શિષ્યવૃત્તિ અને ઉચ્ચ શિક્ષણ સહાય',
     provider_type: 'external_jain',
-    eligibility_en: 'External Jain community scholarship program referenced on 42dhdjainsamaj.com. Verify current cycle dates on official portal.',
-    eligibility_gu: '42dhdjainsamaj.com પર સૂચિબદ્ધ બાહ્ય જૈન શિષ્યવૃત્તિ યોજના. સત્તાવાર પોર્ટલ પર અંતિમ તારીખ તપાસો.',
+    eligibility_en: 'External Jain community scholarship program. Verify current cycle dates on the official portal.',
+    eligibility_gu: 'બાહ્ય જૈન શિષ્યવૃત્તિ યોજના. સત્તાવાર પોર્ટલ પર અંતિમ તારીખ તપાસો.',
     external_url: 'https://jito.org/',
     accepts_online_application: false,
   },
@@ -136,19 +136,18 @@ export const SCHOLARSHIP_CATALOG: ScholarshipItem[] = [
   },
 ];
 
-// VERIFIED DOWNLOAD CENTER CATALOG (mirrors existing 42dhdjainsamaj.com categories — PDFs uploaded by Admin into Supabase Storage)
+// DOWNLOAD CENTER CATALOG (category structure for reference only — zero documents taken from external websites; PDFs uploaded directly by Admin into Supabase Storage)
 export const DOWNLOAD_CATALOG: DownloadDoc[] = [
   {
     id: 'doc-1',
     title_en: 'Jain Kelvani Mandal — Scholarship Application Form',
     title_gu: 'જૈન કેળવણી મંડળ — શિષ્યવૃત્તિ અરજી ફોર્મ',
     category: 'scholarship_forms',
-    description_en: 'Official educational scholarship request form for verified Samaj students. PDF file linked once uploaded by Admin in Supabase Storage.',
-    description_gu: 'સમાજના વિદ્યાર્થીઓ માટે સત્તાવાર શિષ્યવૃત્તિ અરજી ફોર્મ.',
+    description_en: 'Official educational scholarship request form for verified Samaj students. Available once uploaded directly by the committee in Supabase Storage.',
+    description_gu: 'સમાજના વિદ્યાર્થીઓ માટે સત્તાવાર શિષ્યવૃત્તિ અરજી ફોર્મ. સમિતિ દ્વારા અપલોડ થયા બાદ ઉપલબ્ધ થશે.',
     version_label: 'Committee PDF Pending Upload',
     published_date: '2026-01-01',
     access_level: 'public',
-    external_source_url: 'https://42dhdjainsamaj.com/',
   },
   {
     id: 'doc-2',
@@ -160,7 +159,6 @@ export const DOWNLOAD_CATALOG: DownloadDoc[] = [
     version_label: 'Committee PDF Pending Upload',
     published_date: '2026-01-01',
     access_level: 'public',
-    external_source_url: 'https://42dhdjainsamaj.com/',
   },
   {
     id: 'doc-3',
@@ -172,7 +170,6 @@ export const DOWNLOAD_CATALOG: DownloadDoc[] = [
     version_label: 'Committee PDF Pending Upload',
     published_date: '2026-01-01',
     access_level: 'public',
-    external_source_url: 'https://42dhdjainsamaj.com/',
   },
   {
     id: 'doc-4',
@@ -184,7 +181,6 @@ export const DOWNLOAD_CATALOG: DownloadDoc[] = [
     version_label: 'Committee PDF Pending Upload',
     published_date: '2026-01-01',
     access_level: 'public',
-    external_source_url: 'https://42dhdjainsamaj.com/',
   },
   {
     id: 'doc-5',
@@ -196,7 +192,6 @@ export const DOWNLOAD_CATALOG: DownloadDoc[] = [
     version_label: 'Committee PDF Pending Upload',
     published_date: '2026-01-01',
     access_level: 'public',
-    external_source_url: 'https://42dhdjainsamaj.com/',
   },
   {
     id: 'doc-6',
@@ -208,7 +203,6 @@ export const DOWNLOAD_CATALOG: DownloadDoc[] = [
     version_label: 'Committee PDF Pending Upload',
     published_date: '2026-01-01',
     access_level: 'members_only',
-    external_source_url: 'https://42dhdjainsamaj.com/',
   },
   {
     id: 'doc-7',

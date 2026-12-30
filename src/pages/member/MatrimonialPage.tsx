@@ -165,7 +165,7 @@ export function MatrimonialPage() {
       ) : (
         <>
           {/* Filters */}
-          <Card className="p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <Card className="p-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
             <select value={gender} onChange={(e) => setGender(e.target.value as typeof gender)} className="rounded-lg border border-[#DDD3C7] px-3 py-2.5 text-sm min-h-[44px]">
               <option value="all">Brides & Grooms</option>
               <option value="bride">Bride</option>

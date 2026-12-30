@@ -141,8 +141,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <BrandLogo calm={isShokMode} size="sm" />
           </Link>
 
-          {/* Desktop Center Nav */}
-          <nav ref={navRef} className="hidden lg:flex items-center gap-0.5" aria-label="Main navigation">
+          {/* Desktop Center Nav (xl+ prevents crowded pill on iPad landscape 1024px) */}
+          <nav ref={navRef} className="hidden xl:flex items-center gap-0.5" aria-label="Main navigation">
             {navGroups.map((group) => (
               <div
                 key={group.label}
@@ -219,8 +219,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
               </button>
             </div>
 
-            {/* Desktop Member / Admin Pill */}
-            <div className="hidden lg:flex items-center gap-1.5">
+            {/* Desktop Member / Admin Pill (xl+) */}
+            <div className="hidden xl:flex items-center gap-1.5">
               {state.session ? (
                 <>
                   <Link
@@ -266,13 +266,50 @@ export function Layout({ children }: { children: React.ReactNode }) {
               )}
             </div>
 
-            {/* Morphing Hamburger → X Trigger (Mobile/Tablet) */}
+            {/* Tablet Quick Action Pill (md → xl) */}
+            <div className="hidden md:flex xl:hidden items-center gap-1.5">
+              {state.session ? (
+                <>
+                  <Link
+                    to="/dashboard"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-[13px] font-medium bg-[#EDE7DC] text-[#1C1614] hover:bg-[#E2DBD0]"
+                  >
+                    <LayoutDashboard className="h-3.5 w-3.5" strokeWidth={1.6} />
+                    <span>{t(lang, 'navDashboard')}</span>
+                  </Link>
+                  {isAdmin && (
+                    <Link
+                      to="/admin"
+                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-[13px] font-medium bg-[#8F3B29] text-white hover:bg-[#6E2A1C]"
+                      aria-label={t(lang, 'navAdmin')}
+                    >
+                      <Shield className="h-3.5 w-3.5" strokeWidth={1.6} />
+                      <span className="hidden lg:inline">{t(lang, 'navAdmin')}</span>
+                    </Link>
+                  )}
+                </>
+              ) : (
+                <Link
+                  to="/login"
+                  className={cn(
+                    'inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[13px] font-semibold transition-colors',
+                    isShokMode
+                      ? 'bg-[#1F1F1F] text-white hover:bg-[#383838]'
+                      : 'bg-[#1C1614] text-[#F7F3EC] hover:bg-[#2D2420]'
+                  )}
+                >
+                  <span>{t(lang, 'navLogin')}</span>
+                </Link>
+              )}
+            </div>
+
+            {/* Morphing Hamburger → X Trigger (Mobile & Tablet) */}
             <button
               type="button"
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label="Toggle menu"
               aria-expanded={mobileOpen}
-              className="lg:hidden relative h-10 w-10 rounded-full bg-[#1C1614] text-[#F7F3EC] flex items-center justify-center cursor-pointer shrink-0"
+              className="xl:hidden relative h-10 w-10 rounded-full bg-[#1C1614] text-[#F7F3EC] flex items-center justify-center cursor-pointer shrink-0"
             >
               <span className={cn('absolute h-[1.5px] w-4 bg-current transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]', mobileOpen ? 'rotate-45 translate-y-0' : '-translate-y-[4px]')} />
               <span className={cn('absolute h-[1.5px] w-4 bg-current transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]', mobileOpen ? '-rotate-45 translate-y-0' : 'translate-y-[4px]')} />
@@ -281,16 +318,16 @@ export function Layout({ children }: { children: React.ReactNode }) {
         </div>
       </header>
 
-      {/* SCREEN-FILLING GLASS OVERLAY MENU (Mobile & Tablet) */}
+      {/* SCREEN-FILLING GLASS OVERLAY MENU (Mobile 1-col & Tablet 2-col) */}
       <div
         className={cn(
-          'no-print fixed inset-0 z-30 lg:hidden backdrop-blur-3xl bg-[#1C1614]/94 text-[#F7F3EC] transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] overflow-y-auto pt-24 pb-28 px-6',
+          'no-print fixed inset-0 z-30 xl:hidden backdrop-blur-3xl bg-[#1C1614]/94 text-[#F7F3EC] transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] overflow-y-auto pt-24 pb-28 px-6 md:px-10',
           mobileOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         )}
         aria-hidden={!mobileOpen}
       >
-        <div className="max-w-md mx-auto space-y-8">
-          <div className="flex flex-col space-y-1">
+        <div className="max-w-md md:max-w-3xl mx-auto space-y-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 md:gap-x-10 space-y-1 md:space-y-0">
             {[
               { label: t(lang, 'navHome'), to: '/' },
               { label: t(lang, 'navDirectory'), to: '/directory' },
@@ -301,15 +338,17 @@ export function Layout({ children }: { children: React.ReactNode }) {
               { label: t(lang, 'navOrganization'), to: '/organization' },
               { label: t(lang, 'navScholarships'), to: '/scholarships' },
               { label: t(lang, 'navDownloads'), to: '/downloads' },
+              { label: t(lang, 'navEvents'), to: '/events' },
+              { label: t(lang, 'navNews'), to: '/news' },
               { label: t(lang, 'navContact'), to: '/contact' },
             ].map((item, idx) => (
               <Link
                 key={item.to}
                 to={item.to}
                 onClick={() => setMobileOpen(false)}
-                style={{ transitionDelay: mobileOpen ? `${idx * 35}ms` : '0ms' }}
+                style={{ transitionDelay: mobileOpen ? `${idx * 28}ms` : '0ms' }}
                 className={cn(
-                  'py-2.5 border-b border-white/10 font-display text-2xl font-medium flex items-center justify-between transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]',
+                  'py-3 border-b border-white/10 font-display text-2xl font-medium flex items-center justify-between transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:text-[#E8CCA0]',
                   mobileOpen ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
                 )}
               >
@@ -319,25 +358,30 @@ export function Layout({ children }: { children: React.ReactNode }) {
             ))}
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 pt-2">
+          <div className="flex flex-col md:flex-row md:items-center gap-3 pt-2">
             {state.session ? (
               <>
                 <Link to="/dashboard" onClick={() => setMobileOpen(false)} className="flex-1 text-center py-3 rounded-full bg-[#F7F3EC] text-[#1C1614] text-sm font-semibold">
                   {t(lang, 'navDashboard')}
                 </Link>
-                <button type="button" onClick={handleLogout} className="px-5 py-3 rounded-full ring-1 ring-white/25 text-sm font-medium">
+                {isAdmin && (
+                  <Link to="/admin" onClick={() => setMobileOpen(false)} className="md:px-6 text-center py-3 rounded-full bg-[#8F3B29] text-white text-sm font-semibold">
+                    {t(lang, 'navAdmin')}
+                  </Link>
+                )}
+                <button type="button" onClick={handleLogout} className="px-5 py-3 rounded-full ring-1 ring-white/25 text-sm font-medium cursor-pointer">
                   {t(lang, 'navLogout')}
                 </button>
               </>
             ) : (
-              <Link to="/login" onClick={() => setMobileOpen(false)} className="w-full text-center py-3.5 rounded-full bg-[#E8CCA0] text-[#1C1614] text-sm font-semibold">
+              <Link to="/login" onClick={() => setMobileOpen(false)} className="w-full md:flex-1 text-center py-3.5 rounded-full bg-[#E8CCA0] text-[#1C1614] text-sm font-semibold">
                 {t(lang, 'navLogin')}
               </Link>
             )}
             <button
               type="button"
               onClick={toggleSeniorFont}
-              className="w-full py-2.5 rounded-full ring-1 ring-white/20 text-xs text-white/80"
+              className="w-full md:w-auto md:px-6 py-2.5 md:py-3 rounded-full ring-1 ring-white/20 text-xs text-white/85 cursor-pointer"
             >
               {seniorFont ? t(lang, 'seniorTextOff') : t(lang, 'seniorTextOn')}
             </button>
@@ -353,12 +397,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
       {/* Architectural Dark Footer */}
       <footer
         className={cn(
-          'no-print pb-24 md:pb-0',
+          'no-print pb-24 lg:pb-0',
           isShokMode ? 'bg-[#1F1F1F] text-[#E5E3DF]' : 'bg-[#1C1614] text-[#EDE7DC]'
         )}
       >
         <div className="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12">
             <div className="lg:col-span-5 space-y-5">
               <BrandLogo calm={isShokMode} dark={true} size="lg" />
               <p className="text-sm text-[#EDE7DC] leading-relaxed max-w-sm">
@@ -427,12 +471,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
         </div>
       </footer>
 
-      {/* Slim Floating Bottom Dock on Mobile (< md) */}
+      {/* Slim Floating Bottom Dock on Mobile & Tablet Portrait (< lg) */}
       <nav
-        aria-label="Mobile quick dock"
-        className="no-print md:hidden fixed bottom-3 inset-x-3 z-40 pb-[env(safe-area-inset-bottom)]"
+        aria-label="Mobile and tablet quick dock"
+        className="no-print lg:hidden fixed bottom-3 md:bottom-4 inset-x-3 z-40 pb-[env(safe-area-inset-bottom)]"
       >
-        <div className="max-w-sm mx-auto rounded-full bg-[#1C1614]/92 backdrop-blur-2xl ring-1 ring-white/15 shadow-[0_14px_34px_rgba(0,0,0,0.28)] grid grid-cols-5 px-1.5 py-1.5">
+        <div className="max-w-sm md:max-w-lg mx-auto rounded-full bg-[#1C1614]/92 backdrop-blur-2xl ring-1 ring-white/15 shadow-[0_14px_34px_rgba(0,0,0,0.28)] grid grid-cols-5 px-1.5 md:px-3 py-1.5 md:py-2 gap-0.5 md:gap-1">
           {[
             { to: '/', label: lang === 'gu' ? 'હોમ' : 'Home', icon: Home },
             { to: '/directory', label: lang === 'gu' ? 'ડિરે.' : 'Directory', icon: Users },
@@ -447,11 +491,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 key={item.to}
                 to={item.to}
                 className={cn(
-                  'flex flex-col items-center justify-center gap-0.5 rounded-full py-1.5 text-xs font-medium transition-colors',
-                  active ? 'bg-white/15 text-[#E8CCA0]' : 'text-white/70 hover:text-white'
+                  'flex flex-col md:flex-row items-center justify-center gap-0.5 md:gap-1.5 rounded-full py-1.5 md:py-2 text-xs font-medium transition-colors',
+                  active ? 'bg-white/15 text-[#E8CCA0]' : 'text-white/75 hover:text-white'
                 )}
               >
-                <Icon className="h-4 w-4" strokeWidth={1.5} />
+                <Icon className="h-4 w-4 shrink-0" strokeWidth={1.5} />
                 <span>{item.label}</span>
               </Link>
             );
@@ -460,7 +504,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       </nav>
 
       {/* Toasts */}
-      <div className="no-print fixed bottom-24 md:bottom-6 right-5 z-[60] flex flex-col gap-2 max-w-sm">
+      <div className="no-print fixed bottom-24 lg:bottom-6 right-5 z-[60] flex flex-col gap-2 max-w-sm">
         {toasts.map((toast) => (
           <div
             key={toast.id}
