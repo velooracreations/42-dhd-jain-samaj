@@ -11,7 +11,7 @@ export function BrandLogo({
   size?: 'sm' | 'md' | 'lg';
 }) {
   const { lang } = useApp();
-  const imgSize = size === 'sm' ? 'h-10 w-10 sm:h-11 sm:w-11' : size === 'lg' ? 'h-16 w-16 sm:h-[72px] sm:w-[72px]' : 'h-12 w-12';
+  const imgSize = size === 'sm' ? 'h-8 w-8 sm:h-9 sm:w-9' : size === 'lg' ? 'h-16 w-16 sm:h-[72px] sm:w-[72px]' : 'h-12 w-12';
 
   // High-contrast color matrix (every combination >= 6:1 WCAG AA/AAA!)
   const textMain = calm && dark ? 'text-white' : calm ? 'text-[#222222]' : dark ? 'text-[#FFFFFF]' : 'text-[#1E3A8A]';
@@ -37,10 +37,10 @@ export function BrandLogo({
       <div className="min-w-0">
         {size === 'sm' ? (
           <>
-            <div className={`font-display font-bold tracking-tight text-[12px] sm:text-[14px] leading-[1.35] whitespace-nowrap ${textMain}`}>
+            <div className={`font-display font-bold tracking-tight text-[12px] sm:text-[13px] leading-[1.2] whitespace-nowrap ${textMain}`}>
               {lang === 'gu' ? 'શ્રી બેતાલીસ દશાહુમ્મડ' : 'Shri Betalis Dasha Hummad'}
             </div>
-            <div className={`text-[11px] font-semibold tracking-[0.03em] leading-[1.28] whitespace-nowrap ${textSub}`}>
+            <div className={`text-[10.5px] sm:text-[11px] font-medium tracking-[0.02em] leading-[1.2] whitespace-nowrap ${textSub}`}>
               {lang === 'gu' ? 'દિ. જૈન ચોખલા પંચ મુમુક્ષુ સમાજ' : 'Digambar Jain Chokhala Panch'}
             </div>
           </>

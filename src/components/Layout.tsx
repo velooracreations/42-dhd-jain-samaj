@@ -34,6 +34,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
+  const [navHidden, setNavHidden] = useState(false);
+  const lastScrollYRef = useRef(0);
   const navRef = useRef<HTMLElement>(null);
 
   const isHome = location.pathname === '/';
@@ -42,19 +44,33 @@ export function Layout({ children }: { children: React.ReactNode }) {
     state.session?.role || ''
   );
 
-  // Close menus cleanly on any route navigation (including browser back/forward)
+  // Close menus cleanly and reveal header on any route navigation
   useEffect(() => {
     setMobileOpen(false);
     setOpenMenu(null);
+    setNavHidden(false);
+    lastScrollYRef.current = 0;
   }, [location.pathname]);
 
-  // Subtle depth elevation when scrolling past hero
+  // Frosted glass elevation + smooth auto-hide on scroll down, reveal on scroll up
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 20);
+      const delta = y - lastScrollYRef.current;
+      if (y < 64 || mobileOpen || openMenu) {
+        setNavHidden(false);
+      } else if (delta > 8) {
+        setNavHidden(true);
+      } else if (delta < -6) {
+        setNavHidden(false);
+      }
+      lastScrollYRef.current = y;
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  }, [mobileOpen, openMenu]);
 
   useEffect(() => {
     document.documentElement.classList.toggle('shok-mode', isShokMode);
@@ -142,22 +158,31 @@ export function Layout({ children }: { children: React.ReactNode }) {
         Skip to main content
       </a>
 
-      {/* FLUID FLOATING ISLAND NAVBAR (detached glass pill, zero glued top bar clutter!) */}
-      <header className="no-print fixed top-3 sm:top-4 inset-x-0 z-40 px-3 sm:px-6 pointer-events-none">
+      {/* SLIM FROSTED GLASS FLOATING NAVBAR (auto-hides on scroll down, reveals on scroll up) */}
+      <header
+        onFocusCapture={() => setNavHidden(false)}
+        className={cn(
+          'no-print fixed top-2.5 sm:top-3 inset-x-0 z-40 px-3 sm:px-5 pointer-events-none transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]',
+          navHidden ? '-translate-y-[140%] opacity-0' : 'translate-y-0 opacity-100'
+        )}
+      >
         <div
           className={cn(
-            'pointer-events-auto max-w-7xl mx-auto rounded-full backdrop-blur-2xl px-3.5 sm:px-5 h-[60px] sm:h-[64px] flex items-center justify-between gap-2.5 sm:gap-3 transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]',
+            'pointer-events-auto max-w-7xl mx-auto rounded-full backdrop-blur-2xl backdrop-saturate-[1.8] px-2.5 sm:px-4 h-[48px] sm:h-[52px] flex items-center justify-between gap-2 sm:gap-3 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] border',
             isShokMode
               ? cn(
-                  'bg-white/95 ring-1 ring-[#1F1F1F]/15',
-                  scrolled ? 'shadow-[0_12px_34px_-10px_rgba(0,0,0,0.16)]' : 'shadow-[0_8px_28px_rgba(0,0,0,0.08)]'
+                  scrolled
+                    ? 'bg-white/80 border-white/75 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_10px_28px_-12px_rgba(0,0,0,0.18)]'
+                    : 'bg-white/70 border-white/65 shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_8px_24px_-12px_rgba(0,0,0,0.12)]'
                 )
               : cn(
-                  scrolled ? 'bg-white/[0.98] ring-1 ring-[#0F172A]/[0.15] shadow-[0_16px_42px_-14px_rgba(15,23,42,0.28)]' : 'bg-white/95 ring-1 ring-[#0F172A]/[0.12] shadow-[0_10px_34px_-12px_rgba(15,23,42,0.2)]'
+                  scrolled
+                    ? 'bg-white/78 border-white/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_14px_34px_-14px_rgba(15,23,42,0.24)]'
+                    : 'bg-white/68 border-white/60 shadow-[inset_0_1px_0_rgba(255,255,255,0.88),0_10px_28px_-12px_rgba(15,23,42,0.20)]'
                 )
           )}
         >
-          <Link to="/" onClick={() => setMobileOpen(false)} className="pl-0.5 sm:pl-1 shrink-0 rounded-full">
+          <Link to="/" onClick={() => setMobileOpen(false)} className="pl-0.5 shrink-0 rounded-full">
             <BrandLogo calm={isShokMode} size="sm" />
           </Link>
 
@@ -178,12 +203,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
                     type="button"
                     onClick={() => setOpenMenu(openMenu === group.label ? null : group.label)}
                     className={cn(
-                      'inline-flex items-center gap-1 px-3.5 py-2 rounded-full text-sm transition-colors cursor-pointer whitespace-nowrap min-h-[40px]',
+                      'inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-[13px] transition-colors cursor-pointer whitespace-nowrap min-h-[34px]',
                       groupActive
                         ? isShokMode
-                          ? 'bg-[#EBEAE6] text-[#1F1F1F] font-semibold'
-                          : 'bg-[#1E3A8A]/[0.09] text-[#1E3A8A] font-semibold'
-                        : 'font-medium text-[#0F172A] hover:bg-[#0F172A]/[0.06]'
+                          ? 'bg-[#18181B]/10 text-[#1F1F1F] font-semibold'
+                          : 'bg-[#1E3A8A]/12 text-[#1E3A8A] font-semibold'
+                        : 'font-medium text-[#0F172A] hover:bg-[#0F172A]/[0.07]'
                     )}
                     aria-expanded={openMenu === group.label}
                     aria-haspopup="menu"
@@ -197,7 +222,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   </button>
                   {openMenu === group.label && (
                     <div className="absolute left-1/2 -translate-x-1/2 top-full pt-2.5 w-60 z-50" role="menu">
-                      <div className="rounded-2xl bg-white/98 backdrop-blur-xl ring-1 ring-[#0F172A]/12 shadow-[0_22px_50px_-14px_rgba(15,23,42,0.24)] p-1.5">
+                      <div className="rounded-2xl bg-white/88 backdrop-blur-2xl backdrop-saturate-150 border border-white/75 shadow-[0_20px_48px_-14px_rgba(15,23,42,0.24)] p-1.5">
                         {group.children!.map((child) => {
                           const childActive =
                             location.pathname === child.to || location.pathname.startsWith(`${child.to}/`);
@@ -208,12 +233,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
                               role="menuitem"
                               onClick={() => setOpenMenu(null)}
                               className={cn(
-                                'flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors',
+                                'flex items-center justify-between px-3.5 py-2 rounded-xl text-[13px] font-medium transition-colors',
                                 childActive
                                   ? isShokMode
                                     ? 'bg-[#EBEAE6] text-[#1F1F1F] font-semibold'
-                                    : 'bg-[#0F172A] text-[#F8FAFC]'
-                                  : 'text-[#0F172A] hover:bg-[#F8FAFC]'
+                                    : 'bg-[#1E3A8A] text-white'
+                                  : 'text-[#0F172A] hover:bg-[#0F172A]/[0.06]'
                               )}
                             >
                               <span>{child.label}</span>
@@ -230,7 +255,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </nav>
 
           {/* Right Utilities */}
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 shrink-0">
             {/* Desktop A+ Senior Text Toggle */}
             <button
               type="button"
@@ -239,27 +264,27 @@ export function Layout({ children }: { children: React.ReactNode }) {
               aria-label={seniorFont ? t(lang, 'seniorTextOff') : t(lang, 'seniorTextOn')}
               title={seniorFont ? t(lang, 'seniorTextOff') : t(lang, 'seniorTextOn')}
               className={cn(
-                'hidden xl:inline-flex items-center justify-center rounded-full px-2.5 min-h-[34px] text-xs font-semibold cursor-pointer transition-colors ring-1',
+                'hidden xl:inline-flex items-center justify-center rounded-full px-2.5 h-[30px] text-xs font-semibold cursor-pointer transition-colors border',
                 seniorFont
                   ? isShokMode
-                    ? 'bg-[#1F1F1F] text-white ring-[#1F1F1F]'
-                    : 'bg-[#1E3A8A] text-white ring-[#1E3A8A]'
-                  : 'bg-transparent text-[#334155] ring-[#0F172A]/15 hover:text-[#0F172A] hover:bg-[#0F172A]/[0.05]'
+                    ? 'bg-[#1F1F1F] text-white border-[#1F1F1F]'
+                    : 'bg-[#1E3A8A] text-white border-[#1E3A8A]'
+                  : 'bg-white/45 text-[#0F172A] border-[#0F172A]/15 hover:bg-white/80'
               )}
             >
               A+
             </button>
 
-            <div className="inline-flex items-center rounded-full bg-[#0F172A]/[0.06] p-0.5" role="group" aria-label="Language switcher">
+            <div className="inline-flex items-center rounded-full bg-[#0F172A]/[0.07] p-0.5 border border-white/50" role="group" aria-label="Language switcher">
               <button
                 type="button"
                 onClick={() => setLang('en')}
                 aria-pressed={lang === 'en'}
                 className={cn(
-                  'min-w-[34px] px-2.5 py-1 rounded-full text-xs font-semibold cursor-pointer transition-colors min-h-[30px] text-center',
+                  'min-w-[32px] px-2 py-0.5 rounded-full text-xs font-semibold cursor-pointer transition-colors h-[26px] text-center',
                   lang === 'en'
-                    ? isShokMode ? 'bg-[#1F1F1F] text-white' : 'bg-[#0F172A] text-[#F8FAFC]'
-                    : 'text-[#334155] hover:text-[#0F172A]'
+                    ? isShokMode ? 'bg-[#1F1F1F] text-white' : 'bg-[#0F172A] text-white'
+                    : 'text-[#0F172A]/80 hover:text-[#0F172A]'
                 )}
               >
                 EN
@@ -269,10 +294,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 onClick={() => setLang('gu')}
                 aria-pressed={lang === 'gu'}
                 className={cn(
-                  'min-w-[34px] px-2.5 py-1 rounded-full text-xs font-semibold cursor-pointer transition-colors min-h-[30px] text-center',
+                  'min-w-[32px] px-2 py-0.5 rounded-full text-xs font-semibold cursor-pointer transition-colors h-[26px] text-center',
                   lang === 'gu'
-                    ? isShokMode ? 'bg-[#1F1F1F] text-white' : 'bg-[#0F172A] text-[#F8FAFC]'
-                    : 'text-[#334155] hover:text-[#0F172A]'
+                    ? isShokMode ? 'bg-[#1F1F1F] text-white' : 'bg-[#0F172A] text-white'
+                    : 'text-[#0F172A]/80 hover:text-[#0F172A]'
                 )}
               >
                 ગુ
@@ -285,7 +310,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 <>
                   <Link
                     to="/dashboard"
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-[13px] font-medium bg-[#F1F5F9] text-[#0F172A] hover:bg-[#E2E8F0]"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/75 text-[#0F172A] border border-[#0F172A]/12 hover:bg-white h-[32px]"
                   >
                     <LayoutDashboard className="h-3.5 w-3.5" strokeWidth={1.6} />
                     <span>{t(lang, 'navDashboard')}</span>
@@ -293,7 +318,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   {isAdmin && (
                     <Link
                       to="/admin"
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-[13px] font-medium bg-[#1E3A8A] text-white hover:bg-[#172554]"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#1E3A8A] text-white hover:bg-[#172554] h-[32px]"
                     >
                       <Shield className="h-3.5 w-3.5" strokeWidth={1.6} />
                       <span>{t(lang, 'navAdmin')}</span>
@@ -303,23 +328,23 @@ export function Layout({ children }: { children: React.ReactNode }) {
                     type="button"
                     onClick={handleLogout}
                     aria-label={t(lang, 'navLogout')}
-                    className="h-9 w-9 rounded-full text-[#334155] hover:bg-[#0F172A]/8 flex items-center justify-center cursor-pointer"
+                    className="h-8 w-8 rounded-full text-[#334155] hover:bg-[#0F172A]/10 flex items-center justify-center cursor-pointer"
                   >
-                    <LogOut className="h-4 w-4" strokeWidth={1.6} />
+                    <LogOut className="h-3.5 w-3.5" strokeWidth={1.7} />
                   </button>
                 </>
               ) : (
                 <Link
                   to="/login"
                   className={cn(
-                    'group inline-flex items-center gap-2.5 rounded-full pl-4 pr-1.5 py-1.5 text-[13px] font-semibold transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]',
+                    'group inline-flex items-center gap-2 rounded-full pl-3.5 pr-1 h-[34px] text-xs font-semibold transition-all duration-300',
                     isShokMode
                       ? 'bg-[#1F1F1F] text-white hover:bg-[#383838]'
-                      : 'bg-[#0F172A] text-[#F8FAFC] hover:bg-[#1E293B]'
+                      : 'bg-[#0F172A] text-white hover:bg-[#1E3A8A]'
                   )}
                 >
                   <span>{t(lang, 'navLogin')}</span>
-                  <span className="h-7 w-7 rounded-full bg-white/15 flex items-center justify-center transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                  <span className="h-6 w-6 rounded-full bg-white/15 flex items-center justify-center transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                     <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.8} />
                   </span>
                 </Link>
@@ -332,7 +357,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 <>
                   <Link
                     to="/dashboard"
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-[13px] font-medium bg-[#F1F5F9] text-[#0F172A] hover:bg-[#E2E8F0]"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/75 text-[#0F172A] border border-[#0F172A]/12 hover:bg-white h-[32px]"
                   >
                     <LayoutDashboard className="h-3.5 w-3.5" strokeWidth={1.6} />
                     <span>{t(lang, 'navDashboard')}</span>
@@ -340,7 +365,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   {isAdmin && (
                     <Link
                       to="/admin"
-                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-[13px] font-medium bg-[#1E3A8A] text-white hover:bg-[#172554]"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-semibold bg-[#1E3A8A] text-white hover:bg-[#172554] h-[32px]"
                       aria-label={t(lang, 'navAdmin')}
                     >
                       <Shield className="h-3.5 w-3.5" strokeWidth={1.6} />
@@ -352,10 +377,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 <Link
                   to="/login"
                   className={cn(
-                    'inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[13px] font-semibold transition-colors',
+                    'inline-flex items-center gap-1.5 rounded-full px-3.5 h-[32px] text-xs font-semibold transition-colors',
                     isShokMode
                       ? 'bg-[#1F1F1F] text-white hover:bg-[#383838]'
-                      : 'bg-[#0F172A] text-[#F8FAFC] hover:bg-[#1E293B]'
+                      : 'bg-[#0F172A] text-white hover:bg-[#1E3A8A]'
                   )}
                 >
                   <span>{t(lang, 'navLogin')}</span>
@@ -370,8 +395,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
               aria-label="Toggle menu"
               aria-expanded={mobileOpen}
               className={cn(
-                'xl:hidden relative h-10 w-10 rounded-full flex items-center justify-center cursor-pointer shrink-0 transition-colors',
-                isShokMode ? 'bg-[#1F1F1F] text-white' : 'bg-[#0F172A] text-[#F8FAFC]'
+                'xl:hidden relative h-8 w-8 sm:h-9 sm:w-9 rounded-full flex items-center justify-center cursor-pointer shrink-0 transition-colors',
+                isShokMode ? 'bg-[#1F1F1F] text-white' : 'bg-[#0F172A] text-white'
               )}
             >
               <span className={cn('absolute h-[1.5px] w-4 bg-current transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]', mobileOpen ? 'rotate-45 translate-y-0' : '-translate-y-[4px]')} />
@@ -480,8 +505,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
         </div>
       </div>
 
-      {/* Main Content (top padding automatically accounts for floating island header on inner pages; Home hero is full-bleed!) */}
-      <main id="main-content" className={cn('flex-1', isHome ? '' : 'pt-20 sm:pt-24')}>
+      {/* Main Content (top padding accounts for slim floating glass header on inner pages; Home hero is full-bleed!) */}
+      <main id="main-content" className={cn('flex-1', isHome ? '' : 'pt-16 sm:pt-20')}>
         {children}
       </main>
 
