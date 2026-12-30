@@ -53,27 +53,27 @@ export function HomePage() {
   return (
     <div className="bg-[#F8FAFC] text-[#0F172A]">
       {/* =====================================================================
-          1. FULL-BLEED CINEMATIC ARCHITECTURAL HERO (100dvh-safe, zero clutter)
+          1. FULL-BLEED RESPONSIVE ARCHITECTURAL HERO (Mobile / Tablet / Laptop / Desktop)
       ===================================================================== */}
-      <section className="relative min-h-[60dvh] md:min-h-[56dvh] lg:min-h-[68dvh] lg:max-h-[620px] w-full flex flex-col justify-end overflow-hidden bg-[#0F172A]">
+      <section className="relative w-full min-h-[72svh] sm:min-h-[68svh] md:min-h-[62svh] lg:h-[100svh] lg:min-h-[580px] lg:max-h-[960px] xl:max-h-[1080px] flex flex-col justify-end overflow-hidden bg-[#0F172A]">
         <img
           src="/images/hero-prestige.webp"
           alt="White Makrana marble Digambar Jain temple courtyard glowing softly at twilight"
           fetchPriority="high"
           decoding="async"
-          className="absolute inset-0 h-full w-full object-cover object-center"
+          className="absolute inset-0 h-full w-full object-cover object-[64%_26%] sm:object-[60%_20%] lg:object-[50%_15%] xl:object-[50%_20%]"
         />
-        {/* Stronger directional dark scrim so EVERY hero word is crystal-clear */}
+        {/* Balanced directional scrim: preserves temple spires & golden glow while keeping text crisp */}
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              'linear-gradient(to top, rgba(15,23,42,0.90) 0%, rgba(15,23,42,0.72) 40%, rgba(15,23,42,0.28) 72%, rgba(15,23,42,0.32) 100%)',
+              'linear-gradient(to top, rgba(15,23,42,0.92) 0%, rgba(15,23,42,0.62) 30%, rgba(15,23,42,0.12) 58%, rgba(15,23,42,0.22) 100%)',
           }}
           aria-hidden="true"
         />
 
-        <div className="relative z-10 max-w-[1600px] mx-auto w-full px-5 sm:px-8 pt-20 pb-8 sm:pb-11 lg:pb-12">
+        <div className="relative z-10 max-w-[1440px] 2xl:max-w-[1600px] mx-auto w-full px-4 sm:px-6 lg:px-8 xl:px-10 pt-24 sm:pt-28 pb-10 sm:pb-12 lg:pb-14">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 lg:gap-8">
             <div className="max-w-2xl animate-hero-in">
               <span className="inline-flex items-center gap-2 rounded-full bg-[#0F172A]/80 backdrop-blur-md ring-1 ring-[#E7C88B]/45 px-3 py-1 text-[11px] font-semibold leading-snug tracking-[0.04em] text-[#F4DDA9] max-w-full">
@@ -145,7 +145,7 @@ export function HomePage() {
       {/* =====================================================================
           2. ASYMMETRICAL DOUBLE-BEZEL BENTO (Signature Agency Ecosystem)
       ===================================================================== */}
-      <section className="max-w-[1600px] mx-auto px-4 sm:px-8 py-8 sm:py-11 lg:py-12">
+      <section className="max-w-[1440px] 2xl:max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 py-8 sm:py-11 lg:py-12">
         <div ref={bentoReveal.ref} className={bentoReveal.className}>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-5 sm:mb-6">
             <div>
@@ -191,7 +191,7 @@ export function HomePage() {
                     </span>
                   </div>
                 </div>
-                <div className="sm:col-span-5 relative h-44 sm:h-full sm:max-h-[240px] overflow-hidden">
+                <div className="sm:col-span-5 relative h-48 sm:h-auto sm:min-h-[210px] overflow-hidden">
                   <img
                     src="/images/community-gathering.webp"
                     alt="Warm heritage hall representing the Jain community"
@@ -306,7 +306,7 @@ export function HomePage() {
                   </div>
                   <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#1E3A8A]">Apply / Details →</span>
                 </div>
-                <div className="sm:col-span-5 h-32 sm:h-full sm:max-h-[180px] overflow-hidden">
+                <div className="sm:col-span-5 h-40 sm:h-auto sm:min-h-[160px] overflow-hidden">
                   <img
                     src="/images/education-heritage.webp"
                     alt="Warm scholarly library representing Jain education"
@@ -357,7 +357,7 @@ export function HomePage() {
           3. OBSIDIAN IMPACT BAND — Architectural numerals & 2022 zone distribution
       ===================================================================== */}
       <section className="bg-[#0F172A] text-[#F8FAFC] py-8 sm:py-11 lg:py-12">
-        <div ref={impactReveal.ref} className={`max-w-[1600px] mx-auto px-5 sm:px-8 space-y-6 ${impactReveal.className}`}>
+        <div ref={impactReveal.ref} className={`max-w-[1440px] 2xl:max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 space-y-6 ${impactReveal.className}`}>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/10 pb-5">
             <div>
               <span className="inline-block rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-mono uppercase tracking-[0.16em] text-[#E7C88B] mb-2">
@@ -410,7 +410,7 @@ export function HomePage() {
       {/* =====================================================================
           4. EDITORIAL STORIES, NOTICES & INVITATIONS (Spacious magazine rhythm)
       ===================================================================== */}
-      <section className="max-w-[1600px] mx-auto px-5 sm:px-8 py-8 sm:py-11 lg:py-12">
+      <section className="max-w-[1440px] 2xl:max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 py-8 sm:py-11 lg:py-12">
         <div ref={storiesReveal.ref} className={storiesReveal.className}>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#0F172A]/12 pb-4 mb-5">
             <div>
@@ -559,7 +559,7 @@ export function HomePage() {
           5. AFFILIATED INSTITUTIONS (Clean open archive preview)
       ===================================================================== */}
       <section className="bg-[#F1F5F9] py-8 sm:py-11 lg:py-12">
-        <div ref={trustReveal.ref} className={`max-w-[1600px] mx-auto px-5 sm:px-8 ${trustReveal.className}`}>
+        <div ref={trustReveal.ref} className={`max-w-[1440px] 2xl:max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 ${trustReveal.className}`}>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
             <div>
               <span className="inline-block rounded-full bg-[#0F172A]/[0.06] px-3 py-0.5 text-[11px] font-mono uppercase tracking-[0.16em] text-[#92400E] mb-2">

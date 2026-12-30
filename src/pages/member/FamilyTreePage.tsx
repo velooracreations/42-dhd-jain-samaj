@@ -25,7 +25,7 @@ export function FamilyTreePage() {
   };
 
   return (
-    <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 pt-3 sm:pt-4 pb-8 space-y-3 sm:space-y-4">
+    <div className="max-w-[1440px] 2xl:max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 pt-3 sm:pt-4 pb-8 space-y-3 sm:space-y-4">
       <div className="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="[&>div]:mb-0 [&_span]:mb-1">
           <SectionHeading

@@ -38,7 +38,7 @@ export function DashboardPage() {
   ];
 
   return (
-    <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 pt-3 sm:pt-4 pb-8 space-y-5">
+    <div className="max-w-[1440px] 2xl:max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 pt-3 sm:pt-4 pb-8 space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl bg-[#1E3A8A] text-[#FFFFFF] p-4 sm:p-5">
         <div>
           <h1 className="font-display text-xl sm:text-2xl font-semibold">

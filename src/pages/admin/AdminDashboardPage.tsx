@@ -240,7 +240,7 @@ export function AdminDashboardPage() {
     pendingReports.length;
 
   return (
-    <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 pt-3 sm:pt-4 pb-8 space-y-4">
+    <div className="max-w-[1440px] 2xl:max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 pt-3 sm:pt-4 pb-8 space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <SectionHeading
           as="h1"

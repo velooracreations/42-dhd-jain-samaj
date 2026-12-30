@@ -168,7 +168,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       >
         <div
           className={cn(
-            'pointer-events-auto max-w-[1600px] mx-auto rounded-full backdrop-blur-2xl backdrop-saturate-[1.8] px-2.5 sm:px-4 h-[48px] sm:h-[52px] flex items-center justify-between gap-2 sm:gap-3 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] border',
+            'pointer-events-auto max-w-[1440px] 2xl:max-w-[1600px] mx-auto rounded-full backdrop-blur-2xl backdrop-saturate-[1.8] px-2.5 sm:px-4 h-[48px] sm:h-[52px] flex items-center justify-between gap-2 sm:gap-3 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] border',
             isShokMode
               ? cn(
                   scrolled
@@ -506,7 +506,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       </div>
 
       {/* Main Content (top padding accounts for slim floating glass header on inner pages; Home hero is full-bleed!) */}
-      <main id="main-content" className={cn('flex-1', isHome ? '' : 'pt-14 sm:pt-[68px]')}>
+      <main id="main-content" className={cn('flex-1', isHome ? '' : 'pt-16 sm:pt-[70px]')}>
         {children}
       </main>
 
@@ -517,8 +517,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
           isShokMode ? 'bg-[#1F1F1F] text-[#E5E3DF]' : 'bg-[#0F172A] text-[#F1F5F9]'
         )}
       >
-        <div className="max-w-[1600px] mx-auto px-5 sm:px-8 py-8 sm:py-10">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8">
+        <div className="max-w-[1440px] 2xl:max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 py-8 sm:py-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8">
             <div className="lg:col-span-4 space-y-3">
               <BrandLogo calm={isShokMode} dark={true} size="lg" />
               <div className="space-y-1 text-xs sm:text-sm text-[#F1F5F9] leading-relaxed max-w-md pt-0.5">
@@ -605,7 +605,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       >
         <div
           className={cn(
-            'max-w-sm md:max-w-lg mx-auto rounded-full backdrop-blur-2xl ring-1 ring-white/15 shadow-[0_14px_34px_rgba(0,0,0,0.28)] grid grid-cols-5 px-1.5 md:px-3 py-1.5 md:py-2 gap-0.5 md:gap-1',
+            'max-w-sm md:max-w-md mx-auto rounded-full backdrop-blur-2xl ring-1 ring-white/15 shadow-[0_14px_34px_rgba(0,0,0,0.28)] grid grid-cols-5 px-1.5 md:px-2.5 py-1.5 gap-0.5 md:gap-1',
             isShokMode ? 'bg-[#1F1F1F]/95' : 'bg-[#0F172A]/94'
           )}
         >

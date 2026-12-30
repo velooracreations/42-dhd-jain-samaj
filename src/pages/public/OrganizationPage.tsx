@@ -32,7 +32,7 @@ export function OrganizationPage() {
   });
 
   return (
-    <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 pt-3 sm:pt-4 pb-8 space-y-5">
+    <div className="max-w-[1440px] 2xl:max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 pt-3 sm:pt-4 pb-8 space-y-5">
       <div className="border-b border-[#E2E8F0] pb-4 flex flex-col lg:flex-row lg:items-end justify-between gap-4 [&>div]:mb-0 [&_span]:mb-1">
         <SectionHeading
           as="h1"
@@ -57,18 +57,18 @@ export function OrganizationPage() {
         </strong>
         {lang === 'gu'
           ? 'સમિતિની ચકાસણી બાદ અધિકૃત હોદ્દેદારોની યાદી અહીં પ્રકાશિત થશે.'
-          : `Managed through the Admin CMS after trust verification — zero fabricated member names. Inquiries: ${ORG_CONTACT.phone} · ${ORG_CONTACT.email}.`}
+          : `Managed through the Admin CMS after trust verification — zero fabricated member names. Inquiries: ${ORG_CONTACT.phone ? `${ORG_CONTACT.phone} · ` : ''}${ORG_CONTACT.email}.`}
       </div>
 
       {/* Controls */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#E2E8F0] pb-4">
-        <div className="flex flex-wrap gap-5 text-sm">
+        <div className="flex flex-nowrap overflow-x-auto sm:flex-wrap gap-4 sm:gap-5 text-xs sm:text-sm pb-1">
           {types.map((tp) => (
             <button
               key={tp.key}
               type="button"
               onClick={() => setFilter(tp.key)}
-              className={`pb-1.5 border-b-2 transition-colors cursor-pointer font-medium ${
+              className={`shrink-0 whitespace-nowrap pb-1.5 border-b-2 transition-colors cursor-pointer font-medium ${
                 filter === tp.key
                   ? 'border-[#1E3A8A] text-[#0F172A]'
                   : 'border-transparent text-[#475569] hover:text-[#1E3A8A]'
