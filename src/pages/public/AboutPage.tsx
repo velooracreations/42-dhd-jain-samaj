@@ -15,27 +15,6 @@ export function AboutPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 space-y-16 lg:space-y-20">
-      {/* Official Trust Letterhead Showcase */}
-      <div className="bezel-outer">
-        <div className="bezel-inner p-3 sm:p-5 bg-white">
-          <img
-            src="/images/trust-letterhead.jpg"
-            alt="Official letterhead of Shri Betalis Dasha Hummad Digambar Jain Chokhala Panch Mumukshu Samaj Trust, Chaitanyadham, Dhanap"
-            className="w-full h-auto rounded-xl object-contain"
-            loading="eager"
-            decoding="async"
-          />
-          <div className="mt-3 pt-3 border-t border-[#0F172A]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs font-mono text-[#334155] px-1">
-            <span>
-              {lang === 'gu' ? `રજી. ઓફિસ: ${ORG_CONTACT.reg_office_gu}` : `Reg. Office: ${ORG_CONTACT.reg_office_en}`}
-            </span>
-            <span className="text-[#92400E] font-semibold">
-              {lang === 'gu' ? `રજી. નં.: ${ORG_CONTACT.reg_no_gu}` : `Reg. No.: ${ORG_CONTACT.reg_no_en}`}
-            </span>
-          </div>
-        </div>
-      </div>
-
       {/* Editorial Top Spread */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
         <div className="lg:col-span-6 space-y-5">
