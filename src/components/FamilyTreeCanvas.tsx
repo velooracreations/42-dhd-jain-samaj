@@ -12,9 +12,11 @@ import {
   ListTree,
   Heart,
   MapPin,
-  ArrowRight,
-  Sparkles,
-  Trees,
+  Briefcase,
+  GraduationCap,
+  Users,
+  Calendar,
+  ArrowUpRight,
 } from 'lucide-react';
 import type { FamilyRelationship, MemberProfile } from '@/lib/types';
 import { useApp } from '@/context/AppContext';
@@ -28,13 +30,13 @@ interface Props {
   isAdmin?: boolean;
 }
 
-type ViewMode = 'vriksha' | 'tree' | 'timeline';
+type ViewMode = 'studio' | 'timeline';
 
-const GEN_PALETTE = [
-  { bar: 'bg-[#C28E36]', avatar: 'bg-[#FEF3C7] text-[#92400E] ring-[#C28E36]/40', chip: 'text-[#92400E] bg-[#FEF3C7]/70 border-[#C28E36]/30', line: '#C28E36' },
-  { bar: 'bg-[#1E3A8A]', avatar: 'bg-[#DBEAFE] text-[#1E3A8A] ring-[#1E3A8A]/30', chip: 'text-[#1E3A8A] bg-[#DBEAFE]/70 border-[#1E3A8A]/25', line: '#1E3A8A' },
-  { bar: 'bg-[#0F172A]', avatar: 'bg-[#E2E8F0] text-[#0F172A] ring-[#334155]/25', chip: 'text-[#0F172A] bg-[#F1F5F9] border-[#CBD5E1]', line: '#334155' },
-  { bar: 'bg-[#475569]', avatar: 'bg-[#F1F5F9] text-[#334155] ring-[#64748B]/25', chip: 'text-[#334155] bg-[#F8FAFC] border-[#CBD5E1]', line: '#475569' },
+const GEN_STYLE = [
+  { dot: 'bg-[#C28E36]', badge: 'bg-[#FEF3C7] text-[#92400E] border-[#C28E36]/30', avatar: 'bg-[#FEF3C7] text-[#92400E] ring-[#C28E36]/40', bar: 'bg-[#C28E36]' },
+  { dot: 'bg-[#1E3A8A]', badge: 'bg-[#DBEAFE] text-[#1E3A8A] border-[#1E3A8A]/25', avatar: 'bg-[#DBEAFE] text-[#1E3A8A] ring-[#1E3A8A]/30', bar: 'bg-[#1E3A8A]' },
+  { dot: 'bg-[#0F172A]', badge: 'bg-[#E2E8F0] text-[#0F172A] border-[#CBD5E1]', avatar: 'bg-[#E2E8F0] text-[#0F172A] ring-[#475569]/25', bar: 'bg-[#0F172A]' },
+  { dot: 'bg-[#475569]', badge: 'bg-[#F1F5F9] text-[#334155] border-[#CBD5E1]', avatar: 'bg-[#F1F5F9] text-[#334155] ring-[#64748B]/25', bar: 'bg-[#475569]' },
 ];
 
 function getInitials(name: string): string {
@@ -47,39 +49,41 @@ function getInitials(name: string): string {
 
 export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin = false }: Props) {
   const { lang } = useApp();
-  const [viewMode, setViewMode] = useState<ViewMode>('vriksha');
+  const [viewMode, setViewMode] = useState<ViewMode>('studio');
   const [zoom, setZoom] = useState(1);
   const [search, setSearch] = useState('');
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
-  const [hoveredId, setHoveredId] = useState<string | null>(null);
-  const [selected, setSelected] = useState<MemberProfile | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(() => members[0]?.id || null);
+  const [mobileModalOpen, setMobileModalOpen] = useState(false);
 
   const approvedRels = useMemo(
     () => relationships.filter((r) => r.approval_status === 'approved'),
     [relationships]
   );
 
-  // Build generational layout + unified couple-union branches (zero sloppy crossing lines!)
   const {
+    memberMap,
     generations,
     unions,
     singleBranches,
     coords,
+    parentsOfMap,
     childrenOfMap,
+    spouseOfMap,
     relatedIdsMap,
     svgWidth,
     svgHeight,
     CARD_W,
     CARD_H,
   } = useMemo(() => {
-    const memberMap = new Map(members.map((m) => [m.id, m]));
+    const mMap = new Map(members.map((m) => [m.id, m]));
     const parentsOf = new Map<string, string[]>();
     const childrenOf = new Map<string, string[]>();
     const spouseOf = new Map<string, string>();
     const spousePairs: [string, string][] = [];
 
     for (const rel of approvedRels) {
-      if (!memberMap.has(rel.person_a_id) || !memberMap.has(rel.person_b_id)) continue;
+      if (!mMap.has(rel.person_a_id) || !mMap.has(rel.person_b_id)) continue;
       if (rel.relation === 'spouse') {
         if (!spouseOf.has(rel.person_a_id) && !spouseOf.has(rel.person_b_id)) {
           spouseOf.set(rel.person_a_id, rel.person_b_id);
@@ -92,7 +96,6 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
       }
     }
 
-    // Build fast lineage lookup map for hover spotlight
     const related = new Map<string, Set<string>>();
     members.forEach((m) => {
       const s = new Set<string>([m.id]);
@@ -155,19 +158,18 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
 
     const gens = Array.from(grouped.entries()).sort((a, b) => a[0] - b[0]);
 
-    const CARD_W = 248;
-    const CARD_H = 116;
-    const SPOUSE_GAP = 64;
-    const UNIT_GAP = 56;
-    const GAP_Y = 92;
-    const RAIL_W = 132;
-    const PAD_X = 36;
-    const PAD_Y = 40;
+    const CARD_W = 240;
+    const CARD_H = 104;
+    const SPOUSE_GAP = 54;
+    const UNIT_GAP = 48;
+    const GAP_Y = 82;
+    const RAIL_W = 104;
+    const PAD_X = 28;
+    const PAD_Y = 32;
 
-    // Group each generation into couples + singles so spouses stay centered tightly together!
     type RowUnit = { members: MemberProfile[]; width: number };
     const rowUnits = new Map<number, RowUnit[]>();
-    let maxRowWidth = 640;
+    let maxRowWidth = 580;
 
     for (const [lv, nodes] of gens) {
       const used = new Set<string>();
@@ -185,8 +187,7 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
           units.push({ members: [m], width: CARD_W });
         }
       }
-      const total =
-        units.reduce((sum, u) => sum + u.width, 0) + Math.max(0, units.length - 1) * UNIT_GAP;
+      const total = units.reduce((s, u) => s + u.width, 0) + Math.max(0, units.length - 1) * UNIT_GAP;
       if (total > maxRowWidth) maxRowWidth = total;
       rowUnits.set(lv, units);
     }
@@ -197,8 +198,7 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
 
     gens.forEach(([lv], genIdx) => {
       const units = rowUnits.get(lv) || [];
-      const rowW =
-        units.reduce((sum, u) => sum + u.width, 0) + Math.max(0, units.length - 1) * UNIT_GAP;
+      const rowW = units.reduce((s, u) => s + u.width, 0) + Math.max(0, units.length - 1) * UNIT_GAP;
       let cursorX = RAIL_W + PAD_X + (maxRowWidth - rowW) / 2;
       const y = PAD_Y + genIdx * (CARD_H + GAP_Y);
       for (const u of units) {
@@ -209,35 +209,17 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
       }
     });
 
-    // Build clean union connectors (spouses share ONE stem down to children!)
-    const unionList: {
-      id: string;
-      a: string;
-      b: string;
-      children: string[];
-      collapseKey: string;
-    }[] = [];
+    const unionList: { id: string; a: string; b: string; children: string[]; collapseKey: string }[] = [];
     const handledParents = new Set<string>();
-
     for (const [a, b] of spousePairs) {
       if (!map.has(a) || !map.has(b)) continue;
-      const kidSet = new Set<string>([
-        ...(childrenOf.get(a) || []),
-        ...(childrenOf.get(b) || []),
-      ]);
+      const kidSet = new Set<string>([...(childrenOf.get(a) || []), ...(childrenOf.get(b) || [])]);
       const visibleKids = Array.from(kidSet).filter((k) => map.has(k));
       handledParents.add(a);
       handledParents.add(b);
-      unionList.push({
-        id: `${a}-${b}`,
-        a,
-        b,
-        children: visibleKids,
-        collapseKey: a,
-      });
+      unionList.push({ id: `${a}-${b}`, a, b, children: visibleKids, collapseKey: a });
     }
 
-    // Any parent without a visible spouse in the graph gets a clean single-parent stem
     const singleList: { parentId: string; children: string[] }[] = [];
     childrenOf.forEach((kids, pId) => {
       if (handledParents.has(pId) || !map.has(pId)) return;
@@ -246,11 +228,14 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
     });
 
     return {
+      memberMap: mMap,
       generations: gens,
       unions: unionList,
       singleBranches: singleList,
       coords: map,
+      parentsOfMap: parentsOf,
       childrenOfMap: childrenOf,
+      spouseOfMap: spouseOf,
       relatedIdsMap: related,
       svgWidth: totalW,
       svgHeight: totalH,
@@ -259,18 +244,149 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
     };
   }, [members, approvedRels, collapsed]);
 
+  const selected = (selectedId && memberMap.get(selectedId)) || members[0] || null;
   const query = search.trim().toLowerCase();
-  const activeRelated = hoveredId ? relatedIdsMap.get(hoveredId) : null;
+  const activeRelated = selected ? relatedIdsMap.get(selected.id) : null;
 
-  const displayName = (m: MemberProfile) =>
-    lang === 'gu' && m.full_name_gu ? m.full_name_gu : m.full_name_en;
-
+  const displayName = (m: MemberProfile) => (lang === 'gu' && m.full_name_gu ? m.full_name_gu : m.full_name_en);
   const canShowBlood = (m: MemberProfile) =>
     (isAdmin || m.privacy_settings.blood_group !== 'private') && m.blood_group !== 'unknown';
+  const getGenStyle = (genIdx: number) => GEN_STYLE[genIdx % GEN_STYLE.length];
 
-  const getGenStyle = (genIdx: number) => GEN_PALETTE[genIdx % GEN_PALETTE.length];
+  const handleSelectMember = (id: string) => {
+    setSelectedId(id);
+    if (window.innerWidth < 1024) setMobileModalOpen(true);
+  };
 
-  const getHasAnyChild = (id: string) => (childrenOfMap.get(id) || []).length > 0;
+  // Shared Inspector Profile body (used in docked right panel on desktop & modal on mobile/tablet!)
+  const renderInspector = (member: MemberProfile) => {
+    const genIdx = coords.get(member.id)?.gen ?? 0;
+    const pal = getGenStyle(genIdx);
+    const spId = spouseOfMap.get(member.id);
+    const spouse = spId ? memberMap.get(spId) : undefined;
+    const parentNodes = (parentsOfMap.get(member.id) || []).map((id) => memberMap.get(id)).filter(Boolean) as MemberProfile[];
+    const childNodes = Array.from(new Set([...(childrenOfMap.get(member.id) || []), ...(spId ? childrenOfMap.get(spId) || [] : [])]))
+      .map((id) => memberMap.get(id))
+      .filter(Boolean) as MemberProfile[];
+
+    return (
+      <div className="space-y-4">
+        {/* Profile Identity */}
+        <div className="flex items-start gap-3">
+          <div className={cn('h-12 w-12 rounded-xl ring-1 flex items-center justify-center shrink-0 text-sm font-bold', pal.avatar)}>
+            {getInitials(displayName(member))}
+          </div>
+          <div className="min-w-0 flex-1">
+            <h3 className="font-display text-base font-semibold text-[#0F172A] leading-snug">
+              {displayName(member)}
+            </h3>
+            <p className="text-xs text-[#92400E] font-medium mt-0.5">
+              {member.relation_to_head} · {member.gotra}
+            </p>
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              <Badge tone="neutral">{lang === 'gu' ? `પેઢી ${genIdx + 1}` : `Gen ${genIdx + 1}`}</Badge>
+              <Badge tone="burgundy">{member.member_code}</Badge>
+              {canShowBlood(member) && <Badge tone="gold">{member.blood_group}</Badge>}
+            </div>
+          </div>
+        </div>
+
+        {/* Key Metadata */}
+        <div className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-3 space-y-2 text-xs text-[#334155]">
+          <p className="flex items-center gap-2">
+            <MapPin className="h-3.5 w-3.5 text-[#92400E] shrink-0" />
+            <span>
+              <strong>{lang === 'gu' ? 'મૂળ વતન' : 'Native'}:</strong> {member.native_village} ·{' '}
+              <strong>{lang === 'gu' ? 'શહેર' : 'City'}:</strong> {member.current_city}
+            </span>
+          </p>
+          {member.dob && (
+            <p className="flex items-center gap-2">
+              <Calendar className="h-3.5 w-3.5 text-[#92400E] shrink-0" />
+              <span><strong>DOB:</strong> {member.dob}</span>
+            </p>
+          )}
+          <p className="flex items-center gap-2">
+            <GraduationCap className="h-3.5 w-3.5 text-[#92400E] shrink-0" />
+            <span>{member.education || '—'}</span>
+          </p>
+          <p className="flex items-center gap-2">
+            <Briefcase className="h-3.5 w-3.5 text-[#92400E] shrink-0" />
+            <span>{member.occupation_type || '—'}{member.business_name ? ` · ${member.business_name}` : ''}</span>
+          </p>
+        </div>
+
+        {/* Interactive Clickable Family Connections */}
+        <div className="space-y-3 pt-1 border-t border-[#E2E8F0]">
+          <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#475569] flex items-center gap-1.5">
+            <Users className="h-3.5 w-3.5 text-[#1E3A8A]" />
+            {lang === 'gu' ? 'જોડાયેલા સભ્યો' : 'Connected Lineage'}
+          </p>
+
+          {parentNodes.length > 0 && (
+            <div className="space-y-1.5">
+              <span className="text-[11px] font-medium text-[#64748B]">{lang === 'gu' ? 'માતા-પિતા' : 'Parents'}</span>
+              <div className="flex flex-col gap-1.5">
+                {parentNodes.map((p) => (
+                  <button
+                    key={p.id}
+                    type="button"
+                    onClick={() => handleSelectMember(p.id)}
+                    className="w-full text-left rounded-lg border border-[#E2E8F0] hover:border-[#1E3A8A] hover:bg-[#F8FAFC] px-3 py-2 flex items-center justify-between gap-2 text-xs cursor-pointer transition-colors"
+                  >
+                    <span className="font-medium text-[#0F172A] truncate">{displayName(p)}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 text-[#1E3A8A] shrink-0" />
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {spouse && (
+            <div className="space-y-1.5">
+              <span className="text-[11px] font-medium text-[#64748B]">{lang === 'gu' ? 'જીવનસાથી' : 'Spouse'}</span>
+              <button
+                type="button"
+                onClick={() => handleSelectMember(spouse.id)}
+                className="w-full text-left rounded-lg border border-[#C28E36]/40 bg-[#FEF3C7]/25 hover:border-[#C28E36] px-3 py-2 flex items-center justify-between gap-2 text-xs cursor-pointer transition-colors"
+              >
+                <span className="inline-flex items-center gap-1.5 font-medium text-[#0F172A] truncate">
+                  <Heart className="h-3 w-3 fill-[#C28E36] text-[#C28E36] shrink-0" />
+                  {displayName(spouse)}
+                </span>
+                <ArrowUpRight className="h-3.5 w-3.5 text-[#92400E] shrink-0" />
+              </button>
+            </div>
+          )}
+
+          {childNodes.length > 0 && (
+            <div className="space-y-1.5">
+              <span className="text-[11px] font-medium text-[#64748B]">{lang === 'gu' ? 'સંતાનો' : 'Children'} ({childNodes.length})</span>
+              <div className="flex flex-col gap-1.5">
+                {childNodes.map((c) => (
+                  <button
+                    key={c.id}
+                    type="button"
+                    onClick={() => handleSelectMember(c.id)}
+                    className="w-full text-left rounded-lg border border-[#E2E8F0] hover:border-[#1E3A8A] hover:bg-[#F8FAFC] px-3 py-2 flex items-center justify-between gap-2 text-xs cursor-pointer transition-colors"
+                  >
+                    <span className="font-medium text-[#0F172A] truncate">{displayName(c)}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 text-[#1E3A8A] shrink-0" />
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {parentNodes.length === 0 && !spouse && childNodes.length === 0 && (
+            <p className="text-xs text-[#64748B]">
+              {lang === 'gu' ? 'હજી કોઈ જોડાયેલ સંબંધ નથી.' : 'No linked relationships yet.'}
+            </p>
+          )}
+        </div>
+      </div>
+    );
+  };
 
   return (
     <div className="space-y-3">
@@ -289,12 +405,10 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
             />
           </div>
 
-          {/* View Mode Switcher */}
           <div className="inline-flex items-center rounded-lg bg-[#F1F5F9] p-0.5 border border-[#E2E8F0]" role="tablist" aria-label="Family tree view mode">
             {[
-              { id: 'vriksha' as const, label: lang === 'gu' ? 'વંશવૃક્ષ' : 'Tree', icon: Trees },
-              { id: 'tree' as const, label: lang === 'gu' ? 'ચાર્ટ' : 'Chart', icon: GitBranch },
-              { id: 'timeline' as const, label: lang === 'gu' ? 'ક્રમ' : 'Timeline', icon: ListTree },
+              { id: 'studio' as const, label: lang === 'gu' ? 'લાઇનેજ સ્ટુડિયો' : 'Lineage Studio', icon: GitBranch },
+              { id: 'timeline' as const, label: lang === 'gu' ? 'પેઢી ક્રમ' : 'Timeline', icon: ListTree },
             ].map((vm) => {
               const Icon = vm.icon;
               const active = viewMode === vm.id;
@@ -319,7 +433,7 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
-          {(viewMode === 'vriksha' || viewMode === 'tree') && (
+          {viewMode === 'studio' && (
             <>
               <Button size="sm" variant="secondary" className="min-h-0 h-8 px-2" onClick={() => setZoom((z) => Math.max(0.65, Number((z - 0.1).toFixed(2))))} aria-label="Zoom out">
                 <ZoomOut className="h-3.5 w-3.5" />
@@ -328,587 +442,247 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
               <Button size="sm" variant="secondary" className="min-h-0 h-8 px-2" onClick={() => setZoom((z) => Math.min(1.35, Number((z + 0.1).toFixed(2))))} aria-label="Zoom in">
                 <ZoomIn className="h-3.5 w-3.5" />
               </Button>
-              <Button size="sm" variant="ghost" className="min-h-0 h-8 px-2" onClick={() => { setZoom(1); setCollapsed({}); setHoveredId(null); }} aria-label="Reset view">
+              <Button size="sm" variant="ghost" className="min-h-0 h-8 px-2" onClick={() => { setZoom(1); setCollapsed({}); }} aria-label="Reset view">
                 <RotateCcw className="h-3.5 w-3.5" />
               </Button>
             </>
           )}
           <Button size="sm" variant="outline" className="min-h-0 h-8 px-3 text-xs" onClick={() => window.print()}>
-            <Printer className="h-3.5 w-3.5" /> {lang === 'gu' ? 'PDF એક્સપોર્ટ' : 'Export PDF'}
+            <Printer className="h-3.5 w-3.5" /> {lang === 'gu' ? 'PDF' : 'Export PDF'}
           </Button>
           <Button size="sm" variant="gold" className="min-h-0 h-8 px-3 text-xs" onClick={onShareLink}>
-            <Share2 className="h-3.5 w-3.5" /> {lang === 'gu' ? 'લિંક શેર કરો' : 'Share Link'}
+            <Share2 className="h-3.5 w-3.5" /> {lang === 'gu' ? 'શેર' : 'Share Link'}
           </Button>
         </div>
       </div>
 
       {/* =====================================================================
-          MODE 1 (DEFAULT): ORGANIC BOTTOM-UP FAMILY TREE (Vanshavali Vriksha)
-          Roots (Gen 1) at base → tapered gold/navy trunk → sweeping curved branches → crown!
+          MODE 1: MODERN 2-PANE INTERACTIVE LINEAGE STUDIO (Full Widescreen!)
       ===================================================================== */}
-      {viewMode === 'vriksha' && (() => {
-        const revGens = [...generations].reverse(); // Top = youngest crown, Bottom = Gen 1 roots!
-        const V_CARD_W = 228;
-        const V_CARD_H = 104;
-        const V_SPOUSE_GAP = 48;
-        const V_ROW_GAP = 86;
-        const ROOT_H = 74;
-        const PAD_TOP = 64;
-        const PAD_SIDE = 56;
-        const vWidth = Math.max(820, svgWidth + 40);
-        const vHeight = PAD_TOP + revGens.length * (V_CARD_H + V_ROW_GAP) + ROOT_H;
+      {viewMode === 'studio' && (
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+          {/* Left / Main Pedigree Drafting Canvas */}
+          <div className="lg:col-span-8 xl:col-span-9 print-card rounded-2xl border border-[#E2E8F0] bg-white overflow-hidden">
+            <div
+              className="overflow-auto p-3 sm:p-5"
+              style={{
+                backgroundColor: '#F8FAFC',
+                backgroundImage: 'radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px)',
+                backgroundSize: '20px 20px',
+              }}
+            >
+              <div style={{ width: svgWidth * zoom, height: svgHeight * zoom, margin: '0 auto', position: 'relative' }}>
+                <div style={{ width: svgWidth, height: svgHeight, transform: `scale(${zoom})`, transformOrigin: 'top left', position: 'relative' }}>
+                  <svg width={svgWidth} height={svgHeight} className="absolute inset-0 pointer-events-none" aria-hidden="true">
+                    {unions.map((u) => {
+                      const pa = coords.get(u.a);
+                      const pb = coords.get(u.b);
+                      if (!pa || !pb) return null;
+                      const leftP = pa.x <= pb.x ? pa : pb;
+                      const rightP = pa.x <= pb.x ? pb : pa;
+                      const unionX = (leftP.x + CARD_W + rightP.x) / 2;
+                      const unionY = leftP.y + CARD_H / 2;
+                      const isActive = !activeRelated || activeRelated.has(u.a) || activeRelated.has(u.b);
 
-        // Compute bottom-up coordinates centered around the sculpted trunk axis
-        const trunkX = vWidth / 2;
-        const vPos = new Map<string, { x: number; y: number; gen: number }>();
-        const rowMeta: { genIdx: number; y: number; count: number; spread: number }[] = [];
-
-        revGens.forEach(([lv, nodes], ri) => {
-          const y = PAD_TOP + ri * (V_CARD_H + V_ROW_GAP);
-          const rowW = nodes.length * V_CARD_W + Math.max(0, nodes.length - 1) * V_SPOUSE_GAP;
-          const startX = trunkX - rowW / 2;
-          nodes.forEach((n, ni) => {
-            vPos.set(n.id, { x: startX + ni * (V_CARD_W + V_SPOUSE_GAP), y, gen: lv });
-          });
-          rowMeta.push({ genIdx: lv, y, count: nodes.length, spread: rowW });
-        });
-
-        const baseRootY = vHeight - 24;
-        const canopyCenterY = PAD_TOP + (revGens.length * (V_CARD_H + V_ROW_GAP)) / 2 - 28;
-        const canopyRx = Math.min(vWidth * 0.44, 420);
-        const canopyRy = Math.max(150, revGens.length * 98);
-
-        return (
-          <div
-            className="print-card overflow-auto rounded-2xl border border-[#CBD5E1] p-3 sm:p-5"
-            style={{
-              background: 'linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 55%, #F1F5F9 100%)',
-            }}
-          >
-            <div style={{ width: vWidth * zoom, height: vHeight * zoom, margin: '0 auto', position: 'relative' }}>
-              <div style={{ width: vWidth, height: vHeight, transform: `scale(${zoom})`, transformOrigin: 'top left', position: 'relative' }}>
-                <svg width={vWidth} height={vHeight} className="absolute inset-0 pointer-events-none" aria-hidden="true">
-                  <defs>
-                    <linearGradient id="trunkGrad" x1="0" y1="1" x2="0" y2="0">
-                      <stop offset="0%" stopColor="#78350F" stopOpacity="0.88" />
-                      <stop offset="48%" stopColor="#C28E36" stopOpacity="0.85" />
-                      <stop offset="100%" stopColor="#1E3A8A" stopOpacity="0.65" />
-                    </linearGradient>
-                    <radialGradient id="canopySoft" cx="50%" cy="48%" r="55%">
-                      <stop offset="0%" stopColor="#DBEAFE" stopOpacity="0.55" />
-                      <stop offset="60%" stopColor="#FEF3C7" stopOpacity="0.28" />
-                      <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
-                    </radialGradient>
-                  </defs>
-
-                  {/* Soft translucent heritage canopy silhouette behind crown */}
-                  <ellipse cx={trunkX} cy={canopyCenterY} rx={canopyRx} ry={canopyRy} fill="url(#canopySoft)" />
-                  <circle cx={trunkX - canopyRx * 0.48} cy={canopyCenterY + 20} r={120} fill="#E0E7FF" fillOpacity="0.32" />
-                  <circle cx={trunkX + canopyRx * 0.48} cy={canopyCenterY + 18} r={118} fill="#FEF3C7" fillOpacity="0.28" />
-
-                  {/* Grounded soil/root arch */}
-                  <ellipse cx={trunkX} cy={baseRootY + 6} rx={170} ry={14} fill="#C28E36" fillOpacity="0.18" />
-                  <path
-                    d={`M ${trunkX - 110} ${baseRootY + 4} Q ${trunkX - 45} ${baseRootY - 12}, ${trunkX - 16} ${baseRootY - 40} L ${trunkX + 16} ${baseRootY - 40} Q ${trunkX + 45} ${baseRootY - 12}, ${trunkX + 110} ${baseRootY + 4}`}
-                    fill="url(#trunkGrad)"
-                    fillOpacity="0.45"
-                  />
-                  {/* Sculpted curved main trunk rising upward through generations */}
-                  <path
-                    d={`M ${trunkX - 18} ${baseRootY - 24} Q ${trunkX - 9} ${vHeight * 0.56}, ${trunkX - 5} ${PAD_TOP + V_CARD_H + 10} L ${trunkX + 5} ${PAD_TOP + V_CARD_H + 10} Q ${trunkX + 9} ${vHeight * 0.56}, ${trunkX + 18} ${baseRootY - 24} Z`}
-                    fill="url(#trunkGrad)"
-                    fillOpacity="0.26"
-                  />
-
-                  {/* Organic sweeping root tendrils */}
-                  {[-120, -68, 68, 120].map((dx) => (
-                    <path
-                      key={`rt-${dx}`}
-                      d={`M ${trunkX + (dx > 0 ? 12 : -12)} ${baseRootY - 18} Q ${trunkX + dx * 0.55} ${baseRootY - 2}, ${trunkX + dx} ${baseRootY + 6}`}
-                      fill="none"
-                      stroke="#92400E"
-                      strokeOpacity="0.38"
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                    />
-                  ))}
-
-                  {/* Marriage union golden rings inside tree rows */}
-                  {unions.map((u) => {
-                    const pa = vPos.get(u.a);
-                    const pb = vPos.get(u.b);
-                    if (!pa || !pb) return null;
-                    const leftP = pa.x <= pb.x ? pa : pb;
-                    const rightP = pa.x <= pb.x ? pb : pa;
-                    const midX = (leftP.x + V_CARD_W + rightP.x) / 2;
-                    const midY = leftP.y + V_CARD_H / 2;
-                    const hl = !activeRelated || activeRelated.has(u.a) || activeRelated.has(u.b);
-                    return (
-                      <g key={`vu-${u.id}`} style={{ opacity: hl ? 1 : 0.2, transition: 'opacity 0.22s ease' }}>
-                        <line x1={leftP.x + V_CARD_W} y1={midY} x2={rightP.x} y2={midY} stroke="#C28E36" strokeWidth={2.8} />
-                        <circle cx={midX} cy={midY} r={10} fill="#FFFFFF" stroke="#C28E36" strokeWidth={2} />
-                        {/* Curved botanical branches rising UP from couple center to each child */}
-                        {u.children.map((cid) => {
-                          const ch = vPos.get(cid);
-                          if (!ch) return null;
-                          const cx = ch.x + V_CARD_W / 2;
-                          const cy = ch.y + V_CARD_H;
-                          const ctrlY = (midY + cy) / 2;
-                          return (
-                            <g key={`vb-${u.id}-${cid}`}>
-                              <path
-                                d={`M ${midX} ${midY - 10} C ${midX} ${ctrlY}, ${cx} ${ctrlY}, ${cx} ${cy}`}
-                                fill="none"
-                                stroke={hoveredId && hl ? '#1E3A8A' : '#92400E'}
-                                strokeOpacity={hoveredId && hl ? 0.9 : 0.65}
-                                strokeWidth={hoveredId && hl ? 3.2 : 2.6}
-                                strokeLinecap="round"
-                              />
-                              <circle cx={cx} cy={cy} r={4.5} fill="#C28E36" stroke="#FFFFFF" strokeWidth={1.5} />
-                            </g>
-                          );
-                        })}
-                      </g>
-                    );
-                  })}
-
-                  {/* Single-parent rising curved branches */}
-                  {singleBranches.map((sb) => {
-                    const p = vPos.get(sb.parentId);
-                    if (!p) return null;
-                    const px = p.x + V_CARD_W / 2;
-                    const py = p.y;
-                    return sb.children.map((cid) => {
-                      const ch = vPos.get(cid);
-                      if (!ch) return null;
-                      const cx = ch.x + V_CARD_W / 2;
-                      const cy = ch.y + V_CARD_H;
-                      const ctrlY = (py + cy) / 2;
-                      const hl = !activeRelated || activeRelated.has(sb.parentId) || activeRelated.has(cid);
                       return (
-                        <g key={`vsb-${sb.parentId}-${cid}`} style={{ opacity: hl ? 1 : 0.2 }}>
-                          <path
-                            d={`M ${px} ${py} C ${px} ${ctrlY}, ${cx} ${ctrlY}, ${cx} ${cy}`}
-                            fill="none"
-                            stroke="#1E3A8A"
-                            strokeOpacity={0.6}
-                            strokeWidth={2.4}
-                            strokeLinecap="round"
-                          />
-                          <circle cx={cx} cy={cy} r={4} fill="#1E3A8A" stroke="#FFFFFF" strokeWidth={1.5} />
+                        <g key={u.id} style={{ opacity: isActive ? 1 : 0.22, transition: 'opacity 0.2s ease' }}>
+                          <line x1={leftP.x + CARD_W} y1={unionY} x2={rightP.x} y2={unionY} stroke="#C28E36" strokeWidth={2} />
+                          <circle cx={unionX} cy={unionY} r={9} fill="#FFFFFF" stroke="#C28E36" strokeWidth={1.75} />
+                          {u.children.map((cid) => {
+                            const ch = coords.get(cid);
+                            if (!ch) return null;
+                            const cx = ch.x + CARD_W / 2;
+                            const cy = ch.y;
+                            const branchY = unionY + CARD_H / 2 + 30;
+                            const kidActive = !activeRelated || activeRelated.has(cid) || activeRelated.has(u.a) || activeRelated.has(u.b);
+                            return (
+                              <g key={`${u.id}-${cid}`} style={{ opacity: kidActive ? 1 : 0.22 }}>
+                                <path
+                                  d={`M ${unionX} ${unionY + 9} L ${unionX} ${branchY} L ${cx} ${branchY} L ${cx} ${cy - 3}`}
+                                  fill="none"
+                                  stroke={kidActive && selected ? '#1E3A8A' : '#94A3B8'}
+                                  strokeWidth={kidActive && selected ? 2 : 1.5}
+                                  strokeLinejoin="round"
+                                />
+                                <circle cx={cx} cy={cy} r={3.5} fill="#1E3A8A" stroke="#FFFFFF" strokeWidth={1.25} />
+                              </g>
+                            );
+                          })}
                         </g>
                       );
-                    });
-                  })}
-                </svg>
+                    })}
 
-                {/* Subtle generation labels along far left */}
-                {rowMeta.map((rm) => (
-                  <span
-                    key={`vrl-${rm.genIdx}`}
-                    className="absolute text-xs font-mono font-semibold text-[#475569] bg-white/90 border border-[#E2E8F0] rounded-full px-2.5 py-0.5 shadow-sm"
-                    style={{ left: Math.max(12, PAD_SIDE - 42), top: rm.y + V_CARD_H / 2 - 12 }}
-                  >
-                    {rm.genIdx === 0
-                      ? lang === 'gu' ? 'મૂળ · પેઢી 1' : 'Roots · Gen 1'
-                      : lang === 'gu' ? `પેઢી ${rm.genIdx + 1}` : `Gen ${rm.genIdx + 1}`}
-                  </span>
-                ))}
-
-                {/* Root Pedestal Title */}
-                <div
-                  className="absolute text-center pointer-events-none"
-                  style={{ left: trunkX - 110, top: baseRootY - 12, width: 220 }}
-                >
-                  <span className="inline-block rounded-full bg-[#0F172A] text-[#E7C88B] px-3.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.14em] shadow-sm">
-                    {lang === 'gu' ? 'પરિવાર વંશવૃક્ષ' : 'Family Lineage Tree'}
-                  </span>
-                </div>
-
-                {/* Heart union badges on tree */}
-                {unions.map((u) => {
-                  const pa = vPos.get(u.a);
-                  const pb = vPos.get(u.b);
-                  if (!pa || !pb) return null;
-                  const leftP = pa.x <= pb.x ? pa : pb;
-                  const rightP = pa.x <= pb.x ? pb : pa;
-                  const midX = (leftP.x + V_CARD_W + rightP.x) / 2;
-                  const midY = leftP.y + V_CARD_H / 2;
-                  return (
-                    <span
-                      key={`vh-${u.id}`}
-                      aria-hidden="true"
-                      className="absolute flex items-center justify-center pointer-events-none"
-                      style={{ left: midX - 6, top: midY - 6, width: 12, height: 12 }}
-                    >
-                      <Heart className="h-3 w-3 fill-[#C28E36] text-[#C28E36]" />
-                    </span>
-                  );
-                })}
-
-                {/* Leaf-Styled Member Cards */}
-                {revGens.flatMap(([, nodes]) =>
-                  nodes.map((node) => {
-                    const p = vPos.get(node.id);
-                    if (!p) return null;
-                    const pal = getGenStyle(p.gen);
-                    const isMatch = Boolean(query && displayName(node).toLowerCase().includes(query));
-                    const isDimmed = Boolean(activeRelated && !activeRelated.has(node.id));
-                    const isHovered = hoveredId === node.id;
-                    return (
-                      <div
-                        key={`vc-${node.id}`}
-                        className="absolute"
-                        style={{
-                          left: p.x,
-                          top: p.y,
-                          width: V_CARD_W,
-                          opacity: isDimmed ? 0.35 : 1,
-                          transition: 'opacity 0.22s ease',
-                        }}
-                      >
-                        <button
-                          type="button"
-                          onClick={() => setSelected(node)}
-                          onMouseEnter={() => setHoveredId(node.id)}
-                          onMouseLeave={() => setHoveredId(null)}
-                          onFocus={() => setHoveredId(node.id)}
-                          onBlur={() => setHoveredId(null)}
-                          style={{ height: V_CARD_H }}
-                          className={cn(
-                            'w-full text-left rounded-2xl bg-white/95 backdrop-blur-sm overflow-hidden border transition-all duration-200 cursor-pointer flex flex-col justify-between shadow-[0_6px_20px_-8px_rgba(15,23,42,0.14)]',
-                            isMatch
-                              ? 'ring-2 ring-[#C28E36] border-[#C28E36]'
-                              : isHovered
-                              ? 'border-[#1E3A8A] shadow-[0_12px_28px_-10px_rgba(30,58,138,0.28)] -translate-y-0.5'
-                              : 'border-[#E2E8F0] hover:border-[#C28E36]'
-                          )}
-                        >
-                          <div className={cn('h-1 w-full shrink-0', pal.bar)} />
-                          <div className="p-2.5 flex-1 flex flex-col justify-between">
-                            <div className="flex items-start gap-2">
-                              <div className={cn('h-8 w-8 rounded-full ring-1 flex items-center justify-center shrink-0 text-xs font-bold', pal.avatar)}>
-                                {getInitials(displayName(node))}
-                              </div>
-                              <div className="min-w-0 flex-1">
-                                <p className="font-semibold text-[13px] text-[#0F172A] leading-tight line-clamp-2">{displayName(node)}</p>
-                                <p className="text-[11px] text-[#92400E] truncate">{node.relation_to_head} · {node.gotra}</p>
-                              </div>
-                            </div>
-                            <div className="pt-1.5 border-t border-[#F1F5F9] flex items-center justify-between gap-1 text-[11px] text-[#475569]">
-                              <span className="truncate">{node.native_village} → <strong className="text-[#0F172A]">{node.current_city}</strong></span>
-                              {canShowBlood(node) && (
-                                <span className="shrink-0 rounded-full bg-[#1E3A8A]/10 text-[#1E3A8A] px-1.5 py-0.5 font-semibold">{node.blood_group}</span>
-                              )}
-                            </div>
-                          </div>
-                        </button>
-                      </div>
-                    );
-                  })
-                )}
-              </div>
-            </div>
-
-            <div className="no-print mt-2 pt-2 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-3 text-xs text-[#475569]">
-              <div className="flex flex-wrap items-center gap-4">
-                <span className="inline-flex items-center gap-1.5">
-                  <Heart className="h-3 w-3 fill-[#C28E36] text-[#C28E36]" />
-                  <span>{lang === 'gu' ? 'લગ્ન સંબંધ' : 'Marriage Union'}</span>
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="h-0.5 w-5 bg-[#92400E] rounded-full" />
-                  <span>{lang === 'gu' ? 'મૂળ થી નવી પેઢી' : 'Roots → Rising Branches'}</span>
-                </span>
-                <span className="hidden sm:inline-flex items-center gap-1 text-[#1E3A8A]">
-                  <Sparkles className="h-3 w-3" />
-                  {lang === 'gu' ? 'હોવર કરીને કુળ સંબંધ જુઓ' : 'Hover any member to spotlight lineage'}
-                </span>
-              </div>
-              <div className="font-mono text-[#334155]">
-                {generations.length} {lang === 'gu' ? 'પેઢી' : 'Generations'} · {members.length} {lang === 'gu' ? 'સભ્યો' : 'Members'}
-              </div>
-            </div>
-          </div>
-        );
-      })()}
-
-      {/* =====================================================================
-          MODE 2: TOP-DOWN HERITAGE CHART (Blueprint dot-grid + orthogonal unions)
-      ===================================================================== */}
-      {viewMode === 'tree' && (
-        <div
-          className="print-card overflow-auto rounded-2xl border border-[#CBD5E1]/90 p-3 sm:p-5 relative"
-          style={{
-            backgroundColor: '#F8FAFC',
-            backgroundImage: 'radial-gradient(rgba(30, 58, 138, 0.11) 1px, transparent 1px)',
-            backgroundSize: '20px 20px',
-          }}
-        >
-          <div style={{ width: svgWidth * zoom, height: svgHeight * zoom, margin: '0 auto', position: 'relative' }}>
-            <div style={{ width: svgWidth, height: svgHeight, transform: `scale(${zoom})`, transformOrigin: 'top left', position: 'relative' }}>
-              {/* Precision SVG Marriage Unions & Orthogonal Branch Stems */}
-              <svg width={svgWidth} height={svgHeight} className="absolute inset-0 pointer-events-none" aria-hidden="true">
-                {unions.map((u) => {
-                  const pa = coords.get(u.a);
-                  const pb = coords.get(u.b);
-                  if (!pa || !pb) return null;
-                  const leftP = pa.x <= pb.x ? pa : pb;
-                  const rightP = pa.x <= pb.x ? pb : pa;
-                  const unionX = (leftP.x + CARD_W + rightP.x) / 2;
-                  const unionY = leftP.y + CARD_H / 2;
-                  const isHighlighted = !activeRelated || activeRelated.has(u.a) || activeRelated.has(u.b);
-
-                  return (
-                    <g key={u.id} style={{ opacity: isHighlighted ? 1 : 0.2, transition: 'opacity 0.25s ease' }}>
-                      {/* Gold marriage bridge between inner edges of spouses */}
-                      <line
-                        x1={leftP.x + CARD_W}
-                        y1={unionY}
-                        x2={rightP.x}
-                        y2={unionY}
-                        stroke="#C28E36"
-                        strokeWidth={2.5}
-                      />
-                      {/* Central union junction disc */}
-                      <circle cx={unionX} cy={unionY} r={11} fill="#FFFFFF" stroke="#C28E36" strokeWidth={2} />
-                      {/* Clean orthogonal stems dropping from exact marriage center to each child */}
-                      {u.children.map((childId) => {
-                        const ch = coords.get(childId);
+                    {singleBranches.map((sb) => {
+                      const p = coords.get(sb.parentId);
+                      if (!p) return null;
+                      const px = p.x + CARD_W / 2;
+                      const py = p.y + CARD_H;
+                      return sb.children.map((cid) => {
+                        const ch = coords.get(cid);
                         if (!ch) return null;
                         const cx = ch.x + CARD_W / 2;
                         const cy = ch.y;
-                        const branchY = unionY + CARD_H / 2 + 34;
-                        const childActive = !activeRelated || activeRelated.has(childId) || activeRelated.has(u.a) || activeRelated.has(u.b);
+                        const midY = (py + cy) / 2;
+                        const isActive = !activeRelated || activeRelated.has(sb.parentId) || activeRelated.has(cid);
                         return (
-                          <g key={`${u.id}-${childId}`} style={{ opacity: childActive ? 1 : 0.25 }}>
-                            <path
-                              d={`M ${unionX} ${unionY + 11} L ${unionX} ${branchY} L ${cx} ${branchY} L ${cx} ${cy - 4}`}
-                              fill="none"
-                              stroke={hoveredId && childActive ? '#1E3A8A' : '#64748B'}
-                              strokeWidth={hoveredId && childActive ? 2.4 : 1.8}
-                              strokeLinejoin="round"
-                              strokeLinecap="round"
-                            />
-                            <circle cx={cx} cy={cy} r={4} fill="#1E3A8A" stroke="#FFFFFF" strokeWidth={1.5} />
+                          <g key={`sb-${sb.parentId}-${cid}`} style={{ opacity: isActive ? 1 : 0.22 }}>
+                            <path d={`M ${px} ${py} L ${px} ${midY} L ${cx} ${midY} L ${cx} ${cy - 3}`} fill="none" stroke="#64748B" strokeWidth={1.6} strokeLinejoin="round" />
+                            <circle cx={cx} cy={cy} r={3.5} fill="#1E3A8A" stroke="#FFFFFF" strokeWidth={1.25} />
                           </g>
                         );
-                      })}
-                    </g>
-                  );
-                })}
+                      });
+                    })}
+                  </svg>
 
-                {/* Single-parent clean orthogonal branches */}
-                {singleBranches.map((sb) => {
-                  const p = coords.get(sb.parentId);
-                  if (!p) return null;
-                  const px = p.x + CARD_W / 2;
-                  const py = p.y + CARD_H;
-                  return sb.children.map((childId) => {
-                    const ch = coords.get(childId);
-                    if (!ch) return null;
-                    const cx = ch.x + CARD_W / 2;
-                    const cy = ch.y;
-                    const midY = (py + cy) / 2;
-                    const isHighlighted = !activeRelated || activeRelated.has(sb.parentId) || activeRelated.has(childId);
+                  {/* Union Heart Icons + Clean Single Collapse Toggle */}
+                  {unions.map((u) => {
+                    const pa = coords.get(u.a);
+                    const pb = coords.get(u.b);
+                    if (!pa || !pb) return null;
+                    const leftP = pa.x <= pb.x ? pa : pb;
+                    const rightP = pa.x <= pb.x ? pb : pa;
+                    const unionX = (leftP.x + CARD_W + rightP.x) / 2;
+                    const unionY = leftP.y + CARD_H / 2;
+                    const hasKids = (childrenOfMap.get(u.a) || []).length > 0 || (childrenOfMap.get(u.b) || []).length > 0;
+                    const isCol = Boolean(collapsed[u.collapseKey]);
+
                     return (
-                      <g key={`sb-${sb.parentId}-${childId}`} style={{ opacity: isHighlighted ? 1 : 0.2, transition: 'opacity 0.25s ease' }}>
-                        <path
-                          d={`M ${px} ${py} L ${px} ${midY} L ${cx} ${midY} L ${cx} ${cy - 4}`}
-                          fill="none"
-                          stroke={hoveredId && isHighlighted ? '#1E3A8A' : '#64748B'}
-                          strokeWidth={hoveredId && isHighlighted ? 2.4 : 1.8}
-                          strokeLinejoin="round"
-                        />
-                        <circle cx={cx} cy={cy} r={4} fill="#1E3A8A" stroke="#FFFFFF" strokeWidth={1.5} />
-                      </g>
-                    );
-                  });
-                })}
-              </svg>
-
-              {/* Marriage Union Heart Badges + Single Clean Couple Collapse Pill */}
-              {unions.map((u) => {
-                const pa = coords.get(u.a);
-                const pb = coords.get(u.b);
-                if (!pa || !pb) return null;
-                const leftP = pa.x <= pb.x ? pa : pb;
-                const rightP = pa.x <= pb.x ? pb : pa;
-                const unionX = (leftP.x + CARD_W + rightP.x) / 2;
-                const unionY = leftP.y + CARD_H / 2;
-                const hasHiddenOrKids = getHasAnyChild(u.a) || getHasAnyChild(u.b);
-                const isCol = Boolean(collapsed[u.collapseKey]);
-
-                return (
-                  <div key={`ub-${u.id}`} className="no-print">
-                    <span
-                      aria-hidden="true"
-                      className="absolute flex items-center justify-center pointer-events-none text-[#92400E]"
-                      style={{ left: unionX - 6, top: unionY - 6, width: 12, height: 12 }}
-                    >
-                      <Heart className="h-3 w-3 fill-[#C28E36] text-[#C28E36]" />
-                    </span>
-                    {hasHiddenOrKids && (
-                      <button
-                        type="button"
-                        onClick={() => setCollapsed((prev) => ({ ...prev, [u.collapseKey]: !prev[u.collapseKey] }))}
-                        title={isCol ? 'Expand children' : 'Collapse children'}
-                        style={{ left: unionX, top: leftP.y + CARD_H - 12, transform: 'translateX(-50%)' }}
-                        className="absolute inline-flex items-center gap-0.5 rounded-full bg-[#1E3A8A] hover:bg-[#172554] text-white px-2.5 py-0.5 text-[11px] font-semibold shadow-sm cursor-pointer z-10 border border-white"
-                      >
-                        {isCol ? <ChevronRight className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
-                        <span>{isCol ? (lang === 'gu' ? 'ખોલો' : 'Expand') : (lang === 'gu' ? 'સંકોચો' : 'Hide')}</span>
-                      </button>
-                    )}
-                  </div>
-                );
-              })}
-
-              {/* Left Generation Milestone Rail */}
-              {generations.map(([genIdx, nodes], i) => {
-                const first = coords.get(nodes[0]?.id);
-                if (!first) return null;
-                const pal = getGenStyle(i);
-                return (
-                  <div
-                    key={`gl-${genIdx}`}
-                    className="absolute left-2 flex flex-col gap-0.5"
-                    style={{ top: first.y + CARD_H / 2 - 22, width: 112 }}
-                  >
-                    <span className={cn('inline-flex items-center justify-between rounded-lg border px-2.5 py-1 text-xs font-semibold', pal.chip)}>
-                      <span>{lang === 'gu' ? `પેઢી ${genIdx + 1}` : `Gen ${genIdx + 1}`}</span>
-                      <span className="font-mono opacity-75">{nodes.length}</span>
-                    </span>
-                    <span className="text-[11px] text-[#475569] pl-1">
-                      {genIdx === 0
-                        ? lang === 'gu' ? 'મૂળ વડીલો' : 'Roots'
-                        : genIdx === 1
-                        ? lang === 'gu' ? 'બીજી પેઢી' : 'Parents'
-                        : lang === 'gu' ? 'નવી પેઢી' : 'Next Gen'}
-                    </span>
-                  </div>
-                );
-              })}
-
-              {/* Refined Generation-Coded Monogram Member Cards */}
-              {generations.flatMap(([, nodes], gi) =>
-                nodes.map((node) => {
-                  const p = coords.get(node.id);
-                  if (!p) return null;
-                  const pal = getGenStyle(gi);
-                  const isMatch = Boolean(query && displayName(node).toLowerCase().includes(query));
-                  const isDimmed = Boolean(activeRelated && !activeRelated.has(node.id));
-                  const isHovered = hoveredId === node.id;
-
-                  return (
-                    <div
-                      key={node.id}
-                      className="absolute"
-                      style={{
-                        left: p.x,
-                        top: p.y,
-                        width: CARD_W,
-                        opacity: isDimmed ? 0.35 : 1,
-                        transition: 'opacity 0.22s ease, transform 0.22s ease',
-                      }}
-                    >
-                      <button
-                        type="button"
-                        onClick={() => setSelected(node)}
-                        onMouseEnter={() => setHoveredId(node.id)}
-                        onMouseLeave={() => setHoveredId(null)}
-                        onFocus={() => setHoveredId(node.id)}
-                        onBlur={() => setHoveredId(null)}
-                        style={{ height: CARD_H }}
-                        className={cn(
-                          'w-full text-left rounded-2xl bg-white overflow-hidden border transition-all duration-200 cursor-pointer flex flex-col justify-between shadow-[0_2px_12px_-4px_rgba(15,23,42,0.09)]',
-                          isMatch
-                            ? 'ring-2 ring-[#C28E36] border-[#C28E36] shadow-[0_10px_28px_-10px_rgba(194,142,54,0.4)]'
-                            : isHovered
-                            ? 'border-[#1E3A8A] shadow-[0_12px_28px_-10px_rgba(30,58,138,0.28)] -translate-y-0.5'
-                            : 'border-[#E2E8F0] hover:border-[#1E3A8A]/60'
+                      <div key={`ub-${u.id}`} className="no-print">
+                        <Heart className="h-2.5 w-2.5 fill-[#C28E36] text-[#C28E36] absolute pointer-events-none" style={{ left: unionX - 5, top: unionY - 5 }} />
+                        {hasKids && (
+                          <button
+                            type="button"
+                            onClick={() => setCollapsed((prev) => ({ ...prev, [u.collapseKey]: !prev[u.collapseKey] }))}
+                            style={{ left: unionX, top: leftP.y + CARD_H - 11, transform: 'translateX(-50%)' }}
+                            className="absolute inline-flex items-center gap-0.5 rounded-full bg-white border border-[#CBD5E1] hover:border-[#1E3A8A] text-[#0F172A] px-2 py-0.5 text-[11px] font-semibold shadow-sm cursor-pointer z-10"
+                          >
+                            {isCol ? <ChevronRight className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
+                            <span>{isCol ? '+' : '−'}</span>
+                          </button>
                         )}
-                      >
-                        <div className={cn('h-1 w-full shrink-0', pal.bar)} />
-                        <div className="p-3 flex-1 flex flex-col justify-between">
-                          <div className="flex items-start gap-2.5">
-                            <div className={cn('h-9 w-9 rounded-full ring-1 flex items-center justify-center shrink-0 text-xs font-bold tracking-wide', pal.avatar)}>
-                              {getInitials(displayName(node))}
-                            </div>
-                            <div className="min-w-0 flex-1">
-                              <p className="font-semibold text-sm text-[#0F172A] leading-tight line-clamp-2">
-                                {displayName(node)}
-                              </p>
-                              <p className="text-xs text-[#92400E] mt-0.5 truncate">
-                                {node.relation_to_head} · {node.gotra}
-                              </p>
-                            </div>
-                          </div>
+                      </div>
+                    );
+                  })}
 
-                          <div className="pt-2 border-t border-[#F1F5F9] flex items-center justify-between gap-1 text-xs text-[#475569]">
-                            <span className="inline-flex items-center gap-1 truncate min-w-0">
-                              <MapPin className="h-3 w-3 shrink-0 text-[#94A3B8]" />
-                              <span className="truncate">{node.native_village}</span>
-                              <ArrowRight className="h-2.5 w-2.5 shrink-0 opacity-50" />
-                              <span className="truncate text-[#0F172A] font-medium">{node.current_city}</span>
-                            </span>
-                            {canShowBlood(node) && (
-                              <span className="shrink-0 rounded-full bg-[#1E3A8A]/10 text-[#1E3A8A] px-2 py-0.5 text-[11px] font-semibold">
-                                {node.blood_group}
-                              </span>
+                  {/* Minimal Left Generation Labels */}
+                  {generations.map(([genIdx, nodes], i) => {
+                    const first = coords.get(nodes[0]?.id);
+                    if (!first) return null;
+                    const pal = getGenStyle(i);
+                    return (
+                      <div key={`gl-${genIdx}`} className="absolute left-2 flex items-center gap-1.5" style={{ top: first.y + CARD_H / 2 - 12 }}>
+                        <span className={cn('h-2 w-2 rounded-full', pal.dot)} />
+                        <span className="text-xs font-mono font-semibold text-[#475569]">
+                          {lang === 'gu' ? `પેઢી ${genIdx + 1}` : `Gen ${genIdx + 1}`}
+                        </span>
+                      </div>
+                    );
+                  })}
+
+                  {/* Crisp Interactive Member Nodes */}
+                  {generations.flatMap(([, nodes], gi) =>
+                    nodes.map((node) => {
+                      const p = coords.get(node.id);
+                      if (!p) return null;
+                      const pal = getGenStyle(gi);
+                      const isSelected = selected?.id === node.id;
+                      const isMatch = Boolean(query && displayName(node).toLowerCase().includes(query));
+                      const isDimmed = Boolean(activeRelated && !activeRelated.has(node.id));
+
+                      return (
+                        <div
+                          key={node.id}
+                          className="absolute"
+                          style={{
+                            left: p.x,
+                            top: p.y,
+                            width: CARD_W,
+                            opacity: isDimmed ? 0.42 : 1,
+                            transition: 'opacity 0.2s ease',
+                          }}
+                        >
+                          <button
+                            type="button"
+                            onClick={() => handleSelectMember(node.id)}
+                            style={{ height: CARD_H }}
+                            className={cn(
+                              'w-full text-left rounded-xl bg-white overflow-hidden border transition-all cursor-pointer flex flex-col justify-between',
+                              isSelected
+                                ? 'border-[#1E3A8A] ring-2 ring-[#1E3A8A]/20 shadow-[0_10px_24px_-10px_rgba(30,58,138,0.28)]'
+                                : isMatch
+                                ? 'border-[#C28E36] ring-2 ring-[#C28E36]/30'
+                                : 'border-[#E2E8F0] hover:border-[#94A3B8] shadow-[0_1px_3px_rgba(15,23,42,0.05)]'
                             )}
-                          </div>
+                          >
+                            <div className={cn('h-[3px] w-full shrink-0', pal.bar)} />
+                            <div className="p-2.5 flex-1 flex flex-col justify-between">
+                              <div className="flex items-start gap-2.5">
+                                <div className={cn('h-8 w-8 rounded-lg ring-1 flex items-center justify-center shrink-0 text-xs font-bold', pal.avatar)}>
+                                  {getInitials(displayName(node))}
+                                </div>
+                                <div className="min-w-0 flex-1">
+                                  <p className="font-semibold text-xs text-[#0F172A] leading-tight line-clamp-2">{displayName(node)}</p>
+                                  <p className="text-[11px] text-[#92400E] mt-0.5 truncate">{node.relation_to_head}</p>
+                                </div>
+                              </div>
+                              <div className="pt-1.5 border-t border-[#F1F5F9] flex items-center justify-between gap-1 text-[11px] text-[#475569]">
+                                <span className="truncate">{node.current_city}</span>
+                                {canShowBlood(node) && (
+                                  <span className="shrink-0 font-mono font-semibold text-[#1E3A8A]">{node.blood_group}</span>
+                                )}
+                              </div>
+                            </div>
+                          </button>
                         </div>
-                      </button>
-                    </div>
-                  );
-                })
-              )}
+                      );
+                    })
+                  )}
+                </div>
+              </div>
+            </div>
+
+            {/* Footer Status Bar */}
+            <div className="no-print px-4 py-2 bg-white border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2 text-xs text-[#475569]">
+              <div className="flex flex-wrap items-center gap-4">
+                <span className="inline-flex items-center gap-1.5">
+                  <Heart className="h-3 w-3 fill-[#C28E36] text-[#C28E36]" />
+                  <span>{lang === 'gu' ? 'લગ્ન સંબંધ' : 'Spouse'}</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="h-0.5 w-4 bg-[#1E3A8A] rounded-full" />
+                  <span>{lang === 'gu' ? 'માતા-પિતા → સંતાન' : 'Lineage'}</span>
+                </span>
+              </div>
+              <span className="font-mono">{generations.length} {lang === 'gu' ? 'પેઢી' : 'Gen'} · {members.length} {lang === 'gu' ? 'સભ્યો' : 'Members'}</span>
             </div>
           </div>
 
-          {/* Crisp Canvas Legend & Lineage Summary Strip */}
-          <div className="no-print mt-3 pt-2.5 border-t border-[#CBD5E1]/60 flex flex-wrap items-center justify-between gap-3 text-xs text-[#475569]">
-            <div className="flex flex-wrap items-center gap-4">
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-0.5 w-5 bg-[#C28E36] rounded-full" />
-                <Heart className="h-3 w-3 fill-[#C28E36] text-[#C28E36]" />
-                <span>{lang === 'gu' ? 'લગ્ન સંબંધ' : 'Marriage Union'}</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-0.5 w-5 bg-[#64748B] rounded-full" />
-                <span className="h-2 w-2 rounded-full bg-[#1E3A8A]" />
-                <span>{lang === 'gu' ? 'માતા-પિતા → સંતાન' : 'Parent → Child'}</span>
-              </span>
-              <span className="hidden sm:inline-flex items-center gap-1 text-[#1E3A8A]">
-                <Sparkles className="h-3 w-3" />
-                {lang === 'gu' ? 'કુળ સંબંધ જોવા કોઈપણ કાર્ડ પર હોવર કરો' : 'Hover any member to spotlight their lineage'}
-              </span>
-            </div>
-            <div className="font-mono text-[#334155]">
-              {generations.length} {lang === 'gu' ? 'પેઢી' : 'Generations'} · {members.length} {lang === 'gu' ? 'સભ્યો' : 'Members'}
-            </div>
-          </div>
+          {/* Right Docked Profile & Connections Inspector (Desktop lg+) */}
+          <aside className="hidden lg:block lg:col-span-4 xl:col-span-3 rounded-2xl bg-white border border-[#E2E8F0] p-5 sticky top-16">
+            {selected ? renderInspector(selected) : (
+              <p className="text-xs text-[#475569]">Select any member to inspect details.</p>
+            )}
+          </aside>
         </div>
       )}
 
       {/* =====================================================================
-          MODE 3: VANSHAVALI TIMELINE RIBBON (Gorgeous on mobile, tablet & print!)
+          MODE 2: CLEAN GENERATION TIMELINE (Great for mobile, tablet & print)
       ===================================================================== */}
       {viewMode === 'timeline' && (
-        <div className="rounded-2xl bg-white border border-[#E2E8F0] p-5 sm:p-8">
-          <div className="relative pl-6 sm:pl-8 space-y-8 before:content-[''] before:absolute before:left-2.5 sm:before:left-3 before:top-2 before:bottom-2 before:w-[2px] before:bg-gradient-to-b before:from-[#C28E36] before:via-[#1E3A8A] before:to-[#CBD5E1]">
+        <div className="rounded-2xl bg-white border border-[#E2E8F0] p-5 sm:p-7">
+          <div className="relative pl-6 sm:pl-8 space-y-7 before:content-[''] before:absolute before:left-2 sm:before:left-2.5 before:top-2 before:bottom-2 before:w-[2px] before:bg-[#E2E8F0]">
             {generations.map(([genIdx, nodes], gi) => {
               const pal = getGenStyle(gi);
               return (
                 <div key={`tl-${genIdx}`} className="relative space-y-3">
-                  <span className={cn('absolute -left-6 sm:-left-8 top-0.5 h-5 w-5 rounded-full border-2 border-white shadow', pal.bar)} />
-                  <div className="flex items-center gap-2.5">
-                    <h3 className="font-display text-lg font-semibold text-[#0F172A]">
+                  <span className={cn('absolute -left-6 sm:-left-8 top-1 h-4 w-4 rounded-full border-2 border-white shadow-sm', pal.dot)} />
+                  <div className="flex items-center gap-2">
+                    <h3 className="font-display text-base font-semibold text-[#0F172A]">
                       {lang === 'gu' ? `પેઢી ${genIdx + 1}` : `Generation ${genIdx + 1}`}
                     </h3>
-                    <span className={cn('rounded-full border px-2.5 py-0.5 text-xs font-mono font-semibold', pal.chip)}>
-                      {nodes.length} {lang === 'gu' ? 'સભ્યો' : 'members'}
+                    <span className={cn('rounded-full border px-2 py-0.5 text-xs font-mono font-semibold', pal.badge)}>
+                      {nodes.length}
                     </span>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
@@ -916,10 +690,15 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
                       <button
                         key={node.id}
                         type="button"
-                        onClick={() => setSelected(node)}
-                        className="text-left rounded-xl bg-[#F8FAFC] hover:bg-white border border-[#E2E8F0] hover:border-[#1E3A8A]/50 p-3.5 transition-all cursor-pointer flex items-center gap-3"
+                        onClick={() => handleSelectMember(node.id)}
+                        className={cn(
+                          'text-left rounded-xl border p-3.5 transition-all cursor-pointer flex items-center gap-3',
+                          selected?.id === node.id
+                            ? 'bg-white border-[#1E3A8A] ring-2 ring-[#1E3A8A]/15'
+                            : 'bg-[#F8FAFC] hover:bg-white border-[#E2E8F0] hover:border-[#94A3B8]'
+                        )}
                       >
-                        <div className={cn('h-10 w-10 rounded-full ring-1 flex items-center justify-center shrink-0 text-xs font-bold', pal.avatar)}>
+                        <div className={cn('h-9 w-9 rounded-lg ring-1 flex items-center justify-center shrink-0 text-xs font-bold', pal.avatar)}>
                           {getInitials(displayName(node))}
                         </div>
                         <div className="min-w-0 flex-1">
@@ -937,33 +716,13 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
         </div>
       )}
 
-      {/* Privacy-Respecting Member Detail Modal */}
-      <Modal open={!!selected} onClose={() => setSelected(null)} title={selected ? displayName(selected) : ''}>
-        {selected && (
-          <div className="space-y-4 text-sm text-[#0F172A]">
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge tone="burgundy">{selected.member_code}</Badge>
-              <Badge tone="gold">{selected.gotra}</Badge>
-              <Badge tone="neutral">{selected.marital_status}</Badge>
-              {canShowBlood(selected) && <Badge tone="burgundy">{selected.blood_group}</Badge>}
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-[#E2E8F0]">
-              <p><strong>Father:</strong> {selected.father_name}</p>
-              <p><strong>Mother:</strong> {selected.mother_name}</p>
-              <p><strong>Spouse:</strong> {selected.spouse_name || '—'}</p>
-              <p><strong>DOB:</strong> {selected.dob || '—'}</p>
-              <p><strong>Native Village:</strong> {selected.native_village}</p>
-              <p><strong>Current City:</strong> {selected.current_city}</p>
-              <p><strong>Education:</strong> {selected.education || '—'}</p>
-              <p><strong>Occupation:</strong> {selected.occupation_type || '—'}</p>
-            </div>
-            {selected.business_name && (
-              <p className="pt-2 border-t border-[#E2E8F0]">
-                <strong>Business / Org:</strong> {selected.business_name} {selected.business_address ? `(${selected.business_address})` : ''}
-              </p>
-            )}
-          </div>
-        )}
+      {/* Mobile / Tablet Modal Inspector */}
+      <Modal
+        open={mobileModalOpen && Boolean(selected)}
+        onClose={() => setMobileModalOpen(false)}
+        title={selected ? displayName(selected) : ''}
+      >
+        {selected && renderInspector(selected)}
       </Modal>
     </div>
   );
