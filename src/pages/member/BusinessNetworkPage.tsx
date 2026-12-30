@@ -17,23 +17,23 @@ export function BusinessNetworkPage() {
       />
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <Card className="p-6">
-          <Briefcase className="h-6 w-6 text-[#8F3B29] mb-3" />
-          <h2 className="font-display text-2xl font-semibold text-[#1C1614]">B2B Business Directory</h2>
-          <p className="mt-2 text-sm text-[#5E534C]">
+          <Briefcase className="h-6 w-6 text-[#1E3A8A] mb-3" />
+          <h2 className="font-display text-2xl font-semibold text-[#0F172A]">B2B Business Directory</h2>
+          <p className="mt-2 text-sm text-[#475569]">
             Automatically lists opted-in member businesses from E-Vastipatrak (`{businessMembers.length}` active records).
           </p>
         </Card>
         <Card className="p-6">
-          <GraduationCap className="h-6 w-6 text-[#8F3B29] mb-3" />
-          <h2 className="font-display text-2xl font-semibold text-[#1C1614]">Youth & Career Hub</h2>
-          <p className="mt-2 text-sm text-[#5E534C]">
+          <GraduationCap className="h-6 w-6 text-[#1E3A8A] mb-3" />
+          <h2 className="font-display text-2xl font-semibold text-[#0F172A]">Youth & Career Hub</h2>
+          <p className="mt-2 text-sm text-[#475569]">
             Job referrals, internships, mentorship with CYF (Chaitanya Yuva Forum), and higher-education guidance.
           </p>
         </Card>
         <Card className="p-6">
-          <HandHeart className="h-6 w-6 text-[#8F3B29] mb-3" />
-          <h2 className="font-display text-2xl font-semibold text-[#1C1614]">Jain Seva Coordination</h2>
-          <p className="mt-2 text-sm text-[#5E534C]">
+          <HandHeart className="h-6 w-6 text-[#1E3A8A] mb-3" />
+          <h2 className="font-display text-2xl font-semibold text-[#0F172A]">Jain Seva Coordination</h2>
+          <p className="mt-2 text-sm text-[#475569]">
             Volunteer drives, blood donor emergency lookup via E-Vastipatrak blood group filter, and jivdaya support.
           </p>
         </Card>
@@ -43,11 +43,11 @@ export function BusinessNetworkPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {businessMembers.map((m) => (
             <Card key={m.id} className="p-5 flex items-start gap-3">
-              <Building2 className="h-5 w-5 text-[#7A5820] shrink-0 mt-1" />
+              <Building2 className="h-5 w-5 text-[#92400E] shrink-0 mt-1" />
               <div>
                 <Badge tone="gold">{m.occupation_type}</Badge>
-                <h3 className="mt-2 font-semibold text-[#1C1614]">{m.business_name}</h3>
-                <p className="text-xs text-[#5E534C]">{m.full_name_en} · {m.business_address || m.current_city}</p>
+                <h3 className="mt-2 font-semibold text-[#0F172A]">{m.business_name}</h3>
+                <p className="text-xs text-[#475569]">{m.full_name_en} · {m.business_address || m.current_city}</p>
               </div>
             </Card>
           ))}

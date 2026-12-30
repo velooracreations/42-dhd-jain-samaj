@@ -24,7 +24,7 @@ export function DownloadsPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 space-y-10">
-      <div className="border-b border-[#E2DBD0] pb-8">
+      <div className="border-b border-[#E2E8F0] pb-8">
         <SectionHeading
           as="h1"
           eyebrow={lang === 'gu' ? 'ફોર્મ અને દસ્તાવેજો' : 'Document Archive'}
@@ -35,7 +35,7 @@ export function DownloadsPage() {
 
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="relative w-full md:max-w-sm">
-          <Search className="h-4 w-4 text-[#5E534C] absolute left-3 top-3" />
+          <Search className="h-4 w-4 text-[#475569] absolute left-3 top-3" />
           <input
             id="downloads-search"
             name="downloads-search"
@@ -44,14 +44,14 @@ export function DownloadsPage() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={lang === 'gu' ? 'ફોર્મ અથવા દસ્તાવેજ શોધો...' : 'Search forms or documents...'}
-            className="w-full pl-9 pr-3 py-2 rounded-lg border border-[#D4C8BA] bg-white text-sm min-h-[42px] focus:border-[#8F3B29] outline-none"
+            className="w-full pl-9 pr-3 py-2 rounded-lg border border-[#CBD5E1] bg-white text-sm min-h-[42px] focus:border-[#1E3A8A] outline-none"
           />
         </div>
         <select
           aria-label="Filter document category"
           value={cat}
           onChange={(e) => setCat(e.target.value)}
-          className="rounded-lg border border-[#D4C8BA] bg-white px-3.5 py-2 text-sm min-h-[42px] focus:border-[#8F3B29] outline-none"
+          className="rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2 text-sm min-h-[42px] focus:border-[#1E3A8A] outline-none"
         >
           {DOWNLOAD_CATEGORIES.map((c) => (
             <option key={c.key} value={c.key}>
@@ -61,21 +61,21 @@ export function DownloadsPage() {
         </select>
       </div>
 
-      <div className="border-t border-[#E2DBD0] divide-y divide-[#E2DBD0]">
+      <div className="border-t border-[#E2E8F0] divide-y divide-[#E2E8F0]">
         {list.map((doc) => {
           const locked = doc.access_level === 'members_only' && !state.session;
           return (
-            <div key={doc.id} className="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#F7F3EC]/40 px-2 -mx-2 transition-colors">
+            <div key={doc.id} className="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#F8FAFC]/40 px-2 -mx-2 transition-colors">
               <div className="flex items-start gap-3.5 min-w-0">
-                <FileText className="h-5 w-5 text-[#8F3B29] shrink-0 mt-0.5" />
+                <FileText className="h-5 w-5 text-[#1E3A8A] shrink-0 mt-0.5" />
                 <div className="min-w-0">
-                  <h2 className="font-medium text-base text-[#1C1614]">
+                  <h2 className="font-medium text-base text-[#0F172A]">
                     {lang === 'gu' ? doc.title_gu : doc.title_en}
                   </h2>
-                  <p className="mt-1 text-sm text-[#5E534C] leading-relaxed">
+                  <p className="mt-1 text-sm text-[#475569] leading-relaxed">
                     {lang === 'gu' ? doc.description_gu : doc.description_en}
                   </p>
-                  <p className="mt-1.5 text-xs font-mono text-[#7A5820] flex flex-wrap items-center gap-2">
+                  <p className="mt-1.5 text-xs font-mono text-[#92400E] flex flex-wrap items-center gap-2">
                     <span>{doc.version_label}</span>
                     <span>·</span>
                     <span className="inline-flex items-center gap-1">
@@ -102,9 +102,9 @@ export function DownloadsPage() {
 
       <Modal open={!!preview} onClose={() => setPreview(null)} title={preview ? preview.title_en : ''}>
         {preview && (
-          <div className="space-y-4 text-sm text-[#5E534C]">
+          <div className="space-y-4 text-sm text-[#475569]">
             <p>{lang === 'gu' ? preview.description_gu : preview.description_en}</p>
-            <p className="bg-[#F7F3EC] border-l-2 border-[#8F3B29] p-4 text-[#1C1614]">
+            <p className="bg-[#F8FAFC] border-l-2 border-[#1E3A8A] p-4 text-[#0F172A]">
               <strong>Storage Status:</strong> Authorized administrators upload official committee-approved PDFs directly into Supabase Storage (<code>public-media</code> or member-gated paths). No files are imported or downloaded from external websites.
             </p>
           </div>

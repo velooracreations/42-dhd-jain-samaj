@@ -39,13 +39,13 @@ export function DashboardPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl bg-[#8F3B29] text-[#FFFFFF] p-7">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl bg-[#1E3A8A] text-[#FFFFFF] p-7">
         <div>
           <Badge tone="gold">{session.is_sandbox ? 'Verification Sandbox' : 'Verified Member'}</Badge>
           <h1 className="mt-2 font-display text-3xl sm:text-4xl font-bold">
             {lang === 'gu' ? `સ્વાગત છે, ${session.full_name}` : `Welcome, ${session.full_name}`}
           </h1>
-          <p className="mt-1 text-sm text-[#F7F3EC]/85">
+          <p className="mt-1 text-sm text-[#F8FAFC]/85">
             Role: <strong className="capitalize">{session.role.replace('_', ' ')}</strong> · Family ID: <strong>{session.family_code || 'Unlinked'}</strong>
           </p>
         </div>
@@ -70,12 +70,12 @@ export function DashboardPage() {
           const Icon = c.icon;
           return (
             <Link key={c.title} to={c.to}>
-              <Card className="p-5 hover:border-[#C49A52] transition-colors h-full">
-                <div className="h-9 w-9 rounded-lg bg-[#8F3B29]/10 text-[#8F3B29] flex items-center justify-center mb-3">
+              <Card className="p-5 hover:border-[#C28E36] transition-colors h-full">
+                <div className="h-9 w-9 rounded-lg bg-[#1E3A8A]/10 text-[#1E3A8A] flex items-center justify-center mb-3">
                   <Icon className="h-4 w-4" />
                 </div>
-                <h2 className="text-sm font-semibold text-[#1C1614]">{c.title}</h2>
-                <p className="mt-1 text-xs text-[#7A5820] capitalize">{c.value}</p>
+                <h2 className="text-sm font-semibold text-[#0F172A]">{c.title}</h2>
+                <p className="mt-1 text-xs text-[#92400E] capitalize">{c.value}</p>
               </Card>
             </Link>
           );
@@ -85,19 +85,19 @@ export function DashboardPage() {
       {/* Notifications */}
       <Card className="p-6">
         <div className="flex items-center justify-between gap-2 mb-4">
-          <h2 className="font-display text-2xl font-semibold text-[#8F3B29] flex items-center gap-2">
+          <h2 className="font-display text-2xl font-semibold text-[#1E3A8A] flex items-center gap-2">
             <Bell className="h-5 w-5" /> Notifications ({unreadNotifs.length} unread)
           </h2>
         </div>
         {state.notifications.length === 0 ? (
-          <p className="text-sm text-[#5E534C]">No notifications right now.</p>
+          <p className="text-sm text-[#475569]">No notifications right now.</p>
         ) : (
-          <div className="divide-y divide-[#E2DBD0]">
+          <div className="divide-y divide-[#E2E8F0]">
             {state.notifications.slice(0, 6).map((n) => (
               <div key={n.id} className="py-3 flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <p className="font-medium text-sm text-[#1C1614]">{lang === 'gu' ? n.title_gu : n.title_en}</p>
-                  <p className="text-xs text-[#5E534C]">{lang === 'gu' ? n.body_gu : n.body_en}</p>
+                  <p className="font-medium text-sm text-[#0F172A]">{lang === 'gu' ? n.title_gu : n.title_en}</p>
+                  <p className="text-xs text-[#475569]">{lang === 'gu' ? n.body_gu : n.body_en}</p>
                 </div>
                 {!n.is_read && (
                   <Button size="sm" variant="ghost" onClick={() => markNotificationRead(n.id)}>Mark Read</Button>

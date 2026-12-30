@@ -23,13 +23,13 @@ export function ProtectedRoute({
     return (
       <div className="max-w-lg mx-auto px-4 py-20">
         <Card className="p-8 text-center">
-          <div className="mx-auto mb-4 h-12 w-12 rounded-full bg-[#8F3B29]/10 text-[#8F3B29] flex items-center justify-center">
+          <div className="mx-auto mb-4 h-12 w-12 rounded-full bg-[#1E3A8A]/10 text-[#1E3A8A] flex items-center justify-center">
             <Lock className="h-6 w-6" />
           </div>
-          <h1 className="font-display text-3xl font-semibold text-[#8F3B29]">
+          <h1 className="font-display text-3xl font-semibold text-[#1E3A8A]">
             {lang === 'gu' ? 'અધિકૃત પ્રવેશ આવશ્યક' : 'Authorized Access Only'}
           </h1>
-          <p className="mt-3 text-sm text-[#5E534C] leading-relaxed">
+          <p className="mt-3 text-sm text-[#475569] leading-relaxed">
             This section protects private community records, family trees, and matrimonial profiles.
             Public visitors and search engines cannot access this page.
           </p>
@@ -53,8 +53,8 @@ export function ProtectedRoute({
           <div className="mx-auto mb-4 h-12 w-12 rounded-full bg-amber-50 text-amber-700 flex items-center justify-center">
             <Clock className="h-6 w-6" />
           </div>
-          <h1 className="font-display text-3xl font-semibold text-[#1C1614]">Verification Pending</h1>
-          <p className="mt-3 text-sm text-[#5E534C] leading-relaxed">
+          <h1 className="font-display text-3xl font-semibold text-[#0F172A]">Verification Pending</h1>
+          <p className="mt-3 text-sm text-[#475569] leading-relaxed">
             Your registration is awaiting approval by an authorized committee administrator or family representative.
           </p>
         </Card>
@@ -69,8 +69,8 @@ export function ProtectedRoute({
           <div className="mx-auto mb-4 h-12 w-12 rounded-full bg-red-50 text-red-700 flex items-center justify-center">
             <ShieldAlert className="h-6 w-6" />
           </div>
-          <h1 className="font-display text-3xl font-semibold text-[#1C1614]">Admin Role Required</h1>
-          <p className="mt-3 text-sm text-[#5E534C]">
+          <h1 className="font-display text-3xl font-semibold text-[#0F172A]">Admin Role Required</h1>
+          <p className="mt-3 text-sm text-[#475569]">
             Your current role (<strong>{session.role}</strong>) does not have administrator permissions.
           </p>
         </Card>
@@ -82,11 +82,11 @@ export function ProtectedRoute({
     return (
       <div className="max-w-lg mx-auto px-4 py-20">
         <Card className="p-8 text-center">
-          <div className="mx-auto mb-4 h-12 w-12 rounded-full bg-[#8F3B29]/10 text-[#8F3B29] flex items-center justify-center">
+          <div className="mx-auto mb-4 h-12 w-12 rounded-full bg-[#1E3A8A]/10 text-[#1E3A8A] flex items-center justify-center">
             <Lock className="h-6 w-6" />
           </div>
-          <h1 className="font-display text-3xl font-semibold text-[#8F3B29]">Matrimonial Access Gated</h1>
-          <p className="mt-3 text-sm text-[#5E534C]">
+          <h1 className="font-display text-3xl font-semibold text-[#1E3A8A]">Matrimonial Access Gated</h1>
+          <p className="mt-3 text-sm text-[#475569]">
             Only verified eligible members can view Shri Betalis Dasha Hummad Digambar Jain Chokhala Panch Mumukshu Samaj Matrimonial profiles. Request access in your profile settings.
           </p>
         </Card>

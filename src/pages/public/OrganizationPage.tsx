@@ -33,7 +33,7 @@ export function OrganizationPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 space-y-12">
-      <div className="border-b border-[#E2DBD0] pb-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+      <div className="border-b border-[#E2E8F0] pb-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
         <SectionHeading
           as="h1"
           eyebrow={lang === 'gu' ? 'સંગઠન અને ટ્રસ્ટો' : 'Governance & Institutions'}
@@ -51,8 +51,8 @@ export function OrganizationPage() {
       </div>
 
       {/* Governance Note */}
-      <div className="bg-[#F7F3EC] border-l-2 border-[#8F3B29] px-5 py-4 text-sm text-[#3A312D] leading-relaxed">
-        <strong className="text-[#1C1614]">
+      <div className="bg-[#F8FAFC] border-l-2 border-[#1E3A8A] px-5 py-4 text-sm text-[#334155] leading-relaxed">
+        <strong className="text-[#0F172A]">
           {lang === 'gu' ? 'વર્તમાન સમિતિ અને ટ્રસ્ટી મંડળ: ' : 'Executive Committee & Trustees Roster: '}
         </strong>
         {lang === 'gu'
@@ -61,7 +61,7 @@ export function OrganizationPage() {
       </div>
 
       {/* Controls */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#E2DBD0] pb-4">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#E2E8F0] pb-4">
         <div className="flex flex-wrap gap-5 text-sm">
           {types.map((tp) => (
             <button
@@ -70,8 +70,8 @@ export function OrganizationPage() {
               onClick={() => setFilter(tp.key)}
               className={`pb-1.5 border-b-2 transition-colors cursor-pointer font-medium ${
                 filter === tp.key
-                  ? 'border-[#8F3B29] text-[#1C1614]'
-                  : 'border-transparent text-[#5E534C] hover:text-[#8F3B29]'
+                  ? 'border-[#1E3A8A] text-[#0F172A]'
+                  : 'border-transparent text-[#475569] hover:text-[#1E3A8A]'
               }`}
             >
               {lang === 'gu' ? tp.gu : tp.en}
@@ -79,7 +79,7 @@ export function OrganizationPage() {
           ))}
         </div>
         <div className="relative w-full md:w-64 lg:w-72 shrink-0">
-          <Search className="h-4 w-4 text-[#5E534C] absolute left-3 top-3" />
+          <Search className="h-4 w-4 text-[#475569] absolute left-3 top-3" />
           <input
             id="org-search"
             name="org-search"
@@ -88,24 +88,24 @@ export function OrganizationPage() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={lang === 'gu' ? 'ટ્રસ્ટ અથવા શહેર શોધો...' : 'Filter by name or city...'}
-            className="w-full pl-9 pr-3 py-2 rounded-lg border border-[#D4C8BA] bg-white text-sm min-h-[40px] focus:border-[#8F3B29] outline-none"
+            className="w-full pl-9 pr-3 py-2 rounded-lg border border-[#CBD5E1] bg-white text-sm min-h-[40px] focus:border-[#1E3A8A] outline-none"
           />
         </div>
       </div>
 
       {/* Mobile Stacked List (zero horizontal scroll on phones) */}
-      <div className="sm:hidden border-t border-[#E2DBD0] divide-y divide-[#E2DBD0]">
+      <div className="sm:hidden border-t border-[#E2E8F0] divide-y divide-[#E2E8F0]">
         {list.map((org, idx) => (
           <div key={org.id} className="py-4 space-y-1.5">
-            <div className="flex items-center justify-between gap-2 text-xs font-mono text-[#7A5820]">
+            <div className="flex items-center justify-between gap-2 text-xs font-mono text-[#92400E]">
               <span>{String(idx + 1).padStart(2, '0')} · {org.org_type.replace('_', ' ')}</span>
-              <span className="text-[#1C1614]">{org.city}</span>
+              <span className="text-[#0F172A]">{org.city}</span>
             </div>
-            <p className="font-medium text-sm text-[#1C1614] leading-snug">
+            <p className="font-medium text-sm text-[#0F172A] leading-snug">
               {lang === 'gu' ? org.name_gu : org.name_en}
             </p>
             {lang === 'en' && (
-              <p className="text-xs text-[#5E534C] leading-relaxed">{org.name_gu}</p>
+              <p className="text-xs text-[#475569] leading-relaxed">{org.name_gu}</p>
             )}
           </div>
         ))}
@@ -115,7 +115,7 @@ export function OrganizationPage() {
       <div className="hidden sm:block overflow-x-auto">
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="border-b border-[#1C1614]/20 text-xs font-mono uppercase tracking-[0.1em] text-[#433A34]">
+            <tr className="border-b border-[#0F172A]/20 text-xs font-mono uppercase tracking-[0.1em] text-[#334155]">
               <th className="py-3 pr-4 w-12">#</th>
               <th className="py-3 pr-4">Institution / Trust Name</th>
               <th className="py-3 pr-4 hidden sm:table-cell">Type</th>
@@ -123,27 +123,27 @@ export function OrganizationPage() {
               <th className="py-3 text-right hidden md:table-cell">Status</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#E2DBD0]">
+          <tbody className="divide-y divide-[#E2E8F0]">
             {list.map((org, idx) => (
-              <tr key={org.id} className="hover:bg-[#F7F3EC]/50 transition-colors">
-                <td className="py-4 pr-4 text-xs font-mono text-[#7A5820] align-top">
+              <tr key={org.id} className="hover:bg-[#F8FAFC]/50 transition-colors">
+                <td className="py-4 pr-4 text-xs font-mono text-[#92400E] align-top">
                   {String(idx + 1).padStart(2, '0')}
                 </td>
                 <td className="py-4 pr-4 align-top">
-                  <p className="font-medium text-sm sm:text-base text-[#1C1614] leading-snug">
+                  <p className="font-medium text-sm sm:text-base text-[#0F172A] leading-snug">
                     {lang === 'gu' ? org.name_gu : org.name_en}
                   </p>
                   {lang === 'en' && (
-                    <p className="text-xs text-[#5E534C] mt-1 leading-relaxed">{org.name_gu}</p>
+                    <p className="text-xs text-[#475569] mt-1 leading-relaxed">{org.name_gu}</p>
                   )}
                 </td>
-                <td className="py-4 pr-4 text-xs font-mono uppercase tracking-wider text-[#5E534C] align-top hidden sm:table-cell whitespace-nowrap">
+                <td className="py-4 pr-4 text-xs font-mono uppercase tracking-wider text-[#475569] align-top hidden sm:table-cell whitespace-nowrap">
                   {org.org_type.replace('_', ' ')}
                 </td>
-                <td className="py-4 pr-4 text-xs sm:text-sm font-mono text-[#1C1614] align-top whitespace-nowrap">
+                <td className="py-4 pr-4 text-xs sm:text-sm font-mono text-[#0F172A] align-top whitespace-nowrap">
                   {org.city}
                 </td>
-                <td className="py-4 text-right text-xs font-mono text-[#8F3B29] align-top hidden md:table-cell whitespace-nowrap">
+                <td className="py-4 text-right text-xs font-mono text-[#1E3A8A] align-top hidden md:table-cell whitespace-nowrap">
                   {org.is_verified ? '2022 Ref' : 'Pending'}
                 </td>
               </tr>

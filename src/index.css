@@ -1,30 +1,30 @@
 @import "tailwindcss";
 
 @theme {
-  --color-obsidian: #1C1614;
-  --color-obsidian-soft: #2D2420;
-  --color-sandstone: #8F3B29;
-  --color-sandstone-deep: #6E2A1C;
-  --color-foil: #C49A52;
-  --color-foil-light: #E8CCA0;
-  --color-foil-ink: #7A5820;
-  --color-paper: #F7F3EC;
-  --color-paper-deep: #EDE7DC;
+  --color-obsidian: #0F172A;
+  --color-obsidian-soft: #1E293B;
+  --color-sandstone: #1E3A8A;
+  --color-sandstone-deep: #172554;
+  --color-foil: #C28E36;
+  --color-foil-light: #E7C88B;
+  --color-foil-ink: #92400E;
+  --color-paper: #F8FAFC;
+  --color-paper-deep: #F1F5F9;
   --color-surface: #FFFFFF;
-  --color-muted: #5E534C;
-  --color-hairline: rgba(28, 22, 20, 0.09);
+  --color-muted: #475569;
+  --color-hairline: rgba(15, 23, 42, 0.08);
 
-  --font-display-en: "Lora", Georgia, serif;
-  --font-display-gu: "Noto Serif Gujarati", "Lora", serif;
-  --font-sans-en: "Hind Vadodara", system-ui, -apple-system, sans-serif;
-  --font-sans-gu: "Hind Vadodara", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-display-en: "Plus Jakarta Sans", "Noto Sans Gujarati", system-ui, -apple-system, sans-serif;
+  --font-display-gu: "Noto Sans Gujarati", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans-en: "Plus Jakarta Sans", "Noto Sans Gujarati", system-ui, -apple-system, sans-serif;
+  --font-sans-gu: "Noto Sans Gujarati", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 :root {
   color-scheme: light;
-  --bg: #F7F3EC;
-  --fg: #1C1614;
+  --bg: #F8FAFC;
+  --fg: #0F172A;
 }
 
 html {
@@ -42,25 +42,28 @@ body {
   font-family: var(--font-sans-en);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
 
 html.shok-mode body {
-  background-color: #F4F3F1;
-  color: #1F1F1F;
+  background-color: #F4F4F5;
+  color: #18181B;
 }
 
 html[lang="gu"] body {
   font-family: var(--font-sans-gu);
-  line-height: 1.72;
+  line-height: 1.7;
 }
 
 .font-display {
   font-family: var(--font-display-en);
+  letter-spacing: -0.025em;
 }
 
 html[lang="gu"] .font-display {
   font-family: var(--font-display-gu);
+  letter-spacing: -0.005em;
   line-height: 1.32;
 }
 
@@ -69,51 +72,55 @@ html[lang="gu"] .font-display {
   font-variant-numeric: tabular-nums;
 }
 
-/* Double-Bezel (Doppelrand) Machined Card Architecture */
+/* Clean Modern Institutional Card Surfaces (crisp single border, airy elevation) */
 .bezel-outer {
-  border-radius: 2rem;
-  padding: 6px;
-  background: rgba(28, 22, 20, 0.045);
-  box-shadow: inset 0 0 0 1px rgba(28, 22, 20, 0.065);
+  border-radius: 1.25rem;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
 }
 .bezel-inner {
-  border-radius: calc(2rem - 6px);
+  border-radius: 1.25rem;
   background: #FFFFFF;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 10px 30px -14px rgba(28, 22, 20, 0.12);
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -18px rgba(15, 23, 42, 0.14);
+  transition: border-color 0.25s ease, box-shadow 0.3s ease;
+}
+.group:hover .bezel-inner {
+  border-color: #CBD5E1;
+  box-shadow: 0 14px 34px -16px rgba(15, 23, 42, 0.18);
 }
 .bezel-inner-dark {
-  border-radius: calc(2rem - 6px);
-  background: #1C1614;
-  color: #F7F3EC;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    0 18px 42px -16px rgba(28, 22, 20, 0.35);
+  border-radius: 1.25rem;
+  background: #0F172A;
+  color: #F8FAFC;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 14px 34px -16px rgba(15, 23, 42, 0.35);
 }
 .bezel-inner-calm {
-  border-radius: calc(2rem - 6px);
-  background: #F0EFEA;
-  color: #1F1F1F;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  border-radius: 1.25rem;
+  background: #F4F4F5;
+  color: #18181B;
+  border: 1px solid #E4E4E7;
+  box-shadow: 0 1px 2px rgba(24, 24, 27, 0.04);
 }
 
-/* Fluid Scroll Reveal Choreography (GPU-safe transform + opacity) */
+/* Subtle Scroll Reveal (GPU-safe transform + opacity) */
 .reveal {
   opacity: 0;
-  transform: translateY(28px);
+  transform: translateY(20px);
   transition:
-    opacity 0.85s cubic-bezier(0.32, 0.72, 0, 1),
-    transform 0.85s cubic-bezier(0.32, 0.72, 0, 1);
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
 }
 
-/* Focus rings */
+/* Accessible Focus Rings */
 :focus-visible {
-  outline: 2px solid #C49A52;
+  outline: 2px solid #1E3A8A;
   outline-offset: 2px;
 }
 
@@ -121,8 +128,7 @@ html[lang="gu"] .font-display {
   header,
   footer,
   nav,
-  .no-print,
-  body::before {
+  .no-print {
     display: none !important;
   }
   body {
@@ -141,23 +147,23 @@ html[lang="gu"] .font-display {
   height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #EDE7DC;
+  background: #F1F5F9;
 }
 ::-webkit-scrollbar-thumb {
-  background: #B9ADA1;
+  background: #CBD5E1;
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #1C1614;
+  background: #64748B;
 }
 html.shok-mode ::-webkit-scrollbar-thumb {
-  background: #8C8A85;
+  background: #A1A1AA;
 }
 
 @keyframes heroRise {
   from {
     opacity: 0;
-    transform: translateY(22px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
@@ -165,7 +171,7 @@ html.shok-mode ::-webkit-scrollbar-thumb {
   }
 }
 .animate-hero-in {
-  animation: heroRise 0.85s cubic-bezier(0.32, 0.72, 0, 1) both;
+  animation: heroRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {

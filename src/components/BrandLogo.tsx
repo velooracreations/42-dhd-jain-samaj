@@ -14,15 +14,15 @@ export function BrandLogo({
   const imgSize = size === 'sm' ? 'h-10 w-10 sm:h-11 sm:w-11' : size === 'lg' ? 'h-16 w-16 sm:h-[72px] sm:w-[72px]' : 'h-12 w-12';
 
   // High-contrast color matrix (every combination >= 6:1 WCAG AA/AAA!)
-  const textMain = calm && dark ? 'text-white' : calm ? 'text-[#222222]' : dark ? 'text-[#FFFFFF]' : 'text-[#8F3B29]';
-  const textSub = calm && dark ? 'text-[#E0DDD7]' : calm ? 'text-[#555555]' : dark ? 'text-[#E8CCA0]' : 'text-[#7A5820]';
+  const textMain = calm && dark ? 'text-white' : calm ? 'text-[#222222]' : dark ? 'text-[#FFFFFF]' : 'text-[#1E3A8A]';
+  const textSub = calm && dark ? 'text-[#E0DDD7]' : calm ? 'text-[#555555]' : dark ? 'text-[#E7C88B]' : 'text-[#92400E]';
 
   return (
     <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
       <div
         className={cn(
           'rounded-full bg-white overflow-hidden shrink-0 flex items-center justify-center p-0.5 ring-1 shadow-sm',
-          calm ? 'ring-[#1F1F1F]/20 grayscale' : dark ? 'ring-[#E8CCA0]/60' : 'ring-[#C49A52]/65',
+          calm ? 'ring-[#1F1F1F]/20 grayscale' : dark ? 'ring-[#E7C88B]/60' : 'ring-[#C28E36]/65',
           imgSize
         )}
       >

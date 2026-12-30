@@ -18,8 +18,8 @@ export function HeritageMedallion({ lang = 'en' }: { lang?: 'en' | 'gu' }) {
         <defs>
           <radialGradient id="goldCoin" cx="35%" cy="28%" r="72%">
             <stop offset="0%" stopColor="#FFF6DC" />
-            <stop offset="38%" stopColor="#E8CCA0" />
-            <stop offset="72%" stopColor="#C49A52" />
+            <stop offset="38%" stopColor="#E7C88B" />
+            <stop offset="72%" stopColor="#C28E36" />
             <stop offset="100%" stopColor="#8F6A22" />
           </radialGradient>
           <radialGradient id="coinInner" cx="50%" cy="35%" r="65%">
@@ -31,26 +31,26 @@ export function HeritageMedallion({ lang = 'en' }: { lang?: 'en' | 'gu' }) {
           <path id="medBottomArc" d="M 16,66 A 46,46 0 0,0 108,66" />
         </defs>
 
-        <circle cx="62" cy="62" r="58" fill="url(#goldCoin)" stroke="#7A5820" strokeWidth="1.5" />
+        <circle cx="62" cy="62" r="58" fill="url(#goldCoin)" stroke="#92400E" strokeWidth="1.5" />
         <circle cx="62" cy="62" r="53" fill="none" stroke="#FFF6DC" strokeOpacity="0.65" strokeWidth="1" />
 
         <text
-          fill="#1C1614"
+          fill="#0F172A"
           fontSize={lang === 'gu' ? '8.4' : '7.4'}
           fontWeight="700"
           letterSpacing={lang === 'gu' ? '0.4' : '1.3'}
-          fontFamily="Hind Vadodara, Noto Serif Gujarati, sans-serif"
+          fontFamily="Plus Jakarta Sans, Noto Sans Gujarati, sans-serif"
         >
           <textPath href="#medTopArc" startOffset="50%" textAnchor="middle">
             {topText}
           </textPath>
         </text>
         <text
-          fill="#1C1614"
+          fill="#0F172A"
           fontSize={lang === 'gu' ? '7.8' : '6.6'}
           fontWeight="600"
           letterSpacing={lang === 'gu' ? '0.3' : '1.15'}
-          fontFamily="Hind Vadodara, Noto Serif Gujarati, sans-serif"
+          fontFamily="Plus Jakarta Sans, Noto Sans Gujarati, sans-serif"
         >
           <textPath href="#medBottomArc" startOffset="50%" textAnchor="middle">
             {bottomText}
@@ -58,11 +58,11 @@ export function HeritageMedallion({ lang = 'en' }: { lang?: 'en' | 'gu' }) {
         </text>
 
         <circle cx="62" cy="62" r="33" fill="url(#coinInner)" stroke="#9A742B" strokeWidth="1.4" />
-        <circle cx="62" cy="62" r="29" fill="none" stroke="#C49A52" strokeWidth="0.9" strokeDasharray="2.5 2" />
+        <circle cx="62" cy="62" r="29" fill="none" stroke="#C28E36" strokeWidth="0.9" strokeDasharray="2.5 2" />
 
         <path
           d="M62 41C56 49 50 55 50 63C50 69.5 55.2 74 62 74C68.8 74 74 69.5 74 63C74 55 68 49 62 41Z"
-          stroke="#8F3B29"
+          stroke="#1E3A8A"
           strokeWidth="2"
           fill="rgba(197,150,67,0.22)"
         />
@@ -71,10 +71,10 @@ export function HeritageMedallion({ lang = 'en' }: { lang?: 'en' | 'gu' }) {
           x="62"
           y="66"
           textAnchor="middle"
-          fontFamily="Lora, Georgia, serif"
+          fontFamily="Plus Jakarta Sans, sans-serif"
           fontSize="16.5"
           fontWeight="700"
-          fill="#8F3B29"
+          fill="#1E3A8A"
         >
           42
         </text>
@@ -88,7 +88,7 @@ export function CrestOrb() {
     <span
       className="relative inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full shadow-[0_6px_16px_rgba(139,58,43,0.28)]"
       style={{
-        background: 'radial-gradient(circle at 32% 28%, #E8CCA0 0%, #6E2A1C 48%, #1C1614 100%)',
+        background: 'radial-gradient(circle at 32% 28%, #E7C88B 0%, #172554 48%, #0F172A 100%)',
       }}
       aria-hidden="true"
     >
@@ -99,7 +99,7 @@ export function CrestOrb() {
           strokeWidth="1.8"
           fill="rgba(255,255,255,0.18)"
         />
-        <circle cx="16" cy="20" r="2.2" fill="#E8CCA0" />
+        <circle cx="16" cy="20" r="2.2" fill="#E7C88B" />
       </svg>
     </span>
   );

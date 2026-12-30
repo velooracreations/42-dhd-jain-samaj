@@ -13,23 +13,23 @@ export function Button({
   size?: 'sm' | 'md' | 'lg';
 }) {
   const variants = {
-    primary: 'bg-[#1C1614] text-[#F7F3EC] hover:bg-[#2D2420] border border-[#1C1614]',
-    secondary: 'bg-[#EDE7DC] text-[#1C1614] hover:bg-[#E2DBD0] border border-transparent',
-    gold: 'bg-[#C49A52] text-[#1C1614] hover:bg-[#B48A42] font-semibold border border-[#C49A52]',
-    outline: 'bg-transparent text-[#1C1614] border border-[#1C1614]/25 hover:border-[#1C1614] hover:bg-[#1C1614]/[0.04]',
-    ghost: 'bg-transparent text-[#1C1614] hover:bg-[#1C1614]/[0.05] border border-transparent',
-    danger: 'bg-[#8F1D2C] text-white hover:bg-[#6E1521] border border-[#8F1D2C]',
-    shok: 'bg-[#1F1F1F] text-white hover:bg-[#3A3A3A] border border-[#1F1F1F]',
+    primary: 'bg-[#1E3A8A] text-white hover:bg-[#172554] border border-[#1E3A8A] shadow-sm',
+    secondary: 'bg-[#F1F5F9] text-[#0F172A] hover:bg-[#E2E8F0] border border-[#E2E8F0]',
+    gold: 'bg-[#C28E36] text-white hover:bg-[#A8792A] font-semibold border border-[#C28E36]',
+    outline: 'bg-white text-[#0F172A] border border-[#CBD5E1] hover:border-[#1E3A8A] hover:text-[#1E3A8A]',
+    ghost: 'bg-transparent text-[#334155] hover:text-[#0F172A] hover:bg-[#F1F5F9] border border-transparent',
+    danger: 'bg-[#B91C1C] text-white hover:bg-[#991B1B] border border-[#B91C1C]',
+    shok: 'bg-[#18181B] text-white hover:bg-[#27272A] border border-[#18181B]',
   };
   const sizes = {
-    sm: 'px-4 py-2 text-xs sm:text-sm min-h-[38px]',
-    md: 'px-5 py-2.5 text-sm min-h-[44px]',
-    lg: 'px-7 py-3 text-sm sm:text-base min-h-[50px]',
+    sm: 'px-3.5 py-2 text-xs sm:text-sm min-h-[38px]',
+    md: 'px-5 py-2.5 text-sm min-h-[42px]',
+    lg: 'px-6 py-3 text-sm sm:text-base min-h-[48px]',
   };
   return (
     <button
       className={cn(
-        'inline-flex items-center justify-center gap-2 rounded-full font-medium tracking-[0.01em] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed',
+        'inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-all duration-200 active:scale-[0.985] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed',
         variants[variant],
         sizes[size],
         className
@@ -52,14 +52,14 @@ export function IslandLink({
   className?: string;
 }) {
   const styles = {
-    dark: 'bg-[#1C1614] text-[#F7F3EC] hover:bg-[#2D2420]',
-    light: 'bg-white text-[#1C1614] hover:bg-[#F7F3EC]',
-    sandstone: 'bg-[#8F3B29] text-white hover:bg-[#6E2A1C]',
+    dark: 'bg-[#0F172A] text-[#F8FAFC] hover:bg-[#1E293B]',
+    light: 'bg-white text-[#0F172A] hover:bg-[#F8FAFC]',
+    sandstone: 'bg-[#1E3A8A] text-white hover:bg-[#172554]',
     calm: 'bg-[#1F1F1F] text-white hover:bg-[#383838]',
   };
   const orbStyles = {
-    dark: 'bg-white/12 text-[#E8CCA0]',
-    light: 'bg-[#1C1614]/8 text-[#1C1614]',
+    dark: 'bg-white/12 text-[#E7C88B]',
+    light: 'bg-[#0F172A]/8 text-[#0F172A]',
     sandstone: 'bg-white/15 text-white',
     calm: 'bg-white/15 text-white',
   };
@@ -89,7 +89,7 @@ export function Card({ className, ...props }: React.HTMLAttributes<HTMLDivElemen
   return (
     <div
       className={cn(
-        'rounded-[1.5rem] bg-white ring-1 ring-[#1C1614]/[0.07] shadow-[0_8px_30px_-18px_rgba(28,22,20,0.16)]',
+        'rounded-2xl bg-white border border-[#E2E8F0] shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-18px_rgba(15,23,42,0.12)]',
         className
       )}
       {...props}
@@ -105,11 +105,11 @@ export function Badge({
   tone?: 'burgundy' | 'gold' | 'green' | 'amber' | 'neutral' | 'red' | 'shok';
 }) {
   const tones = {
-    burgundy: 'bg-[#8F3B29]/[0.09] text-[#6E2A1C] ring-[#8F3B29]/20',
-    gold: 'bg-[#C49A52]/[0.14] text-[#6E4D18] ring-[#C49A52]/30',
+    burgundy: 'bg-[#1E3A8A]/[0.09] text-[#172554] ring-[#1E3A8A]/20',
+    gold: 'bg-[#C28E36]/[0.14] text-[#78350F] ring-[#C28E36]/30',
     green: 'bg-emerald-50 text-emerald-900 ring-emerald-200',
     amber: 'bg-amber-50 text-amber-900 ring-amber-200',
-    neutral: 'bg-[#EDE7DC] text-[#4D4440] ring-[#1C1614]/10',
+    neutral: 'bg-[#F1F5F9] text-[#334155] ring-[#0F172A]/10',
     red: 'bg-red-50 text-red-900 ring-red-200',
     shok: 'bg-[#EBEAE6] text-[#1F1F1F] ring-[#CFCBC4]',
   };
@@ -149,7 +149,7 @@ export function SectionHeading({
             'inline-block rounded-full px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.12em] mb-4',
             calm
               ? 'bg-[#EBEAE6] text-[#333333]'
-              : 'bg-[#1C1614]/[0.06] text-[#6E4D18] ring-1 ring-[#1C1614]/[0.08]'
+              : 'bg-[#0F172A]/[0.06] text-[#78350F] ring-1 ring-[#0F172A]/[0.08]'
           )}
         >
           {eyebrow}
@@ -159,13 +159,13 @@ export function SectionHeading({
         className={cn(
           'font-display font-semibold tracking-[-0.02em] leading-[1.12]',
           as === 'h1' ? 'text-4xl sm:text-5xl lg:text-6xl' : 'text-3xl sm:text-4xl lg:text-5xl',
-          calm ? 'text-[#1F1F1F]' : 'text-[#1C1614]'
+          calm ? 'text-[#1F1F1F]' : 'text-[#0F172A]'
         )}
       >
         {title}
       </Tag>
       {subtitle && (
-        <p className={cn('mt-4 text-base sm:text-lg leading-relaxed', calm ? 'text-[#444444]' : 'text-[#433A34]')}>
+        <p className={cn('mt-4 text-base sm:text-lg leading-relaxed', calm ? 'text-[#444444]' : 'text-[#334155]')}>
           {subtitle}
         </p>
       )}
@@ -184,7 +184,7 @@ export function Input({
   return (
     <div className="space-y-1.5">
       {label && (
-        <label htmlFor={inputId} className="block text-xs font-semibold uppercase tracking-[0.08em] text-[#433A34]">
+        <label htmlFor={inputId} className="block text-xs font-semibold uppercase tracking-[0.08em] text-[#334155]">
           {label}
           {props.required && <span className="text-[#8F1D2C] ml-0.5">*</span>}
         </label>
@@ -192,7 +192,7 @@ export function Input({
       <input
         id={inputId}
         className={cn(
-          'w-full rounded-xl ring-1 ring-[#1C1614]/15 bg-white px-4 py-3 text-sm text-[#1C1614] placeholder:text-[#786D66] focus:ring-2 focus:ring-[#8F3B29]/50 outline-none min-h-[46px] transition-shadow',
+          'w-full rounded-xl ring-1 ring-[#0F172A]/15 bg-white px-4 py-3 text-sm text-[#0F172A] placeholder:text-[#64748B] focus:ring-2 focus:ring-[#1E3A8A]/50 outline-none min-h-[46px] transition-shadow',
           className
         )}
         {...props}
@@ -213,7 +213,7 @@ export function Select({
   return (
     <div className="space-y-1.5">
       {label && (
-        <label htmlFor={selectId} className="block text-xs font-semibold uppercase tracking-[0.08em] text-[#433A34]">
+        <label htmlFor={selectId} className="block text-xs font-semibold uppercase tracking-[0.08em] text-[#334155]">
           {label}
           {props.required && <span className="text-[#8F1D2C] ml-0.5">*</span>}
         </label>
@@ -221,7 +221,7 @@ export function Select({
       <select
         id={selectId}
         className={cn(
-          'w-full rounded-xl ring-1 ring-[#1C1614]/15 bg-white px-4 py-3 text-sm text-[#1C1614] focus:ring-2 focus:ring-[#8F3B29]/50 outline-none min-h-[46px]',
+          'w-full rounded-xl ring-1 ring-[#0F172A]/15 bg-white px-4 py-3 text-sm text-[#0F172A] focus:ring-2 focus:ring-[#1E3A8A]/50 outline-none min-h-[46px]',
           className
         )}
         {...props}
@@ -243,7 +243,7 @@ export function Textarea({
   return (
     <div className="space-y-1.5">
       {label && (
-        <label htmlFor={areaId} className="block text-xs font-semibold uppercase tracking-[0.08em] text-[#433A34]">
+        <label htmlFor={areaId} className="block text-xs font-semibold uppercase tracking-[0.08em] text-[#334155]">
           {label}
           {props.required && <span className="text-[#8F1D2C] ml-0.5">*</span>}
         </label>
@@ -251,7 +251,7 @@ export function Textarea({
       <textarea
         id={areaId}
         className={cn(
-          'w-full rounded-xl ring-1 ring-[#1C1614]/15 bg-white px-4 py-3 text-sm text-[#1C1614] placeholder:text-[#786D66] focus:ring-2 focus:ring-[#8F3B29]/50 outline-none min-h-[104px]',
+          'w-full rounded-xl ring-1 ring-[#0F172A]/15 bg-white px-4 py-3 text-sm text-[#0F172A] placeholder:text-[#64748B] focus:ring-2 focus:ring-[#1E3A8A]/50 outline-none min-h-[104px]',
           className
         )}
         {...props}
@@ -297,7 +297,7 @@ export function Modal({
   if (!open) return null;
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#1C1614]/60 backdrop-blur-sm p-4 overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/60 backdrop-blur-sm p-4 overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-labelledby={titleId}
@@ -310,9 +310,9 @@ export function Modal({
         )}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="rounded-[calc(2rem-6px)] bg-[#F7F3EC] overflow-hidden">
-          <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-[#1C1614]/10 bg-[#F7F3EC]/95 backdrop-blur px-6 py-4">
-            <h3 id={titleId} className="font-display text-2xl font-medium text-[#1C1614]">
+        <div className="rounded-[calc(2rem-6px)] bg-[#F8FAFC] overflow-hidden">
+          <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-[#0F172A]/10 bg-[#F8FAFC]/95 backdrop-blur px-6 py-4">
+            <h3 id={titleId} className="font-display text-2xl font-medium text-[#0F172A]">
               {title}
             </h3>
             <button
@@ -320,7 +320,7 @@ export function Modal({
               ref={closeBtnRef}
               onClick={onClose}
               aria-label="Close modal"
-              className="rounded-full p-2.5 text-[#433A34] hover:bg-[#1C1614]/8 cursor-pointer min-h-[40px] min-w-[40px] flex items-center justify-center"
+              className="rounded-full p-2.5 text-[#334155] hover:bg-[#0F172A]/8 cursor-pointer min-h-[40px] min-w-[40px] flex items-center justify-center"
             >
               <X className="h-5 w-5" strokeWidth={1.6} />
             </button>
@@ -347,12 +347,12 @@ export function EmptyState({
     <div className="bezel-outer">
       <div className="bezel-inner p-8 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
         <div className="flex items-start gap-4 max-w-xl">
-          <div className="h-11 w-11 rounded-full bg-[#1C1614]/[0.05] text-[#1C1614] flex items-center justify-center shrink-0">
+          <div className="h-11 w-11 rounded-full bg-[#0F172A]/[0.05] text-[#0F172A] flex items-center justify-center shrink-0">
             <Icon className="h-5 w-5" strokeWidth={1.4} />
           </div>
           <div>
-            <h3 className="font-display text-xl font-medium text-[#1C1614]">{title}</h3>
-            <p className="mt-1.5 text-sm text-[#433A34] leading-relaxed">{description}</p>
+            <h3 className="font-display text-xl font-medium text-[#0F172A]">{title}</h3>
+            <p className="mt-1.5 text-sm text-[#334155] leading-relaxed">{description}</p>
           </div>
         </div>
         {action && <div className="shrink-0">{action}</div>}
