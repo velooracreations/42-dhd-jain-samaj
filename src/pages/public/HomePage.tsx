@@ -73,19 +73,17 @@ export function HomePage() {
           aria-hidden="true"
         />
 
-        <div className="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 pt-28 pb-12 sm:pb-16 lg:pb-20">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-10">
+        <div className="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 pt-28 pb-10 sm:pb-16 lg:pb-20">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 lg:gap-10">
             <div className="max-w-3xl animate-hero-in">
-              <span className="inline-flex items-center gap-2 rounded-full bg-[#1C1614]/75 backdrop-blur-md ring-1 ring-[#E8CCA0]/40 px-4 py-1.5 text-xs font-semibold tracking-[0.06em] text-[#F2DCAE] max-w-full">
+              <span className="inline-flex items-center gap-2 rounded-full bg-[#1C1614]/80 backdrop-blur-md ring-1 ring-[#E8CCA0]/45 px-3.5 sm:px-4 py-1.5 text-[11px] sm:text-xs font-semibold leading-snug tracking-[0.04em] text-[#F2DCAE] max-w-full">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#C49A52] shrink-0" aria-hidden="true" />
                 <span>
-                  {lang === 'gu'
-                    ? 'શ્રી બેતાલીસ દશા હુમ્મડ દિગંબર જૈન ચોખલા પંચ મુમુક્ષુ સમાજ'
-                    : 'Shri Betalis Dasha Hummad Digambar Jain Chokhala Panch Mumukshu Samaj'}
+                  {lang === 'gu' ? ORG_CONTACT.full_trust_gu : ORG_CONTACT.full_trust_en}
                 </span>
               </span>
 
-              <h1 className="mt-5 font-display text-[40px] sm:text-6xl lg:text-[74px] font-semibold tracking-[-0.015em] leading-[1.06] text-white [text-shadow:0_2px_18px_rgba(0,0,0,0.45)]">
+              <h1 className="mt-4 sm:mt-5 font-display text-[36px] sm:text-6xl lg:text-[72px] font-semibold tracking-[-0.015em] leading-[1.08] text-white [text-shadow:0_2px_18px_rgba(0,0,0,0.48)]">
                 {lang === 'gu' ? (
                   <>
                     પરિવારોને જોડતો,
@@ -101,31 +99,43 @@ export function HomePage() {
                 )}
               </h1>
 
-              <p className="mt-4 sm:mt-5 max-w-xl text-base sm:text-lg text-[#F7F3EC] leading-relaxed font-normal [text-shadow:0_1px_10px_rgba(0,0,0,0.5)]">
+              <p className="mt-4 sm:mt-5 max-w-xl text-base sm:text-lg text-[#F7F3EC] leading-relaxed font-normal [text-shadow:0_1px_10px_rgba(0,0,0,0.55)]">
                 {lang === 'gu'
                   ? 'ઈ\u2011વસ્તીપત્રક, પરિવાર વૃક્ષ, લગ્ન પરિચય અને સમાજ સેવા માટેનું સત્તાવાર ડિજિટલ ઘર.'
                   : 'One trusted digital sanctuary for E\u2011Vastipatrak, lineage, matrimonial, and Samaj seva.'}
               </p>
 
-              <div className="mt-7 sm:mt-9 flex flex-wrap items-center gap-3.5">
+              <div className="mt-6 sm:mt-9 flex flex-wrap items-center gap-3 sm:gap-3.5">
                 <IslandLink to="/directory" tone="light">
                   {lang === 'gu' ? 'ઈ\u2011વસ્તીપત્રક ખોલો' : 'Enter E\u2011Vastipatrak'}
                 </IslandLink>
                 <Link
                   to="/login"
-                  className="inline-flex items-center rounded-full px-6 py-3 text-sm font-semibold text-white bg-[#1C1614]/65 ring-1 ring-white/45 hover:bg-[#1C1614]/85 transition-colors min-h-[48px]"
+                  className="inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold text-white bg-[#1C1614]/70 ring-1 ring-white/50 hover:bg-[#1C1614]/90 transition-colors min-h-[48px]"
                 >
                   {t(lang, 'heroCtaLogin')}
+                </Link>
+                <Link
+                  to="/matrimonial"
+                  className="inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-sm font-semibold text-[#F2DCAE] hover:text-white hover:bg-white/10 transition-colors min-h-[44px]"
+                >
+                  <span>{t(lang, 'heroCtaMatrimonial')}</span>
+                  <ArrowUpRight className="h-4 w-4" strokeWidth={1.8} />
                 </Link>
               </div>
             </div>
 
             <div className="hidden md:flex flex-col items-start lg:items-end gap-1.5 text-left lg:text-right text-xs font-mono text-[#F7F3EC] animate-hero-in pb-1 [text-shadow:0_1px_8px_rgba(0,0,0,0.6)]">
               <span className="text-[#F2DCAE] font-medium uppercase tracking-[0.16em]">
-                {ORG_CONTACT.motto_en}
+                {lang === 'gu' ? ORG_CONTACT.motto_gu : ORG_CONTACT.motto_en}
               </span>
               <span>
-                {OFFICIAL_ZONES.length} Zones · 22 Trusts · {HISTORICAL_2022_SUMMARY.total_families.toLocaleString()} Families (2022)
+                {lang === 'gu'
+                  ? `રજી. ઓફિસ: ચૈતન્યધામ, ધણપ · ${ORG_CONTACT.reg_no_gu}`
+                  : `Chaitanyadham, Dhanap · Reg. ${ORG_CONTACT.reg_no_en}`}
+              </span>
+              <span className="text-[#EDE7DC]">
+                {OFFICIAL_ZONES.length} Zones · 22 Trusts · {HISTORICAL_2022_SUMMARY.total_families.toLocaleString()} Families (2022 Ref)
               </span>
             </div>
           </div>
