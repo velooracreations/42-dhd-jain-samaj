@@ -517,11 +517,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
           isShokMode ? 'bg-[#1F1F1F] text-[#E5E3DF]' : 'bg-[#0F172A] text-[#F1F5F9]'
         )}
       >
-        <div className="max-w-[1600px] mx-auto px-5 sm:px-8 py-12 sm:py-14">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-10">
-            <div className="lg:col-span-4 space-y-4">
+        <div className="max-w-[1600px] mx-auto px-5 sm:px-8 py-8 sm:py-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8">
+            <div className="lg:col-span-4 space-y-3">
               <BrandLogo calm={isShokMode} dark={true} size="lg" />
-              <div className="space-y-1.5 text-sm text-[#F1F5F9] leading-relaxed max-w-md pt-1">
+              <div className="space-y-1 text-xs sm:text-sm text-[#F1F5F9] leading-relaxed max-w-md pt-0.5">
                 <p>
                   <strong className={cn(isShokMode ? 'text-white' : 'text-[#E7C88B]')}>
                     {lang === 'gu' ? 'રજી. ઓફિસ: ' : 'Reg. Office: '}
@@ -539,7 +539,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <h3 className={cn('text-xs font-mono uppercase tracking-[0.14em] mb-4 whitespace-nowrap', isShokMode ? 'text-white' : 'text-[#E7C88B]')}>
                 {t(lang, 'footerLinks')}
               </h3>
-              <ul className="space-y-3 text-sm text-[#E2E8F0]">
+              <ul className="space-y-2 text-xs sm:text-sm text-[#E2E8F0]">
                 <li><Link to="/about" className="hover:text-white transition-colors">{t(lang, 'navAbout')}</Link></li>
                 <li><Link to="/organization" className="hover:text-white transition-colors">{t(lang, 'navOrganization')}</Link></li>
                 <li><Link to="/news" className="hover:text-white transition-colors">{t(lang, 'navNews')}</Link></li>
@@ -553,7 +553,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <h3 className={cn('text-xs font-mono uppercase tracking-[0.14em] mb-4 whitespace-nowrap', isShokMode ? 'text-white' : 'text-[#E7C88B]')}>
                 {t(lang, 'footerServices')}
               </h3>
-              <ul className="space-y-3 text-sm text-[#E2E8F0]">
+              <ul className="space-y-2 text-xs sm:text-sm text-[#E2E8F0]">
                 <li><Link to="/directory" className="hover:text-white transition-colors">{t(lang, 'navDirectory')}</Link></li>
                 <li><Link to="/family-tree" className="hover:text-white transition-colors">{t(lang, 'navFamilyTree')}</Link></li>
                 <li><Link to="/matrimonial" className="hover:text-white transition-colors">{t(lang, 'navMatrimonial')}</Link></li>
@@ -563,7 +563,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               </ul>
             </div>
 
-            <div className="lg:col-span-3 space-y-3.5 text-sm text-[#E2E8F0]">
+            <div className="lg:col-span-3 space-y-2.5 text-xs sm:text-sm text-[#E2E8F0]">
               <h3 className={cn('text-xs font-mono uppercase tracking-[0.14em] mb-4 whitespace-nowrap', isShokMode ? 'text-white' : 'text-[#E7C88B]')}>
                 {t(lang, 'footerContact')}
               </h3>
@@ -584,7 +584,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </div>
           </div>
 
-          <div className="mt-10 pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#E2E8F0]">
+          <div className="mt-8 pt-5 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#E2E8F0]">
             <p>© {new Date().getFullYear()} {ORG_CONTACT.full_trust_en}.</p>
             <div className="flex items-center gap-5">
               <Link to="/contact#privacy" className="hover:text-white">{t(lang, 'footerPrivacy')}</Link>

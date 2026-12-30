@@ -38,13 +38,13 @@ export function DashboardPage() {
   ];
 
   return (
-    <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 pt-3 sm:pt-4 pb-8 space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl bg-[#1E3A8A] text-[#FFFFFF] p-6 sm:p-7">
+    <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 pt-3 sm:pt-4 pb-8 space-y-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl bg-[#1E3A8A] text-[#FFFFFF] p-4 sm:p-5">
         <div>
-          <h1 className="font-display text-2xl sm:text-3xl font-semibold">
+          <h1 className="font-display text-xl sm:text-2xl font-semibold">
             {lang === 'gu' ? `સ્વાગત છે, ${session.full_name}` : `Welcome, ${session.full_name}`}
           </h1>
-          <p className="mt-1 text-sm text-[#F8FAFC]/85">
+          <p className="mt-1 text-xs sm:text-sm text-[#F8FAFC]/85">
             Role: <strong className="capitalize">{session.role.replace('_', ' ')}</strong> · Family ID: <strong>{session.family_code || 'Unlinked'}</strong>
           </p>
         </div>
@@ -64,17 +64,17 @@ export function DashboardPage() {
       </div>
 
       {/* Dashboard Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-3.5">
         {cards.map((c) => {
           const Icon = c.icon;
           return (
             <Link key={c.title} to={c.to}>
-              <Card className="p-5 hover:border-[#C28E36] transition-colors h-full">
-                <div className="h-9 w-9 rounded-lg bg-[#1E3A8A]/10 text-[#1E3A8A] flex items-center justify-center mb-3">
+              <Card className="p-3.5 sm:p-4 hover:border-[#C28E36] transition-colors h-full">
+                <div className="h-8 w-8 rounded-lg bg-[#1E3A8A]/10 text-[#1E3A8A] flex items-center justify-center mb-2.5">
                   <Icon className="h-4 w-4" />
                 </div>
-                <h2 className="text-sm font-semibold text-[#0F172A]">{c.title}</h2>
-                <p className="mt-1 text-xs text-[#92400E] capitalize">{c.value}</p>
+                <h2 className="text-xs sm:text-sm font-semibold text-[#0F172A] leading-snug">{c.title}</h2>
+                <p className="mt-0.5 text-[11px] sm:text-xs text-[#92400E] capitalize">{c.value}</p>
               </Card>
             </Link>
           );
@@ -82,10 +82,10 @@ export function DashboardPage() {
       </div>
 
       {/* Notifications */}
-      <Card className="p-6">
-        <div className="flex items-center justify-between gap-2 mb-4">
-          <h2 className="font-display text-2xl font-semibold text-[#1E3A8A] flex items-center gap-2">
-            <Bell className="h-5 w-5" /> Notifications ({unreadNotifs.length} unread)
+      <Card className="p-4 sm:p-5">
+        <div className="flex items-center justify-between gap-2 mb-3">
+          <h2 className="font-display text-lg font-semibold text-[#1E3A8A] flex items-center gap-2">
+            <Bell className="h-4 w-4" /> Notifications ({unreadNotifs.length} unread)
           </h2>
         </div>
         {state.notifications.length === 0 ? (

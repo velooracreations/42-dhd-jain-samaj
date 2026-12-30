@@ -56,8 +56,8 @@ export function SubmitInvitationPage() {
         title="Submit Digital Invitation"
         subtitle="Approved invitations generate a unique shareable URL, countdown, RSVP form, and WhatsApp message."
       />
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <Card className="p-6 lg:col-span-2">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5">
+        <Card className="p-4 sm:p-5 lg:col-span-2">
           <form onSubmit={handleSubmit} className="space-y-4">
             <Input label="Event Title (English)" value={form.title_en} onChange={(e) => setForm({ ...form, title_en: e.target.value })} required />
             <Input label="Event Title (Gujarati, optional)" value={form.title_gu} onChange={(e) => setForm({ ...form, title_gu: e.target.value })} />

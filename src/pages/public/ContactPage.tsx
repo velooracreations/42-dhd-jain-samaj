@@ -27,10 +27,10 @@ export function ContactPage() {
         subtitle={lang === 'gu' ? 'સત્તાવાર રજી. ઓફિસ (ચૈતન્યધામ, ધણપ) અને સંપર્ક વિગતો.' : 'Official Registered Office (Chaitanyadham, Dhanap) & contact headquarters.'}
       />
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <Card className="p-8 space-y-5">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <Card className="p-5 sm:p-6 space-y-4">
           <div className="space-y-1">
-            <h2 className="font-display text-2xl font-semibold text-[#1E3A8A]">
+            <h2 className="font-display text-lg sm:text-xl font-semibold text-[#1E3A8A]">
               {lang === 'gu' ? ORG_CONTACT.full_trust_gu : ORG_CONTACT.full_trust_en}
             </h2>
             <p className="text-xs font-mono text-[#92400E]">
@@ -59,8 +59,8 @@ export function ContactPage() {
           </a>
         </Card>
 
-        <Card className="p-8">
-          <h2 className="font-display text-2xl font-semibold text-[#1E3A8A] mb-4">
+        <Card className="p-5 sm:p-6">
+          <h2 className="font-display text-lg sm:text-xl font-semibold text-[#1E3A8A] mb-3">
             {lang === 'gu' ? 'સંદેશ મોકલો' : 'Send an Inquiry'}
           </h2>
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -72,8 +72,8 @@ export function ContactPage() {
         </Card>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <Card id="privacy" className="p-6 scroll-mt-24">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <Card id="privacy" className="p-4 sm:p-5 scroll-mt-24">
           <div className="flex items-center gap-2 text-[#1E3A8A] font-semibold mb-2">
             <Shield className="h-4 w-4" /> {lang === 'gu' ? 'ગોપનીયતા નીતિ' : 'Privacy Policy'}
           </div>
@@ -83,7 +83,7 @@ export function ContactPage() {
             <code>noindex</code> headers.
           </p>
         </Card>
-        <Card id="terms" className="p-6 scroll-mt-24">
+        <Card id="terms" className="p-4 sm:p-5 scroll-mt-24">
           <div className="flex items-center gap-2 text-[#1E3A8A] font-semibold mb-2">
             <Shield className="h-4 w-4" /> {lang === 'gu' ? 'નિયમો અને શરતો' : 'Terms & Conditions'}
           </div>
@@ -93,7 +93,7 @@ export function ContactPage() {
             prohibited.
           </p>
         </Card>
-        <Card id="dpdp" className="p-6 scroll-mt-24">
+        <Card id="dpdp" className="p-4 sm:p-5 scroll-mt-24">
           <div className="flex items-center gap-2 text-[#1E3A8A] font-semibold mb-2">
             <Shield className="h-4 w-4" /> {lang === 'gu' ? 'DPDP સંમતિ' : 'DPDP Act Consent'}
           </div>

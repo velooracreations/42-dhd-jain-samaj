@@ -7,7 +7,7 @@ export function BusinessNetworkPage() {
   const businessMembers = state.members.filter((m) => m.business_name);
 
   return (
-    <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 py-8 sm:py-10 space-y-8">
+    <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 pt-3 sm:pt-4 pb-8 space-y-5">
       <SectionHeading
         as="h1"
         align="left"
@@ -15,25 +15,25 @@ export function BusinessNetworkPage() {
         title="Jain Business Network, Youth & Seva"
         subtitle="Modular extension derived from the JainSetu Gujarati presentation — connecting verified community entrepreneurs, students, and volunteers."
       />
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <Card className="p-6">
-          <Briefcase className="h-6 w-6 text-[#1E3A8A] mb-3" />
-          <h2 className="font-display text-2xl font-semibold text-[#0F172A]">B2B Business Directory</h2>
-          <p className="mt-2 text-sm text-[#475569]">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <Card className="p-4 sm:p-5">
+          <Briefcase className="h-5 w-5 text-[#1E3A8A] mb-2.5" />
+          <h2 className="font-display text-lg font-semibold text-[#0F172A]">B2B Business Directory</h2>
+          <p className="mt-1.5 text-xs sm:text-sm text-[#475569]">
             Automatically lists opted-in member businesses from E-Vastipatrak (`{businessMembers.length}` active records).
           </p>
         </Card>
-        <Card className="p-6">
-          <GraduationCap className="h-6 w-6 text-[#1E3A8A] mb-3" />
-          <h2 className="font-display text-2xl font-semibold text-[#0F172A]">Youth & Career Hub</h2>
-          <p className="mt-2 text-sm text-[#475569]">
+        <Card className="p-4 sm:p-5">
+          <GraduationCap className="h-5 w-5 text-[#1E3A8A] mb-2.5" />
+          <h2 className="font-display text-lg font-semibold text-[#0F172A]">Youth & Career Hub</h2>
+          <p className="mt-1.5 text-xs sm:text-sm text-[#475569]">
             Job referrals, internships, mentorship with CYF (Chaitanya Yuva Forum), and higher-education guidance.
           </p>
         </Card>
-        <Card className="p-6">
-          <HandHeart className="h-6 w-6 text-[#1E3A8A] mb-3" />
-          <h2 className="font-display text-2xl font-semibold text-[#0F172A]">Jain Seva Coordination</h2>
-          <p className="mt-2 text-sm text-[#475569]">
+        <Card className="p-4 sm:p-5">
+          <HandHeart className="h-5 w-5 text-[#1E3A8A] mb-2.5" />
+          <h2 className="font-display text-lg font-semibold text-[#0F172A]">Jain Seva Coordination</h2>
+          <p className="mt-1.5 text-xs sm:text-sm text-[#475569]">
             Volunteer drives, blood donor emergency lookup via E-Vastipatrak blood group filter, and jivdaya support.
           </p>
         </Card>

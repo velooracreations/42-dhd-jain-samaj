@@ -170,18 +170,18 @@ export function GalleryPage() {
       </div>
 
       {/* Editorial Bento Photo Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-3.5 sm:gap-4">
         {visible.map((item, idx) => (
           <button
             key={item.id}
             type="button"
             onClick={() => setSelectedIdx(idx)}
             className={cn(
-              'group text-left rounded-2xl bg-white border border-[#E2E8F0] overflow-hidden cursor-pointer flex flex-col transition-all duration-300 hover:border-[#CBD5E1] hover:shadow-[0_14px_34px_-16px_rgba(15,23,42,0.18)]',
+              'group text-left rounded-xl bg-white border border-[#E2E8F0] overflow-hidden cursor-pointer flex flex-col transition-all duration-300 hover:border-[#CBD5E1] hover:shadow-[0_14px_34px_-16px_rgba(15,23,42,0.18)]',
               getSpanClass(idx)
             )}
           >
-            <div className={cn('relative w-full overflow-hidden bg-[#F1F5F9]', category === 'all' && idx < 2 ? 'h-64 sm:h-72 lg:h-80' : 'h-60 sm:h-64')}>
+            <div className={cn('relative w-full overflow-hidden bg-[#F1F5F9]', category === 'all' && idx < 2 ? 'h-48 sm:h-52 lg:h-56' : 'h-40 sm:h-44')}>
               <img
                 src={item.src}
                 alt={lang === 'gu' ? item.title_gu : item.title_en}
@@ -189,21 +189,21 @@ export function GalleryPage() {
                 decoding="async"
                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
               />
-              <span className="absolute top-3 left-3 rounded-full bg-[#0F172A]/72 backdrop-blur-md text-white px-3 py-1 text-xs font-medium">
+              <span className="absolute top-2.5 left-2.5 rounded-full bg-[#0F172A]/72 backdrop-blur-md text-white px-2.5 py-0.5 text-[11px] font-medium">
                 {lang === 'gu' ? item.tag_gu : item.tag_en}
               </span>
               <span
                 aria-hidden="true"
-                className="absolute top-3 right-3 h-8 w-8 rounded-full bg-white/85 backdrop-blur-md text-[#0F172A] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+                className="absolute top-2.5 right-2.5 h-7 w-7 rounded-full bg-white/85 backdrop-blur-md text-[#0F172A] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200"
               >
                 <Maximize2 className="h-3.5 w-3.5" />
               </span>
             </div>
-            <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-1.5">
-              <h2 className="font-display text-lg sm:text-xl font-semibold text-[#0F172A] group-hover:text-[#1E3A8A] transition-colors leading-snug">
+            <div className="p-3.5 sm:p-4 flex-1 flex flex-col justify-between gap-1">
+              <h2 className="font-display text-base sm:text-[17px] font-semibold text-[#0F172A] group-hover:text-[#1E3A8A] transition-colors leading-snug">
                 {lang === 'gu' ? item.title_gu : item.title_en}
               </h2>
-              <p className="text-sm text-[#475569] line-clamp-2 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#475569] line-clamp-2 leading-relaxed">
                 {lang === 'gu' ? item.caption_gu : item.caption_en}
               </p>
             </div>

@@ -13,7 +13,7 @@ export function FamilyPage() {
 
   if (!family) {
     return (
-      <div className="max-w-4xl mx-auto px-4 py-14">
+      <div className="max-w-4xl mx-auto px-4 py-10">
         <SectionHeading as="h1" align="left" title="My Family & QR Digital Identity" />
         <EmptyState
           icon={QrCode}
@@ -38,9 +38,9 @@ export function FamilyPage() {
 
       {/* Digital QR Family Identity Card */}
       <Card className="print-card overflow-hidden border-2 border-[#C28E36]/50">
-        <div className="bg-[#1E3A8A] text-[#FFFFFF] px-6 py-5 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3.5 min-w-0">
-            <div className="h-12 w-12 rounded-full bg-white p-0.5 ring-1 ring-[#E7C88B]/70 shrink-0 overflow-hidden">
+        <div className="bg-[#1E3A8A] text-[#FFFFFF] px-5 py-4 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="h-10 w-10 rounded-full bg-white p-0.5 ring-1 ring-[#E7C88B]/70 shrink-0 overflow-hidden">
               <img
                 src="/images/trust-seal.png"
                 alt="Official trust seal"
@@ -48,21 +48,21 @@ export function FamilyPage() {
               />
             </div>
             <div className="min-w-0">
-              <p className="text-xs uppercase tracking-[0.14em] text-[#F4DDA9]">{lang === 'gu' ? ORG_CONTACT.motto_gu : ORG_CONTACT.motto_en}</p>
-              <h2 className="font-display text-lg sm:text-xl font-bold leading-snug">{lang === 'gu' ? ORG_CONTACT.full_trust_gu : ORG_CONTACT.full_trust_en}</h2>
-              <p className="text-xs font-mono text-[#F8FAFC]/90">{lang === 'gu' ? `રજી. નં.: ${ORG_CONTACT.reg_no_gu}` : `Reg. No.: ${ORG_CONTACT.reg_no_en}`}</p>
+              <p className="text-[11px] uppercase tracking-[0.12em] text-[#F4DDA9]">{lang === 'gu' ? ORG_CONTACT.motto_gu : ORG_CONTACT.motto_en}</p>
+              <h2 className="font-display text-sm sm:text-base font-bold leading-snug">{lang === 'gu' ? ORG_CONTACT.full_trust_gu : ORG_CONTACT.full_trust_en}</h2>
+              <p className="text-[11px] font-mono text-[#F8FAFC]/90">{lang === 'gu' ? `રજી. નં.: ${ORG_CONTACT.reg_no_gu}` : `Reg. No.: ${ORG_CONTACT.reg_no_en}`}</p>
             </div>
           </div>
-          <span className="inline-flex items-center rounded-full border border-[#E7C88B]/60 bg-white/15 px-3 py-1 text-xs font-semibold text-[#FFFFFF] shrink-0">
+          <span className="inline-flex items-center rounded-full border border-[#E7C88B]/60 bg-white/15 px-2.5 py-0.5 text-[11px] font-semibold text-[#FFFFFF] shrink-0">
             {family.family_code}
           </span>
         </div>
-        <div className="p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-8 bg-[#FFFFFF]">
-          <div className="rounded-xl bg-white p-4 border border-[#E2E8F0] shadow-sm shrink-0">
-            <QRCodeSVG value={qrPayload} size={148} fgColor="#1E3A8A" bgColor="#FFFFFF" />
+        <div className="p-4 sm:p-6 flex flex-col sm:flex-row items-center gap-5 bg-[#FFFFFF]">
+          <div className="rounded-xl bg-white p-3 border border-[#E2E8F0] shadow-sm shrink-0">
+            <QRCodeSVG value={qrPayload} size={116} fgColor="#1E3A8A" bgColor="#FFFFFF" />
           </div>
-          <div className="space-y-2 text-sm text-[#0F172A] flex-1">
-            <h3 className="font-display text-2xl font-semibold text-[#1E3A8A]">{family.head_name_en}</h3>
+          <div className="space-y-1.5 text-xs sm:text-sm text-[#0F172A] flex-1">
+            <h3 className="font-display text-lg sm:text-xl font-semibold text-[#1E3A8A]">{family.head_name_en}</h3>
             <p><strong>Gotra:</strong> {family.gotra} · <strong>Native Village:</strong> {family.native_village}</p>
             <p><strong>City / Area:</strong> {family.current_city} ({family.sub_area})</p>
             {family.sasara_full_name && (
@@ -76,9 +76,9 @@ export function FamilyPage() {
       </Card>
 
       {/* Family Members List */}
-      <Card className="p-6">
-        <h3 className="font-display text-2xl font-semibold text-[#1E3A8A] mb-4 flex items-center gap-2">
-          <Users className="h-5 w-5" /> Linked Members ({familyMembers.length})
+      <Card className="p-4 sm:p-5">
+        <h3 className="font-display text-lg font-semibold text-[#1E3A8A] mb-3 flex items-center gap-2">
+          <Users className="h-4 w-4" /> Linked Members ({familyMembers.length})
         </h3>
         <div className="divide-y divide-[#E2E8F0]">
           {familyMembers.map((m) => (

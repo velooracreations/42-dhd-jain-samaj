@@ -670,7 +670,7 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
           MODE 2: CLEAN GENERATION TIMELINE (Great for mobile, tablet & print)
       ===================================================================== */}
       {viewMode === 'timeline' && (
-        <div className="rounded-2xl bg-white border border-[#E2E8F0] p-5 sm:p-7">
+        <div className="rounded-xl bg-white border border-[#E2E8F0] p-4 sm:p-5">
           <div className="relative pl-6 sm:pl-8 space-y-7 before:content-[''] before:absolute before:left-2 sm:before:left-2.5 before:top-2 before:bottom-2 before:w-[2px] before:bg-[#E2E8F0]">
             {generations.map(([genIdx, nodes], gi) => {
               const pal = getGenStyle(gi);

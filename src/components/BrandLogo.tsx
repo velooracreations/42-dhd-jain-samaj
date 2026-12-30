@@ -11,7 +11,7 @@ export function BrandLogo({
   size?: 'sm' | 'md' | 'lg';
 }) {
   const { lang } = useApp();
-  const imgSize = size === 'sm' ? 'h-8 w-8 sm:h-9 sm:w-9' : size === 'lg' ? 'h-16 w-16 sm:h-[72px] sm:w-[72px]' : 'h-12 w-12';
+  const imgSize = size === 'sm' ? 'h-8 w-8 sm:h-9 sm:w-9' : size === 'lg' ? 'h-12 w-12 sm:h-14 sm:w-14' : 'h-10 w-10';
 
   // High-contrast color matrix (every combination >= 6:1 WCAG AA/AAA!)
   const textMain = calm && dark ? 'text-white' : calm ? 'text-[#222222]' : dark ? 'text-[#FFFFFF]' : 'text-[#1E3A8A]';
@@ -46,12 +46,12 @@ export function BrandLogo({
           </>
         ) : (
           <>
-            <div className={`font-display font-bold tracking-tight text-lg sm:text-xl leading-[1.35] max-w-md ${textMain}`}>
+            <div className={`font-display font-bold tracking-tight text-sm sm:text-base leading-[1.32] max-w-md ${textMain}`}>
               {lang === 'gu'
                 ? 'શ્રી બેતાલીસ દશાહુમ્મડ દિગંબર જૈન ચોખલા પંચ મુમુક્ષુ સમાજ ટ્રસ્ટ'
                 : 'Shri Betalis Dasha Hummad Digambar Jain Chokhala Panch Mumukshu Samaj'}
             </div>
-            <div className={`text-xs font-semibold uppercase tracking-[0.12em] mt-1 ${textSub}`}>
+            <div className={`text-[11px] font-semibold uppercase tracking-[0.12em] mt-0.5 ${textSub}`}>
               {lang === 'gu' ? 'સંપ · સહકાર · વિકાસ' : 'Unity · Cooperation · Growth'}
             </div>
           </>

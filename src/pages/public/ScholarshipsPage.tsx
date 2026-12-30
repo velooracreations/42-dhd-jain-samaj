@@ -41,44 +41,44 @@ export function ScholarshipsPage() {
   };
 
   return (
-    <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 pt-3 sm:pt-4 pb-8 space-y-8">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+    <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 pt-3 sm:pt-4 pb-8 space-y-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10 items-center">
         <div>
           <Badge tone="gold">Jain Kelvani Mandal & Affiliated Funds</Badge>
-          <h1 className="mt-3 font-display text-2xl sm:text-3xl lg:text-4xl font-semibold text-[#1E3A8A]">
+          <h1 className="mt-2 font-display text-xl sm:text-2xl lg:text-[28px] font-semibold text-[#1E3A8A]">
             {lang === 'gu' ? 'શિક્ષણ અને શિષ્યવૃત્તિ સહાય' : 'Education & Scholarships'}
           </h1>
-          <p className="mt-4 text-base text-[#334155] leading-relaxed">
+          <p className="mt-2.5 text-sm sm:text-[15px] text-[#334155] leading-relaxed">
             Supporting meritorious and deserving students of Shri Betalis Dasha Hummad Digambar Jain Chokhala Panch Mumukshu Samaj through
             scholarships, Shield Puraskar awards, girls' education funds, and referenced external/government schemes.
           </p>
-          <p className="mt-3 text-sm text-[#92400E] flex items-center gap-2">
-            <Lock className="h-4 w-4" /> Financial and marksheet documents are restricted exclusively to authorized trustees.
+          <p className="mt-2 text-xs sm:text-sm text-[#92400E] flex items-center gap-2">
+            <Lock className="h-3.5 w-3.5 shrink-0" /> Financial and marksheet documents are restricted exclusively to authorized trustees.
           </p>
         </div>
-        <div className="rounded-2xl overflow-hidden border border-[#E2E8F0] shadow-md">
-          <img src="/images/education-heritage.webp" alt="Warm scholarly library representing Jain education" loading="lazy" decoding="async" className="w-full h-72 object-cover" />
+        <div className="rounded-xl overflow-hidden border border-[#E2E8F0] shadow-sm">
+          <img src="/images/education-heritage.webp" alt="Warm scholarly library representing Jain education" loading="lazy" decoding="async" className="w-full h-44 sm:h-52 object-cover" />
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {SCHOLARSHIP_CATALOG.map((sch) => (
-          <Card key={sch.id} className="p-6 flex flex-col justify-between">
+          <Card key={sch.id} className="p-4 sm:p-5 flex flex-col justify-between">
             <div>
-              <div className="flex items-center justify-between gap-2 mb-3">
+              <div className="flex items-center justify-between gap-2 mb-2.5">
                 <Badge tone={sch.provider_type === 'government' ? 'neutral' : 'burgundy'} className="capitalize">
                   {sch.provider_type.replace('_', ' ')}
                 </Badge>
-                <GraduationCap className="h-5 w-5 text-[#92400E]" />
+                <GraduationCap className="h-4 w-4 text-[#92400E]" />
               </div>
-              <h2 className="font-display text-2xl font-semibold text-[#0F172A]">
+              <h2 className="font-display text-base sm:text-lg font-semibold text-[#0F172A]">
                 {lang === 'gu' ? sch.title_gu : sch.title_en}
               </h2>
-              <p className="mt-2 text-sm text-[#334155] leading-relaxed">
+              <p className="mt-1.5 text-xs sm:text-sm text-[#334155] leading-relaxed">
                 {lang === 'gu' ? sch.eligibility_gu : sch.eligibility_en}
               </p>
             </div>
-            <div className="mt-5 pt-4 border-t border-[#E2E8F0] flex flex-wrap gap-2">
+            <div className="mt-4 pt-3 border-t border-[#E2E8F0] flex flex-wrap gap-2">
               {sch.accepts_online_application ? (
                 <Button size="sm" onClick={() => setApplying(sch)}>
                   <FileText className="h-4 w-4" /> Apply Online

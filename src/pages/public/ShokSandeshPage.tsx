@@ -22,7 +22,7 @@ export function ShokSandeshPage() {
     const item = visibleNotices.find((s) => s.slug === slug);
     if (!item) {
       return (
-        <div className="max-w-xl mx-auto px-4 py-20">
+        <div className="max-w-xl mx-auto px-4 py-12">
           <EmptyState
             icon={Flame}
             title="Notice Not Found or Pending Verification"
@@ -53,18 +53,18 @@ export function ShokSandeshPage() {
           <ArrowLeft className="h-4 w-4" /> All Notices
         </Link>
 
-        <article className="print-card rounded-2xl bg-white border border-[#CFCBC4] p-8 sm:p-12 text-center shadow-sm">
-          <p className="text-sm font-semibold tracking-[0.18em] uppercase text-[#5A5A5A]">
+        <article className="print-card rounded-xl bg-white border border-[#CFCBC4] p-5 sm:p-8 text-center shadow-sm">
+          <p className="text-xs font-semibold tracking-[0.16em] uppercase text-[#5A5A5A]">
             શ્રદ્ધાંજલિ | ઓમ શાંતિ
           </p>
-          <div className="mx-auto my-5 h-px w-24 bg-[#CFCBC4]" />
-          <div className="mx-auto h-20 w-20 rounded-full bg-[#F0EEEA] border border-[#CFCBC4] flex items-center justify-center text-[#3A3A3A]">
-            <Flame className="h-8 w-8" />
+          <div className="mx-auto my-3.5 h-px w-20 bg-[#CFCBC4]" />
+          <div className="mx-auto h-14 w-14 rounded-full bg-[#F0EEEA] border border-[#CFCBC4] flex items-center justify-center text-[#3A3A3A]">
+            <Flame className="h-6 w-6" />
           </div>
-          <h1 className="mt-4 font-display text-2xl sm:text-3xl font-semibold text-[#222222]">
+          <h1 className="mt-3 font-display text-xl sm:text-2xl font-semibold text-[#222222]">
             {lang === 'gu' && item.deceased_name_gu ? item.deceased_name_gu : item.deceased_name_en}
           </h1>
-          <p className="mt-2 text-base text-[#5A5A5A]">{item.family_name}</p>
+          <p className="mt-1.5 text-sm text-[#5A5A5A]">{item.family_name}</p>
           <p className="mt-1 text-sm text-[#5A5A5A]">
             {item.native_village && <>Native Village: {item.native_village}</>}
             {item.current_residence && <> · {item.current_residence}</>}
@@ -126,28 +126,28 @@ export function ShokSandeshPage() {
       </div>
 
       {visibleNotices.length === 0 ? (
-        <div className="rounded-2xl border border-[#CFCBC4] bg-white p-10 text-center">
-          <Flame className="h-8 w-8 mx-auto text-[#5A5A5A] mb-3" />
-          <h2 className="font-display text-2xl font-semibold text-[#222222]">
+        <div className="rounded-xl border border-[#CFCBC4] bg-white p-7 text-center">
+          <Flame className="h-6 w-6 mx-auto text-[#5A5A5A] mb-2.5" />
+          <h2 className="font-display text-lg font-semibold text-[#222222]">
             {lang === 'gu' ? 'કોઈ પ્રકાશિત શોક સંદેશ નથી' : 'No Published Notices'}
           </h2>
-          <p className="mt-2 text-sm text-[#5A5A5A] max-w-md mx-auto">
+          <p className="mt-1.5 text-xs sm:text-sm text-[#5A5A5A] max-w-md mx-auto">
             All death announcements undergo strict admin verification before publication to protect families.
           </p>
         </div>
       ) : (
-        <div className="space-y-4">
+        <div className="space-y-3">
           {visibleNotices.map((item) => (
             <Link
               key={item.id}
               to={`/shok-sandesh/${item.slug}`}
-              className="block rounded-xl bg-white border border-[#D4D1CC] p-6 hover:border-[#222222] transition-colors"
+              className="block rounded-xl bg-white border border-[#D4D1CC] p-4 sm:p-5 hover:border-[#222222] transition-colors"
             >
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                 <Badge tone="shok">Shok Sandesh</Badge>
-                <span className="text-xs text-[#5A5A5A]">{formatDate(item.date_of_passing, lang)}</span>
+                <span className="text-[11px] text-[#5A5A5A]">{formatDate(item.date_of_passing, lang)}</span>
               </div>
-              <h2 className="font-display text-2xl font-semibold text-[#222222]">
+              <h2 className="font-display text-base sm:text-lg font-semibold text-[#222222]">
                 {lang === 'gu' && item.deceased_name_gu ? item.deceased_name_gu : item.deceased_name_en}
               </h2>
               <p className="text-sm text-[#5A5A5A] mt-1">

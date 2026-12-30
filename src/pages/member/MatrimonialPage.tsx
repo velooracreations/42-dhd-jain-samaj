@@ -187,13 +187,13 @@ export function MatrimonialPage() {
               action={<Button variant="gold" onClick={loadSandboxPreviewData}><Database className="h-4 w-4" /> Load [TEST] Matrimonial Preview</Button>}
             />
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
               {visible.map((p) => {
                 const age = calculateAge(p.dob);
                 const saved = state.matrimonialShortlist.includes(p.id);
                 const showPhone = canSeeContact(p);
                 return (
-                  <Card key={p.id} className="p-6 flex flex-col justify-between">
+                  <Card key={p.id} className="p-4 sm:p-5 flex flex-col justify-between">
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-3">
                         <Badge tone="gold">{p.profile_code}</Badge>
@@ -202,7 +202,7 @@ export function MatrimonialPage() {
                           {p.status === 'verified' && <ShieldCheck className="h-4 w-4 text-emerald-700" />}
                         </div>
                       </div>
-                      <h2 className="font-display text-2xl font-semibold text-[#0F172A]">{p.full_name}</h2>
+                      <h2 className="font-display text-lg font-semibold text-[#0F172A]">{p.full_name}</h2>
                       <p className="text-xs text-[#92400E] mt-0.5">{age} yrs · {p.height_cm} cm · {p.marital_status}</p>
                       <div className="mt-4 space-y-1.5 text-sm text-[#475569]">
                         <p><strong>Education:</strong> {p.qualification}</p>

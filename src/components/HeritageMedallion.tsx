@@ -13,7 +13,7 @@ export function HeritageMedallion({ lang = 'en' }: { lang?: 'en' | 'gu' }) {
         viewBox="0 0 124 124"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="h-20 w-20 sm:h-[92px] sm:w-[92px]"
+        className="h-16 w-16 sm:h-[72px] sm:w-[72px]"
       >
         <defs>
           <radialGradient id="goldCoin" cx="35%" cy="28%" r="72%">

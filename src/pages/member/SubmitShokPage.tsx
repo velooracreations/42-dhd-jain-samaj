@@ -45,7 +45,7 @@ export function SubmitShokPage() {
         title="Submit Shok Sandesh"
         subtitle="All death announcements are verified by an authorized administrator before publication."
       />
-      <Card className="p-7 border-[#CFCBC4]">
+      <Card className="p-4 sm:p-5 border-[#CFCBC4]">
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Input label="Deceased Person's Name (EN)" value={form.deceased_name_en} onChange={(e) => setForm({ ...form, deceased_name_en: e.target.value })} required />

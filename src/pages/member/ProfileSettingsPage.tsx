@@ -35,8 +35,8 @@ export function ProfileSettingsPage() {
         title={lang === 'gu' ? 'પ્રોફાઇલ અને ગોપનીયતા નિયંત્રણો' : 'Profile & Privacy Controls'}
       />
 
-      <Card className="p-6 space-y-4">
-        <h2 className="font-display text-2xl font-semibold text-[#1E3A8A] flex items-center gap-2">
+      <Card className="p-4 sm:p-5 space-y-3.5">
+        <h2 className="font-display text-lg font-semibold text-[#1E3A8A] flex items-center gap-2">
           <Shield className="h-5 w-5" /> {lang === 'gu' ? 'દૃશ્યતા સેટિંગ્સ' : 'Visibility Settings'}
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -72,8 +72,8 @@ export function ProfileSettingsPage() {
         </div>
       </Card>
 
-      <Card className="p-6 space-y-4">
-        <h2 className="font-display text-2xl font-semibold text-[#1E3A8A] flex items-center gap-2">
+      <Card className="p-4 sm:p-5 space-y-3.5">
+        <h2 className="font-display text-lg font-semibold text-[#1E3A8A] flex items-center gap-2">
           <Bell className="h-5 w-5" /> {lang === 'gu' ? 'સૂચના પસંદગીઓ' : 'Notification Opt-Ins'}
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
@@ -95,8 +95,8 @@ export function ProfileSettingsPage() {
         </div>
       </Card>
 
-      <Card className="p-6 space-y-4">
-        <h2 className="font-display text-2xl font-semibold text-[#1E3A8A]">
+      <Card className="p-4 sm:p-5 space-y-3.5">
+        <h2 className="font-display text-lg font-semibold text-[#1E3A8A]">
           {lang === 'gu' ? 'DPDP ડેટા વિનંતી' : 'DPDP Data Request'}
         </h2>
         <form onSubmit={handleDpdp} className="space-y-4">

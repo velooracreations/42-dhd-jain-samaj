@@ -29,7 +29,7 @@ export function InvitationsPage() {
     const inv = visibleInvitations.find((i) => i.slug === slug);
     if (!inv) {
       return (
-        <div className="max-w-xl mx-auto px-4 py-20 text-center">
+        <div className="max-w-xl mx-auto px-4 py-12 text-center">
           <EmptyState
             icon={MailOpen}
             title="Invitation Not Found or Restricted"
@@ -73,26 +73,26 @@ export function InvitationsPage() {
 
         {/* Invitation Artwork Card */}
         <article className="print-card relative overflow-hidden rounded-2xl border-2 border-[#C28E36]/60 bg-[#FFFFFF] shadow-xl">
-          <div className="relative p-8 sm:p-14 text-center">
+          <div className="relative p-5 sm:p-8 text-center">
             <img
               src="/images/invitation-motif.webp"
               alt=""
               aria-hidden="true"
               className="absolute inset-0 h-full w-full object-cover opacity-55 pointer-events-none"
             />
-            <div className="relative z-10 max-w-2xl mx-auto bg-[#FFFFFF]/88 backdrop-blur-[2px] rounded-xl p-6 sm:p-10 border border-[#C28E36]/35">
-              <div className="flex flex-wrap items-center justify-center gap-2 mb-4">
+            <div className="relative z-10 max-w-2xl mx-auto bg-[#FFFFFF]/88 backdrop-blur-[2px] rounded-xl p-4 sm:p-6 border border-[#C28E36]/35">
+              <div className="flex flex-wrap items-center justify-center gap-2 mb-3">
                 <Badge tone="gold" className="capitalize">{inv.category.replace('_', ' ')}</Badge>
                 {inv.status !== 'approved' && <Badge tone="amber">Pending Verification</Badge>}
                 <Badge tone="burgundy">{getCountdownLabel(inv.event_date)}</Badge>
               </div>
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#92400E]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#92400E]">
                 ॥ શ્રી જિનેન્દ્રાય નમઃ ॥
               </p>
-              <h1 className="mt-3 font-display text-2xl sm:text-4xl font-semibold text-[#1E3A8A]">
+              <h1 className="mt-2 font-display text-xl sm:text-2xl font-semibold text-[#1E3A8A]">
                 {lang === 'gu' && inv.title_gu ? inv.title_gu : inv.title_en}
               </h1>
-              <p className="mt-4 text-base text-[#0F172A] leading-relaxed">
+              <p className="mt-2.5 text-xs sm:text-sm text-[#0F172A] leading-relaxed">
                 {lang === 'gu' && inv.description_gu ? inv.description_gu : inv.description_en}
               </p>
 
@@ -153,8 +153,8 @@ export function InvitationsPage() {
         </div>
 
         {/* RSVP Form */}
-        <Card className="no-print p-6">
-          <h2 className="font-display text-2xl font-semibold text-[#1E3A8A]">RSVP Attendance ({inv.rsvps.length})</h2>
+        <Card className="no-print p-4 sm:p-5">
+          <h2 className="font-display text-lg font-semibold text-[#1E3A8A]">RSVP Attendance ({inv.rsvps.length})</h2>
           <form onSubmit={handleRsvp} className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Input label="Guest / Family Name" value={guestName} onChange={(e) => setGuestName(e.target.value)} required />
             <Input label="Total Guests" type="number" min={1} max={25} value={guestCount} onChange={(e) => setGuestCount(Number(e.target.value))} required />
@@ -195,7 +195,7 @@ export function InvitationsPage() {
           action={<Link to="/invitations/new"><Button>Submit Invitation</Button></Link>}
         />
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
           {visibleInvitations.map((inv) => {
             const url = `${window.location.origin}/invitations/${inv.slug}`;
             const wa = buildWhatsAppUrl(
@@ -206,20 +206,20 @@ export function InvitationsPage() {
             );
             return (
               <Card key={inv.id} className="overflow-hidden flex flex-col border-[#C28E36]/35">
-                <div className="h-2 bg-[#1E3A8A]" />
-                <div className="p-6 flex-1 flex flex-col">
+                <div className="h-1.5 bg-[#1E3A8A]" />
+                <div className="p-4 sm:p-5 flex-1 flex flex-col">
                   <div className="flex items-center justify-between gap-2">
                     <Badge tone="gold" className="capitalize">{inv.category.replace('_', ' ')}</Badge>
-                    <span className="text-xs text-[#475569]">{inv.rsvps.length} RSVPs</span>
+                    <span className="text-[11px] text-[#475569]">{inv.rsvps.length} RSVPs</span>
                   </div>
-                  <h2 className="mt-3 font-display text-2xl font-semibold text-[#1E3A8A]">
+                  <h2 className="mt-2.5 font-display text-base sm:text-lg font-semibold text-[#1E3A8A] leading-snug">
                     {lang === 'gu' && inv.title_gu ? inv.title_gu : inv.title_en}
                   </h2>
-                  <p className="mt-2 text-sm text-[#475569] flex-1">{inv.host_name}</p>
+                  <p className="mt-1.5 text-xs sm:text-sm text-[#475569] flex-1">{inv.host_name}</p>
                   <p className="mt-2 text-xs text-[#475569] flex items-center gap-1.5">
                     <CalendarDays className="h-3.5 w-3.5 text-[#92400E]" /> {formatDate(inv.event_date, lang)} · {inv.city}
                   </p>
-                  <div className="mt-5 pt-4 border-t border-[#E2E8F0] flex gap-2">
+                  <div className="mt-4 pt-3 border-t border-[#E2E8F0] flex gap-2">
                     <Link to={`/invitations/${inv.slug}`} className="flex-1"><Button size="sm" className="w-full">Open Card</Button></Link>
                     <a href={wa} target="_blank" rel="noreferrer"><Button size="sm" variant="secondary"><Share2 className="h-4 w-4" /></Button></a>
                   </div>
