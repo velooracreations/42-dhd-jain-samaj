@@ -87,7 +87,7 @@ export function ProtectedRoute({
           </div>
           <h1 className="font-display text-3xl font-semibold text-[#8F3B29]">Matrimonial Access Gated</h1>
           <p className="mt-3 text-sm text-[#5E534C]">
-            Only verified eligible members can view 42 DHD Jain Matrimonial profiles. Request access in your profile settings.
+            Only verified eligible members can view Shri Betalis Dasha Hummad Digambar Jain Chokhala Panch Mumukshu Samaj Matrimonial profiles. Request access in your profile settings.
           </p>
         </Card>
       </div>

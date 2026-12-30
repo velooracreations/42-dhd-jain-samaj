@@ -85,7 +85,7 @@ export function AdminDashboardPage() {
     start_time: '10:00',
     venue: '',
     city: 'Ahmedabad',
-    organizer: '42 DHD Jain Chokhla Panch',
+    organizer: 'Shri Betalis Dasha Hummad Digambar Jain Chokhala Panch Mumukshu Samaj',
     contact_info: '+91 9327002519',
   });
 

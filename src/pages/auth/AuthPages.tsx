@@ -574,7 +574,7 @@ export function RegisterPage() {
           <div className="rounded-xl bg-[#F7F3EC] border border-[#E2DBD0] p-4 space-y-3 text-sm text-[#1C1614]">
             <label className="flex items-start gap-2.5 cursor-pointer">
               <input type="checkbox" required checked={form.dpdpConsent} onChange={(e) => setForm({ ...form, dpdpConsent: e.target.checked })} className="mt-1 h-4 w-4 accent-[#8F3B29]" />
-              <span>I explicitly consent under the DPDP Act to store my details for verified 42 DHD Jain Samaj community management. My phone number remains hidden by default.</span>
+              <span>I explicitly consent under the DPDP Act to store my details for verified Shri Betalis Dasha Hummad Digambar Jain Chokhala Panch Mumukshu Samaj community management. My phone number remains hidden by default.</span>
             </label>
             <label className="flex items-start gap-2.5 cursor-pointer">
               <input type="checkbox" checked={form.isMinor} onChange={(e) => setForm({ ...form, isMinor: e.target.checked })} className="mt-1 h-4 w-4 accent-[#8F3B29]" />

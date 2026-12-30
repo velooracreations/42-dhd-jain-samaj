@@ -24,18 +24,33 @@ export function ContactPage() {
         as="h1"
         eyebrow={lang === 'gu' ? 'અમારો સંપર્ક' : 'Official Headquarters'}
         title={lang === 'gu' ? 'સંપર્ક અને ગોપનીયતા નીતિ' : 'Contact & Legal Governance'}
-        subtitle={lang === 'gu' ? '42dhdjainsamaj.com પરથી ચકાસાયેલ મુખ્ય કાર્યાલય વિગતો.' : 'Verified office details migrated directly from 42dhdjainsamaj.com.'}
+        subtitle={lang === 'gu' ? 'સત્તાવાર રજી. ઓફિસ (ચૈતન્યધામ, ધણપ) અને સંપર્ક વિગતો.' : 'Official Registered Office (Chaitanyadham, Dhanap) & contact headquarters.'}
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         <Card className="p-8 space-y-5">
-          <h2 className="font-display text-2xl font-semibold text-[#8F3B29]">
-            {lang === 'gu' ? ORG_CONTACT.full_trust_gu : ORG_CONTACT.full_trust_en}
-          </h2>
+          <div className="space-y-1">
+            <h2 className="font-display text-2xl font-semibold text-[#8F3B29]">
+              {lang === 'gu' ? ORG_CONTACT.full_trust_gu : ORG_CONTACT.full_trust_en}
+            </h2>
+            <p className="text-xs font-mono text-[#7A5820]">
+              {lang === 'gu' ? `રજી. નં.: ${ORG_CONTACT.reg_no_gu}` : `Reg. No.: ${ORG_CONTACT.reg_no_en}`}
+            </p>
+          </div>
           <div className="space-y-4 text-sm text-[#1C1614]">
             <p className="flex items-start gap-3">
               <MapPin className="h-5 w-5 text-[#7A5820] shrink-0 mt-0.5" />
-              <span>{lang === 'gu' ? ORG_CONTACT.address_gu : ORG_CONTACT.address_en}</span>
+              <span>
+                <strong className="block">{lang === 'gu' ? 'રજીસ્ટર્ડ ઓફિસ' : 'Registered Office'}</strong>
+                {lang === 'gu' ? ORG_CONTACT.reg_office_gu : ORG_CONTACT.reg_office_en}
+              </span>
+            </p>
+            <p className="flex items-start gap-3">
+              <MapPin className="h-5 w-5 text-[#7A5820] shrink-0 mt-0.5" />
+              <span>
+                <strong className="block">{lang === 'gu' ? 'સંપર્ક કાર્યાલય (અમદાવાદ)' : 'Correspondence Office (Ahmedabad)'}</strong>
+                {lang === 'gu' ? ORG_CONTACT.address_gu : ORG_CONTACT.address_en}
+              </span>
             </p>
             <a href={`tel:${ORG_CONTACT.phone_raw}`} className="flex items-center gap-3 hover:text-[#8F3B29] font-medium">
               <Phone className="h-5 w-5 text-[#7A5820]" /> {ORG_CONTACT.phone}

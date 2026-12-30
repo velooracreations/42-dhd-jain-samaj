@@ -1,5 +1,5 @@
 export function HeritageMedallion({ lang = 'en' }: { lang?: 'en' | 'gu' }) {
-  const topText = lang === 'gu' ? '૪૨ દ.હુ. જૈન ચોખલા પંચ' : '42 DHD JAIN CHOKHLA PANCH';
+  const topText = lang === 'gu' ? 'શ્રી બેતાલીસ દશા હુમ્મડ જૈન' : 'SHRI BETALIS DASHA HUMMAD';
   const bottomText = lang === 'gu' ? 'એકતા · સહકાર · વિકાસ' : 'UNITY · COOPERATION · GROWTH';
 
   return (
@@ -39,7 +39,7 @@ export function HeritageMedallion({ lang = 'en' }: { lang?: 'en' | 'gu' }) {
           fontSize={lang === 'gu' ? '8.4' : '7.4'}
           fontWeight="700"
           letterSpacing={lang === 'gu' ? '0.4' : '1.3'}
-          fontFamily="Plus Jakarta Sans, Noto Sans Gujarati, sans-serif"
+          fontFamily="Hind Vadodara, Noto Serif Gujarati, sans-serif"
         >
           <textPath href="#medTopArc" startOffset="50%" textAnchor="middle">
             {topText}
@@ -50,7 +50,7 @@ export function HeritageMedallion({ lang = 'en' }: { lang?: 'en' | 'gu' }) {
           fontSize={lang === 'gu' ? '7.8' : '6.6'}
           fontWeight="600"
           letterSpacing={lang === 'gu' ? '0.3' : '1.15'}
-          fontFamily="Plus Jakarta Sans, Noto Sans Gujarati, sans-serif"
+          fontFamily="Hind Vadodara, Noto Serif Gujarati, sans-serif"
         >
           <textPath href="#medBottomArc" startOffset="50%" textAnchor="middle">
             {bottomText}

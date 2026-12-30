@@ -76,9 +76,13 @@ export function HomePage() {
         <div className="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 pt-28 pb-12 sm:pb-16 lg:pb-20">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-10">
             <div className="max-w-3xl animate-hero-in">
-              <span className="inline-flex items-center gap-2 rounded-full bg-[#1C1614]/75 backdrop-blur-md ring-1 ring-[#E8CCA0]/40 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#F2DCAE]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#C49A52]" aria-hidden="true" />
-                <span>{lang === 'gu' ? '૪૨ દશા હુમ્મડ દિ. જૈન ચોખલા પંચ' : 'Shree 42 DHD Jain Chokhla Panch'}</span>
+              <span className="inline-flex items-center gap-2 rounded-full bg-[#1C1614]/75 backdrop-blur-md ring-1 ring-[#E8CCA0]/40 px-4 py-1.5 text-xs font-semibold tracking-[0.06em] text-[#F2DCAE] max-w-full">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#C49A52] shrink-0" aria-hidden="true" />
+                <span>
+                  {lang === 'gu'
+                    ? 'શ્રી બેતાલીસ દશા હુમ્મડ દિગંબર જૈન ચોખલા પંચ મુમુક્ષુ સમાજ'
+                    : 'Shri Betalis Dasha Hummad Digambar Jain Chokhala Panch Mumukshu Samaj'}
+                </span>
               </span>
 
               <h1 className="mt-5 font-display text-[40px] sm:text-6xl lg:text-[74px] font-semibold tracking-[-0.015em] leading-[1.06] text-white [text-shadow:0_2px_18px_rgba(0,0,0,0.45)]">

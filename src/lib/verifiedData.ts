@@ -1,11 +1,16 @@
 import type { AffiliatedOrg, DownloadDoc, ScholarshipItem, Zone } from './types';
 
-// VERIFIED OFFICIAL ORGANIZATION IDENTITY (from 42dhdjainsamaj.com & Aug 2022 Vastipatrak Cover)
+// VERIFIED OFFICIAL ORGANIZATION IDENTITY (from official Trust letterhead & Aug 2022 Vastipatrak Cover)
 export const ORG_CONTACT = {
-  name_en: '42 DHD Jain Chokhla Panch',
-  full_trust_en: 'Shree Betalis Dasha Hummad Digamber Jain Chokhla Panch Mumukshu Samaj Trust',
-  full_trust_gu: 'શ્રી બેતાલીસ દશા હુમ્મડ દિગંબર જૈન ચોખલા પંચ મુમુક્ષુ સમાજ ટ્રસ્ટ',
+  name_en: 'Shri Betalis Dasha Hummad Digambar Jain Chokhala Panch Mumukshu Samaj',
+  full_trust_en: 'Shri Betalis Dasha Hummad Digambar Jain Chokhala Panch Mumukshu Samaj Trust',
+  full_trust_gu: 'શ્રી બેતાલીસ દશાહુમ્મડ દિગંબર જૈન ચોખલા પંચ મુમુક્ષુ સમાજ ટ્રસ્ટ',
   motto_en: 'UNITY · COOPERATION · GROWTH',
+  motto_gu: 'સંપ - સહકાર - વિકાસ',
+  reg_no_en: 'A/886/Gandhinagar / 20-03-2021',
+  reg_no_gu: 'A/૮૮૬/ગાંધીનગર / ૨૦-૦૩-૨૦૨૧',
+  reg_office_en: 'Chaitanyadham, NH-48, Dhanap, Dist. Gandhinagar, Gujarat',
+  reg_office_gu: 'ચૈતન્યધામ, ને.હા. -૪૮, ધણપ, જી - ગાંધીનગર (ગુજરાત)',
   principle_en: 'One Samaj. One Digital Platform. Generations Connected.',
   principle_gu: 'એક સમાજ. એક ડિજિટલ પ્લેટફોર્મ. પેઢીઓનો સેતુ.',
   phone: '+91 9327002519',
@@ -13,7 +18,7 @@ export const ORG_CONTACT = {
   email: 'contact@42dhdjainsamaj.com',
   address_en: 'E/SF/204, Arjungress Flat, Nr. Karmcharinagar, Rannapark, Naranpura, Ahmedabad, Gujarat, India - 380013',
   address_gu: 'E/SF/204, અર્જુનગ્રેસ ફ્લેટ, કર્મચારીનગર પાસે, રાન્નાપાર્ક, નારણપુરા, અમદાવાદ, ગુજરાત - ૩૮૦૦૧૩',
-  maps_url: 'https://www.google.com/maps/search/?api=1&query=Rannapark+Naranpura+Ahmedabad+380013',
+  maps_url: 'https://www.google.com/maps/search/?api=1&query=Chaitanyadham+Dhanap+Gandhinagar+Gujarat',
   website: 'https://42dhdjainsamaj.com/',
   platform_owner_email: '42jainsetu@gmail.com',
 };
@@ -88,7 +93,7 @@ export const SCHOLARSHIP_CATALOG: ScholarshipItem[] = [
     title_en: 'Jain Kelvani Mandal Scholarship & Shield Puraskar',
     title_gu: 'જૈન કેળવણી મંડળ શિષ્યવૃત્તિ અને શીલ્ડ પુરસ્કાર',
     provider_type: 'samaj_trust',
-    eligibility_en: 'Verified 42 DHD Jain Samaj students excelling in school, higher education, or professional courses. Committee verifies annual marksheets.',
+    eligibility_en: 'Verified Shri Betalis Dasha Hummad Digambar Jain Chokhala Panch Mumukshu Samaj students excelling in school, higher education, or professional courses. Committee verifies annual marksheets.',
     eligibility_gu: '૪૨ દશા હુમ્મડ જૈન સમાજના ચકાસાયેલ વિદ્યાર્થીઓ માટે શાળા, ઉચ્ચ શિક્ષણ અને વ્યવસાયિક અભ્યાસ સહાય તથા શીલ્ડ પુરસ્કાર.',
     accepts_online_application: true,
   },
@@ -209,7 +214,7 @@ export const DOWNLOAD_CATALOG: DownloadDoc[] = [
     title_en: 'Samaj Constitution / Bandharan',
     title_gu: 'સમાજનું બંધારણ',
     category: 'bandharan',
-    description_en: 'Official governing constitution of Shree 42 DHD Jain Chokhla Panch. Member access pending PDF upload.',
+    description_en: 'Official governing constitution of Shri Betalis Dasha Hummad Digambar Jain Chokhala Panch Mumukshu Samaj. Member access pending PDF upload.',
     description_gu: 'શ્રી ૪૨ દશા હુમ્મડ જૈન ચોખલા પંચનું સત્તાવાર બંધારણ.',
     version_label: 'Committee PDF Pending Upload',
     published_date: '2026-01-01',

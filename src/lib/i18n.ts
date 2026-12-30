@@ -2,7 +2,7 @@ import type { Lang } from './types';
 
 export const dict = {
   en: {
-    brandShort: '42 DHD Jain Chokhla Panch',
+    brandShort: 'Shri Betalis Dasha Hummad Digambar Jain Chokhala Panch Mumukshu Samaj',
     brandTag: 'Digital Samaj Platform',
     navHome: 'Home',
     navAboutGroup: 'About',
@@ -32,10 +32,10 @@ export const dict = {
     quickMatrimonial: 'Matrimonial',
     quickInvitation: 'Share Invitation',
     quickShok: 'Shok Sandesh',
-    heroEyebrow: 'Shree Betalis Dasha Hummad Digamber Jain Chokhla Panch',
+    heroEyebrow: 'Shri Betalis Dasha Hummad Digambar Jain Chokhala Panch Mumukshu Samaj',
     heroHeadline: 'Connecting Families, Preserving Heritage.',
     heroSub:
-      'Welcome to 42 Dasha Hummad Digambar Jain Chokhla Panch. A unified digital platform dedicated to connecting our community, preserving family heritage and strengthening relationships across generations.',
+      'Welcome to Shri Betalis Dasha Hummad Digambar Jain Chokhala Panch Mumukshu Samaj. A unified digital platform dedicated to connecting our community, preserving family heritage and strengthening relationships across generations.',
     heroCtaExplore: 'Explore Our Samaj',
     heroCtaLogin: 'Member Login',
     heroCtaMatrimonial: 'Explore Matrimonial',
@@ -50,7 +50,7 @@ export const dict = {
     sectionNewsTitle: 'Community News & Articles',
     sectionNewsSub: 'Stories, notices, and activities published in Gujarati and English.',
     sectionOrgTitle: 'Our Organization & Affiliated Trusts',
-    sectionOrgSub: 'Guided by Shree 42 DHD Jain Chokhla Panch Mumukshu Samaj Trust alongside 22 affiliated trusts, temples, dharamshalas, and forums.',
+    sectionOrgSub: 'Guided by Shri Betalis Dasha Hummad Digambar Jain Chokhala Panch Mumukshu Samaj alongside 22 affiliated trusts, temples, dharamshalas, and forums.',
     sectionStatsTitle: 'Verified Community Snapshot',
     sectionStatsSub: 'Live counts reflect only verified database records — zero fabricated figures.',
     footerLinks: 'Important Links',
@@ -75,7 +75,7 @@ export const dict = {
     historicalLabel: 'Historical 2022 Printed Vastipatrak Reference',
   },
   gu: {
-    brandShort: '૪૨ દ.હુ. જૈન ચોખલા પંચ',
+    brandShort: 'શ્રી બેતાલીસ દશા હુમ્મડ દિગંબર જૈન ચોખલા પંચ મુમુક્ષુ સમાજ',
     brandTag: 'ડિજિટલ સમાજ પ્લેટફોર્મ',
     navHome: 'મુખપૃષ્ઠ',
     navAboutGroup: 'પરિચય',
@@ -123,7 +123,7 @@ export const dict = {
     sectionNewsTitle: 'સમાજ સમાચાર અને લેખો',
     sectionNewsSub: 'ગુજરાતી અને અંગ્રેજીમાં પ્રકાશિત સમાચારો અને પ્રવૃત્તિઓ.',
     sectionOrgTitle: 'આપણી સંસ્થા અને સંલગ્ન ટ્રસ્ટો',
-    sectionOrgSub: 'શ્રી ૪૨ દ.હુ. જૈન ચોખલા પંચ મુમુક્ષુ સમાજ ટ્રસ્ટ તથા ૨૨ સંલગ્ન ટ્રસ્ટો, મંદિરો, ધર્મશાળા અને ફોરમ.',
+    sectionOrgSub: 'શ્રી બેતાલીસ દશા હુમ્મડ દિગંબર જૈન ચોખલા પંચ મુમુક્ષુ સમાજ તથા ૨૨ સંલગ્ન ટ્રસ્ટો, મંદિરો, ધર્મશાળા અને ફોરમ.',
     sectionStatsTitle: 'ચકાસાયેલ સમાજ ઝલક',
     sectionStatsSub: 'અહીં માત્ર ચકાસાયેલ ડેટાબેઝ રેકોર્ડમાંથી ગણેલા સાચા આંકડા દર્શાવવામાં આવે છે.',
     footerLinks: 'મહત્વની લિંક્સ',

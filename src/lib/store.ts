@@ -59,7 +59,7 @@ const INITIAL_NEWS: NewsArticle[] = [
     title_en: 'Next-Generation Digital Samaj Platform & E-Vastipatrak Architecture',
     title_gu: 'નવી પેઢીનું ડિજિટલ સમાજ પ્લેટફોર્મ અને ઈ-વસ્તીપત્રક',
     summary_en:
-      '42 DHD Jain Chokhla Panch is transitioning to a secure, bilingual (Gujarati & English) community platform integrating E-Vastipatrak, family trees, verified invitations, Shok Sandesh, and private matrimonial services.',
+      'Shri Betalis Dasha Hummad Digambar Jain Chokhala Panch Mumukshu Samaj is transitioning to a secure, bilingual (Gujarati & English) community platform integrating E-Vastipatrak, family trees, verified invitations, Shok Sandesh, and private matrimonial services.',
     summary_gu:
       '૪૨ દશા હુમ્મડ જૈન ચોખલા પંચ હવે સુરક્ષિત, દ્વિભાષી (ગુજરાતી અને અંગ્રેજી) ડિજિટલ પ્લેટફોર્મ તરફ આગળ વધી રહ્યું છે.',
     body_en:
@@ -67,7 +67,7 @@ const INITIAL_NEWS: NewsArticle[] = [
     body_gu:
       'એકતા, સહકાર અને વિકાસના સિદ્ધાંતો અનુસાર આ પ્લેટફોર્મ ચકાસાયેલ રેકોર્ડ, કડક ગોપનીયતા નિયંત્રણો અને DPDP સંમતિ પ્રક્રિયા સાથે તૈયાર કરવામાં આવ્યું છે.\n\nમુદ્રિત વસ્તીપત્રકમાંથી કોઈપણ અંગત વિગતો જાહેર કરવામાં આવશે નહીં. પરિવારો અધિકૃત લૉગિન દ્વારા પોતાની વિગતોની ચકાસણી અને અપડેટ કરી શકશે.',
     cover_image_url: '/images/community-gathering.webp',
-    author_name: '42 DHD Digital Platform Office',
+    author_name: 'Digital Platform Office',
     is_featured: true,
     status: 'published',
     published_at: '2026-12-20',

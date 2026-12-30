@@ -99,7 +99,7 @@ export function MatrimonialPage() {
           as="h1"
           align="left"
           eyebrow="Private & Non-Indexed · Mutual Consent"
-          title="42 DHD Jain Matrimonial"
+          title="Samaj Matrimonial Portal"
           subtitle="Phone numbers stay hidden by default and unlock only after mutual acceptance + explicit consent."
         />
         <Button onClick={() => setOpenCreate(true)} className="shrink-0">
