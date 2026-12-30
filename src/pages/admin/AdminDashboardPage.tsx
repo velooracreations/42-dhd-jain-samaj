@@ -86,7 +86,7 @@ export function AdminDashboardPage() {
     venue: '',
     city: 'Ahmedabad',
     organizer: 'Shri Betalis Dasha Hummad Digambar Jain Chokhala Panch Mumukshu Samaj',
-    contact_info: '+91 9327002519',
+    contact_info: '42jainsetu@gmail.com',
   });
 
   const pendingMembers = state.members.filter((m) => m.status === 'pending');

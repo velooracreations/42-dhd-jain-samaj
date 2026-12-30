@@ -539,19 +539,21 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </div>
 
             <div className="lg:col-span-3 space-y-3.5 text-sm text-[#E2E8F0]">
-              <h3 className={cn('text-xs font-mono uppercase tracking-[0.16em] mb-4', isShokMode ? 'text-white' : 'text-[#E7C88B]')}>
+              <h3 className={cn('text-xs font-mono uppercase tracking-[0.14em] mb-4 whitespace-nowrap', isShokMode ? 'text-white' : 'text-[#E7C88B]')}>
                 {t(lang, 'footerContact')}
               </h3>
               <p className="flex items-start gap-2.5">
-                <MapPin className="h-4 w-4 mt-1 shrink-0 text-[#E7C88B]" strokeWidth={1.4} />
-                <span>{lang === 'gu' ? ORG_CONTACT.address_gu : ORG_CONTACT.address_en}</span>
+                <MapPin className={cn('h-4 w-4 mt-1 shrink-0', isShokMode ? 'text-white' : 'text-[#E7C88B]')} strokeWidth={1.4} />
+                <span>{lang === 'gu' ? ORG_CONTACT.reg_office_gu : ORG_CONTACT.reg_office_en}</span>
               </p>
-              <a href={`tel:${ORG_CONTACT.phone_raw}`} className="flex items-center gap-2.5 hover:text-white">
-                <Phone className="h-4 w-4 text-[#E7C88B]" strokeWidth={1.4} />
-                <span>{ORG_CONTACT.phone}</span>
-              </a>
-              <a href={`mailto:${ORG_CONTACT.email}`} className="flex items-center gap-2.5 hover:text-white">
-                <Mail className="h-4 w-4 text-[#E7C88B]" strokeWidth={1.4} />
+              {ORG_CONTACT.phone && (
+                <a href={`tel:${ORG_CONTACT.phone_raw}`} className="flex items-center gap-2.5 hover:text-white">
+                  <Phone className={cn('h-4 w-4', isShokMode ? 'text-white' : 'text-[#E7C88B]')} strokeWidth={1.4} />
+                  <span>{ORG_CONTACT.phone}</span>
+                </a>
+              )}
+              <a href={`mailto:${ORG_CONTACT.email}`} className="flex items-center gap-2.5 hover:text-white break-all">
+                <Mail className={cn('h-4 w-4 shrink-0', isShokMode ? 'text-white' : 'text-[#E7C88B]')} strokeWidth={1.4} />
                 <span>{ORG_CONTACT.email}</span>
               </a>
             </div>

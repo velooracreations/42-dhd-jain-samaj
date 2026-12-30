@@ -45,18 +45,13 @@ export function ContactPage() {
                 {lang === 'gu' ? ORG_CONTACT.reg_office_gu : ORG_CONTACT.reg_office_en}
               </span>
             </p>
-            <p className="flex items-start gap-3">
-              <MapPin className="h-5 w-5 text-[#92400E] shrink-0 mt-0.5" />
-              <span>
-                <strong className="block">{lang === 'gu' ? 'સંપર્ક કાર્યાલય (અમદાવાદ)' : 'Correspondence Office (Ahmedabad)'}</strong>
-                {lang === 'gu' ? ORG_CONTACT.address_gu : ORG_CONTACT.address_en}
-              </span>
-            </p>
-            <a href={`tel:${ORG_CONTACT.phone_raw}`} className="flex items-center gap-3 hover:text-[#1E3A8A] font-medium">
-              <Phone className="h-5 w-5 text-[#92400E]" /> {ORG_CONTACT.phone}
-            </a>
-            <a href={`mailto:${ORG_CONTACT.email}`} className="flex items-center gap-3 hover:text-[#1E3A8A] font-medium">
-              <Mail className="h-5 w-5 text-[#92400E]" /> {ORG_CONTACT.email}
+            {ORG_CONTACT.phone && (
+              <a href={`tel:${ORG_CONTACT.phone_raw}`} className="flex items-center gap-3 hover:text-[#1E3A8A] font-medium">
+                <Phone className="h-5 w-5 text-[#92400E]" /> {ORG_CONTACT.phone}
+              </a>
+            )}
+            <a href={`mailto:${ORG_CONTACT.email}`} className="flex items-center gap-3 hover:text-[#1E3A8A] font-medium break-all">
+              <Mail className="h-5 w-5 text-[#92400E] shrink-0" /> {ORG_CONTACT.email}
             </a>
           </div>
           <a href={ORG_CONTACT.maps_url} target="_blank" rel="noreferrer" className="inline-block">

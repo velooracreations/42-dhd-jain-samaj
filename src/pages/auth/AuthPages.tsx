@@ -86,7 +86,7 @@ const DUMMY_REGISTER_FORM = {
   zoneSlug: 'ahmedabad',
   gotra: 'Uttareshwar',
   familyCode: 'TEST-F001',
-  address: '[TEST] 101 Sample Residency, Near Rannapark, Naranpura, Ahmedabad - 380013',
+  address: '[TEST] Sample Address, Near Chaitanyadham, Dhanap, Gandhinagar, Gujarat',
   dpdpConsent: true,
   isMinor: false,
   guardianConsent: false,
