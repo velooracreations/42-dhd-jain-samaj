@@ -83,7 +83,7 @@ export function HomePage() {
                 </span>
               </span>
 
-              <h1 className="mt-4 sm:mt-5 font-display text-[36px] sm:text-6xl lg:text-[72px] font-semibold tracking-[-0.015em] leading-[1.08] text-white [text-shadow:0_2px_18px_rgba(0,0,0,0.48)]">
+              <h1 className="mt-4 sm:mt-5 font-display text-[32px] sm:text-5xl lg:text-[58px] font-semibold tracking-[-0.02em] leading-[1.1] text-white [text-shadow:0_2px_18px_rgba(0,0,0,0.48)]">
                 {lang === 'gu' ? (
                   <>
                     પરિવારોને જોડતો,
@@ -152,7 +152,7 @@ export function HomePage() {
               <span className="inline-block rounded-full bg-[#0F172A]/[0.05] ring-1 ring-[#0F172A]/[0.07] px-3.5 py-1 text-xs font-mono uppercase tracking-[0.2em] text-[#92400E] mb-4">
                 {lang === 'gu' ? 'ડિજિટલ સેવાઓ' : 'The Ecosystem'}
               </span>
-              <h2 className="font-display text-3xl sm:text-5xl font-medium tracking-[-0.025em] leading-[1.08] text-[#0F172A]">
+              <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-[-0.02em] leading-[1.15] text-[#0F172A]">
                 {lang === 'gu' ? 'એક સમાજ. દરેક સેવા.' : 'One Samaj. Every Essential.'}
               </h2>
             </div>
@@ -363,7 +363,7 @@ export function HomePage() {
               <span className="inline-block rounded-full bg-white/10 px-3.5 py-1 text-xs font-mono uppercase tracking-[0.2em] text-[#E7C88B] mb-4">
                 {lang === 'gu' ? 'પારદર્શક આંકડા' : 'Community Scale'}
               </span>
-              <h2 className="font-display text-3xl sm:text-5xl font-medium text-white">
+              <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-semibold text-white">
                 {lang === 'gu' ? 'વિશ્વસનીય વારસો, ચકાસાયેલ ડેટા.' : 'Rooted in Trust. Built for Generations.'}
               </h2>
             </div>
@@ -417,7 +417,7 @@ export function HomePage() {
               <span className="inline-block rounded-full bg-[#0F172A]/[0.05] px-3.5 py-1 text-xs font-mono uppercase tracking-[0.2em] text-[#92400E] mb-3">
                 {lang === 'gu' ? 'અપડેટ્સ' : 'Journal & Notices'}
               </span>
-              <h2 className="font-display text-3xl sm:text-5xl font-medium text-[#0F172A]">
+              <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-semibold text-[#0F172A]">
                 {lang === 'gu' ? 'તાજેતરના સમાચાર અને સૂચનાઓ' : 'Latest Dispatches'}
               </h2>
             </div>
@@ -563,7 +563,7 @@ export function HomePage() {
               <span className="inline-block rounded-full bg-[#0F172A]/[0.06] px-3.5 py-1 text-xs font-mono uppercase tracking-[0.2em] text-[#92400E] mb-4">
                 {lang === 'gu' ? 'સંલગ્ન સંસ્થાઓ' : 'Institutional Family'}
               </span>
-              <h2 className="font-display text-3xl sm:text-5xl font-medium text-[#0F172A]">
+              <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-semibold text-[#0F172A]">
                 {lang === 'gu' ? '૨૨ ટ્રસ્ટો, મંદિરો અને ફોરમ.' : '22 Affiliated Trusts & Institutions.'}
               </h2>
             </div>

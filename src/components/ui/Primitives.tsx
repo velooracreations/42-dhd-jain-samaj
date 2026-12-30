@@ -157,15 +157,15 @@ export function SectionHeading({
       )}
       <Tag
         className={cn(
-          'font-display font-semibold tracking-[-0.02em] leading-[1.12]',
-          as === 'h1' ? 'text-4xl sm:text-5xl lg:text-6xl' : 'text-3xl sm:text-4xl lg:text-5xl',
+          'font-display font-semibold tracking-[-0.02em] leading-[1.16]',
+          as === 'h1' ? 'text-2xl sm:text-3xl lg:text-4xl' : 'text-xl sm:text-2xl lg:text-3xl',
           calm ? 'text-[#1F1F1F]' : 'text-[#0F172A]'
         )}
       >
         {title}
       </Tag>
       {subtitle && (
-        <p className={cn('mt-4 text-base sm:text-lg leading-relaxed', calm ? 'text-[#444444]' : 'text-[#334155]')}>
+        <p className={cn('mt-2 text-sm sm:text-base leading-relaxed', calm ? 'text-[#444444]' : 'text-[#334155]')}>
           {subtitle}
         </p>
       )}

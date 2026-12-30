@@ -184,7 +184,7 @@ export function LoginPage() {
           <div className="mx-auto mb-3 h-12 w-12 rounded-full bg-[#1E3A8A]/10 text-[#1E3A8A] flex items-center justify-center">
             <Lock className="h-5 w-5" />
           </div>
-          <h1 className="font-display text-3xl font-bold text-[#1E3A8A]">
+          <h1 className="font-display text-2xl sm:text-3xl font-semibold text-[#1E3A8A]">
             {lang === 'gu' ? 'સભ્ય લૉગિન' : 'Member Login'}
           </h1>
           <p className="mt-1.5 text-sm text-[#334155]">
@@ -386,7 +386,7 @@ export function ForgotPasswordPage() {
           <div className="mx-auto mb-3 h-12 w-12 rounded-full bg-[#1E3A8A]/10 text-[#1E3A8A] flex items-center justify-center">
             <KeyRound className="h-5 w-5" />
           </div>
-          <h1 className="font-display text-3xl font-bold text-[#1E3A8A]">
+          <h1 className="font-display text-2xl sm:text-3xl font-semibold text-[#1E3A8A]">
             {lang === 'gu' ? 'પાસવર્ડ રીસેટ કરો' : 'Reset Password'}
           </h1>
           <p className="mt-2 text-sm text-[#334155]">
@@ -467,7 +467,7 @@ export function RegisterPage() {
       <div className="max-w-lg mx-auto px-4 py-16 sm:py-20">
         <Card className="p-7 sm:p-9 text-center">
           <CheckCircle2 className="h-12 w-12 text-emerald-700 mx-auto mb-4" />
-          <h1 className="font-display text-3xl font-bold text-[#1E3A8A]">
+          <h1 className="font-display text-2xl sm:text-3xl font-semibold text-[#1E3A8A]">
             {lang === 'gu' ? 'નોંધણી સબમિટ થઈ' : 'Registration Submitted'}
           </h1>
           <p className="mt-3 text-sm text-[#334155] leading-relaxed">
@@ -505,7 +505,7 @@ export function RegisterPage() {
       <Card className="p-6 sm:p-10">
         <div className="mb-6">
           <Badge tone="gold">{lang === 'gu' ? 'સમિતિ ચકાસણી' : 'Committee-Verified Onboarding'}</Badge>
-          <h1 className="mt-3 font-display text-3xl sm:text-4xl font-bold text-[#1E3A8A]">
+          <h1 className="mt-2 font-display text-2xl sm:text-3xl font-semibold text-[#1E3A8A]">
             {lang === 'gu' ? 'નવા સભ્યની નોંધણી' : 'New Member Registration'}
           </h1>
           <p className="mt-2 text-sm text-[#334155]">

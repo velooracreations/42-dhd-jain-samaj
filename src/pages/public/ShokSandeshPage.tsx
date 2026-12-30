@@ -61,7 +61,7 @@ export function ShokSandeshPage() {
           <div className="mx-auto h-20 w-20 rounded-full bg-[#F0EEEA] border border-[#CFCBC4] flex items-center justify-center text-[#3A3A3A]">
             <Flame className="h-8 w-8" />
           </div>
-          <h1 className="mt-5 font-display text-3xl sm:text-4xl font-semibold text-[#222222]">
+          <h1 className="mt-4 font-display text-2xl sm:text-3xl font-semibold text-[#222222]">
             {lang === 'gu' && item.deceased_name_gu ? item.deceased_name_gu : item.deceased_name_en}
           </h1>
           <p className="mt-2 text-base text-[#5A5A5A]">{item.family_name}</p>

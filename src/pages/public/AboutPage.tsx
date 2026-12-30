@@ -21,7 +21,7 @@ export function AboutPage() {
           <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#92400E]">
             {lang === 'gu' ? ORG_CONTACT.motto_gu : ORG_CONTACT.motto_en}
           </p>
-          <h1 className="font-display text-4xl sm:text-5xl font-medium text-[#0F172A] leading-[1.1] tracking-[-0.02em]">
+          <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-semibold text-[#0F172A] leading-[1.16] tracking-[-0.02em]">
             {lang === 'gu' ? 'આપણો વારસો, આપણી એકતા' : 'Our Samaj Heritage & Mission'}
           </h1>
           <p className="text-base text-[#334155] leading-[1.72]">

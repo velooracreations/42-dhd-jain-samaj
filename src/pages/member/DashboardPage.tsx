@@ -42,7 +42,7 @@ export function DashboardPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl bg-[#1E3A8A] text-[#FFFFFF] p-7">
         <div>
           <Badge tone="gold">{session.is_sandbox ? 'Verification Sandbox' : 'Verified Member'}</Badge>
-          <h1 className="mt-2 font-display text-3xl sm:text-4xl font-bold">
+          <h1 className="mt-2 font-display text-2xl sm:text-3xl font-semibold">
             {lang === 'gu' ? `સ્વાગત છે, ${session.full_name}` : `Welcome, ${session.full_name}`}
           </h1>
           <p className="mt-1 text-sm text-[#F8FAFC]/85">

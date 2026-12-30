@@ -89,7 +89,7 @@ export function InvitationsPage() {
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#92400E]">
                 ॥ શ્રી જિનેન્દ્રાય નમઃ ॥
               </p>
-              <h1 className="mt-3 font-display text-3xl sm:text-5xl font-bold text-[#1E3A8A]">
+              <h1 className="mt-3 font-display text-2xl sm:text-4xl font-semibold text-[#1E3A8A]">
                 {lang === 'gu' && inv.title_gu ? inv.title_gu : inv.title_en}
               </h1>
               <p className="mt-4 text-base text-[#0F172A] leading-relaxed">
