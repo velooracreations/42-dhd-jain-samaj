@@ -34,24 +34,24 @@ export function BrandLogo({
           decoding="async"
         />
       </div>
-      <div className="leading-tight min-w-0">
+      <div className="min-w-0">
         {size === 'sm' ? (
           <>
-            <div className={`font-display font-bold tracking-tight text-[13px] sm:text-[14px] whitespace-nowrap truncate max-w-[164px] sm:max-w-[230px] xl:max-w-none ${textMain}`}>
+            <div className={`font-display font-bold tracking-tight text-[12px] sm:text-[14px] leading-[1.35] whitespace-nowrap ${textMain}`}>
               {lang === 'gu' ? 'શ્રી બેતાલીસ દશાહુમ્મડ' : 'Shri Betalis Dasha Hummad'}
             </div>
-            <div className={`text-[11px] font-semibold tracking-[0.04em] whitespace-nowrap truncate max-w-[164px] sm:max-w-[230px] xl:max-w-none ${textSub}`}>
-              {lang === 'gu' ? 'દિગંબર જૈન ચોખલા પંચ મુમુક્ષુ સમાજ' : 'Digambar Jain Chokhala Panch'}
+            <div className={`text-[11px] font-semibold tracking-[0.03em] leading-[1.28] whitespace-nowrap ${textSub}`}>
+              {lang === 'gu' ? 'દિ. જૈન ચોખલા પંચ મુમુક્ષુ સમાજ' : 'Digambar Jain Chokhala Panch'}
             </div>
           </>
         ) : (
           <>
-            <div className={`font-display font-bold tracking-tight text-lg sm:text-xl leading-snug max-w-md ${textMain}`}>
+            <div className={`font-display font-bold tracking-tight text-lg sm:text-xl leading-[1.35] max-w-md ${textMain}`}>
               {lang === 'gu'
                 ? 'શ્રી બેતાલીસ દશાહુમ્મડ દિગંબર જૈન ચોખલા પંચ મુમુક્ષુ સમાજ ટ્રસ્ટ'
                 : 'Shri Betalis Dasha Hummad Digambar Jain Chokhala Panch Mumukshu Samaj'}
             </div>
-            <div className={`text-xs font-semibold uppercase tracking-[0.12em] mt-0.5 ${textSub}`}>
+            <div className={`text-xs font-semibold uppercase tracking-[0.12em] mt-1 ${textSub}`}>
               {lang === 'gu' ? 'સંપ · સહકાર · વિકાસ' : 'Unity · Cooperation · Growth'}
             </div>
           </>

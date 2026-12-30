@@ -197,7 +197,7 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
               return (
                 <span
                   key={`gl-${genIdx}`}
-                  className="absolute left-2 text-[11px] font-semibold uppercase tracking-wider text-[#7A5820] bg-[#FFFFFF] px-2 py-0.5 rounded border border-[#E2DBD0]"
+                  className="absolute left-2 text-xs font-semibold uppercase tracking-wider text-[#7A5820] bg-[#FFFFFF] px-2 py-0.5 rounded border border-[#E2DBD0]"
                   style={{ top: first.y - 22 }}
                 >
                   {lang === 'gu' ? `પેઢી ${genIdx + 1}` : `Gen ${genIdx + 1}`}
@@ -231,7 +231,7 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
                           <p className="text-xs text-[#7A5820] truncate">{node.relation_to_head} · {node.gotra}</p>
                         </div>
                       </div>
-                      <div className="mt-3 pt-2 border-t border-[#F7F3EC] flex items-center justify-between gap-1 text-[11px] text-[#5E534C]">
+                      <div className="mt-3 pt-2 border-t border-[#F7F3EC] flex items-center justify-between gap-1 text-xs text-[#433A34]">
                         <span className="truncate">{node.native_village}</span>
                         <span className="truncate">{node.current_city}</span>
                         {(isAdmin || node.privacy_settings.blood_group !== 'private') && node.blood_group !== 'unknown' && (
@@ -243,7 +243,7 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
                       <button
                         type="button"
                         onClick={() => setCollapsed((prev) => ({ ...prev, [node.id]: !prev[node.id] }))}
-                        className="no-print mt-1 inline-flex items-center gap-1 rounded-full bg-[#8F3B29] text-[#FFFFFF] px-2.5 py-0.5 text-[11px] font-medium cursor-pointer"
+                        className="no-print mt-1 inline-flex items-center gap-1 rounded-full bg-[#8F3B29] text-[#FFFFFF] px-2.5 py-0.5 text-xs font-medium cursor-pointer"
                       >
                         {collapsed[node.id] ? <ChevronRight className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
                         {collapsed[node.id] ? (lang === 'gu' ? 'ખોલો' : 'Expand') : (lang === 'gu' ? 'સંકોચો' : 'Collapse')}

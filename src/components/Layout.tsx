@@ -256,7 +256,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 onClick={() => setLang('en')}
                 aria-pressed={lang === 'en'}
                 className={cn(
-                  'px-2.5 py-1 rounded-full text-xs font-semibold cursor-pointer transition-colors min-h-[30px]',
+                  'min-w-[34px] px-2.5 py-1 rounded-full text-xs font-semibold cursor-pointer transition-colors min-h-[30px] text-center',
                   lang === 'en'
                     ? isShokMode ? 'bg-[#1F1F1F] text-white' : 'bg-[#1C1614] text-[#F7F3EC]'
                     : 'text-[#433A34] hover:text-[#1C1614]'
@@ -269,7 +269,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 onClick={() => setLang('gu')}
                 aria-pressed={lang === 'gu'}
                 className={cn(
-                  'px-2.5 py-1 rounded-full text-xs font-semibold cursor-pointer transition-colors min-h-[30px]',
+                  'min-w-[34px] px-2.5 py-1 rounded-full text-xs font-semibold cursor-pointer transition-colors min-h-[30px] text-center',
                   lang === 'gu'
                     ? isShokMode ? 'bg-[#1F1F1F] text-white' : 'bg-[#1C1614] text-[#F7F3EC]'
                     : 'text-[#433A34] hover:text-[#1C1614]'
@@ -493,10 +493,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
         )}
       >
         <div className="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12">
-            <div className="lg:col-span-5 space-y-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-10">
+            <div className="lg:col-span-4 space-y-4">
               <BrandLogo calm={isShokMode} dark={true} size="lg" />
-              <div className="space-y-1.5 text-sm text-[#EDE7DC] leading-relaxed max-w-md">
+              <div className="space-y-1.5 text-sm text-[#EDE7DC] leading-relaxed max-w-md pt-1">
                 <p>
                   <strong className={cn(isShokMode ? 'text-white' : 'text-[#E8CCA0]')}>
                     {lang === 'gu' ? 'રજી. ઓફિસ: ' : 'Reg. Office: '}
@@ -508,13 +508,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   {lang === 'gu' ? ORG_CONTACT.reg_no_gu : ORG_CONTACT.reg_no_en}
                 </p>
               </div>
-              <p className={cn('text-xs font-mono uppercase tracking-[0.14em]', isShokMode ? 'text-[#B8B5B0]' : 'text-[#E8CCA0]')}>
-                {lang === 'gu' ? ORG_CONTACT.motto_gu : ORG_CONTACT.motto_en}
-              </p>
             </div>
 
             <div className="lg:col-span-2">
-              <h3 className={cn('text-xs font-mono uppercase tracking-[0.16em] mb-4', isShokMode ? 'text-white' : 'text-[#E8CCA0]')}>
+              <h3 className={cn('text-xs font-mono uppercase tracking-[0.14em] mb-4 whitespace-nowrap', isShokMode ? 'text-white' : 'text-[#E8CCA0]')}>
                 {t(lang, 'footerLinks')}
               </h3>
               <ul className="space-y-3 text-sm text-[#F2ECE3]">
@@ -527,8 +524,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
               </ul>
             </div>
 
-            <div className="lg:col-span-2">
-              <h3 className={cn('text-xs font-mono uppercase tracking-[0.16em] mb-4', isShokMode ? 'text-white' : 'text-[#E8CCA0]')}>
+            <div className="lg:col-span-3">
+              <h3 className={cn('text-xs font-mono uppercase tracking-[0.14em] mb-4 whitespace-nowrap', isShokMode ? 'text-white' : 'text-[#E8CCA0]')}>
                 {t(lang, 'footerServices')}
               </h3>
               <ul className="space-y-3 text-sm text-[#F2ECE3]">
@@ -571,10 +568,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
         </div>
       </footer>
 
-      {/* Slim Floating Bottom Dock on Mobile & Tablet Portrait (< lg) */}
+      {/* Slim Floating Bottom Dock on Mobile & Tablet Portrait (< lg, hides when overlay menu is open) */}
       <nav
         aria-label="Mobile and tablet quick dock"
-        className="no-print lg:hidden fixed bottom-3 md:bottom-4 inset-x-3 z-40 pb-[env(safe-area-inset-bottom)]"
+        className={cn(
+          'no-print lg:hidden fixed bottom-3 md:bottom-4 inset-x-3 z-40 pb-[env(safe-area-inset-bottom)] transition-opacity duration-300',
+          mobileOpen ? 'opacity-0 pointer-events-none' : 'opacity-100'
+        )}
       >
         <div
           className={cn(

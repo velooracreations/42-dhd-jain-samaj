@@ -48,8 +48,8 @@ export function ScholarshipsPage() {
           <h1 className="mt-4 font-display text-4xl sm:text-5xl font-bold text-[#8F3B29]">
             {lang === 'gu' ? 'શિક્ષણ અને શિષ્યવૃત્તિ સહાય' : 'Education & Scholarships'}
           </h1>
-          <p className="mt-4 text-base text-[#5E534C] leading-relaxed">
-            Supporting meritorious and deserving students of the 42 Dasha Hummad Digambar Jain community through
+          <p className="mt-4 text-base text-[#433A34] leading-relaxed">
+            Supporting meritorious and deserving students of Shri Betalis Dasha Hummad Digambar Jain Chokhala Panch Mumukshu Samaj through
             scholarships, Shield Puraskar awards, girls' education funds, and referenced external/government schemes.
           </p>
           <p className="mt-3 text-sm text-[#7A5820] flex items-center gap-2">
@@ -74,7 +74,7 @@ export function ScholarshipsPage() {
               <h2 className="font-display text-2xl font-semibold text-[#1C1614]">
                 {lang === 'gu' ? sch.title_gu : sch.title_en}
               </h2>
-              <p className="mt-2 text-sm text-[#5E534C] leading-relaxed">
+              <p className="mt-2 text-sm text-[#433A34] leading-relaxed">
                 {lang === 'gu' ? sch.eligibility_gu : sch.eligibility_en}
               </p>
             </div>

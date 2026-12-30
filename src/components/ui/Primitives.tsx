@@ -184,7 +184,7 @@ export function Input({
   return (
     <div className="space-y-1.5">
       {label && (
-        <label htmlFor={inputId} className="block text-[11px] font-semibold uppercase tracking-[0.1em] text-[#4D4440]">
+        <label htmlFor={inputId} className="block text-xs font-semibold uppercase tracking-[0.08em] text-[#433A34]">
           {label}
           {props.required && <span className="text-[#8F1D2C] ml-0.5">*</span>}
         </label>
@@ -213,7 +213,7 @@ export function Select({
   return (
     <div className="space-y-1.5">
       {label && (
-        <label htmlFor={selectId} className="block text-[11px] font-semibold uppercase tracking-[0.1em] text-[#4D4440]">
+        <label htmlFor={selectId} className="block text-xs font-semibold uppercase tracking-[0.08em] text-[#433A34]">
           {label}
           {props.required && <span className="text-[#8F1D2C] ml-0.5">*</span>}
         </label>
@@ -243,7 +243,7 @@ export function Textarea({
   return (
     <div className="space-y-1.5">
       {label && (
-        <label htmlFor={areaId} className="block text-[11px] font-semibold uppercase tracking-[0.1em] text-[#4D4440]">
+        <label htmlFor={areaId} className="block text-xs font-semibold uppercase tracking-[0.08em] text-[#433A34]">
           {label}
           {props.required && <span className="text-[#8F1D2C] ml-0.5">*</span>}
         </label>

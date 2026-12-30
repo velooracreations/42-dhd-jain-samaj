@@ -75,7 +75,7 @@ export function DownloadsPage() {
                   <p className="mt-1 text-sm text-[#5E534C] leading-relaxed">
                     {lang === 'gu' ? doc.description_gu : doc.description_en}
                   </p>
-                  <p className="mt-1.5 text-[11px] font-mono text-[#7A5820] flex flex-wrap items-center gap-2">
+                  <p className="mt-1.5 text-xs font-mono text-[#7A5820] flex flex-wrap items-center gap-2">
                     <span>{doc.version_label}</span>
                     <span>·</span>
                     <span className="inline-flex items-center gap-1">

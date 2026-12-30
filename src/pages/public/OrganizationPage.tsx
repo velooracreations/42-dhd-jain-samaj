@@ -38,7 +38,11 @@ export function OrganizationPage() {
           as="h1"
           eyebrow={lang === 'gu' ? 'સંગઠન અને ટ્રસ્ટો' : 'Governance & Institutions'}
           title={lang === 'gu' ? 'સંલગ્ન ટ્રસ્ટો અને સમાજ સંસ્થાઓ' : 'Organization & 22 Affiliated Institutions'}
-          subtitle="Migrated from the Aug 2022 Vastipatrak Supplement (Page 8). Committee verification applies before any office-bearer roster or bank account details are published."
+          subtitle={
+            lang === 'gu'
+              ? 'ઓગસ્ટ ૨૦૨૨ વસ્તીપત્રક પૂરવણી (પૃષ્ઠ ૮) પરથી સંકલિત ૨૨ સંલગ્ન ટ્રસ્ટો, મંદિરો, ધર્મશાળાઓ અને ફોરમ. હોદ્દેદારો અને બેંક વિગતો સમિતિની ચકાસણી બાદ જ પ્રકાશિત થાય છે.'
+              : 'Migrated from the Aug 2022 Vastipatrak Supplement (Page 8). Committee verification applies before any office-bearer roster or bank account details are published.'
+          }
         />
         <Badge tone={state.publicBankDetailsEnabled ? 'green' : 'neutral'} className="shrink-0 self-start lg:self-end mb-2">
           <Lock className="h-3 w-3" />
@@ -93,7 +97,7 @@ export function OrganizationPage() {
       <div className="sm:hidden border-t border-[#E2DBD0] divide-y divide-[#E2DBD0]">
         {list.map((org, idx) => (
           <div key={org.id} className="py-4 space-y-1.5">
-            <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-[#7A5820]">
+            <div className="flex items-center justify-between gap-2 text-xs font-mono text-[#7A5820]">
               <span>{String(idx + 1).padStart(2, '0')} · {org.org_type.replace('_', ' ')}</span>
               <span className="text-[#1C1614]">{org.city}</span>
             </div>
@@ -111,7 +115,7 @@ export function OrganizationPage() {
       <div className="hidden sm:block overflow-x-auto">
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="border-b border-[#1C1614]/20 text-[11px] font-mono uppercase tracking-[0.12em] text-[#5E534C]">
+            <tr className="border-b border-[#1C1614]/20 text-xs font-mono uppercase tracking-[0.1em] text-[#433A34]">
               <th className="py-3 pr-4 w-12">#</th>
               <th className="py-3 pr-4">Institution / Trust Name</th>
               <th className="py-3 pr-4 hidden sm:table-cell">Type</th>

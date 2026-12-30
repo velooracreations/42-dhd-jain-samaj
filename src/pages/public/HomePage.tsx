@@ -460,7 +460,7 @@ export function HomePage() {
                       />
                     )}
                     <div className="p-7 sm:p-9">
-                      <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#7A5820]">
+                      <p className="text-xs font-mono uppercase tracking-[0.14em] text-[#7A5820]">
                         {publishedNews[0].category} · {formatDate(publishedNews[0].published_at, lang)}
                       </p>
                       <h3 className="mt-3 font-display text-2xl sm:text-4xl font-medium text-[#1C1614] leading-tight">
@@ -493,7 +493,7 @@ export function HomePage() {
               ) : (
                 filteredNotices.map((n) => (
                   <Link key={n.id} to="/news" className="block py-6 group">
-                    <p className="text-[11px] font-mono text-[#7A5820]">{formatDate(n.published_at, lang)}</p>
+                    <p className="text-xs font-mono text-[#7A5820]">{formatDate(n.published_at, lang)}</p>
                     <h3 className="mt-1.5 font-display text-xl sm:text-2xl font-medium text-[#1C1614] group-hover:text-[#8F3B29] transition-colors">
                       {lang === 'gu' ? n.title_gu : n.title_en}
                     </h3>
@@ -507,7 +507,7 @@ export function HomePage() {
                 return (
                   <div key={inv.id} className="py-6 flex items-center justify-between gap-4">
                     <div>
-                      <p className="text-[11px] font-mono text-[#7A5820]">INVITATION · {formatDate(inv.event_date, lang)}</p>
+                      <p className="text-xs font-mono text-[#7A5820]">INVITATION · {formatDate(inv.event_date, lang)}</p>
                       <Link to={`/invitations/${inv.slug}`} className="font-display text-xl font-medium text-[#1C1614] hover:text-[#8F3B29]">
                         {lang === 'gu' && inv.title_gu ? inv.title_gu : inv.title_en}
                       </Link>
@@ -528,7 +528,7 @@ export function HomePage() {
               {publishedEvents.slice(0, 1).map((ev) => (
                 <div key={ev.id} className="py-6 flex items-start justify-between gap-4">
                   <div>
-                    <p className="text-[11px] font-mono text-[#7A5820]">EVENT · {formatDate(ev.event_date, lang)}</p>
+                    <p className="text-xs font-mono text-[#7A5820]">EVENT · {formatDate(ev.event_date, lang)}</p>
                     <p className="font-display text-xl font-medium text-[#1C1614]">{ev.title_en}</p>
                     <p className="text-xs text-[#433A34] flex items-center gap-1 mt-1"><MapPin className="h-3.5 w-3.5" /> {ev.venue}</p>
                   </div>

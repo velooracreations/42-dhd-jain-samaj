@@ -38,8 +38,8 @@ export function EventsPage() {
                   <h2 className="mt-3 font-display text-2xl font-semibold text-[#1C1614]">
                     {lang === 'gu' ? ev.title_gu : ev.title_en}
                   </h2>
-                  <p className="mt-2 text-sm text-[#5E534C] flex-1">{lang === 'gu' ? ev.description_gu : ev.description_en}</p>
-                  <div className="mt-4 space-y-1.5 text-sm text-[#5E534C]">
+                  <p className="mt-2 text-sm text-[#433A34] flex-1">{lang === 'gu' ? ev.description_gu : ev.description_en}</p>
+                  <div className="mt-4 space-y-1.5 text-sm text-[#433A34]">
                     <p className="flex items-center gap-2"><CalendarDays className="h-4 w-4 text-[#7A5820]" /> {formatDate(ev.event_date, lang)}</p>
                     <p className="flex items-center gap-2"><Clock className="h-4 w-4 text-[#7A5820]" /> {ev.start_time}</p>
                     <p className="flex items-center gap-2"><MapPin className="h-4 w-4 text-[#7A5820]" /> {ev.venue}</p>

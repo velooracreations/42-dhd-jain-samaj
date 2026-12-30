@@ -38,12 +38,22 @@ export function FamilyPage() {
 
       {/* Digital QR Family Identity Card */}
       <Card className="print-card overflow-hidden border-2 border-[#C49A52]/50">
-        <div className="bg-[#8F3B29] text-[#FFFFFF] px-6 py-4 flex items-center justify-between gap-4">
-          <div>
-            <p className="text-[11px] uppercase tracking-[0.18em] text-[#E8CCA0]">{ORG_CONTACT.motto_en}</p>
-            <h2 className="font-display text-2xl font-bold">{ORG_CONTACT.name_en}</h2>
+        <div className="bg-[#8F3B29] text-[#FFFFFF] px-6 py-5 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3.5 min-w-0">
+            <div className="h-12 w-12 rounded-full bg-white p-0.5 ring-1 ring-[#E8CCA0]/70 shrink-0 overflow-hidden">
+              <img
+                src="/images/trust-seal.png"
+                alt="Official trust seal"
+                className="h-full w-full object-contain"
+              />
+            </div>
+            <div className="min-w-0">
+              <p className="text-xs uppercase tracking-[0.14em] text-[#F2DCAE]">{ORG_CONTACT.motto_en} · {ORG_CONTACT.motto_gu}</p>
+              <h2 className="font-display text-lg sm:text-xl font-bold leading-snug">{ORG_CONTACT.full_trust_en}</h2>
+              <p className="text-xs font-mono text-[#F7F3EC]/90">Reg. No.: {ORG_CONTACT.reg_no_en}</p>
+            </div>
           </div>
-          <span className="inline-flex items-center rounded-full border border-[#E8CCA0]/60 bg-white/15 px-3 py-1 text-xs font-semibold text-[#FFFFFF]">
+          <span className="inline-flex items-center rounded-full border border-[#E8CCA0]/60 bg-white/15 px-3 py-1 text-xs font-semibold text-[#FFFFFF] shrink-0">
             {family.family_code}
           </span>
         </div>
