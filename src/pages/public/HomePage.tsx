@@ -558,12 +558,12 @@ export function HomePage() {
       ===================================================================== */}
       <section className="bg-[#F1F5F9] py-12 sm:py-16 lg:py-20">
         <div ref={trustReveal.ref} className={`max-w-[1600px] mx-auto px-5 sm:px-8 ${trustReveal.className}`}>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
             <div>
-              <span className="inline-block rounded-full bg-[#0F172A]/[0.06] px-3.5 py-1 text-xs font-mono uppercase tracking-[0.2em] text-[#92400E] mb-4">
+              <span className="inline-block rounded-full bg-[#0F172A]/[0.06] px-3 py-0.5 text-[11px] font-mono uppercase tracking-[0.16em] text-[#92400E] mb-2">
                 {lang === 'gu' ? 'સંલગ્ન સંસ્થાઓ' : 'Institutional Family'}
               </span>
-              <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-semibold text-[#0F172A]">
+              <h2 className="font-display text-xl sm:text-2xl font-semibold text-[#0F172A]">
                 {lang === 'gu' ? '૨૨ ટ્રસ્ટો, મંદિરો અને ફોરમ.' : '22 Affiliated Trusts & Institutions.'}
               </h2>
             </div>
@@ -572,19 +572,19 @@ export function HomePage() {
             </IslandLink>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 lg:gap-x-14 border-t border-[#0F172A]/15 divide-y md:divide-y-0 divide-[#0F172A]/15">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 lg:gap-x-12 border-t border-[#0F172A]/15 divide-y md:divide-y-0 divide-[#0F172A]/15">
             {state.orgs.slice(0, 8).map((org, idx) => (
               <div
                 key={org.id}
-                className={`py-5 md:border-b md:border-[#0F172A]/15 items-baseline justify-between gap-4 ${idx >= 4 ? 'hidden md:flex' : 'flex'}`}
+                className={`py-3.5 md:border-b md:border-[#0F172A]/15 items-baseline justify-between gap-4 ${idx >= 4 ? 'hidden md:flex' : 'flex'}`}
               >
-                <div className="flex items-baseline gap-4 min-w-0">
-                  <span className="text-xs font-mono text-[#92400E] shrink-0">{String(idx + 1).padStart(2, '0')}</span>
-                  <h3 className="font-medium text-sm sm:text-base text-[#0F172A] leading-snug line-clamp-2">
+                <div className="flex items-baseline gap-3 min-w-0">
+                  <span className="text-[11px] font-mono text-[#92400E] shrink-0">{String(idx + 1).padStart(2, '0')}</span>
+                  <h3 className="font-medium text-xs sm:text-[13px] text-[#0F172A] leading-snug line-clamp-2">
                     {lang === 'gu' ? org.name_gu : org.name_en}
                   </h3>
                 </div>
-                <span className="text-xs font-mono text-[#334155] shrink-0">{org.city}</span>
+                <span className="text-[11px] font-mono text-[#475569] shrink-0">{org.city}</span>
               </div>
             ))}
           </div>
