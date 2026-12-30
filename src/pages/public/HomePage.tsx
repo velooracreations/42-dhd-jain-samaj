@@ -459,14 +459,14 @@ export function HomePage() {
                         className="w-full aspect-[16/10] object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                       />
                     )}
-                    <div className="p-7 sm:p-9">
-                      <p className="text-xs font-mono uppercase tracking-[0.14em] text-[#92400E]">
+                    <div className="p-5 sm:p-6">
+                      <p className="text-[11px] font-mono uppercase tracking-[0.12em] text-[#92400E]">
                         {publishedNews[0].category} · {formatDate(publishedNews[0].published_at, lang)}
                       </p>
-                      <h3 className="mt-3 font-display text-2xl sm:text-4xl font-medium text-[#0F172A] leading-tight">
+                      <h3 className="mt-2 font-display text-lg sm:text-2xl font-semibold text-[#0F172A] leading-snug">
                         {lang === 'gu' ? publishedNews[0].title_gu : publishedNews[0].title_en}
                       </h3>
-                      <p className="mt-3 text-sm sm:text-base text-[#334155] leading-relaxed line-clamp-2 sm:line-clamp-3">
+                      <p className="mt-2 text-sm text-[#334155] leading-relaxed line-clamp-2 sm:line-clamp-3">
                         {lang === 'gu' ? publishedNews[0].summary_gu : publishedNews[0].summary_en}
                       </p>
                     </div>
@@ -480,21 +480,21 @@ export function HomePage() {
               {noticeFilter === 'shok' ? (
                 approvedShok.length > 0 ? (
                   approvedShok.map((s) => (
-                    <Link key={s.id} to={`/shok-sandesh/${s.slug}`} className="block py-6 group">
-                      <p className="text-xs font-mono text-[#555555]">{formatDate(s.date_of_passing, lang)}</p>
-                      <h3 className="mt-1.5 font-display text-2xl font-medium text-[#1F1F1F] group-hover:underline">
+                    <Link key={s.id} to={`/shok-sandesh/${s.slug}`} className="block py-3.5 group">
+                      <p className="text-[11px] font-mono text-[#555555]">{formatDate(s.date_of_passing, lang)}</p>
+                      <h3 className="mt-1 font-display text-sm sm:text-[15px] font-semibold text-[#1F1F1F] group-hover:underline leading-snug">
                         {lang === 'gu' && s.deceased_name_gu ? s.deceased_name_gu : s.deceased_name_en}
                       </h3>
                     </Link>
                   ))
                 ) : (
-                  <p className="py-8 text-sm text-[#334155]">No verified condolence notices published.</p>
+                  <p className="py-5 text-sm text-[#334155]">No verified condolence notices published.</p>
                 )
               ) : (
                 filteredNotices.map((n) => (
-                  <Link key={n.id} to="/news" className="block py-6 group">
-                    <p className="text-xs font-mono text-[#92400E]">{formatDate(n.published_at, lang)}</p>
-                    <h3 className="mt-1.5 font-display text-xl sm:text-2xl font-medium text-[#0F172A] group-hover:text-[#1E3A8A] transition-colors">
+                  <Link key={n.id} to="/news" className="block py-3.5 group">
+                    <p className="text-[11px] font-mono text-[#92400E]">{formatDate(n.published_at, lang)}</p>
+                    <h3 className="mt-1 font-display text-sm sm:text-[15px] font-semibold text-[#0F172A] group-hover:text-[#1E3A8A] transition-colors leading-snug">
                       {lang === 'gu' ? n.title_gu : n.title_en}
                     </h3>
                   </Link>
@@ -505,10 +505,10 @@ export function HomePage() {
               {approvedInvitations.slice(0, 1).map((inv) => {
                 const url = `${window.location.origin}/invitations/${inv.slug}`;
                 return (
-                  <div key={inv.id} className="py-6 flex items-center justify-between gap-4">
-                    <div>
-                      <p className="text-xs font-mono text-[#92400E]">INVITATION · {formatDate(inv.event_date, lang)}</p>
-                      <Link to={`/invitations/${inv.slug}`} className="font-display text-xl font-medium text-[#0F172A] hover:text-[#1E3A8A]">
+                  <div key={inv.id} className="py-3.5 flex items-center justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="text-[11px] font-mono text-[#92400E]">INVITATION · {formatDate(inv.event_date, lang)}</p>
+                      <Link to={`/invitations/${inv.slug}`} className="block mt-0.5 font-display text-sm sm:text-[15px] font-semibold text-[#0F172A] hover:text-[#1E3A8A] leading-snug">
                         {lang === 'gu' && inv.title_gu ? inv.title_gu : inv.title_en}
                       </Link>
                     </div>
@@ -516,21 +516,23 @@ export function HomePage() {
                       href={buildWhatsAppUrl(formatInvitationWhatsApp({ title: inv.title_en, eventDate: inv.event_date, eventTime: inv.event_time, venue: inv.venue, hostName: inv.host_name, url }, lang))}
                       target="_blank"
                       rel="noreferrer"
-                      className="h-9 w-9 rounded-full bg-[#0F172A]/[0.06] flex items-center justify-center shrink-0"
+                      className="h-8 w-8 rounded-full bg-[#0F172A]/[0.06] flex items-center justify-center shrink-0"
                       aria-label="Share on WhatsApp"
                     >
-                      <Share2 className="h-4 w-4" strokeWidth={1.5} />
+                      <Share2 className="h-3.5 w-3.5" strokeWidth={1.6} />
                     </a>
                   </div>
                 );
               })}
 
               {publishedEvents.slice(0, 1).map((ev) => (
-                <div key={ev.id} className="py-6 flex items-start justify-between gap-4">
-                  <div>
-                    <p className="text-xs font-mono text-[#92400E]">EVENT · {formatDate(ev.event_date, lang)}</p>
-                    <p className="font-display text-xl font-medium text-[#0F172A]">{ev.title_en}</p>
-                    <p className="text-xs text-[#334155] flex items-center gap-1 mt-1"><MapPin className="h-3.5 w-3.5" /> {ev.venue}</p>
+                <div key={ev.id} className="py-3.5 flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="text-[11px] font-mono text-[#92400E]">EVENT · {formatDate(ev.event_date, lang)}</p>
+                    <p className="mt-0.5 font-display text-sm sm:text-[15px] font-semibold text-[#0F172A] leading-snug">
+                      {lang === 'gu' && ev.title_gu ? ev.title_gu : ev.title_en}
+                    </p>
+                    <p className="text-xs text-[#475569] flex items-center gap-1 mt-1"><MapPin className="h-3 w-3 shrink-0" /> {ev.venue}</p>
                   </div>
                   <a
                     href={buildGoogleCalendarUrl({ title: ev.title_en, details: ev.description_en, location: ev.venue, date: ev.event_date, startTime: ev.start_time })}
@@ -543,7 +545,7 @@ export function HomePage() {
                 </div>
               ))}
 
-              <div className="pt-8">
+              <div className="pt-5">
                 <IslandLink to="/news" tone="dark">
                   {lang === 'gu' ? 'તમામ સમાચાર જુઓ' : 'Read All Dispatches'}
                 </IslandLink>
