@@ -23,8 +23,8 @@ export function DownloadsPage() {
   });
 
   return (
-    <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 py-8 sm:py-10 space-y-8">
-      <div className="border-b border-[#E2E8F0] pb-8">
+    <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 pt-3 sm:pt-4 pb-8 space-y-4">
+      <div className="border-b border-[#E2E8F0] pb-4 [&>div]:mb-0 [&_span]:mb-1">
         <SectionHeading
           as="h1"
           eyebrow={lang === 'gu' ? 'ફોર્મ અને દસ્તાવેજો' : 'Document Archive'}
