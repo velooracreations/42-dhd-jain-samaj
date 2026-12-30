@@ -14,7 +14,7 @@ import {
   Briefcase,
 } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
-import { Badge, Button, Card } from '@/components/ui/Primitives';
+import { Button, Card } from '@/components/ui/Primitives';
 
 export function DashboardPage() {
   const { lang, state, markNotificationRead } = useApp();
@@ -38,11 +38,10 @@ export function DashboardPage() {
   ];
 
   return (
-    <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 py-8 sm:py-10 space-y-8">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl bg-[#1E3A8A] text-[#FFFFFF] p-7">
+    <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 pt-3 sm:pt-4 pb-8 space-y-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl bg-[#1E3A8A] text-[#FFFFFF] p-6 sm:p-7">
         <div>
-          <Badge tone="gold">{session.is_sandbox ? 'Verification Sandbox' : 'Verified Member'}</Badge>
-          <h1 className="mt-2 font-display text-2xl sm:text-3xl font-semibold">
+          <h1 className="font-display text-2xl sm:text-3xl font-semibold">
             {lang === 'gu' ? `સ્વાગત છે, ${session.full_name}` : `Welcome, ${session.full_name}`}
           </h1>
           <p className="mt-1 text-sm text-[#F8FAFC]/85">
