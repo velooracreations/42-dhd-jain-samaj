@@ -168,7 +168,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       >
         <div
           className={cn(
-            'pointer-events-auto max-w-7xl mx-auto rounded-full backdrop-blur-2xl backdrop-saturate-[1.8] px-2.5 sm:px-4 h-[48px] sm:h-[52px] flex items-center justify-between gap-2 sm:gap-3 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] border',
+            'pointer-events-auto max-w-[1600px] mx-auto rounded-full backdrop-blur-2xl backdrop-saturate-[1.8] px-2.5 sm:px-4 h-[48px] sm:h-[52px] flex items-center justify-between gap-2 sm:gap-3 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] border',
             isShokMode
               ? cn(
                   scrolled
@@ -517,7 +517,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           isShokMode ? 'bg-[#1F1F1F] text-[#E5E3DF]' : 'bg-[#0F172A] text-[#F1F5F9]'
         )}
       >
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 py-12 sm:py-14">
+        <div className="max-w-[1600px] mx-auto px-5 sm:px-8 py-12 sm:py-14">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-10">
             <div className="lg:col-span-4 space-y-4">
               <BrandLogo calm={isShokMode} dark={true} size="lg" />

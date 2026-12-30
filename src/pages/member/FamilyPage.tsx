@@ -28,7 +28,7 @@ export function FamilyPage() {
   const qrPayload = `${window.location.origin}/directory?family=${encodeURIComponent(family.family_code)}&token=${encodeURIComponent(family.qr_token)}`;
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-6">
+    <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 py-8 sm:py-10 space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <SectionHeading as="h1" align="left" eyebrow="JainSetu Digital Identity" title="My Family & QR Card" />
         <Button className="no-print" variant="outline" onClick={() => window.print()}>

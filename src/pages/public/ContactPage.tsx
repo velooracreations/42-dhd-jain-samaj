@@ -19,7 +19,7 @@ export function ContactPage() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-10">
+    <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 py-8 sm:py-10 space-y-10">
       <SectionHeading
         as="h1"
         eyebrow={lang === 'gu' ? 'અમારો સંપર્ક' : 'Official Headquarters'}

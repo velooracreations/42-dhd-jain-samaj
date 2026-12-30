@@ -73,7 +73,7 @@ export function HomePage() {
           aria-hidden="true"
         />
 
-        <div className="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 pt-28 pb-10 sm:pb-16 lg:pb-20">
+        <div className="relative z-10 max-w-[1600px] mx-auto w-full px-5 sm:px-8 pt-28 pb-10 sm:pb-16 lg:pb-20">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 lg:gap-10">
             <div className="max-w-3xl animate-hero-in">
               <span className="inline-flex items-center gap-2 rounded-full bg-[#0F172A]/80 backdrop-blur-md ring-1 ring-[#E7C88B]/45 px-3.5 sm:px-4 py-1.5 text-[11px] sm:text-xs font-semibold leading-snug tracking-[0.04em] text-[#F4DDA9] max-w-full">
@@ -145,7 +145,7 @@ export function HomePage() {
       {/* =====================================================================
           2. ASYMMETRICAL DOUBLE-BEZEL BENTO (Signature Agency Ecosystem)
       ===================================================================== */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-8 py-12 sm:py-16 lg:py-20">
+      <section className="max-w-[1600px] mx-auto px-4 sm:px-8 py-12 sm:py-16 lg:py-20">
         <div ref={bentoReveal.ref} className={bentoReveal.className}>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-10">
             <div>
@@ -357,7 +357,7 @@ export function HomePage() {
           3. OBSIDIAN IMPACT BAND — Architectural numerals & 2022 zone distribution
       ===================================================================== */}
       <section className="bg-[#0F172A] text-[#F8FAFC] py-12 sm:py-16 lg:py-20">
-        <div ref={impactReveal.ref} className={`max-w-7xl mx-auto px-5 sm:px-8 space-y-10 ${impactReveal.className}`}>
+        <div ref={impactReveal.ref} className={`max-w-[1600px] mx-auto px-5 sm:px-8 space-y-10 ${impactReveal.className}`}>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-white/10 pb-8">
             <div>
               <span className="inline-block rounded-full bg-white/10 px-3.5 py-1 text-xs font-mono uppercase tracking-[0.2em] text-[#E7C88B] mb-4">
@@ -410,7 +410,7 @@ export function HomePage() {
       {/* =====================================================================
           4. EDITORIAL STORIES, NOTICES & INVITATIONS (Spacious magazine rhythm)
       ===================================================================== */}
-      <section className="max-w-7xl mx-auto px-5 sm:px-8 py-12 sm:py-16 lg:py-20">
+      <section className="max-w-[1600px] mx-auto px-5 sm:px-8 py-12 sm:py-16 lg:py-20">
         <div ref={storiesReveal.ref} className={storiesReveal.className}>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 border-b border-[#0F172A]/12 pb-5 mb-8">
             <div>
@@ -557,7 +557,7 @@ export function HomePage() {
           5. AFFILIATED INSTITUTIONS (Clean open archive preview)
       ===================================================================== */}
       <section className="bg-[#F1F5F9] py-12 sm:py-16 lg:py-20">
-        <div ref={trustReveal.ref} className={`max-w-7xl mx-auto px-5 sm:px-8 ${trustReveal.className}`}>
+        <div ref={trustReveal.ref} className={`max-w-[1600px] mx-auto px-5 sm:px-8 ${trustReveal.className}`}>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8">
             <div>
               <span className="inline-block rounded-full bg-[#0F172A]/[0.06] px-3.5 py-1 text-xs font-mono uppercase tracking-[0.2em] text-[#92400E] mb-4">
