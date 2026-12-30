@@ -178,7 +178,7 @@ export function LoginPage() {
   };
 
   return (
-    <div className="max-w-xl mx-auto px-4 py-12 sm:py-16">
+    <div className="max-w-xl mx-auto px-4 py-8 sm:py-10">
       <Card className="p-6 sm:p-9">
         <div className="text-center mb-6">
           <div className="mx-auto mb-3 h-12 w-12 rounded-full bg-[#1E3A8A]/10 text-[#1E3A8A] flex items-center justify-center">
@@ -501,7 +501,7 @@ export function RegisterPage() {
   }
 
   return (
-    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12 sm:py-14">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
       <Card className="p-6 sm:p-10">
         <div className="mb-6">
           <Badge tone="gold">{lang === 'gu' ? 'સમિતિ ચકાસણી' : 'Committee-Verified Onboarding'}</Badge>

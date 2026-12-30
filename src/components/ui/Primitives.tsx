@@ -142,11 +142,11 @@ export function SectionHeading({
 }) {
   const Tag = as;
   return (
-    <div className={cn('mb-10', align === 'center' ? 'text-center max-w-2xl mx-auto' : 'max-w-3xl')}>
+    <div className={cn('mb-6 sm:mb-8', align === 'center' ? 'text-center max-w-2xl mx-auto' : 'max-w-3xl')}>
       {eyebrow && (
         <span
           className={cn(
-            'inline-block rounded-full px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.12em] mb-4',
+            'inline-block rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-[0.1em] mb-2.5',
             calm
               ? 'bg-[#EBEAE6] text-[#333333]'
               : 'bg-[#0F172A]/[0.06] text-[#78350F] ring-1 ring-[#0F172A]/[0.08]'

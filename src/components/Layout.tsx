@@ -506,7 +506,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       </div>
 
       {/* Main Content (top padding accounts for slim floating glass header on inner pages; Home hero is full-bleed!) */}
-      <main id="main-content" className={cn('flex-1', isHome ? '' : 'pt-16 sm:pt-20')}>
+      <main id="main-content" className={cn('flex-1', isHome ? '' : 'pt-14 sm:pt-[68px]')}>
         {children}
       </main>
 
@@ -517,7 +517,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           isShokMode ? 'bg-[#1F1F1F] text-[#E5E3DF]' : 'bg-[#0F172A] text-[#F1F5F9]'
         )}
       >
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 py-12 sm:py-14">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-10">
             <div className="lg:col-span-4 space-y-4">
               <BrandLogo calm={isShokMode} dark={true} size="lg" />
@@ -584,7 +584,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </div>
           </div>
 
-          <div className="mt-14 pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#E2E8F0]">
+          <div className="mt-10 pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#E2E8F0]">
             <p>© {new Date().getFullYear()} {ORG_CONTACT.full_trust_en}.</p>
             <div className="flex items-center gap-5">
               <Link to="/contact#privacy" className="hover:text-white">{t(lang, 'footerPrivacy')}</Link>
