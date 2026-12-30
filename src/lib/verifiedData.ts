@@ -167,8 +167,8 @@ export const SCHOLARSHIP_CATALOG: ScholarshipItem[] = [
 export const CHAITANYADHAM_CAMPUS = {
   name_en: 'Chaitanyadham Digambar Jain Teerth-Dham, Dhanap',
   name_gu: 'ચૈતન્યધામ દિગંબર જૈન તીર્થધામ, ધણપ',
-  address_en: 'At & Post: Dhanap, NH-48 (Ahmedabad–Chiloda–Himmatnagar Highway), Dist. Gandhinagar, Gujarat - 382355 (~7 km from Chiloda)',
-  address_gu: 'મુ.પો. ધણપ, ને.હા. નં. ૪૮ (અમદાવાદ–ચિલોડા–હિંમતનગર હાઈવે), જી. ગાંધીનગર, ગુજરાત - ૩૮૨૩૫૫ (ચિલોડાથી અંદાજે ૭ કિ.મી.)',
+  address_en: 'At & Post: Dhanap, NH-48 (Ahmedabad–Chiloda–Himmatnagar Highway), Dist. Gandhinagar, Gujarat - 382355',
+  address_gu: 'મુ.પો. ધણપ, ને.હા. નં. ૪૮ (અમદાવાદ–ચિલોડા–હિંમતનગર હાઈવે), જી. ગાંધીનગર, ગુજરાત - ૩૮૨૩૫૫',
   office_phone: '+91 94092 74139',
   office_email: 'chaitanyadham@gmail.com',
   timings_en: 'General campus hours approx. 6:00 AM – 8:00 PM daily. Call campus office in advance for Dharamshala stay or group Bhojnalay.',
