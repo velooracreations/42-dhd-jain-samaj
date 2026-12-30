@@ -112,34 +112,34 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
   return (
     <div className="space-y-4">
       {/* Toolbar */}
-      <div className="no-print flex flex-wrap items-center justify-between gap-3 rounded-xl bg-white border border-[#E2E8F0] p-3">
+      <div className="no-print flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white border border-[#E2E8F0] px-2.5 py-1.5">
         <div className="relative flex-1 min-w-[200px] max-w-sm">
-          <Search className="h-4 w-4 text-[#475569] absolute left-3 top-3" />
+          <Search className="h-3.5 w-3.5 text-[#475569] absolute left-2.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder={lang === 'gu' ? 'પરિવારના સભ્ય શોધો...' : 'Search member inside tree...'}
             aria-label="Search member inside family tree"
-            className="w-full pl-9 pr-3 py-2 rounded-lg border border-[#CBD5E1] text-sm min-h-[42px]"
+            className="w-full pl-8 pr-3 py-1 rounded-lg border border-[#CBD5E1] text-xs h-[32px] outline-none focus:border-[#1E3A8A]"
           />
         </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <Button size="sm" variant="secondary" onClick={() => setZoom((z) => Math.max(0.65, Number((z - 0.1).toFixed(2))))} aria-label="Zoom out">
-            <ZoomOut className="h-4 w-4" />
+        <div className="flex flex-wrap items-center gap-1.5">
+          <Button size="sm" variant="secondary" className="min-h-0 h-8 px-2.5" onClick={() => setZoom((z) => Math.max(0.65, Number((z - 0.1).toFixed(2))))} aria-label="Zoom out">
+            <ZoomOut className="h-3.5 w-3.5" />
           </Button>
-          <span className="text-xs font-mono text-[#475569] w-11 text-center">{Math.round(zoom * 100)}%</span>
-          <Button size="sm" variant="secondary" onClick={() => setZoom((z) => Math.min(1.35, Number((z + 0.1).toFixed(2))))} aria-label="Zoom in">
-            <ZoomIn className="h-4 w-4" />
+          <span className="text-xs font-mono text-[#475569] w-10 text-center">{Math.round(zoom * 100)}%</span>
+          <Button size="sm" variant="secondary" className="min-h-0 h-8 px-2.5" onClick={() => setZoom((z) => Math.min(1.35, Number((z + 0.1).toFixed(2))))} aria-label="Zoom in">
+            <ZoomIn className="h-3.5 w-3.5" />
           </Button>
-          <Button size="sm" variant="ghost" onClick={() => { setZoom(1); setCollapsed({}); }} aria-label="Reset view">
-            <RotateCcw className="h-4 w-4" />
+          <Button size="sm" variant="ghost" className="min-h-0 h-8 px-2.5" onClick={() => { setZoom(1); setCollapsed({}); }} aria-label="Reset view">
+            <RotateCcw className="h-3.5 w-3.5" />
           </Button>
-          <Button size="sm" variant="outline" onClick={() => window.print()}>
-            <Printer className="h-4 w-4" /> {lang === 'gu' ? 'PDF એક્સપોર્ટ' : 'Export PDF'}
+          <Button size="sm" variant="outline" className="min-h-0 h-8 px-3 text-xs" onClick={() => window.print()}>
+            <Printer className="h-3.5 w-3.5" /> {lang === 'gu' ? 'PDF એક્સપોર્ટ' : 'Export PDF'}
           </Button>
-          <Button size="sm" variant="gold" onClick={onShareLink}>
-            <Share2 className="h-4 w-4" /> {lang === 'gu' ? 'લિંક શેર કરો' : 'Share Link'}
+          <Button size="sm" variant="gold" className="min-h-0 h-8 px-3 text-xs" onClick={onShareLink}>
+            <Share2 className="h-3.5 w-3.5" /> {lang === 'gu' ? 'લિંક શેર કરો' : 'Share Link'}
           </Button>
         </div>
       </div>
