@@ -10,11 +10,11 @@ import {
   ChevronRight,
   GitBranch,
   ListTree,
-  LayoutGrid,
   Heart,
   MapPin,
   ArrowRight,
   Sparkles,
+  Trees,
 } from 'lucide-react';
 import type { FamilyRelationship, MemberProfile } from '@/lib/types';
 import { useApp } from '@/context/AppContext';
@@ -28,7 +28,7 @@ interface Props {
   isAdmin?: boolean;
 }
 
-type ViewMode = 'tree' | 'timeline' | 'grid';
+type ViewMode = 'vriksha' | 'tree' | 'timeline';
 
 const GEN_PALETTE = [
   { bar: 'bg-[#C28E36]', avatar: 'bg-[#FEF3C7] text-[#92400E] ring-[#C28E36]/40', chip: 'text-[#92400E] bg-[#FEF3C7]/70 border-[#C28E36]/30', line: '#C28E36' },
@@ -47,7 +47,7 @@ function getInitials(name: string): string {
 
 export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin = false }: Props) {
   const { lang } = useApp();
-  const [viewMode, setViewMode] = useState<ViewMode>('tree');
+  const [viewMode, setViewMode] = useState<ViewMode>('vriksha');
   const [zoom, setZoom] = useState(1);
   const [search, setSearch] = useState('');
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
@@ -292,9 +292,9 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
           {/* View Mode Switcher */}
           <div className="inline-flex items-center rounded-lg bg-[#F1F5F9] p-0.5 border border-[#E2E8F0]" role="tablist" aria-label="Family tree view mode">
             {[
-              { id: 'tree' as const, label: lang === 'gu' ? 'વૃક્ષ' : 'Tree', icon: GitBranch },
+              { id: 'vriksha' as const, label: lang === 'gu' ? 'વંશવૃક્ષ' : 'Tree', icon: Trees },
+              { id: 'tree' as const, label: lang === 'gu' ? 'ચાર્ટ' : 'Chart', icon: GitBranch },
               { id: 'timeline' as const, label: lang === 'gu' ? 'ક્રમ' : 'Timeline', icon: ListTree },
-              { id: 'grid' as const, label: lang === 'gu' ? 'કાર્ડ્સ' : 'Cards', icon: LayoutGrid },
             ].map((vm) => {
               const Icon = vm.icon;
               const active = viewMode === vm.id;
@@ -319,7 +319,7 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
-          {viewMode === 'tree' && (
+          {(viewMode === 'vriksha' || viewMode === 'tree') && (
             <>
               <Button size="sm" variant="secondary" className="min-h-0 h-8 px-2" onClick={() => setZoom((z) => Math.max(0.65, Number((z - 0.1).toFixed(2))))} aria-label="Zoom out">
                 <ZoomOut className="h-3.5 w-3.5" />
@@ -343,7 +343,298 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
       </div>
 
       {/* =====================================================================
-          MODE 1: CREATIVE HERITAGE VANSHAVALI CANVAS (Blueprint dot-grid + couple unions + hover spotlight!)
+          MODE 1 (DEFAULT): ORGANIC BOTTOM-UP FAMILY TREE (Vanshavali Vriksha)
+          Roots (Gen 1) at base → tapered gold/navy trunk → sweeping curved branches → crown!
+      ===================================================================== */}
+      {viewMode === 'vriksha' && (() => {
+        const revGens = [...generations].reverse(); // Top = youngest crown, Bottom = Gen 1 roots!
+        const V_CARD_W = 228;
+        const V_CARD_H = 104;
+        const V_SPOUSE_GAP = 48;
+        const V_ROW_GAP = 86;
+        const ROOT_H = 74;
+        const PAD_TOP = 64;
+        const PAD_SIDE = 56;
+        const vWidth = Math.max(820, svgWidth + 40);
+        const vHeight = PAD_TOP + revGens.length * (V_CARD_H + V_ROW_GAP) + ROOT_H;
+
+        // Compute bottom-up coordinates centered around the sculpted trunk axis
+        const trunkX = vWidth / 2;
+        const vPos = new Map<string, { x: number; y: number; gen: number }>();
+        const rowMeta: { genIdx: number; y: number; count: number; spread: number }[] = [];
+
+        revGens.forEach(([lv, nodes], ri) => {
+          const y = PAD_TOP + ri * (V_CARD_H + V_ROW_GAP);
+          const rowW = nodes.length * V_CARD_W + Math.max(0, nodes.length - 1) * V_SPOUSE_GAP;
+          const startX = trunkX - rowW / 2;
+          nodes.forEach((n, ni) => {
+            vPos.set(n.id, { x: startX + ni * (V_CARD_W + V_SPOUSE_GAP), y, gen: lv });
+          });
+          rowMeta.push({ genIdx: lv, y, count: nodes.length, spread: rowW });
+        });
+
+        const baseRootY = vHeight - 24;
+        const canopyCenterY = PAD_TOP + (revGens.length * (V_CARD_H + V_ROW_GAP)) / 2 - 28;
+        const canopyRx = Math.min(vWidth * 0.44, 420);
+        const canopyRy = Math.max(150, revGens.length * 98);
+
+        return (
+          <div
+            className="print-card overflow-auto rounded-2xl border border-[#CBD5E1] p-3 sm:p-5"
+            style={{
+              background: 'linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 55%, #F1F5F9 100%)',
+            }}
+          >
+            <div style={{ width: vWidth * zoom, height: vHeight * zoom, margin: '0 auto', position: 'relative' }}>
+              <div style={{ width: vWidth, height: vHeight, transform: `scale(${zoom})`, transformOrigin: 'top left', position: 'relative' }}>
+                <svg width={vWidth} height={vHeight} className="absolute inset-0 pointer-events-none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="trunkGrad" x1="0" y1="1" x2="0" y2="0">
+                      <stop offset="0%" stopColor="#78350F" stopOpacity="0.88" />
+                      <stop offset="48%" stopColor="#C28E36" stopOpacity="0.85" />
+                      <stop offset="100%" stopColor="#1E3A8A" stopOpacity="0.65" />
+                    </linearGradient>
+                    <radialGradient id="canopySoft" cx="50%" cy="48%" r="55%">
+                      <stop offset="0%" stopColor="#DBEAFE" stopOpacity="0.55" />
+                      <stop offset="60%" stopColor="#FEF3C7" stopOpacity="0.28" />
+                      <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+                    </radialGradient>
+                  </defs>
+
+                  {/* Soft translucent heritage canopy silhouette behind crown */}
+                  <ellipse cx={trunkX} cy={canopyCenterY} rx={canopyRx} ry={canopyRy} fill="url(#canopySoft)" />
+                  <circle cx={trunkX - canopyRx * 0.48} cy={canopyCenterY + 20} r={120} fill="#E0E7FF" fillOpacity="0.32" />
+                  <circle cx={trunkX + canopyRx * 0.48} cy={canopyCenterY + 18} r={118} fill="#FEF3C7" fillOpacity="0.28" />
+
+                  {/* Grounded soil/root arch */}
+                  <ellipse cx={trunkX} cy={baseRootY + 6} rx={170} ry={14} fill="#C28E36" fillOpacity="0.18" />
+                  <path
+                    d={`M ${trunkX - 110} ${baseRootY + 4} Q ${trunkX - 45} ${baseRootY - 12}, ${trunkX - 16} ${baseRootY - 40} L ${trunkX + 16} ${baseRootY - 40} Q ${trunkX + 45} ${baseRootY - 12}, ${trunkX + 110} ${baseRootY + 4}`}
+                    fill="url(#trunkGrad)"
+                    fillOpacity="0.45"
+                  />
+                  {/* Sculpted curved main trunk rising upward through generations */}
+                  <path
+                    d={`M ${trunkX - 18} ${baseRootY - 24} Q ${trunkX - 9} ${vHeight * 0.56}, ${trunkX - 5} ${PAD_TOP + V_CARD_H + 10} L ${trunkX + 5} ${PAD_TOP + V_CARD_H + 10} Q ${trunkX + 9} ${vHeight * 0.56}, ${trunkX + 18} ${baseRootY - 24} Z`}
+                    fill="url(#trunkGrad)"
+                    fillOpacity="0.26"
+                  />
+
+                  {/* Organic sweeping root tendrils */}
+                  {[-120, -68, 68, 120].map((dx) => (
+                    <path
+                      key={`rt-${dx}`}
+                      d={`M ${trunkX + (dx > 0 ? 12 : -12)} ${baseRootY - 18} Q ${trunkX + dx * 0.55} ${baseRootY - 2}, ${trunkX + dx} ${baseRootY + 6}`}
+                      fill="none"
+                      stroke="#92400E"
+                      strokeOpacity="0.38"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                    />
+                  ))}
+
+                  {/* Marriage union golden rings inside tree rows */}
+                  {unions.map((u) => {
+                    const pa = vPos.get(u.a);
+                    const pb = vPos.get(u.b);
+                    if (!pa || !pb) return null;
+                    const leftP = pa.x <= pb.x ? pa : pb;
+                    const rightP = pa.x <= pb.x ? pb : pa;
+                    const midX = (leftP.x + V_CARD_W + rightP.x) / 2;
+                    const midY = leftP.y + V_CARD_H / 2;
+                    const hl = !activeRelated || activeRelated.has(u.a) || activeRelated.has(u.b);
+                    return (
+                      <g key={`vu-${u.id}`} style={{ opacity: hl ? 1 : 0.2, transition: 'opacity 0.22s ease' }}>
+                        <line x1={leftP.x + V_CARD_W} y1={midY} x2={rightP.x} y2={midY} stroke="#C28E36" strokeWidth={2.8} />
+                        <circle cx={midX} cy={midY} r={10} fill="#FFFFFF" stroke="#C28E36" strokeWidth={2} />
+                        {/* Curved botanical branches rising UP from couple center to each child */}
+                        {u.children.map((cid) => {
+                          const ch = vPos.get(cid);
+                          if (!ch) return null;
+                          const cx = ch.x + V_CARD_W / 2;
+                          const cy = ch.y + V_CARD_H;
+                          const ctrlY = (midY + cy) / 2;
+                          return (
+                            <g key={`vb-${u.id}-${cid}`}>
+                              <path
+                                d={`M ${midX} ${midY - 10} C ${midX} ${ctrlY}, ${cx} ${ctrlY}, ${cx} ${cy}`}
+                                fill="none"
+                                stroke={hoveredId && hl ? '#1E3A8A' : '#92400E'}
+                                strokeOpacity={hoveredId && hl ? 0.9 : 0.65}
+                                strokeWidth={hoveredId && hl ? 3.2 : 2.6}
+                                strokeLinecap="round"
+                              />
+                              <circle cx={cx} cy={cy} r={4.5} fill="#C28E36" stroke="#FFFFFF" strokeWidth={1.5} />
+                            </g>
+                          );
+                        })}
+                      </g>
+                    );
+                  })}
+
+                  {/* Single-parent rising curved branches */}
+                  {singleBranches.map((sb) => {
+                    const p = vPos.get(sb.parentId);
+                    if (!p) return null;
+                    const px = p.x + V_CARD_W / 2;
+                    const py = p.y;
+                    return sb.children.map((cid) => {
+                      const ch = vPos.get(cid);
+                      if (!ch) return null;
+                      const cx = ch.x + V_CARD_W / 2;
+                      const cy = ch.y + V_CARD_H;
+                      const ctrlY = (py + cy) / 2;
+                      const hl = !activeRelated || activeRelated.has(sb.parentId) || activeRelated.has(cid);
+                      return (
+                        <g key={`vsb-${sb.parentId}-${cid}`} style={{ opacity: hl ? 1 : 0.2 }}>
+                          <path
+                            d={`M ${px} ${py} C ${px} ${ctrlY}, ${cx} ${ctrlY}, ${cx} ${cy}`}
+                            fill="none"
+                            stroke="#1E3A8A"
+                            strokeOpacity={0.6}
+                            strokeWidth={2.4}
+                            strokeLinecap="round"
+                          />
+                          <circle cx={cx} cy={cy} r={4} fill="#1E3A8A" stroke="#FFFFFF" strokeWidth={1.5} />
+                        </g>
+                      );
+                    });
+                  })}
+                </svg>
+
+                {/* Subtle generation labels along far left */}
+                {rowMeta.map((rm) => (
+                  <span
+                    key={`vrl-${rm.genIdx}`}
+                    className="absolute text-xs font-mono font-semibold text-[#475569] bg-white/90 border border-[#E2E8F0] rounded-full px-2.5 py-0.5 shadow-sm"
+                    style={{ left: Math.max(12, PAD_SIDE - 42), top: rm.y + V_CARD_H / 2 - 12 }}
+                  >
+                    {rm.genIdx === 0
+                      ? lang === 'gu' ? 'મૂળ · પેઢી 1' : 'Roots · Gen 1'
+                      : lang === 'gu' ? `પેઢી ${rm.genIdx + 1}` : `Gen ${rm.genIdx + 1}`}
+                  </span>
+                ))}
+
+                {/* Root Pedestal Title */}
+                <div
+                  className="absolute text-center pointer-events-none"
+                  style={{ left: trunkX - 110, top: baseRootY - 12, width: 220 }}
+                >
+                  <span className="inline-block rounded-full bg-[#0F172A] text-[#E7C88B] px-3.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.14em] shadow-sm">
+                    {lang === 'gu' ? 'પરિવાર વંશવૃક્ષ' : 'Family Lineage Tree'}
+                  </span>
+                </div>
+
+                {/* Heart union badges on tree */}
+                {unions.map((u) => {
+                  const pa = vPos.get(u.a);
+                  const pb = vPos.get(u.b);
+                  if (!pa || !pb) return null;
+                  const leftP = pa.x <= pb.x ? pa : pb;
+                  const rightP = pa.x <= pb.x ? pb : pa;
+                  const midX = (leftP.x + V_CARD_W + rightP.x) / 2;
+                  const midY = leftP.y + V_CARD_H / 2;
+                  return (
+                    <span
+                      key={`vh-${u.id}`}
+                      aria-hidden="true"
+                      className="absolute flex items-center justify-center pointer-events-none"
+                      style={{ left: midX - 6, top: midY - 6, width: 12, height: 12 }}
+                    >
+                      <Heart className="h-3 w-3 fill-[#C28E36] text-[#C28E36]" />
+                    </span>
+                  );
+                })}
+
+                {/* Leaf-Styled Member Cards */}
+                {revGens.flatMap(([, nodes]) =>
+                  nodes.map((node) => {
+                    const p = vPos.get(node.id);
+                    if (!p) return null;
+                    const pal = getGenStyle(p.gen);
+                    const isMatch = Boolean(query && displayName(node).toLowerCase().includes(query));
+                    const isDimmed = Boolean(activeRelated && !activeRelated.has(node.id));
+                    const isHovered = hoveredId === node.id;
+                    return (
+                      <div
+                        key={`vc-${node.id}`}
+                        className="absolute"
+                        style={{
+                          left: p.x,
+                          top: p.y,
+                          width: V_CARD_W,
+                          opacity: isDimmed ? 0.35 : 1,
+                          transition: 'opacity 0.22s ease',
+                        }}
+                      >
+                        <button
+                          type="button"
+                          onClick={() => setSelected(node)}
+                          onMouseEnter={() => setHoveredId(node.id)}
+                          onMouseLeave={() => setHoveredId(null)}
+                          onFocus={() => setHoveredId(node.id)}
+                          onBlur={() => setHoveredId(null)}
+                          style={{ height: V_CARD_H }}
+                          className={cn(
+                            'w-full text-left rounded-2xl bg-white/95 backdrop-blur-sm overflow-hidden border transition-all duration-200 cursor-pointer flex flex-col justify-between shadow-[0_6px_20px_-8px_rgba(15,23,42,0.14)]',
+                            isMatch
+                              ? 'ring-2 ring-[#C28E36] border-[#C28E36]'
+                              : isHovered
+                              ? 'border-[#1E3A8A] shadow-[0_12px_28px_-10px_rgba(30,58,138,0.28)] -translate-y-0.5'
+                              : 'border-[#E2E8F0] hover:border-[#C28E36]'
+                          )}
+                        >
+                          <div className={cn('h-1 w-full shrink-0', pal.bar)} />
+                          <div className="p-2.5 flex-1 flex flex-col justify-between">
+                            <div className="flex items-start gap-2">
+                              <div className={cn('h-8 w-8 rounded-full ring-1 flex items-center justify-center shrink-0 text-xs font-bold', pal.avatar)}>
+                                {getInitials(displayName(node))}
+                              </div>
+                              <div className="min-w-0 flex-1">
+                                <p className="font-semibold text-[13px] text-[#0F172A] leading-tight line-clamp-2">{displayName(node)}</p>
+                                <p className="text-[11px] text-[#92400E] truncate">{node.relation_to_head} · {node.gotra}</p>
+                              </div>
+                            </div>
+                            <div className="pt-1.5 border-t border-[#F1F5F9] flex items-center justify-between gap-1 text-[11px] text-[#475569]">
+                              <span className="truncate">{node.native_village} → <strong className="text-[#0F172A]">{node.current_city}</strong></span>
+                              {canShowBlood(node) && (
+                                <span className="shrink-0 rounded-full bg-[#1E3A8A]/10 text-[#1E3A8A] px-1.5 py-0.5 font-semibold">{node.blood_group}</span>
+                              )}
+                            </div>
+                          </div>
+                        </button>
+                      </div>
+                    );
+                  })
+                )}
+              </div>
+            </div>
+
+            <div className="no-print mt-2 pt-2 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-3 text-xs text-[#475569]">
+              <div className="flex flex-wrap items-center gap-4">
+                <span className="inline-flex items-center gap-1.5">
+                  <Heart className="h-3 w-3 fill-[#C28E36] text-[#C28E36]" />
+                  <span>{lang === 'gu' ? 'લગ્ન સંબંધ' : 'Marriage Union'}</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="h-0.5 w-5 bg-[#92400E] rounded-full" />
+                  <span>{lang === 'gu' ? 'મૂળ થી નવી પેઢી' : 'Roots → Rising Branches'}</span>
+                </span>
+                <span className="hidden sm:inline-flex items-center gap-1 text-[#1E3A8A]">
+                  <Sparkles className="h-3 w-3" />
+                  {lang === 'gu' ? 'હોવર કરીને કુળ સંબંધ જુઓ' : 'Hover any member to spotlight lineage'}
+                </span>
+              </div>
+              <div className="font-mono text-[#334155]">
+                {generations.length} {lang === 'gu' ? 'પેઢી' : 'Generations'} · {members.length} {lang === 'gu' ? 'સભ્યો' : 'Members'}
+              </div>
+            </div>
+          </div>
+        );
+      })()}
+
+      {/* =====================================================================
+          MODE 2: TOP-DOWN HERITAGE CHART (Blueprint dot-grid + orthogonal unions)
       ===================================================================== */}
       {viewMode === 'tree' && (
         <div
@@ -602,7 +893,7 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
       )}
 
       {/* =====================================================================
-          MODE 2: VANSHAVALI TIMELINE RIBBON (Gorgeous on mobile, tablet & print!)
+          MODE 3: VANSHAVALI TIMELINE RIBBON (Gorgeous on mobile, tablet & print!)
       ===================================================================== */}
       {viewMode === 'timeline' && (
         <div className="rounded-2xl bg-white border border-[#E2E8F0] p-5 sm:p-8">
@@ -643,45 +934,6 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
               );
             })}
           </div>
-        </div>
-      )}
-
-      {/* =====================================================================
-          MODE 3: COMPACT CARDS DIRECTORY (Fast scanning for large families!)
-      ===================================================================== */}
-      {viewMode === 'grid' && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-          {members
-            .filter((m) => !query || displayName(m).toLowerCase().includes(query))
-            .map((node) => {
-              const p = coords.get(node.id);
-              const pal = getGenStyle(p?.gen ?? 0);
-              return (
-                <button
-                  key={node.id}
-                  type="button"
-                  onClick={() => setSelected(node)}
-                  className="text-left rounded-2xl bg-white border border-[#E2E8F0] hover:border-[#1E3A8A] overflow-hidden transition-all cursor-pointer flex flex-col shadow-[0_1px_3px_rgba(15,23,42,0.04)]"
-                >
-                  <div className={cn('h-1 w-full', pal.bar)} />
-                  <div className="p-4 space-y-3">
-                    <div className="flex items-start gap-3">
-                      <div className={cn('h-10 w-10 rounded-full ring-1 flex items-center justify-center shrink-0 text-xs font-bold', pal.avatar)}>
-                        {getInitials(displayName(node))}
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <p className="font-semibold text-sm text-[#0F172A] leading-snug">{displayName(node)}</p>
-                        <p className="text-xs text-[#92400E]">{node.relation_to_head} · {node.gotra}</p>
-                      </div>
-                    </div>
-                    <div className="flex items-center justify-between text-xs text-[#475569] pt-2 border-t border-[#F1F5F9]">
-                      <span>{node.native_village} → <strong className="text-[#0F172A]">{node.current_city}</strong></span>
-                      {canShowBlood(node) && <Badge tone="burgundy">{node.blood_group}</Badge>}
-                    </div>
-                  </div>
-                </button>
-              );
-            })}
         </div>
       )}
 
