@@ -105,8 +105,8 @@ export function ShokSandeshPage() {
 
   return (
     <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 py-8 sm:py-10">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-        <div className="min-w-0">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
+        <div className="min-w-0 [&>div]:mb-0">
           <SectionHeading
             as="h1"
             align="left"
@@ -120,7 +120,7 @@ export function ShokSandeshPage() {
             }
           />
         </div>
-        <Link to="/shok-sandesh/new" className="shrink-0 md:mb-10">
+        <Link to="/shok-sandesh/new" className="shrink-0">
           <Button variant="shok"><Plus className="h-4 w-4" /> {lang === 'gu' ? 'સૂચના મોકલો' : 'Submit Notice'}</Button>
         </Link>
       </div>

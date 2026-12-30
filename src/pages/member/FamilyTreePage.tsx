@@ -26,13 +26,15 @@ export function FamilyTreePage() {
 
   return (
     <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 py-8 sm:py-10 space-y-6">
-      <div className="no-print flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <SectionHeading
-          as="h1"
-          align="left"
-          eyebrow="Multi-Generation Genealogy · RLS Protected"
-          title="Interactive Family Tree"
-        />
+      <div className="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="[&>div]:mb-0">
+          <SectionHeading
+            as="h1"
+            align="left"
+            eyebrow="Multi-Generation Genealogy · RLS Protected"
+            title="Interactive Family Tree"
+          />
+        </div>
         {state.members.length >= 2 && (
           <Button onClick={() => setOpenAdd(true)} className="shrink-0">
             <Plus className="h-4 w-4" /> Add Relationship

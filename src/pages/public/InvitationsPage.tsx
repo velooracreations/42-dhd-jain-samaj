@@ -172,14 +172,16 @@ export function InvitationsPage() {
 
   return (
     <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 py-8 sm:py-10">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-        <SectionHeading
-          as="h1"
-          align="left"
-          eyebrow={lang === 'gu' ? 'ડિજિટલ પત્રિકા' : 'Digital Invitations'}
-          title={lang === 'gu' ? 'આમંત્રણ પત્રિકાઓ' : 'Community & Family Invitations'}
-          subtitle="Verified marriage, engagement, religious, housewarming, and family ceremony invitations."
-        />
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+        <div className="[&>div]:mb-0">
+          <SectionHeading
+            as="h1"
+            align="left"
+            eyebrow={lang === 'gu' ? 'ડિજિટલ પત્રિકા' : 'Digital Invitations'}
+            title={lang === 'gu' ? 'આમંત્રણ પત્રિકાઓ' : 'Community & Family Invitations'}
+            subtitle="Verified marriage, engagement, religious, housewarming, and family ceremony invitations."
+          />
+        </div>
         <Link to="/invitations/new" className="shrink-0">
           <Button variant="gold"><Plus className="h-4 w-4" /> Submit Invitation</Button>
         </Link>

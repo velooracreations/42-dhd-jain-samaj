@@ -94,14 +94,16 @@ export function MatrimonialPage() {
 
   return (
     <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 py-8 sm:py-10 space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <SectionHeading
-          as="h1"
-          align="left"
-          eyebrow="Private & Non-Indexed · Mutual Consent"
-          title="Samaj Matrimonial Portal"
-          subtitle="Phone numbers stay hidden by default and unlock only after mutual acceptance + explicit consent."
-        />
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="[&>div]:mb-0">
+          <SectionHeading
+            as="h1"
+            align="left"
+            eyebrow="Private & Non-Indexed · Mutual Consent"
+            title="Samaj Matrimonial Portal"
+            subtitle="Phone numbers stay hidden by default and unlock only after mutual acceptance + explicit consent."
+          />
+        </div>
         <Button onClick={() => setOpenCreate(true)} className="shrink-0">
           <Plus className="h-4 w-4" /> Create Profile
         </Button>
