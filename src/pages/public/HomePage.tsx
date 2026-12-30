@@ -83,7 +83,7 @@ export function HomePage() {
                 </span>
               </span>
 
-              <h1 className="mt-4 sm:mt-5 font-display text-[32px] sm:text-5xl lg:text-[58px] font-semibold tracking-[-0.02em] leading-[1.1] text-white [text-shadow:0_2px_18px_rgba(0,0,0,0.48)]">
+              <h1 className="mt-4 sm:mt-5 font-display text-[30px] sm:text-5xl lg:text-[52px] font-semibold tracking-[-0.02em] leading-[1.12] text-white [text-shadow:0_2px_18px_rgba(0,0,0,0.48)]">
                 {lang === 'gu' ? (
                   <>
                     પરિવારોને જોડતો,

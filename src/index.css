@@ -19,6 +19,18 @@
   --font-sans-en: "Plus Jakarta Sans", "Noto Sans Gujarati", system-ui, -apple-system, sans-serif;
   --font-sans-gu: "Noto Sans Gujarati", "Plus Jakarta Sans", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Calibrated professional type scale (compensates for Plus Jakarta Sans's generous x-height) */
+  --text-xs: 0.75rem;       /* 12px */
+  --text-sm: 0.84375rem;    /* 13.5px */
+  --text-base: 0.90625rem;  /* 14.5px */
+  --text-lg: 1rem;          /* 16px */
+  --text-xl: 1.125rem;      /* 18px */
+  --text-2xl: 1.25rem;      /* 20px */
+  --text-3xl: 1.5rem;       /* 24px */
+  --text-4xl: 1.875rem;     /* 30px */
+  --text-5xl: 2.375rem;     /* 38px */
+  --text-6xl: 2.875rem;     /* 46px */
 }
 
 :root {
@@ -40,6 +52,8 @@ body {
   background-color: var(--bg);
   color: var(--fg);
   font-family: var(--font-sans-en);
+  font-size: 0.90625rem;
+  line-height: 1.55;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
