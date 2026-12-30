@@ -1,8 +1,14 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, MapPin, Phone, Mail, Clock } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
-import { HISTORICAL_2022_SUMMARY, OFFICIAL_ZONES, ORG_CONTACT } from '@/lib/verifiedData';
-import { Button, SectionHeading } from '@/components/ui/Primitives';
+import {
+  CHAITANYADHAM_CAMPUS,
+  GUJARAT_DIGAMBAR_TIRTHS,
+  HISTORICAL_2022_SUMMARY,
+  OFFICIAL_ZONES,
+  ORG_CONTACT,
+} from '@/lib/verifiedData';
+import { Button, Card, SectionHeading } from '@/components/ui/Primitives';
 
 export function AboutPage() {
   const { lang } = useApp();
@@ -122,6 +128,122 @@ export function AboutPage() {
               </tr>
             </tbody>
           </table>
+        </div>
+      </section>
+
+      {/* Community Heritage & Meaning Overview */}
+      <section className="space-y-8">
+        <SectionHeading
+          eyebrow={lang === 'gu' ? 'પરંપરા અને ઇતિહાસ' : 'Heritage Overview'}
+          title={lang === 'gu' ? 'બેતાલીસ દશા હુમ્મડ ચોખલા પંચ અને મુમુક્ષુ સમાજ' : 'Origin & Meaning of Our Samaj'}
+          subtitle={
+            lang === 'gu'
+              ? 'જાહેર સામુદાયિક સ્ત્રોતો આધારિત પરિચય — સમિતિ ઇતિહાસકારો દ્વારા Admin CMS થી સુધારા/ઉમેરા થઈ શકે છે.'
+              : 'Publicly documented community background — committee historians may refine exact dates and village records via Admin CMS.'
+          }
+        />
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <Card className="p-6 space-y-2.5">
+            <h3 className="font-display text-xl font-semibold text-[#1E3A8A]">
+              {lang === 'gu' ? 'હુમ્મડ જૈન મૂળ' : 'Hummad Jain Roots'}
+            </h3>
+            <p className="text-sm text-[#334155] leading-relaxed">
+              {lang === 'gu'
+                ? 'પરંપરાગત ગ્રંથો મુજબ હુમ્મડ જૈન સમાજનાં મૂળ ખેડબ્રહ્મા (ગુજરાત–રાજસ્થાન સરહદ) અને દિગંબર જૈન નંદી સંઘ પરંપરા સાથે જોડાયેલા છે.'
+                : 'Traditional community chronicles trace Hummad Jain roots to Khedbrahma (Gujarat–Rajasthan border) and the Digambar Jain Nandi Sangh lineage.'}
+            </p>
+          </Card>
+          <Card className="p-6 space-y-2.5">
+            <h3 className="font-display text-xl font-semibold text-[#1E3A8A]">
+              {lang === 'gu' ? 'બેતાલીસ (૪૨) ચોખલા પંચ' : 'Betalis (42) Chokhala Panch'}
+            </h3>
+            <p className="text-sm text-[#334155] leading-relaxed">
+              {lang === 'gu'
+                ? 'ઐતિહાસિક રીતે "ચોખલા" એટલે ગામો/વિસ્તારોનો સામાજિક સમૂહ — જે ગુજરાત, મુંબઈ અને દક્ષિણ રાજસ્થાનમાં સામાજિક એકતા, રીતિરિવાજો અને કલ્યાણ સંભાળે છે.'
+                : 'Historically, a "Chokhala" denotes a federation of villages and regional chapters coordinating social governance, welfare, and family unity across Gujarat, Mumbai, and border Rajasthan.'}
+            </p>
+          </Card>
+          <Card className="p-6 space-y-2.5">
+            <h3 className="font-display text-xl font-semibold text-[#1E3A8A]">
+              {lang === 'gu' ? 'મુમુક્ષુ સમાજ' : 'Mumukshu Samaj'}
+            </h3>
+            <p className="text-sm text-[#334155] leading-relaxed">
+              {lang === 'gu'
+                ? '"મુમુક્ષુ" એટલે મોક્ષ પ્રત્યેની સત્ય ભાવના — આધ્યાત્મિક ઉન્નતિ, સ્વાધ્યાય, અહિંસા અને સેવાભાવને કેન્દ્રમાં રાખતું સામુદાયિક ધ્યેય.'
+                : '"Mumukshu" signifies devotion to spiritual liberation — emphasizing scriptural Swadhyay, Ahimsa, simple living, and selfless community service.'}
+            </p>
+          </Card>
+        </div>
+      </section>
+
+      {/* Chaitanyadham Dhanap Campus Facilities */}
+      <section className="space-y-8">
+        <SectionHeading
+          eyebrow={lang === 'gu' ? 'તીર્થધામ અને સંકુલ' : 'Teerth-Dham & Registered Campus'}
+          title={lang === 'gu' ? CHAITANYADHAM_CAMPUS.name_gu : CHAITANYADHAM_CAMPUS.name_en}
+          subtitle={lang === 'gu' ? CHAITANYADHAM_CAMPUS.address_gu : CHAITANYADHAM_CAMPUS.address_en}
+        />
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {CHAITANYADHAM_CAMPUS.facilities.map((f) => (
+            <Card key={f.title_en} className="p-6 space-y-2">
+              <h3 className="font-display text-lg font-semibold text-[#0F172A]">
+                {lang === 'gu' ? f.title_gu : f.title_en}
+              </h3>
+              <p className="text-sm text-[#334155] leading-relaxed">
+                {lang === 'gu' ? f.desc_gu : f.desc_en}
+              </p>
+            </Card>
+          ))}
+        </div>
+
+        <Card className="p-6 bg-[#F1F5F9] border-[#CBD5E1] flex flex-col md:flex-row md:items-center justify-between gap-5 text-sm text-[#0F172A]">
+          <div className="space-y-1.5">
+            <p className="font-semibold text-[#1E3A8A]">
+              {lang === 'gu' ? 'ચૈતન્યધામ સંકુલ કાર્યાલય (ધર્મશાળા/ભોજનાલય સંપર્ક)' : 'Chaitanyadham Campus Office (Stay & Bhojnalay Inquiries)'}
+            </p>
+            <p className="flex items-start gap-2 text-[#334155]">
+              <Clock className="h-4 w-4 mt-0.5 shrink-0 text-[#92400E]" />
+              <span>{lang === 'gu' ? CHAITANYADHAM_CAMPUS.timings_gu : CHAITANYADHAM_CAMPUS.timings_en}</span>
+            </p>
+          </div>
+          <div className="flex flex-col sm:flex-row gap-3 shrink-0 font-medium">
+            <a href="tel:+919409274139" className="inline-flex items-center gap-1.5 text-[#1E3A8A] hover:underline whitespace-nowrap">
+              <Phone className="h-4 w-4" /> {CHAITANYADHAM_CAMPUS.office_phone}
+            </a>
+            <a href="mailto:chaitanyadham@gmail.com" className="inline-flex items-center gap-1.5 text-[#1E3A8A] hover:underline whitespace-nowrap">
+              <Mail className="h-4 w-4" /> {CHAITANYADHAM_CAMPUS.office_email}
+            </a>
+          </div>
+        </Card>
+      </section>
+
+      {/* Gujarat Digambar Jain Tirths & Dharamshalas Reference */}
+      <section className="space-y-6">
+        <SectionHeading
+          eyebrow={lang === 'gu' ? 'યાત્રા અને ધર્મશાળા માર્ગદર્શિકા' : 'Pilgrim Reference'}
+          title={lang === 'gu' ? 'ગુજરાતના પ્રમુખ દિગંબર જૈન તીર્થો અને ધર્મશાળાઓ' : 'Key Gujarat Digambar Jain Tirths & Stays'}
+          subtitle={
+            lang === 'gu'
+              ? 'યાત્રાળુઓ માટે ઉપયોગી મુખ્ય સ્થળો. રહેવા/ભોજન માટે મુલાકાત પહેલાં સ્થાનિક ટ્રસ્ટ કાર્યાલયનો સંપર્ક કરવો.'
+              : 'Helpful pilgrimage reference across Gujarat. Please verify accommodation and meal timings with local trust offices before travel.'
+          }
+        />
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {GUJARAT_DIGAMBAR_TIRTHS.map((tr) => (
+            <Card key={tr.name_en} className="p-5 space-y-2">
+              <div className="flex items-start justify-between gap-2">
+                <h3 className="font-display text-base font-semibold text-[#0F172A]">
+                  {lang === 'gu' ? tr.name_gu : tr.name_en}
+                </h3>
+                <MapPin className="h-4 w-4 shrink-0 text-[#92400E] mt-1" />
+              </div>
+              <p className="text-xs font-mono text-[#92400E]">{tr.region_en}</p>
+              <p className="text-sm text-[#334155] leading-relaxed">
+                {lang === 'gu' ? tr.note_gu : tr.note_en}
+              </p>
+            </Card>
+          ))}
         </div>
       </section>
     </div>
