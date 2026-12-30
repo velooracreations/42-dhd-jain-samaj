@@ -444,10 +444,10 @@ export function HomePage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             {/* Left Featured */}
             {publishedNews[0] && (
-              <article className="lg:col-span-7 group">
+              <article className="lg:col-span-6 group">
                 <Link to="/news" className="block bezel-outer">
                   <div className="bezel-inner overflow-hidden">
                     {publishedNews[0].cover_image_url && (
@@ -456,7 +456,7 @@ export function HomePage() {
                         alt={publishedNews[0].title_en}
                         loading="lazy"
                         decoding="async"
-                        className="w-full aspect-[16/10] object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                        className="w-full h-52 sm:h-64 lg:h-72 object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                       />
                     )}
                     <div className="p-5 sm:p-6">
@@ -476,7 +476,7 @@ export function HomePage() {
             )}
 
             {/* Right Clean Ledger */}
-            <div className="lg:col-span-5 divide-y divide-[#0F172A]/12 border-t border-[#0F172A]/12 lg:border-t-0">
+            <div className="lg:col-span-6 divide-y divide-[#0F172A]/12 border-t border-[#0F172A]/12 lg:border-t-0">
               {noticeFilter === 'shok' ? (
                 approvedShok.length > 0 ? (
                   approvedShok.map((s) => (
