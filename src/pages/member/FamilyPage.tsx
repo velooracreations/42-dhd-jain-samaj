@@ -5,7 +5,7 @@ import { ORG_CONTACT } from '@/lib/verifiedData';
 import { Badge, Button, Card, EmptyState, SectionHeading } from '@/components/ui/Primitives';
 
 export function FamilyPage() {
-  const { state, loadSandboxPreviewData } = useApp();
+  const { lang, state, loadSandboxPreviewData } = useApp();
   const family =
     state.families.find((f) => f.family_code === state.session?.family_code) ||
     (state.session?.role === 'super_admin' ? state.families[0] : undefined);
@@ -48,9 +48,9 @@ export function FamilyPage() {
               />
             </div>
             <div className="min-w-0">
-              <p className="text-xs uppercase tracking-[0.14em] text-[#F4DDA9]">{ORG_CONTACT.motto_en} · {ORG_CONTACT.motto_gu}</p>
-              <h2 className="font-display text-lg sm:text-xl font-bold leading-snug">{ORG_CONTACT.full_trust_en}</h2>
-              <p className="text-xs font-mono text-[#F8FAFC]/90">Reg. No.: {ORG_CONTACT.reg_no_en}</p>
+              <p className="text-xs uppercase tracking-[0.14em] text-[#F4DDA9]">{lang === 'gu' ? ORG_CONTACT.motto_gu : ORG_CONTACT.motto_en}</p>
+              <h2 className="font-display text-lg sm:text-xl font-bold leading-snug">{lang === 'gu' ? ORG_CONTACT.full_trust_gu : ORG_CONTACT.full_trust_en}</h2>
+              <p className="text-xs font-mono text-[#F8FAFC]/90">{lang === 'gu' ? `રજી. નં.: ${ORG_CONTACT.reg_no_gu}` : `Reg. No.: ${ORG_CONTACT.reg_no_en}`}</p>
             </div>
           </div>
           <span className="inline-flex items-center rounded-full border border-[#E7C88B]/60 bg-white/15 px-3 py-1 text-xs font-semibold text-[#FFFFFF] shrink-0">

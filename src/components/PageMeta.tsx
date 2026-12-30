@@ -29,7 +29,7 @@ const ROUTE_META: Record<string, { title: string; desc: string; noindex?: boolea
     desc: 'Approved community and family invitations ready for RSVP and respectful WhatsApp sharing.',
   },
   '/shok-sandesh': {
-    title: `Shok Sandesh | શોક સંદેશ — ${BRAND}`,
+    title: `Shok Sandesh — ${BRAND}`,
     desc: 'Verified condolence and Besna announcements presented in a dignified, ad-free format.',
   },
   '/scholarships': {

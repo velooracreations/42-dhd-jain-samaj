@@ -112,7 +112,7 @@ export function ShokSandeshPage() {
             align="left"
             calm
             eyebrow={lang === 'gu' ? 'બેસણું અને શ્રદ્ધાંજલિ સૂચનાઓ' : 'Condolence & Besna Notices'}
-            title={lang === 'gu' ? 'શોક સંદેશ' : 'Shok Sandesh | શોક સંદેશ'}
+            title={lang === 'gu' ? 'શોક સંદેશ' : 'Shok Sandesh'}
             subtitle={
               lang === 'gu'
                 ? 'ચકાસાયેલ શોક સંદેશ અને બેસણાની સૂચનાઓ — શાંત, વિનમ્ર અને જાહેરાતમુક્ત સ્વરૂપમાં.'

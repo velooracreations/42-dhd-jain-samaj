@@ -556,14 +556,14 @@ export function RegisterPage() {
             <Input label={lang === 'gu' ? 'કુટુંબ ક્રમ (હોય તો)' : 'Family Reference ID (if existing)'} placeholder="e.g. TEST-F001" value={form.familyCode} onChange={(e) => setForm({ ...form, familyCode: e.target.value })} />
             <Input label={lang === 'gu' ? 'પિતાનું નામ' : "Father's Name"} value={form.fatherName} onChange={(e) => setForm({ ...form, fatherName: e.target.value })} required />
             <Input label={lang === 'gu' ? 'માતાનું નામ' : "Mother's Name"} value={form.motherName} onChange={(e) => setForm({ ...form, motherName: e.target.value })} required />
-            <Input label={lang === 'gu' ? 'મૂળ વતન' : 'Native Village (મૂળ વતન)'} value={form.nativeVillage} onChange={(e) => setForm({ ...form, nativeVillage: e.target.value })} required />
+            <Input label={lang === 'gu' ? 'મૂળ વતન' : 'Native Village'} value={form.nativeVillage} onChange={(e) => setForm({ ...form, nativeVillage: e.target.value })} required />
             <Input label={lang === 'gu' ? 'હાલનું શહેર' : 'Current City'} value={form.currentCity} onChange={(e) => setForm({ ...form, currentCity: e.target.value })} required />
-            <Select label={lang === 'gu' ? 'વિસ્તાર ઝોન' : 'Zone (વિસ્તાર ઝોન)'} value={form.zoneSlug} onChange={(e) => setForm({ ...form, zoneSlug: e.target.value })}>
+            <Select label={lang === 'gu' ? 'વિસ્તાર ઝોન' : 'Zone'} value={form.zoneSlug} onChange={(e) => setForm({ ...form, zoneSlug: e.target.value })}>
               {OFFICIAL_ZONES.map((z) => (
                 <option key={z.slug} value={z.slug}>{lang === 'gu' ? z.name_gu : z.name_en}</option>
               ))}
             </Select>
-            <Select label={lang === 'gu' ? 'ગોત્ર' : 'Gotra (ગોત્ર)'} value={form.gotra} onChange={(e) => setForm({ ...form, gotra: e.target.value })}>
+            <Select label={lang === 'gu' ? 'ગોત્ર' : 'Gotra'} value={form.gotra} onChange={(e) => setForm({ ...form, gotra: e.target.value })}>
               {GOTRA_LIST.map((g) => (
                 <option key={g.en} value={g.en}>{lang === 'gu' ? g.gu : g.en}</option>
               ))}

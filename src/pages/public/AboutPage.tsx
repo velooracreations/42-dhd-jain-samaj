@@ -114,7 +114,6 @@ export function AboutPage() {
                   <td className="py-3.5 pr-4 text-xs font-mono text-[#92400E]">{String(i + 1).padStart(2, '0')}</td>
                   <td className="py-3.5 pr-4 font-medium text-[#0F172A]">
                     {lang === 'gu' ? z.name_gu : z.name_en}
-                    {lang === 'en' && <span className="hidden sm:inline ml-2 text-xs text-[#475569]">{z.name_gu}</span>}
                   </td>
                   <td className="py-3.5 pr-3 text-right font-mono text-sm text-[#0F172A] whitespace-nowrap">{z.historical_2022_families}</td>
                   <td className="py-3.5 text-right font-mono text-sm text-[#475569] whitespace-nowrap">{z.historical_2022_members}</td>

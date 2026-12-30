@@ -104,9 +104,6 @@ export function OrganizationPage() {
             <p className="font-medium text-sm text-[#0F172A] leading-snug">
               {lang === 'gu' ? org.name_gu : org.name_en}
             </p>
-            {lang === 'en' && (
-              <p className="text-xs text-[#475569] leading-relaxed">{org.name_gu}</p>
-            )}
           </div>
         ))}
       </div>
@@ -133,9 +130,6 @@ export function OrganizationPage() {
                   <p className="font-medium text-sm sm:text-base text-[#0F172A] leading-snug">
                     {lang === 'gu' ? org.name_gu : org.name_en}
                   </p>
-                  {lang === 'en' && (
-                    <p className="text-xs text-[#475569] mt-1 leading-relaxed">{org.name_gu}</p>
-                  )}
                 </td>
                 <td className="py-4 pr-4 text-xs font-mono uppercase tracking-wider text-[#475569] align-top hidden sm:table-cell whitespace-nowrap">
                   {org.org_type.replace('_', ' ')}

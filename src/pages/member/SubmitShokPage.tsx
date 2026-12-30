@@ -42,7 +42,7 @@ export function SubmitShokPage() {
         align="left"
         calm
         eyebrow="Verification Required"
-        title="Submit Shok Sandesh | શોક સંદેશ"
+        title="Submit Shok Sandesh"
         subtitle="All death announcements are verified by an authorized administrator before publication."
       />
       <Card className="p-7 border-[#CFCBC4]">
