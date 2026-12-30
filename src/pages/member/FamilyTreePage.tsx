@@ -32,7 +32,6 @@ export function FamilyTreePage() {
           align="left"
           eyebrow="Multi-Generation Genealogy · RLS Protected"
           title="Interactive Family Tree"
-          subtitle="Zoom, expand/collapse branches, click member cards, export PDF, and propose relationship edits for Admin approval."
         />
         {state.members.length >= 2 && (
           <Button onClick={() => setOpenAdd(true)} className="shrink-0">
