@@ -40,10 +40,10 @@ export function FamilyPage() {
       <Card className="print-card overflow-hidden border-2 border-[#C28E36]/50">
         <div className="bg-[#1E3A8A] text-[#FFFFFF] px-5 py-4 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="h-10 w-10 rounded-full bg-white p-0.5 ring-1 ring-[#E7C88B]/70 shrink-0 overflow-hidden">
+            <div className="h-12 w-12 rounded-xl bg-white p-0.5 ring-1 ring-[#E7C88B]/70 shrink-0 overflow-hidden shadow-sm">
               <img
-                src="/images/trust-seal.png"
-                alt="Official trust seal"
+                src="/images/trust-seal.png?v=2026"
+                alt="Official logo of Shri Betalis Dasha Hummad Digambar Jain Chokhala Panch Mumukshu Samaj Trust"
                 className="h-full w-full object-contain"
               />
             </div>

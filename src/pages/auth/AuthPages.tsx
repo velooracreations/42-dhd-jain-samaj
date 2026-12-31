@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Shield, Lock, CheckCircle2, Phone, KeyRound, MailCheck, Copy, Check, ArrowRight, UserPlus, FlaskConical } from 'lucide-react';
+import { Shield, CheckCircle2, Phone, KeyRound, MailCheck, Copy, Check, ArrowRight, UserPlus, FlaskConical } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import type { AppRole } from '@/lib/types';
 import { GOTRA_LIST, OFFICIAL_ZONES } from '@/lib/verifiedData';
@@ -181,8 +181,12 @@ export function LoginPage() {
     <div className="max-w-xl mx-auto px-4 py-8 sm:py-10">
       <Card className="p-5 sm:p-6">
         <div className="text-center mb-5">
-          <div className="mx-auto mb-2.5 h-10 w-10 rounded-full bg-[#1E3A8A]/10 text-[#1E3A8A] flex items-center justify-center">
-            <Lock className="h-4 w-4" />
+          <div className="mx-auto mb-3 h-14 w-14 rounded-xl bg-white p-1 ring-1 ring-[#E2E8F0] shadow-sm flex items-center justify-center overflow-hidden">
+            <img
+              src="/images/trust-seal.png?v=2026"
+              alt="Official logo of Shri Betalis Dasha Hummad Digambar Jain Chokhala Panch Mumukshu Samaj Trust"
+              className="h-full w-full object-contain"
+            />
           </div>
           <h1 className="font-display text-xl sm:text-2xl font-semibold text-[#1E3A8A]">
             {lang === 'gu' ? 'સભ્ય લૉગિન' : 'Member Login'}

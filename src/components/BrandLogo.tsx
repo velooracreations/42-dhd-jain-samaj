@@ -11,7 +11,7 @@ export function BrandLogo({
   size?: 'sm' | 'md' | 'lg';
 }) {
   const { lang } = useApp();
-  const imgSize = size === 'sm' ? 'h-8 w-8 sm:h-9 sm:w-9' : size === 'lg' ? 'h-12 w-12 sm:h-14 sm:w-14' : 'h-10 w-10';
+  const imgSize = size === 'sm' ? 'h-9 w-9 sm:h-10 sm:w-10' : size === 'lg' ? 'h-14 w-14 sm:h-16 sm:w-16' : 'h-11 w-11';
 
   // High-contrast color matrix (every combination >= 6:1 WCAG AA/AAA!)
   const textMain = calm && dark ? 'text-white' : calm ? 'text-[#222222]' : dark ? 'text-[#FFFFFF]' : 'text-[#1E3A8A]';
@@ -21,14 +21,14 @@ export function BrandLogo({
     <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
       <div
         className={cn(
-          'rounded-full bg-white overflow-hidden shrink-0 flex items-center justify-center p-0.5 ring-1 shadow-sm',
-          calm ? 'ring-[#1F1F1F]/20 grayscale' : dark ? 'ring-[#E7C88B]/60' : 'ring-[#C28E36]/65',
+          'rounded-xl bg-white overflow-hidden shrink-0 flex items-center justify-center p-0.5 ring-1 shadow-sm',
+          calm ? 'ring-[#1F1F1F]/20 grayscale' : dark ? 'ring-[#E7C88B]/60' : 'ring-[#C28E36]/45',
           imgSize
         )}
       >
         <img
-          src="/images/trust-seal.png"
-          alt="Official seal of Shri Betalis Dasha Hummad Digambar Jain Chokhala Panch Mumukshu Samaj Trust"
+          src="/images/trust-seal.png?v=2026"
+          alt="Official logo of Shri Betalis Dasha Hummad Digambar Jain Chokhala Panch Mumukshu Samaj Trust"
           className="h-full w-full object-contain"
           loading="eager"
           decoding="async"
