@@ -480,6 +480,7 @@ as $$
   where private.is_verified_member()
     and (mp.status = 'verified' or private.is_admin());
 $$;
+revoke execute on function public.get_masked_directory() from public, anon;
 grant execute on function public.get_masked_directory() to authenticated;
 
 create policy family_members_verified_read on public.family_members
