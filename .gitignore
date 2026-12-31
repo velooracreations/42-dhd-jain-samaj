@@ -8,3 +8,10 @@ dist
 .DS_Store
 .vscode/*
 !.vscode/extensions.json
+
+# Private real community data extracted locally (NEVER commit to GitHub / Vercel!)
+local-data/
+vastipatrak_output/
+*.vastipatrak.csv
+*.vastipatrak.json
+*.vastipatrak.sql

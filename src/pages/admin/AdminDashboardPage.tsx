@@ -24,12 +24,25 @@ import {
 import { useApp } from '@/context/AppContext';
 import { OFFICIAL_ZONES } from '@/lib/verifiedData';
 import { computeDuplicateScore, slugify } from '@/lib/utils';
-import type { FamilyRecord, MemberProfile, SamajEvent } from '@/lib/types';
+import type { FamilyRecord, FamilyRelationship, MemberProfile, SamajEvent } from '@/lib/types';
 import { Badge, Button, Card, Input, SectionHeading, Select, Textarea } from '@/components/ui/Primitives';
 
 interface StagedRow {
   fullName: string;
+  fullNameGu: string;
   familyCode: string;
+  subArea: string;
+  relationGu: string;
+  relationRole: string;
+  gender: 'male' | 'female' | 'other';
+  dob: string;
+  education: string;
+  maritalStatus: MemberProfile['marital_status'];
+  occupation: string;
+  businessAddress: string;
+  residentialAddress: string;
+  email: string;
+  sasaraDetails: string;
   nativeVillage: string;
   currentCity: string;
   zoneSlug: string;
@@ -37,6 +50,35 @@ interface StagedRow {
   bloodGroup: string;
   mobile: string;
   dupScore: number;
+}
+
+function inferRelationRole(rawRole: string, rawGu: string): string {
+  const r = (rawRole || '').trim().toLowerCase();
+  if (['head', 'spouse', 'father', 'mother', 'son', 'daughter', 'daughter_in_law', 'son_in_law', 'grandson', 'granddaughter', 'brother', 'sister'].includes(r)) {
+    return r;
+  }
+  const g = (rawGu || '').trim();
+  if (g.includes('પોતે') || r === 'self') return 'head';
+  if (g.includes('પત્ની') || g.includes('પતિ')) return 'spouse';
+  if (g.includes('પિતા')) return 'father';
+  if (g.includes('માતા')) return 'mother';
+  if (g.includes('પુત્રવધૂ')) return 'daughter_in_law';
+  if (g.includes('પૌત્ર') && !g.includes('પૌત્રી')) return 'grandson';
+  if (g.includes('પૌત્રી')) return 'granddaughter';
+  if (g.includes('પુત્ર') && !g.includes('પુત્રી')) return 'son';
+  if (g.includes('પુત્રી')) return 'daughter';
+  if (g.includes('ભાઈ')) return 'brother';
+  if (g.includes('બહેન')) return 'sister';
+  return 'other';
+}
+
+function normalizeMarital(raw: string): MemberProfile['marital_status'] {
+  const s = (raw || '').toLowerCase();
+  if (s.includes('married') || s.includes('પરિણીત') || s.includes('વિવાહિત')) return 'married';
+  if (s.includes('engaged') || s.includes('સગાઈ')) return 'engaged';
+  if (s.includes('widow') || s.includes('વિધવા') || s.includes('વિધુર')) return 'widowed';
+  if (s.includes('divorc') || s.includes('છૂટાછેડા')) return 'divorced';
+  return 'single';
 }
 
 export function AdminDashboardPage() {
@@ -111,15 +153,41 @@ export function AdminDashboardPage() {
       skipEmptyLines: true,
       complete: (results) => {
         const mapped: StagedRow[] = results.data.map((r) => {
+          const fullNameGu = r.full_name_gu || r['કુટુંબના સભ્યોના નામ'] || '';
+          const fullName = r.full_name_en || r.full_name || r.name || r['Full Name'] || fullNameGu || 'Unnamed';
+          const relationGu = r.relation_gu || r['સંબંધ'] || '';
+          const relationRole = inferRelationRole(r.relation_role || r.relation || r['Relation'] || '', relationGu);
+          const rawGender = (r.gender || '').toLowerCase();
+          const gender: 'male' | 'female' | 'other' =
+            rawGender === 'male' || rawGender === 'female'
+              ? rawGender
+              : ['head', 'father', 'son', 'grandson', 'brother'].includes(relationRole)
+              ? 'male'
+              : ['spouse', 'mother', 'daughter', 'daughter_in_law', 'granddaughter', 'sister'].includes(relationRole)
+              ? 'female'
+              : 'other';
           const cand = {
-            fullName: r.full_name || r.name || r['Full Name'] || 'Unnamed',
-            familyCode: r.family_code || r['Family ID'] || `IMP-${Math.floor(Math.random() * 9000 + 1000)}`,
-            nativeVillage: r.native_village || r['Native Village'] || '',
-            currentCity: r.current_city || r['City'] || '',
+            fullName,
+            fullNameGu,
+            familyCode: r.family_code || r['Family ID'] || r['કુટુંબ ક્રમ'] || `IMP-${Math.floor(Math.random() * 9000 + 1000)}`,
+            subArea: r.sub_area || '',
+            relationGu,
+            relationRole,
+            gender,
+            dob: r.dob || r['જન્મ તારીખ'] || '',
+            education: r.education || r['અભ્યાસ'] || '',
+            maritalStatus: normalizeMarital(r.marital_status || r['વૈવાહિક દરજ્જો'] || ''),
+            occupation: r.occupation || r['વ્યવસાય'] || '',
+            businessAddress: r.business_address || r['વ્યવસાયનું સરનામું'] || '',
+            residentialAddress: r.residential_address || r['રહેઠાણ'] || '',
+            email: r.email || '',
+            sasaraDetails: r.sasara_details || r['સસરાનું પૂરું નામ / ગોત્ર / વતન'] || '',
+            nativeVillage: r.native_village || r['Native Village'] || r['મૂળ વતન'] || '',
+            currentCity: r.current_city || r['City'] || r.sub_area || '',
             zoneSlug: r.zone_slug || 'ahmedabad',
-            gotra: r.gotra || 'Uttareshwar',
-            bloodGroup: r.blood_group || 'unknown',
-            mobile: r.mobile || r['Phone'] || '',
+            gotra: r.gotra || r['ગોત્ર'] || 'Uttareshwar',
+            bloodGroup: r.blood_group || r['બ્લડ ગ્રુપ'] || 'unknown',
+            mobile: r.mobile || r['Phone'] || r['ફોન નં.'] || '',
           };
           const maxScore = state.members.reduce(
             (mx, existing) =>
@@ -137,7 +205,7 @@ export function AdminDashboardPage() {
           return { ...cand, dupScore: maxScore };
         });
         setStaged(mapped);
-        notify(`Parsed ${mapped.length} CSV rows with duplicate detection.`);
+        notify(`Parsed ${mapped.length} CSV rows with relation inference & duplicate detection.`);
       },
     });
   };
@@ -145,37 +213,56 @@ export function AdminDashboardPage() {
   const commitImport = () => {
     const nonDup = staged.filter((s) => s.dupScore < 0.7);
     const famMap = new Map<string, FamilyRecord>();
+    const ts = Date.now();
+    const byFamily = new Map<string, { role: string; memberId: string }[]>();
+
     const created: MemberProfile[] = nonDup.map((s, idx) => {
+      const mId = `imp-${ts}-${idx}`;
       if (!famMap.has(s.familyCode)) {
         famMap.set(s.familyCode, {
           id: `fam-${s.familyCode}`,
           family_code: s.familyCode,
           head_name_en: s.fullName,
+          head_name_gu: s.fullNameGu || undefined,
           zone_slug: s.zoneSlug,
-          sub_area: s.currentCity || 'Pending',
+          sub_area: s.subArea || s.currentCity || 'Pending',
           native_village: s.nativeVillage || 'Pending',
           gotra: s.gotra,
+          sasara_full_name: s.sasaraDetails || undefined,
           current_city: s.currentCity || 'Pending',
-          qr_token: `qr-${s.familyCode}-${Date.now().toString(36)}`,
+          residential_address: s.residentialAddress || undefined,
+          qr_token: `qr-${s.familyCode}-${ts.toString(36)}`,
           verification_status: 'pending',
           created_at: new Date().toISOString(),
         });
       }
+      const list = byFamily.get(s.familyCode) || [];
+      list.push({ role: s.relationRole, memberId: mId });
+      byFamily.set(s.familyCode, list);
+
       return {
-        id: `imp-${Date.now()}-${idx}`,
-        member_code: `IMP-${Date.now().toString().slice(-4)}-${idx}`,
+        id: mId,
+        member_code: `IMP-${ts.toString().slice(-4)}-${idx}`,
         family_id: `fam-${s.familyCode}`,
         family_code: s.familyCode,
         full_name_en: s.fullName,
-        gender: 'other',
-        dob_precision: 'year',
+        full_name_gu: s.fullNameGu || undefined,
+        gender: s.gender,
+        dob: s.dob || undefined,
+        dob_precision: 'month_year',
         father_name: 'To be verified',
         mother_name: 'To be verified',
-        relation_to_head: 'Member',
-        marital_status: 'single',
+        relation_to_head: s.relationGu || s.relationRole || 'Member',
+        marital_status: s.maritalStatus,
         blood_group: (['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'].includes(s.bloodGroup)
           ? s.bloodGroup
           : 'unknown') as MemberProfile['blood_group'],
+        education: s.education || undefined,
+        occupation_type: s.occupation || undefined,
+        business_address: s.businessAddress || undefined,
+        residential_address: s.residentialAddress || undefined,
+        sasara_details: s.sasaraDetails || undefined,
+        email: s.email || undefined,
         native_village: s.nativeVillage || 'Pending',
         current_city: s.currentCity || 'Pending',
         zone_slug: s.zoneSlug,
@@ -186,7 +273,50 @@ export function AdminDashboardPage() {
         created_at: new Date().toISOString(),
       };
     });
-    importBulkMembers(created, Array.from(famMap.values()));
+
+    // Auto-build multi-generation Family Tree edges per family group (staged as pending!)
+    const inferredEdges: FamilyRelationship[] = [];
+    byFamily.forEach((group, famCode) => {
+      const heads = group.filter((g) => g.role === 'head');
+      const spouses = group.filter((g) => g.role === 'spouse');
+      const parents = group.filter((g) => g.role === 'father' || g.role === 'mother');
+      const sons = group.filter((g) => g.role === 'son');
+      const daughters = group.filter((g) => g.role === 'daughter');
+      const dils = group.filter((g) => g.role === 'daughter_in_law');
+      const grandchildren = group.filter((g) => g.role === 'grandson' || g.role === 'granddaughter');
+
+      const head = heads[0] || group[0];
+      if (!head) return;
+
+      const pushEdge = (a: string, b: string, relation: FamilyRelationship['relation']) => {
+        if (a === b) return;
+        inferredEdges.push({
+          id: `rel-imp-${famCode}-${inferredEdges.length}-${ts.toString(36)}`,
+          person_a_id: a,
+          person_b_id: b,
+          relation,
+          approval_status: 'pending',
+        });
+      };
+
+      spouses.forEach((sp) => pushEdge(head.memberId, sp.memberId, 'spouse'));
+      parents.forEach((p) => pushEdge(p.memberId, head.memberId, 'parent_child'));
+      [...sons, ...daughters].forEach((ch) => {
+        pushEdge(head.memberId, ch.memberId, 'parent_child');
+        if (spouses[0]) pushEdge(spouses[0].memberId, ch.memberId, 'parent_child');
+      });
+      dils.forEach((dil, i) => {
+        if (sons[i]) pushEdge(sons[i].memberId, dil.memberId, 'spouse');
+      });
+      if (sons.length === 1) {
+        grandchildren.forEach((gc) => {
+          pushEdge(sons[0].memberId, gc.memberId, 'parent_child');
+          if (dils[0]) pushEdge(dils[0].memberId, gc.memberId, 'parent_child');
+        });
+      }
+    });
+
+    importBulkMembers(created, Array.from(famMap.values()), inferredEdges);
     setStaged([]);
   };
 
@@ -454,6 +584,7 @@ export function AdminDashboardPage() {
                     <tr>
                       <th className="p-2.5">Name</th>
                       <th className="p-2.5">Family ID</th>
+                      <th className="p-2.5">Relation</th>
                       <th className="p-2.5">Village</th>
                       <th className="p-2.5">Gotra</th>
                       <th className="p-2.5">Duplicate Score</th>
@@ -464,6 +595,7 @@ export function AdminDashboardPage() {
                       <tr key={idx} className={s.dupScore >= 0.7 ? 'bg-red-50' : ''}>
                         <td className="p-2.5 font-medium">{s.fullName}</td>
                         <td className="p-2.5">{s.familyCode}</td>
+                        <td className="p-2.5">{s.relationGu || s.relationRole}</td>
                         <td className="p-2.5">{s.nativeVillage}</td>
                         <td className="p-2.5">{s.gotra}</td>
                         <td className="p-2.5">{s.dupScore >= 0.7 ? <Badge tone="red">{Math.round(s.dupScore * 100)}% Skip</Badge> : `${Math.round(s.dupScore * 100)}%`}</td>
@@ -472,7 +604,7 @@ export function AdminDashboardPage() {
                   </tbody>
                 </table>
               </div>
-              <Button onClick={commitImport}>Import Non-Duplicate Rows as Pending</Button>
+              <Button onClick={commitImport}>Import Non-Duplicate Rows & Auto-Build Tree Edges</Button>
             </div>
           )}
         </Card>

@@ -6,6 +6,7 @@ import type {
   ContactInquiry,
   DataRequestItem,
   FamilyRecord,
+  FamilyRelationship,
   Invitation,
   Lang,
   MatrimonialInterest,
@@ -87,7 +88,7 @@ interface AppContextValue {
   updateScholarshipStatus: (id: string, status: ScholarshipApplication['status'], note?: string) => void;
   addNewsArticle: (article: Omit<NewsArticle, 'id'>) => void;
   deleteNewsArticle: (id: string) => void;
-  importBulkMembers: (rows: MemberProfile[], newFamilies: FamilyRecord[]) => number;
+  importBulkMembers: (rows: MemberProfile[], newFamilies: FamilyRecord[], newRelationships?: FamilyRelationship[]) => number;
   togglePublicBankDetails: () => void;
   updateUserSettings: (patch: Partial<UserSettingsState>) => void;
   submitContactInquiry: (inquiry: Omit<ContactInquiry, 'id' | 'created_at'>) => void;
@@ -687,7 +688,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     notify('News article deleted.', 'info');
   };
 
-  const importBulkMembers = (rows: MemberProfile[], newFamilies: FamilyRecord[]) => {
+  const importBulkMembers = (
+    rows: MemberProfile[],
+    newFamilies: FamilyRecord[],
+    newRelationships: FamilyRelationship[] = []
+  ) => {
     setState((prev) => {
       const existingCodes = new Set(prev.families.map((f) => f.family_code));
       const toAddFams = newFamilies.filter((f) => !existingCodes.has(f.family_code));
@@ -695,10 +700,20 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         ...prev,
         families: [...toAddFams, ...prev.families],
         members: [...rows, ...prev.members],
-        auditLogs: pushAudit(prev, 'CSV_IMPORT', 'member_profiles', `Imported ${rows.length} members and ${toAddFams.length} new families`),
+        relationships: [...newRelationships, ...prev.relationships],
+        auditLogs: pushAudit(
+          prev,
+          'CSV_IMPORT',
+          'member_profiles',
+          `Imported ${rows.length} members, ${toAddFams.length} new families, and ${newRelationships.length} family-tree links`
+        ),
       };
     });
-    notify(`Imported ${rows.length} staged member records for review.`);
+    notify(
+      newRelationships.length > 0
+        ? `Imported ${rows.length} members & ${newRelationships.length} family-tree edges for review.`
+        : `Imported ${rows.length} staged member records for review.`
+    );
     return rows.length;
   };
 
