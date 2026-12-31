@@ -28,7 +28,7 @@ export function ContactPage() {
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <Card className="p-5 sm:p-6 space-y-4">
+        <Card className="p-5 sm:p-6 flex flex-col gap-4">
           <div className="space-y-1">
             <h2 className="font-display text-lg sm:text-xl font-semibold text-[#1E3A8A]">
               {lang === 'gu' ? ORG_CONTACT.full_trust_gu : ORG_CONTACT.full_trust_en}
@@ -37,7 +37,7 @@ export function ContactPage() {
               {lang === 'gu' ? `રજી. નં.: ${ORG_CONTACT.reg_no_gu}` : `Reg. No.: ${ORG_CONTACT.reg_no_en}`}
             </p>
           </div>
-          <div className="space-y-4 text-sm text-[#0F172A]">
+          <div className="space-y-3 text-sm text-[#0F172A]">
             <p className="flex items-start gap-3">
               <MapPin className="h-5 w-5 text-[#92400E] shrink-0 mt-0.5" />
               <span>
@@ -54,9 +54,21 @@ export function ContactPage() {
               <Mail className="h-5 w-5 text-[#92400E] shrink-0" /> {ORG_CONTACT.email}
             </a>
           </div>
-          <a href={ORG_CONTACT.maps_url} target="_blank" rel="noreferrer" className="inline-block">
-            <Button variant="outline"><ExternalLink className="h-4 w-4" /> {lang === 'gu' ? 'Google Maps માં ખોલો' : 'Open in Google Maps'}</Button>
-          </a>
+          <div className="w-full flex-1 min-h-[220px] sm:min-h-[240px] rounded-xl overflow-hidden border border-[#E2E8F0] bg-[#F1F5F9]">
+            <iframe
+              src={ORG_CONTACT.maps_embed_url}
+              title={lang === 'gu' ? 'ચૈતન્યધામ દિગંબર જૈન મંદિર, ધણપ - નકશો' : 'Chaitanyadham Digambar Jain Temple, Dhanap — Google Map'}
+              className="w-full h-full min-h-[220px] sm:min-h-[240px] border-0"
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
+          </div>
+          <div>
+            <a href={ORG_CONTACT.maps_url} target="_blank" rel="noreferrer" className="inline-block">
+              <Button variant="outline" size="sm"><ExternalLink className="h-4 w-4" /> {lang === 'gu' ? 'Google Maps માં ખોલો' : 'Open in Google Maps'}</Button>
+            </a>
+          </div>
         </Card>
 
         <Card className="p-5 sm:p-6">

@@ -18,7 +18,8 @@ export const ORG_CONTACT = {
   email: '42jainsetu@gmail.com',
   address_en: 'Chaitanyadham, NH-48, Dhanap, Dist. Gandhinagar, Gujarat - 382355',
   address_gu: 'ચૈતન્યધામ, ને.હા. -૪૮, ધણપ, જી - ગાંધીનગર, ગુજરાત - ૩૮૨૩૫૫',
-  maps_url: 'https://www.google.com/maps/search/?api=1&query=Chaitanyadham+Dhanap+Gandhinagar+Gujarat',
+  maps_url: 'https://www.google.com/maps/search/?api=1&query=23.2806244,72.7584008',
+  maps_embed_url: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3316.6048580121565!2d72.75840079999999!3d23.2806244!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395dd37e45847169%3A0xf140d2316651a7c0!2sChaitanyadham%20Digambar%20Jain%20Temple!5e1!3m2!1sen!2sin!4v1798684957287!5m2!1sen!2sin',
   website: '',
   platform_owner_email: '42jainsetu@gmail.com',
 };
