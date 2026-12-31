@@ -41,14 +41,16 @@ export function AboutPage() {
         <div className="lg:col-span-6">
           <figure>
             <img
-              src="/images/community-gathering.webp"
-              alt="Sunlit Jain community heritage hall"
+              src="/images/marble-pillars-hd.jpg"
+              alt="Intricately carved warm ivory marble pillars of a Jain temple"
               loading="lazy"
               decoding="async"
               className="w-full h-48 sm:h-60 lg:h-64 object-cover rounded-xl bg-[#F8FAFC]"
             />
             <figcaption className="mt-2 text-[11px] font-mono text-[#334155]">
-              Reg. Office: Chaitanyadham, NH-48, Dhanap, Gandhinagar · 10 Official Zones
+              {lang === 'gu'
+                ? 'પ્રતિનિધિ જૈન આરસ સ્થાપત્ય (રણકપુર) · ફોટો: Banerjeedebasis (CC BY-SA 4.0)'
+                : 'Representative Jain marble architecture (Ranakpur) · Photo: Banerjeedebasis, Wikimedia Commons (CC BY-SA 4.0)'}
             </figcaption>
           </figure>
         </div>

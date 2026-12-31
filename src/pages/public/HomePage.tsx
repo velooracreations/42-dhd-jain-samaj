@@ -55,20 +55,20 @@ export function HomePage() {
       {/* =====================================================================
           1. FULL-BLEED RESPONSIVE ARCHITECTURAL HERO (Mobile / Tablet / Laptop / Desktop)
       ===================================================================== */}
-      <section className="relative w-full min-h-[72svh] sm:min-h-[68svh] md:min-h-[62svh] lg:h-[100svh] lg:min-h-[580px] lg:max-h-[960px] xl:max-h-[1080px] flex flex-col justify-end overflow-hidden bg-[#0F172A]">
+      <section className="relative w-full min-h-[72svh] sm:min-h-[68svh] md:min-h-[62svh] lg:h-[100svh] lg:min-h-[580px] lg:max-h-[960px] xl:max-h-[1080px] flex flex-col justify-end overflow-hidden bg-[#1C1917]">
         <img
-          src="/images/hero-prestige.webp"
-          alt="White Makrana marble Digambar Jain temple courtyard glowing softly at twilight"
+          src="/images/hero-heritage.webp"
+          alt="Warm ivory Makrana marble Jain temple archway in daylight"
           fetchPriority="high"
           decoding="async"
-          className="absolute inset-0 h-full w-full object-cover object-[64%_26%] sm:object-[60%_20%] lg:object-[50%_15%] xl:object-[50%_20%]"
+          className="absolute inset-0 h-full w-full object-cover object-[72%_28%] sm:object-[68%_22%] lg:object-[65%_20%] xl:object-[60%_18%]"
         />
-        {/* Balanced directional scrim: preserves temple spires & golden glow while keeping text crisp */}
+        {/* Warm neutral charcoal scrim (zero blue tint) for crisp readability over ivory marble */}
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              'linear-gradient(to top, rgba(15,23,42,0.92) 0%, rgba(15,23,42,0.62) 30%, rgba(15,23,42,0.12) 58%, rgba(15,23,42,0.22) 100%)',
+              'linear-gradient(to top, rgba(24,20,17,0.88) 0%, rgba(24,20,17,0.52) 32%, rgba(24,20,17,0.12) 60%, rgba(24,20,17,0.22) 100%)',
           }}
           aria-hidden="true"
         />
@@ -76,7 +76,7 @@ export function HomePage() {
         <div className="relative z-10 max-w-[1440px] 2xl:max-w-[1600px] mx-auto w-full px-4 sm:px-6 lg:px-8 xl:px-10 pt-24 sm:pt-28 pb-10 sm:pb-12 lg:pb-14">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 lg:gap-8">
             <div className="max-w-2xl animate-hero-in">
-              <span className="inline-flex items-center gap-2 rounded-full bg-[#0F172A]/80 backdrop-blur-md ring-1 ring-[#E7C88B]/45 px-3 py-1 text-[11px] font-semibold leading-snug tracking-[0.04em] text-[#F4DDA9] max-w-full">
+              <span className="inline-flex items-center gap-2 rounded-full bg-[#1C1917]/75 backdrop-blur-md ring-1 ring-[#E7C88B]/45 px-3 py-1 text-[11px] font-semibold leading-snug tracking-[0.04em] text-[#F4DDA9] max-w-full">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#C28E36] shrink-0" aria-hidden="true" />
                 <span>
                   {lang === 'gu' ? ORG_CONTACT.full_trust_gu : ORG_CONTACT.full_trust_en}
@@ -111,7 +111,7 @@ export function HomePage() {
                 </IslandLink>
                 <Link
                   to="/login"
-                  className="inline-flex items-center justify-center rounded-full px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-[#0F172A]/70 ring-1 ring-white/50 hover:bg-[#0F172A]/90 transition-colors min-h-[40px]"
+                  className="inline-flex items-center justify-center rounded-full px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-[#1C1917]/70 ring-1 ring-white/50 hover:bg-[#1C1917]/90 transition-colors min-h-[40px]"
                 >
                   {t(lang, 'heroCtaLogin')}
                 </Link>
