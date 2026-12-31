@@ -15,3 +15,5 @@ vastipatrak_output/
 *.vastipatrak.csv
 *.vastipatrak.json
 *.vastipatrak.sql
+__pycache__/
+*.pyc
