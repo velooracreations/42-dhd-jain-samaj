@@ -138,11 +138,21 @@ export function HomePage() {
           <ChevronRight className="h-4 w-4" />
         </button>
 
-        {/* Bottom Floating Frosted-Glass Trust & Action Bar over Hero Image */}
-        <div className="absolute bottom-20 lg:bottom-4 inset-x-0 z-20 px-3 sm:px-5">
-          {/* Slide Progress Dots perched cleanly above the floating bar */}
-          <div className="flex justify-center mb-2.5">
-            <div className="inline-flex items-center gap-2 rounded-full bg-white/70 backdrop-blur-md px-3 py-1.5 border border-white/80 shadow-sm">
+        {/* Subtle bottom grey gradient scrim for readability (no white box, no black!) */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 h-44 sm:h-40 z-10 pointer-events-none"
+          style={{
+            background:
+              'linear-gradient(to top, rgba(71, 85, 105, 0.72) 0%, rgba(71, 85, 105, 0.34) 55%, rgba(71, 85, 105, 0) 100%)',
+          }}
+        />
+
+        {/* Bottom Floating Transparent Trust & Action Bar directly over Hero Image */}
+        <div className="absolute bottom-20 lg:bottom-5 inset-x-0 z-20 px-4 sm:px-6 lg:px-8">
+          {/* Slide Progress Dots perched cleanly above the bar */}
+          <div className="flex justify-center mb-3">
+            <div className="inline-flex items-center gap-2 rounded-full bg-[#475569]/45 backdrop-blur-sm px-3 py-1.5">
               {HERO_SLIDES.map((slide, idx) => (
                 <button
                   key={slide.src}
@@ -151,19 +161,19 @@ export function HomePage() {
                   aria-label={`View slide ${idx + 1}`}
                   aria-current={idx === slideIdx ? 'true' : undefined}
                   className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                    idx === slideIdx ? 'w-6 bg-[#263B8C]' : 'w-1.5 bg-[#64748B]/50 hover:bg-[#475569]'
+                    idx === slideIdx ? 'w-6 bg-white' : 'w-1.5 bg-white/55 hover:bg-white/85'
                   }`}
                 />
               ))}
             </div>
           </div>
 
-          <div className="max-w-[1440px] 2xl:max-w-[1600px] mx-auto rounded-2xl lg:rounded-full bg-white/78 backdrop-blur-2xl backdrop-saturate-[1.8] border border-white/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_12px_32px_-12px_rgba(38,59,140,0.22)] px-3.5 sm:px-5 py-2.5 flex flex-col md:flex-row md:items-center justify-between gap-2.5">
-            <div className="min-w-0">
-              <p className="text-xs sm:text-sm font-semibold text-[#263B8C] leading-snug truncate">
+          <div className="max-w-[1440px] 2xl:max-w-[1600px] mx-auto flex flex-col md:flex-row md:items-center justify-between gap-2.5">
+            <div className="min-w-0 drop-shadow-[0_1px_4px_rgba(51,65,85,0.65)]">
+              <p className="text-xs sm:text-sm font-semibold text-white leading-snug truncate">
                 {lang === 'gu' ? ORG_CONTACT.full_trust_gu : ORG_CONTACT.full_trust_en}
               </p>
-              <p className="text-[10.5px] sm:text-[11px] font-mono text-[#475569] mt-0.5 truncate">
+              <p className="text-[10.5px] sm:text-[11px] font-mono text-white/90 mt-0.5 truncate">
                 {lang === 'gu'
                   ? `${ORG_CONTACT.motto_gu} · રજી. ${ORG_CONTACT.reg_no_gu}`
                   : `${ORG_CONTACT.motto_en} · Reg. ${ORG_CONTACT.reg_no_en}`}
@@ -175,13 +185,13 @@ export function HomePage() {
               </IslandLink>
               <Link
                 to="/login"
-                className="inline-flex items-center justify-center rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-[#334155] bg-white/80 border border-[#CBD5E1] hover:border-[#263B8C] hover:text-[#263B8C] transition-colors min-h-[38px]"
+                className="inline-flex items-center justify-center rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-white bg-white/20 backdrop-blur-md border border-white/60 hover:bg-white/35 transition-colors min-h-[38px]"
               >
                 {t(lang, 'heroCtaLogin')}
               </Link>
               <Link
                 to="/matrimonial"
-                className="inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-[#E04F26] bg-[#FDF6F3]/90 border border-[#F3CFC3] hover:bg-[#FBECE6] transition-colors min-h-[38px]"
+                className="inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-white bg-[#E04F26]/90 border border-[#E04F26] hover:bg-[#E04F26] transition-colors min-h-[38px]"
               >
                 <span>{t(lang, 'heroCtaMatrimonial')}</span>
                 <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.8} />
