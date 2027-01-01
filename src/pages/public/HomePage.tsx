@@ -138,52 +138,55 @@ export function HomePage() {
           <ChevronRight className="h-4 w-4" />
         </button>
 
-        <div className="absolute bottom-24 lg:bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 rounded-full bg-white/70 backdrop-blur-md px-3 py-1.5 border border-white/80 shadow-sm">
-          {HERO_SLIDES.map((slide, idx) => (
-            <button
-              key={slide.src}
-              type="button"
-              onClick={() => setSlideIdx(idx)}
-              aria-label={`View slide ${idx + 1}`}
-              aria-current={idx === slideIdx ? 'true' : undefined}
-              className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                idx === slideIdx ? 'w-6 bg-[#263B8C]' : 'w-1.5 bg-[#64748B]/50 hover:bg-[#475569]'
-              }`}
-            />
-          ))}
-        </div>
-      </section>
-
-      {/* Clean Minimal Action Strip BELOW the Hero Image */}
-      <section className="bg-white border-b border-[#E2E8F0]">
-        <div className="max-w-[1440px] 2xl:max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 py-3.5 sm:py-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
-          <div className="min-w-0">
-            <p className="text-xs sm:text-sm font-semibold text-[#263B8C] leading-snug">
-              {lang === 'gu' ? ORG_CONTACT.full_trust_gu : ORG_CONTACT.full_trust_en}
-            </p>
-            <p className="text-[11px] font-mono text-[#64748B] mt-0.5">
-              {lang === 'gu'
-                ? `${ORG_CONTACT.motto_gu} · રજી. ${ORG_CONTACT.reg_no_gu}`
-                : `${ORG_CONTACT.motto_en} · Reg. ${ORG_CONTACT.reg_no_en}`}
-            </p>
+        {/* Bottom Floating Frosted-Glass Trust & Action Bar over Hero Image */}
+        <div className="absolute bottom-20 lg:bottom-4 inset-x-0 z-20 px-3 sm:px-5">
+          {/* Slide Progress Dots perched cleanly above the floating bar */}
+          <div className="flex justify-center mb-2.5">
+            <div className="inline-flex items-center gap-2 rounded-full bg-white/70 backdrop-blur-md px-3 py-1.5 border border-white/80 shadow-sm">
+              {HERO_SLIDES.map((slide, idx) => (
+                <button
+                  key={slide.src}
+                  type="button"
+                  onClick={() => setSlideIdx(idx)}
+                  aria-label={`View slide ${idx + 1}`}
+                  aria-current={idx === slideIdx ? 'true' : undefined}
+                  className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                    idx === slideIdx ? 'w-6 bg-[#263B8C]' : 'w-1.5 bg-[#64748B]/50 hover:bg-[#475569]'
+                  }`}
+                />
+              ))}
+            </div>
           </div>
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
-            <IslandLink to="/directory" tone="sandstone">
-              {lang === 'gu' ? 'ઈ\u2011વસ્તીપત્રક ખોલો' : 'E\u2011Vastipatrak'}
-            </IslandLink>
-            <Link
-              to="/login"
-              className="inline-flex items-center justify-center rounded-full px-4 py-2 text-xs sm:text-sm font-semibold text-[#334155] bg-[#F1F5F9] border border-[#CBD5E1] hover:border-[#263B8C] hover:text-[#263B8C] transition-colors min-h-[40px]"
-            >
-              {t(lang, 'heroCtaLogin')}
-            </Link>
-            <Link
-              to="/matrimonial"
-              className="inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-xs sm:text-sm font-semibold text-[#E04F26] bg-[#FDF6F3] border border-[#F3CFC3] hover:bg-[#FBECE6] transition-colors min-h-[40px]"
-            >
-              <span>{t(lang, 'heroCtaMatrimonial')}</span>
-              <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.8} />
-            </Link>
+
+          <div className="max-w-[1440px] 2xl:max-w-[1600px] mx-auto rounded-2xl lg:rounded-full bg-white/78 backdrop-blur-2xl backdrop-saturate-[1.8] border border-white/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_12px_32px_-12px_rgba(38,59,140,0.22)] px-3.5 sm:px-5 py-2.5 flex flex-col md:flex-row md:items-center justify-between gap-2.5">
+            <div className="min-w-0">
+              <p className="text-xs sm:text-sm font-semibold text-[#263B8C] leading-snug truncate">
+                {lang === 'gu' ? ORG_CONTACT.full_trust_gu : ORG_CONTACT.full_trust_en}
+              </p>
+              <p className="text-[10.5px] sm:text-[11px] font-mono text-[#475569] mt-0.5 truncate">
+                {lang === 'gu'
+                  ? `${ORG_CONTACT.motto_gu} · રજી. ${ORG_CONTACT.reg_no_gu}`
+                  : `${ORG_CONTACT.motto_en} · Reg. ${ORG_CONTACT.reg_no_en}`}
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <IslandLink to="/directory" tone="sandstone">
+                {lang === 'gu' ? 'ઈ\u2011વસ્તીપત્રક ખોલો' : 'E\u2011Vastipatrak'}
+              </IslandLink>
+              <Link
+                to="/login"
+                className="inline-flex items-center justify-center rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-[#334155] bg-white/80 border border-[#CBD5E1] hover:border-[#263B8C] hover:text-[#263B8C] transition-colors min-h-[38px]"
+              >
+                {t(lang, 'heroCtaLogin')}
+              </Link>
+              <Link
+                to="/matrimonial"
+                className="inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-[#E04F26] bg-[#FDF6F3]/90 border border-[#F3CFC3] hover:bg-[#FBECE6] transition-colors min-h-[38px]"
+              >
+                <span>{t(lang, 'heroCtaMatrimonial')}</span>
+                <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.8} />
+              </Link>
+            </div>
           </div>
         </div>
       </section>
