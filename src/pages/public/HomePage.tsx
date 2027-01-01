@@ -185,12 +185,6 @@ export function HomePage() {
                 {lang === 'gu' ? 'ઈ\u2011વસ્તીપત્રક ખોલો' : 'E\u2011Vastipatrak'}
               </IslandLink>
               <Link
-                to="/login"
-                className="inline-flex items-center justify-center rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-white bg-white/20 backdrop-blur-md border border-white/60 hover:bg-white/35 transition-colors min-h-[38px]"
-              >
-                {t(lang, 'heroCtaLogin')}
-              </Link>
-              <Link
                 to="/matrimonial"
                 className="inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-white bg-[#E04F26]/90 border border-[#E04F26] hover:bg-[#E04F26] transition-colors min-h-[38px]"
               >
