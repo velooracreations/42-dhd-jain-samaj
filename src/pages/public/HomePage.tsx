@@ -29,7 +29,7 @@ const HERO_SLIDES = [
     position: 'object-[70%_28%] sm:object-[66%_22%] lg:object-[62%_20%]',
   },
   {
-    src: '/images/marble-pillars-hd.jpg',
+    src: '/images/marble-pillars-hd.webp',
     alt: 'Intricately carved marble temple pillars (Representative Heritage · Photo: Banerjeedebasis, CC BY-SA 4.0)',
     position: 'object-center',
   },
@@ -110,7 +110,8 @@ export function HomePage() {
               <img
                 src={slide.src}
                 alt={slide.alt}
-                fetchPriority={idx === 0 ? 'high' : 'auto'}
+                fetchPriority={idx === 0 ? 'high' : 'low'}
+                loading={idx === 0 ? 'eager' : 'lazy'}
                 decoding="async"
                 className={`h-full w-full object-cover ${slide.position} ${
                   active ? 'animate-ken-burns' : ''
@@ -246,7 +247,7 @@ export function HomePage() {
                   : 'Hidden contact defaults. Details unlock only upon mutual consent.',
                 tag: lang === 'gu' ? 'ગોપનીય' : 'Private',
                 meta: lang === 'gu' ? `${verifiedMatCount} સક્રિય` : `${verifiedMatCount} Active`,
-                img: '/images/card-matrimonial.jpg',
+                img: '/images/card-matrimonial.webp',
                 alt: 'Floral wedding garlands and gold rings representing Matrimonial',
                 icon: Heart,
                 calm: false,
@@ -259,7 +260,7 @@ export function HomePage() {
                   : 'Interactive multi-generation lineage graph with zoom & PDF export.',
                 tag: lang === 'gu' ? 'વંશાવળી' : 'Lineage',
                 meta: lang === 'gu' ? 'ખોલો' : 'Explore',
-                img: '/images/card-family-tree.jpg',
+                img: '/images/card-family-tree.webp',
                 alt: 'Minimalist royal blue banyan tree representing Family Tree',
                 icon: GitBranch,
                 calm: false,
@@ -285,7 +286,7 @@ export function HomePage() {
                   : 'Dignified readymade templates & verified condolence notices.',
                 tag: lang === 'gu' ? 'શાંત વિભાગ' : 'Verified',
                 meta: lang === 'gu' ? 'વિભાગ ખોલો' : 'Open Desk',
-                img: '/images/card-shok-sandesh.jpg',
+                img: '/images/card-shok-sandesh.webp',
                 alt: 'Brass diya lamp and white lotus on pale grey marble',
                 icon: Flame,
                 calm: true,
@@ -311,7 +312,7 @@ export function HomePage() {
                   : 'Bandharan, family forms, scholarship forms & publications.',
                 tag: lang === 'gu' ? 'આર્કાઇવ' : 'Archive',
                 meta: lang === 'gu' ? 'ડાઉનલોડ કરો' : 'Browse Files',
-                img: '/images/card-downloads.jpg',
+                img: '/images/card-downloads.webp',
                 alt: 'Stacked cream documents with royal blue ribbon scroll',
                 icon: Download,
                 calm: false,
@@ -324,7 +325,7 @@ export function HomePage() {
                   : 'Gatherings & religious events with direct Google Calendar RSVP.',
                 tag: lang === 'gu' ? 'કેલેન્ડર' : 'Calendar',
                 meta: lang === 'gu' ? `${publishedEvents.length} પ્રકાશિત` : `${publishedEvents.length} Scheduled`,
-                img: '/images/card-events.jpg',
+                img: '/images/card-events.webp',
                 alt: 'Marble courtyard archway with marigold garlands and brass kalash',
                 icon: CalendarDays,
                 calm: false,

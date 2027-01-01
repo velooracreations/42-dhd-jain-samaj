@@ -141,7 +141,7 @@ export function SubmitShokPage() {
         <div className="lg:col-span-5 lg:sticky lg:top-20">
           <div className="print-card rounded-2xl bg-white border border-[#D1D5DB] overflow-hidden shadow-sm">
             <div className="h-24 w-full bg-[#F3F4F6] overflow-hidden relative">
-              <img src="/images/card-shok-sandesh.jpg" alt="" className="h-full w-full object-cover opacity-80 grayscale" />
+              <img src="/images/card-shok-sandesh.webp" alt="" className="h-full w-full object-cover opacity-80 grayscale" />
               <div className="absolute inset-0 bg-gradient-to-t from-white via-white/30 to-transparent" />
             </div>
             <div className="p-5 text-center space-y-2.5">

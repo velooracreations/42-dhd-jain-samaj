@@ -59,7 +59,7 @@ const ALBUMS: GalleryItem[] = [
     title_gu: 'કોતરણીકામવાળા આરસના સ્તંભો (પ્રતિનિધિ છબી)',
     caption_en: 'Intricate daylight marble craftsmanship (Ranakpur Jain Temple) — Photo: Banerjeedebasis, Wikimedia Commons (CC BY-SA 4.0).',
     caption_gu: 'સૂર્યપ્રકાશમાં આરસની અદભૂત કોતરણી (રણકપુર જૈન મંદિર) — ફોટો: Banerjeedebasis, Wikimedia Commons (CC BY-SA 4.0).',
-    src: '/images/marble-pillars-hd.jpg',
+    src: '/images/marble-pillars-hd.webp',
   },
   {
     id: 'gal-5',

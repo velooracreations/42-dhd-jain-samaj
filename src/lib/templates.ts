@@ -34,7 +34,7 @@ export const INVITATION_TEMPLATES: InvitationTemplate[] = [
     accentHex: '#263B8C',
     tintBg: '#F4F6FB',
     borderHex: '#C7D2EC',
-    image: '/images/card-matrimonial.jpg',
+    image: '/images/card-matrimonial.webp',
   },
   {
     id: 'birthday',
@@ -52,7 +52,7 @@ export const INVITATION_TEMPLATES: InvitationTemplate[] = [
     accentHex: '#E04F26',
     tintBg: '#FDF6F3',
     borderHex: '#F3CFC3',
-    image: '/images/card-events.jpg',
+    image: '/images/card-events.webp',
   },
   {
     id: 'baby_shower',
@@ -124,7 +124,7 @@ export const INVITATION_TEMPLATES: InvitationTemplate[] = [
     accentHex: '#263B8C',
     tintBg: '#F4F6FB',
     borderHex: '#C7D2EC',
-    image: '/images/card-matrimonial.jpg',
+    image: '/images/card-matrimonial.webp',
   },
   {
     id: 'religious',
@@ -142,7 +142,7 @@ export const INVITATION_TEMPLATES: InvitationTemplate[] = [
     accentHex: '#E04F26',
     tintBg: '#FDF6F3',
     borderHex: '#F3CFC3',
-    image: '/images/card-events.jpg',
+    image: '/images/card-events.webp',
   },
   {
     id: 'community_gathering',

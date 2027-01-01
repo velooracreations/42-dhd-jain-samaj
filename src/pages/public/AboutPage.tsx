@@ -41,7 +41,7 @@ export function AboutPage() {
         <div className="lg:col-span-6">
           <figure>
             <img
-              src="/images/marble-pillars-hd.jpg"
+              src="/images/marble-pillars-hd.webp"
               alt="Intricately carved warm ivory marble pillars of a Jain temple"
               loading="lazy"
               decoding="async"
