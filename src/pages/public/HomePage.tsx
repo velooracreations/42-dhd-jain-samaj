@@ -222,258 +222,201 @@ export function HomePage() {
             </p>
           </div>
 
-          {/* 8-Card Editorial Bento Grid — ALL cards feature matching HD photography/art */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {/* 1. Digital E-Vastipatrak (wide 2-col card) */}
-            <Link to="/directory" className="group sm:col-span-2 bezel-outer block transition-transform duration-300 hover:-translate-y-0.5">
-              <div className="bezel-inner h-full overflow-hidden grid grid-cols-1 sm:grid-cols-12">
-                <div className="sm:col-span-6 p-4 sm:p-5 flex flex-col justify-between gap-3">
-                  <div>
-                    <div className="h-8 w-8 rounded-full bg-[#263B8C]/10 text-[#263B8C] flex items-center justify-center mb-2.5">
-                      <Users className="h-4 w-4" strokeWidth={1.6} />
-                    </div>
-                    <h2 className="font-display text-lg sm:text-xl font-semibold text-[#263B8C]">
-                      {lang === 'gu' ? 'ઈ\u2011વસ્તીપત્રક' : 'Digital E\u2011Vastipatrak'}
-                    </h2>
-                    <p className="mt-1 text-xs sm:text-sm text-[#475569] leading-relaxed">
-                      {lang === 'gu'
-                        ? 'નામ, ગોત્ર, વતન, શહેર અથવા બ્લડ ગ્રુપ દ્વારા ચકાસાયેલ પરિવારો શોધો.'
-                        : 'Search families by name, village, gotra, city, or blood group with strict privacy masks.'}
-                    </p>
-                  </div>
-                  <div className="flex items-center justify-between pt-2.5 border-t border-[#E2E8F0]">
-                    <span className="text-[11px] font-mono text-[#64748B]">
-                      {verifiedMembersCount} Verified · {OFFICIAL_ZONES.length} Zones
+          {/* Symmetrical 4x2 Editorial Gallery Grid — uniform height, photo ratio & alignment */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+            {[
+              {
+                to: '/directory',
+                title: lang === 'gu' ? 'ઈ\u2011વસ્તીપત્રક' : 'Digital E\u2011Vastipatrak',
+                desc: lang === 'gu'
+                  ? 'નામ, ગોત્ર, વતન, શહેર અથવા બ્લડ ગ્રુપ દ્વારા ચકાસાયેલ પરિવારો શોધો.'
+                  : 'Search verified families by name, village, gotra, city, or blood group.',
+                tag: lang === 'gu' ? `${OFFICIAL_ZONES.length} ઝોન` : `${OFFICIAL_ZONES.length} Zones`,
+                meta: lang === 'gu' ? `${verifiedMembersCount} ચકાસાયેલ` : `${verifiedMembersCount} Verified`,
+                img: '/images/community-gathering.webp',
+                alt: 'Heritage hall representing Digital E-Vastipatrak',
+                icon: Users,
+                calm: false,
+              },
+              {
+                to: '/matrimonial',
+                title: lang === 'gu' ? 'લગ્ન પરિચય' : 'Matrimonial',
+                desc: lang === 'gu'
+                  ? 'ફોન નંબર ગુપ્ત. બંને પક્ષની સંમતિ પછી જ સંપર્ક વિગતો ખુલે.'
+                  : 'Hidden contact defaults. Details unlock only upon mutual consent.',
+                tag: lang === 'gu' ? 'ગોપનીય' : 'Private',
+                meta: lang === 'gu' ? `${verifiedMatCount} સક્રિય` : `${verifiedMatCount} Active`,
+                img: '/images/card-matrimonial.jpg',
+                alt: 'Floral wedding garlands and gold rings representing Matrimonial',
+                icon: Heart,
+                calm: false,
+              },
+              {
+                to: '/family-tree',
+                title: lang === 'gu' ? 'પરિવાર વૃક્ષ' : 'Family Tree',
+                desc: lang === 'gu'
+                  ? 'ઝૂમ, શાખા શોધ અને PDF એક્સપોર્ટ સાથે બહુ-પેઢી વંશાવળી.'
+                  : 'Interactive multi-generation lineage graph with zoom & PDF export.',
+                tag: lang === 'gu' ? 'વંશાવળી' : 'Lineage',
+                meta: lang === 'gu' ? 'ખોલો' : 'Explore',
+                img: '/images/card-family-tree.jpg',
+                alt: 'Minimalist royal blue banyan tree representing Family Tree',
+                icon: GitBranch,
+                calm: false,
+              },
+              {
+                to: '/invitations',
+                title: lang === 'gu' ? 'આમંત્રણ પત્રિકા' : 'Invitations',
+                desc: lang === 'gu'
+                  ? 'લગ્ન, જન્મદિવસ, સીમંત, ગૃહપ્રવેશ માટે તૈયાર ટેમ્પ્લેટ અને RSVP.'
+                  : 'Readymade templates, RSVP & WhatsApp cards for every occasion.',
+                tag: lang === 'gu' ? 'ટેમ્પ્લેટ' : 'Templates',
+                meta: lang === 'gu' ? 'જુઓ / બનાવો' : 'View & Create',
+                img: '/images/invitation-motif.webp',
+                alt: 'Ceremonial ivory and gold invitation motif',
+                icon: MailOpen,
+                calm: false,
+              },
+              {
+                to: '/shok-sandesh',
+                title: lang === 'gu' ? 'શોક સંદેશ' : 'Shok Sandesh',
+                desc: lang === 'gu'
+                  ? 'વિનમ્ર તૈયાર ટેમ્પ્લેટ અને સમિતિ દ્વારા ચકાસાયેલ બેસણાની સૂચનાઓ.'
+                  : 'Dignified readymade templates & verified condolence notices.',
+                tag: lang === 'gu' ? 'શાંત વિભાગ' : 'Verified',
+                meta: lang === 'gu' ? 'વિભાગ ખોલો' : 'Open Desk',
+                img: '/images/card-shok-sandesh.jpg',
+                alt: 'Brass diya lamp and white lotus on pale grey marble',
+                icon: Flame,
+                calm: true,
+              },
+              {
+                to: '/scholarships',
+                title: lang === 'gu' ? 'શિક્ષણ અને શિષ્યવૃત્તિ' : 'Education & Scholarships',
+                desc: lang === 'gu'
+                  ? 'કેળવણી મંડળ, તલોદ ફંડ, JITO અને સરકારી શિષ્યવૃત્તિ માર્ગદર્શન.'
+                  : 'Kelvani Mandal, Talod Funds, JITO & government scholarships.',
+                tag: lang === 'gu' ? 'શિક્ષણ' : 'Scholarships',
+                meta: lang === 'gu' ? 'અરજી / વિગત' : 'Apply / Details',
+                img: '/images/education-heritage.webp',
+                alt: 'Warm scholarly library representing Education & Scholarships',
+                icon: GraduationCap,
+                calm: false,
+              },
+              {
+                to: '/downloads',
+                title: lang === 'gu' ? 'ડાઉનલોડ સેન્ટર' : 'Downloads',
+                desc: lang === 'gu'
+                  ? 'બંધારણ, સભ્ય ફોર્મ, શિષ્યવૃત્તિ ફોર્મ અને સમાજ પ્રકાશનો.'
+                  : 'Bandharan, family forms, scholarship forms & publications.',
+                tag: lang === 'gu' ? 'આર્કાઇવ' : 'Archive',
+                meta: lang === 'gu' ? 'ડાઉનલોડ કરો' : 'Browse Files',
+                img: '/images/card-downloads.jpg',
+                alt: 'Stacked cream documents with royal blue ribbon scroll',
+                icon: Download,
+                calm: false,
+              },
+              {
+                to: '/events',
+                title: lang === 'gu' ? 'કાર્યક્રમો અને કેલેન્ડર' : 'Events',
+                desc: lang === 'gu'
+                  ? 'સમાજ મેળાવડા, ધાર્મિક પ્રસંગો અને Google Calendar RSVP.'
+                  : 'Gatherings & religious events with direct Google Calendar RSVP.',
+                tag: lang === 'gu' ? 'કેલેન્ડર' : 'Calendar',
+                meta: lang === 'gu' ? `${publishedEvents.length} પ્રકાશિત` : `${publishedEvents.length} Scheduled`,
+                img: '/images/card-events.jpg',
+                alt: 'Marble courtyard archway with marigold garlands and brass kalash',
+                icon: CalendarDays,
+                calm: false,
+              },
+            ].map((card) => {
+              const Icon = card.icon;
+              return (
+                <Link
+                  key={card.to}
+                  to={card.to}
+                  className={`group rounded-2xl overflow-hidden flex flex-col border transition-all duration-300 hover:-translate-y-0.5 ${
+                    card.calm
+                      ? 'bg-[#F9FAFB] border-[#D1D5DB] hover:border-[#6B7280] hover:shadow-[0_12px_28px_-14px_rgba(75,85,99,0.22)]'
+                      : 'bg-white border-[#E2E8F0] hover:border-[#263B8C]/40 hover:shadow-[0_12px_28px_-14px_rgba(38,59,140,0.20)]'
+                  }`}
+                >
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F1F5F9]">
+                    <img
+                      src={card.img}
+                      alt={card.alt}
+                      loading="lazy"
+                      decoding="async"
+                      className={`h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 ${
+                        card.calm ? 'grayscale-[45%]' : ''
+                      }`}
+                    />
+                    <span
+                      className={`absolute top-2.5 left-2.5 rounded-full backdrop-blur-md px-2.5 py-0.5 text-[10px] font-mono font-medium uppercase tracking-[0.1em] border ${
+                        card.calm
+                          ? 'bg-white/85 text-[#4B5563] border-[#D1D5DB]'
+                          : 'bg-white/88 text-[#263B8C] border-white/90'
+                      }`}
+                    >
+                      {card.tag}
                     </span>
-                    <span className="h-7 w-7 rounded-full bg-[#263B8C] text-white flex items-center justify-center transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                      <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.7} />
-                    </span>
                   </div>
-                </div>
-                <div className="sm:col-span-6 h-40 sm:h-auto sm:min-h-[190px] overflow-hidden bg-[#F1F5F9]">
-                  <img
-                    src="/images/community-gathering.webp"
-                    alt="Warm heritage hall representing Digital E-Vastipatrak"
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-              </div>
-            </Link>
 
-            {/* 2. Matrimonial (renamed from "Jain Matrimonial", Logo Royal Blue + image!) */}
-            <Link to="/matrimonial" className="group sm:col-span-2 bezel-outer block transition-transform duration-300 hover:-translate-y-0.5">
-              <div className="bezel-inner-dark h-full overflow-hidden grid grid-cols-1 sm:grid-cols-12">
-                <div className="sm:col-span-6 p-4 sm:p-5 flex flex-col justify-between gap-3">
-                  <div>
-                    <div className="flex items-center justify-between mb-2.5">
-                      <div className="h-8 w-8 rounded-full bg-white/15 text-[#FDE68A] flex items-center justify-center">
-                        <Heart className="h-4 w-4" strokeWidth={1.6} />
+                  <div className="p-4 flex-1 flex flex-col justify-between gap-3">
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <span
+                          className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${
+                            card.calm
+                              ? 'bg-[#E5E7EB] text-[#6B7280]'
+                              : 'bg-[#263B8C]/[0.08] text-[#263B8C]'
+                          }`}
+                        >
+                          <Icon className="h-3.5 w-3.5" strokeWidth={1.8} />
+                        </span>
+                        <h2
+                          className={`font-display text-[15px] font-semibold leading-snug ${
+                            card.calm ? 'text-[#374151]' : 'text-[#263B8C]'
+                          }`}
+                        >
+                          {card.title}
+                        </h2>
                       </div>
-                      <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#FDE68A]">Private</span>
+                      <p
+                        className={`mt-2 text-xs leading-relaxed line-clamp-2 ${
+                          card.calm ? 'text-[#6B7280]' : 'text-[#64748B]'
+                        }`}
+                      >
+                        {card.desc}
+                      </p>
                     </div>
-                    <h2 className="font-display text-lg sm:text-xl font-semibold text-white">
-                      {lang === 'gu' ? 'લગ્ન પરિચય' : 'Matrimonial'}
-                    </h2>
-                    <p className="mt-1 text-xs sm:text-sm text-[#E2E8F0] leading-relaxed">
-                      {lang === 'gu'
-                        ? 'ફોન નંબર ગુપ્ત. બંને પક્ષની સંમતિ પછી જ સંપર્ક.'
-                        : 'Hidden contact defaults. Details unlock only upon mutual consent.'}
-                    </p>
-                  </div>
-                  <div className="flex items-center justify-between pt-2.5 border-t border-white/15">
-                    <span className="text-[11px] font-mono text-[#FDE68A]">{verifiedMatCount} Active</span>
-                    <span className="h-7 w-7 rounded-full bg-white/15 text-white flex items-center justify-center transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                      <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.7} />
-                    </span>
-                  </div>
-                </div>
-                <div className="sm:col-span-6 h-40 sm:h-auto sm:min-h-[190px] overflow-hidden bg-[#1D2D6E]">
-                  <img
-                    src="/images/card-matrimonial.jpg"
-                    alt="Minimalist floral wedding garlands and gold rings representing Matrimonial"
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-              </div>
-            </Link>
 
-            {/* 3. Family Tree */}
-            <Link to="/family-tree" className="group bezel-outer block transition-transform duration-300 hover:-translate-y-0.5">
-              <div className="bezel-inner h-full overflow-hidden flex flex-col">
-                <div className="h-32 w-full overflow-hidden bg-[#F8FAFC]">
-                  <img
-                    src="/images/card-family-tree.jpg"
-                    alt="Minimalist heritage banyan tree illustration representing Family Tree"
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-                <div className="p-4 flex-1 flex flex-col justify-between gap-2.5">
-                  <div>
-                    <h2 className="font-display text-base font-semibold text-[#263B8C] flex items-center gap-1.5">
-                      <GitBranch className="h-3.5 w-3.5 text-[#E04F26]" strokeWidth={1.8} />
-                      {lang === 'gu' ? 'પરિવાર વૃક્ષ' : 'Family Tree'}
-                    </h2>
-                    <p className="mt-1 text-xs text-[#475569] leading-relaxed">
-                      {lang === 'gu' ? 'બહુ-પેઢી વંશાવળી અને PDF એક્સપોર્ટ.' : 'Interactive lineage graph with zoom & PDF export.'}
-                    </p>
+                    <div
+                      className={`flex items-center justify-between pt-2.5 border-t ${
+                        card.calm ? 'border-[#E5E7EB]' : 'border-[#F1F5F9]'
+                      }`}
+                    >
+                      <span
+                        className={`text-[11px] font-mono ${
+                          card.calm ? 'text-[#6B7280]' : 'text-[#475569]'
+                        }`}
+                      >
+                        {card.meta}
+                      </span>
+                      <span
+                        className={`inline-flex h-6 w-6 items-center justify-center rounded-full transition-colors duration-200 ${
+                          card.calm
+                            ? 'bg-[#E5E7EB] text-[#4B5563] group-hover:bg-[#4B5563] group-hover:text-white'
+                            : 'bg-[#F1F5F9] text-[#263B8C] group-hover:bg-[#263B8C] group-hover:text-white'
+                        }`}
+                      >
+                        <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.8} />
+                      </span>
+                    </div>
                   </div>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#263B8C]">
-                    {lang === 'gu' ? 'ખોલો' : 'Explore'} <ArrowUpRight className="h-3 w-3" />
-                  </span>
-                </div>
-              </div>
-            </Link>
-
-            {/* 4. Invitations */}
-            <Link to="/invitations" className="group bezel-outer block transition-transform duration-300 hover:-translate-y-0.5">
-              <div className="bezel-inner h-full overflow-hidden flex flex-col">
-                <div className="h-32 w-full overflow-hidden bg-[#F8FAFC]">
-                  <img
-                    src="/images/invitation-motif.webp"
-                    alt="Ceremonial ivory and gold invitation motif"
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-                <div className="p-4 flex-1 flex flex-col justify-between gap-2.5">
-                  <div>
-                    <h2 className="font-display text-base font-semibold text-[#263B8C] flex items-center gap-1.5">
-                      <MailOpen className="h-3.5 w-3.5 text-[#E04F26]" strokeWidth={1.8} />
-                      {lang === 'gu' ? 'આમંત્રણ પત્રિકા' : 'Invitations'}
-                    </h2>
-                    <p className="mt-1 text-xs text-[#475569] leading-relaxed">
-                      {lang === 'gu' ? 'તૈયાર ટેમ્પ્લેટ, RSVP અને WhatsApp શેરિંગ.' : 'Readymade templates, RSVP & WhatsApp cards.'}
-                    </p>
-                  </div>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#263B8C]">
-                    {lang === 'gu' ? 'જુઓ / બનાવો' : 'View & Create'} <ArrowUpRight className="h-3 w-3" />
-                  </span>
-                </div>
-              </div>
-            </Link>
-
-            {/* 5. Shok Sandesh (Calm Minimal Soft Grey — zero black!) */}
-            <Link to="/shok-sandesh" className="group bezel-outer block transition-transform duration-300 hover:-translate-y-0.5">
-              <div className="bezel-inner-calm h-full overflow-hidden flex flex-col">
-                <div className="h-32 w-full overflow-hidden bg-[#E5E7EB]">
-                  <img
-                    src="/images/card-shok-sandesh.jpg"
-                    alt="Peaceful brass diya lamp and white lotus on pale grey marble"
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover grayscale-[35%] transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-                <div className="p-4 flex-1 flex flex-col justify-between gap-2.5">
-                  <div>
-                    <h2 className="font-display text-base font-semibold text-[#374151] flex items-center gap-1.5">
-                      <Flame className="h-3.5 w-3.5 text-[#6B7280]" strokeWidth={1.8} />
-                      {lang === 'gu' ? 'શોક સંદેશ' : 'Shok Sandesh'}
-                    </h2>
-                    <p className="mt-1 text-xs text-[#6B7280] leading-relaxed">
-                      {lang === 'gu' ? 'વિનમ્ર તૈયાર ટેમ્પ્લેટ અને ચકાસાયેલ સૂચનાઓ.' : 'Dignified readymade templates & verified notices.'}
-                    </p>
-                  </div>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#4B5563]">
-                    {lang === 'gu' ? 'વિભાગ ખોલો' : 'Open Desk'} <ArrowUpRight className="h-3 w-3" />
-                  </span>
-                </div>
-              </div>
-            </Link>
-
-            {/* 6. Education & Scholarships */}
-            <Link to="/scholarships" className="group bezel-outer block transition-transform duration-300 hover:-translate-y-0.5">
-              <div className="bezel-inner h-full overflow-hidden flex flex-col">
-                <div className="h-32 w-full overflow-hidden bg-[#F1F5F9]">
-                  <img
-                    src="/images/education-heritage.webp"
-                    alt="Scholarly library representing Education & Scholarships"
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-                <div className="p-4 flex-1 flex flex-col justify-between gap-2.5">
-                  <div>
-                    <h2 className="font-display text-base font-semibold text-[#263B8C] flex items-center gap-1.5">
-                      <GraduationCap className="h-3.5 w-3.5 text-[#E04F26]" strokeWidth={1.8} />
-                      {lang === 'gu' ? 'શિક્ષણ અને શિષ્યવૃત્તિ' : 'Education & Scholarships'}
-                    </h2>
-                    <p className="mt-1 text-xs text-[#475569] leading-relaxed">
-                      {lang === 'gu' ? 'કેળવણી મંડળ, તલોદ ફંડ, JITO અને MYSY.' : 'Kelvani Mandal, Talod Funds, JITO & MYSY.'}
-                    </p>
-                  </div>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#263B8C]">
-                    Apply / Details <ArrowUpRight className="h-3 w-3" />
-                  </span>
-                </div>
-              </div>
-            </Link>
-
-            {/* 7. Downloads (2-col balanced lower row) */}
-            <Link to="/downloads" className="group sm:col-span-1 lg:col-span-2 bezel-outer block transition-transform duration-300 hover:-translate-y-0.5">
-              <div className="bezel-inner h-full overflow-hidden grid grid-cols-1 sm:grid-cols-12">
-                <div className="sm:col-span-7 p-4 flex flex-col justify-between gap-2.5">
-                  <div>
-                    <h2 className="font-display text-base sm:text-lg font-semibold text-[#263B8C] flex items-center gap-1.5">
-                      <Download className="h-4 w-4 text-[#E04F26]" strokeWidth={1.7} />
-                      {lang === 'gu' ? 'ડાઉનલોડ સેન્ટર' : 'Downloads'}
-                    </h2>
-                    <p className="mt-1 text-xs sm:text-sm text-[#475569] leading-relaxed">
-                      {lang === 'gu' ? 'બંધારણ, સભ્ય ફોર્મ અને સમાજ પ્રકાશનો.' : 'Bandharan, family forms, scholarship forms & publications.'}
-                    </p>
-                  </div>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#263B8C]">
-                    Archive <ArrowUpRight className="h-3 w-3" />
-                  </span>
-                </div>
-                <div className="sm:col-span-5 h-32 sm:h-auto sm:min-h-[140px] overflow-hidden bg-[#F1F5F9]">
-                  <img
-                    src="/images/card-downloads.jpg"
-                    alt="Stacked cream documents and royal blue ribbon scroll representing Downloads"
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-              </div>
-            </Link>
-
-            {/* 8. Events (2-col balanced lower row) */}
-            <Link to="/events" className="group sm:col-span-1 lg:col-span-2 bezel-outer block transition-transform duration-300 hover:-translate-y-0.5">
-              <div className="bezel-inner h-full overflow-hidden grid grid-cols-1 sm:grid-cols-12">
-                <div className="sm:col-span-7 p-4 flex flex-col justify-between gap-2.5">
-                  <div>
-                    <h2 className="font-display text-base sm:text-lg font-semibold text-[#263B8C] flex items-center gap-1.5">
-                      <CalendarDays className="h-4 w-4 text-[#E04F26]" strokeWidth={1.7} />
-                      {lang === 'gu' ? 'કાર્યક્રમો અને કેલેન્ડર' : 'Events'}
-                    </h2>
-                    <p className="mt-1 text-xs sm:text-sm text-[#475569] leading-relaxed">
-                      {publishedEvents.length} {lang === 'gu' ? 'પ્રકાશિત કાર્યક્રમો — Google Calendar RSVP સાથે.' : 'scheduled — RSVP & add directly to Google Calendar.'}
-                    </p>
-                  </div>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#263B8C]">
-                    Calendar <ArrowUpRight className="h-3 w-3" />
-                  </span>
-                </div>
-                <div className="sm:col-span-5 h-32 sm:h-auto sm:min-h-[140px] overflow-hidden bg-[#F1F5F9]">
-                  <img
-                    src="/images/card-events.jpg"
-                    alt="Marble courtyard archway decorated with marigold garlands and brass kalash"
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-              </div>
-            </Link>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>
