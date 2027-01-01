@@ -16,25 +16,103 @@ import {
 import { useApp } from '@/context/AppContext';
 import { Button, Card } from '@/components/ui/Primitives';
 
+const ROLE_LABELS_GU: Record<string, string> = {
+  super_admin: 'સુપર એડમિન',
+  main_admin: 'મુખ્ય એડમિન',
+  committee_admin: 'સમિતિ એડમિન',
+  family_rep: 'પરિવાર પ્રતિનિધિ',
+  content_editor: 'કન્ટેન્ટ એડિટર',
+  matrimonial_member: 'લગ્ન પરિચય સભ્ય',
+  verified_member: 'ચકાસાયેલ સભ્ય',
+  pending_member: 'ચકાસણી બાકી',
+};
+
+const STATUS_LABELS_GU: Record<string, string> = {
+  verified: 'ચકાસાયેલ',
+  pending: 'ચકાસણી બાકી',
+  rejected: 'નામંજૂર',
+  suspended: 'સ્થગિત',
+  deceased: 'સ્વર્ગસ્થ',
+};
+
 export function DashboardPage() {
   const { lang, state, markNotificationRead } = useApp();
   const session = state.session!;
+  const isGu = lang === 'gu';
 
   const myInvitations = state.invitations.length;
   const myApps = state.applications.filter((a) => a.submitted_by_user_id === session.user_id).length;
   const unreadNotifs = state.notifications.filter((n) => !n.is_read);
 
+  const roleText = isGu
+    ? ROLE_LABELS_GU[session.role] || session.role.replace('_', ' ')
+    : session.role.replace('_', ' ');
+
+  const statusText = isGu
+    ? STATUS_LABELS_GU[session.member_status] || session.member_status
+    : session.member_status;
+
   const cards = [
-    { title: 'My Profile & Privacy', value: session.member_status, to: '/settings', icon: UserCheck },
-    { title: 'My Family & QR ID', value: session.family_code || 'Link Family', to: '/family', icon: QrCode },
-    { title: 'My Family Tree', value: `${state.relationships.length} Links`, to: '/family-tree', icon: GitBranch },
-    { title: 'E-Vastipatrak', value: `${state.members.length} Verified`, to: '/directory', icon: Users },
-    { title: 'Matrimonial Portal', value: `${state.matrimonialShortlist.length} Saved`, to: '/matrimonial', icon: Heart },
-    { title: 'Invitations', value: `${myInvitations} Records`, to: '/invitations', icon: MailOpen },
-    { title: 'Scholarship Apps', value: `${myApps} Submitted`, to: '/scholarships', icon: GraduationCap },
-    { title: 'Upcoming Events', value: `${state.events.length} Active`, to: '/events', icon: CalendarDays },
-    { title: 'Business & Youth Hub', value: 'JainSetu Module', to: '/business', icon: Briefcase },
-    { title: 'Shok Sandesh', value: 'Submit / View', to: '/shok-sandesh', icon: Flame },
+    {
+      title: isGu ? 'મારી પ્રોફાઇલ અને ગોપનીયતા' : 'My Profile & Privacy',
+      value: statusText,
+      to: '/settings',
+      icon: UserCheck,
+    },
+    {
+      title: isGu ? 'મારો પરિવાર અને QR ઓળખ' : 'My Family & QR ID',
+      value: session.family_code || (isGu ? 'પરિવાર જોડો' : 'Link Family'),
+      to: '/family',
+      icon: QrCode,
+    },
+    {
+      title: isGu ? 'મારું પરિવાર વૃક્ષ' : 'My Family Tree',
+      value: isGu ? `${state.relationships.length} સંબંધો` : `${state.relationships.length} Links`,
+      to: '/family-tree',
+      icon: GitBranch,
+    },
+    {
+      title: isGu ? 'ઈ-વસ્તીપત્રક' : 'E-Vastipatrak',
+      value: isGu ? `${state.members.length} ચકાસાયેલ` : `${state.members.length} Verified`,
+      to: '/directory',
+      icon: Users,
+    },
+    {
+      title: isGu ? 'લગ્ન પરિચય' : 'Matrimonial',
+      value: isGu ? `${state.matrimonialShortlist.length} સાચવેલ` : `${state.matrimonialShortlist.length} Saved`,
+      to: '/matrimonial',
+      icon: Heart,
+    },
+    {
+      title: isGu ? 'આમંત્રણ પત્રિકાઓ' : 'Invitations',
+      value: isGu ? `${myInvitations} નોંધો` : `${myInvitations} Records`,
+      to: '/invitations',
+      icon: MailOpen,
+    },
+    {
+      title: isGu ? 'શિષ્યવૃત્તિ અરજીઓ' : 'Scholarship Apps',
+      value: isGu ? `${myApps} સબમિટ` : `${myApps} Submitted`,
+      to: '/scholarships',
+      icon: GraduationCap,
+    },
+    {
+      title: isGu ? 'આગામી કાર્યક્રમો' : 'Upcoming Events',
+      value: isGu ? `${state.events.length} સક્રિય` : `${state.events.length} Active`,
+      to: '/events',
+      icon: CalendarDays,
+    },
+    {
+      title: isGu ? 'વેપાર અને યુવા હબ' : 'Business & Youth Hub',
+      value: isGu ? 'જૈનસેતુ વિભાગ' : 'JainSetu Module',
+      to: '/business',
+      icon: Briefcase,
+    },
+    {
+      title: isGu ? 'શોક સંદેશ' : 'Shok Sandesh',
+      value: isGu ? 'મોકલો / જુઓ' : 'Submit / View',
+      to: '/shok-sandesh',
+      icon: Flame,
+    },
   ];
 
   return (
@@ -42,25 +120,50 @@ export function DashboardPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl bg-[#263B8C] text-[#FFFFFF] p-4 sm:p-5">
         <div>
           <h1 className="font-display text-xl sm:text-2xl font-semibold">
-            {lang === 'gu' ? `સ્વાગત છે, ${session.full_name}` : `Welcome, ${session.full_name}`}
+            {isGu ? `સ્વાગત છે, ${session.full_name}` : `Welcome, ${session.full_name}`}
           </h1>
           <p className="mt-1 text-xs sm:text-sm text-[#F8FAFC]/85">
-            Role: <strong className="capitalize">{session.role.replace('_', ' ')}</strong> · Family ID: <strong>{session.family_code || 'Unlinked'}</strong>
+            {isGu ? (
+              <>
+                ભૂમિકા: <strong>{roleText}</strong> · કુટુંબ ID:{' '}
+                <strong>{session.family_code || 'જોડાયેલ નથી'}</strong>
+              </>
+            ) : (
+              <>
+                Role: <strong className="capitalize">{roleText}</strong> · Family ID:{' '}
+                <strong>{session.family_code || 'Unlinked'}</strong>
+              </>
+            )}
           </p>
         </div>
         <Link to="/settings">
-          <Button variant="gold"><Settings className="h-4 w-4" /> Privacy Settings</Button>
+          <Button variant="gold">
+            <Settings className="h-4 w-4" />
+            {isGu ? 'ગોપનીયતા સેટિંગ્સ' : 'Privacy Settings'}
+          </Button>
         </Link>
       </div>
 
       {/* Quick Actions */}
       <div className="flex flex-wrap gap-2.5">
-        <Link to="/directory"><Button size="sm">View E-Vastipatrak</Button></Link>
-        <Link to="/family-tree"><Button size="sm" variant="secondary">Open Family Tree</Button></Link>
-        <Link to="/invitations/new"><Button size="sm" variant="secondary">Submit Invitation</Button></Link>
-        <Link to="/shok-sandesh/new"><Button size="sm" variant="shok">Submit Shok Sandesh</Button></Link>
-        <Link to="/matrimonial"><Button size="sm" variant="outline">Matrimonial Profile</Button></Link>
-        <Link to="/scholarships"><Button size="sm" variant="outline">Apply Scholarship</Button></Link>
+        <Link to="/directory">
+          <Button size="sm">{isGu ? 'ઈ-વસ્તીપત્રક જુઓ' : 'View E-Vastipatrak'}</Button>
+        </Link>
+        <Link to="/family-tree">
+          <Button size="sm" variant="secondary">{isGu ? 'પરિવાર વૃક્ષ ખોલો' : 'Open Family Tree'}</Button>
+        </Link>
+        <Link to="/invitations/new">
+          <Button size="sm" variant="secondary">{isGu ? 'આમંત્રણ મોકલો' : 'Submit Invitation'}</Button>
+        </Link>
+        <Link to="/shok-sandesh/new">
+          <Button size="sm" variant="shok">{isGu ? 'શોક સંદેશ મોકલો' : 'Submit Shok Sandesh'}</Button>
+        </Link>
+        <Link to="/matrimonial">
+          <Button size="sm" variant="outline">{isGu ? 'લગ્ન પરિચય પ્રોફાઇલ' : 'Matrimonial Profile'}</Button>
+        </Link>
+        <Link to="/scholarships">
+          <Button size="sm" variant="outline">{isGu ? 'શિષ્યવૃત્તિ અરજી' : 'Apply Scholarship'}</Button>
+        </Link>
       </div>
 
       {/* Dashboard Cards */}
@@ -68,7 +171,7 @@ export function DashboardPage() {
         {cards.map((c) => {
           const Icon = c.icon;
           return (
-            <Link key={c.title} to={c.to}>
+            <Link key={c.to} to={c.to}>
               <Card className="p-3.5 sm:p-4 hover:border-[#C28E36] transition-colors h-full">
                 <div className="h-8 w-8 rounded-lg bg-[#263B8C]/10 text-[#263B8C] flex items-center justify-center mb-2.5">
                   <Icon className="h-4 w-4" />
@@ -85,21 +188,26 @@ export function DashboardPage() {
       <Card className="p-4 sm:p-5">
         <div className="flex items-center justify-between gap-2 mb-3">
           <h2 className="font-display text-lg font-semibold text-[#263B8C] flex items-center gap-2">
-            <Bell className="h-4 w-4" /> Notifications ({unreadNotifs.length} unread)
+            <Bell className="h-4 w-4" />
+            {isGu ? `સૂચનાઓ (${unreadNotifs.length} વણવાંચેલી)` : `Notifications (${unreadNotifs.length} unread)`}
           </h2>
         </div>
         {state.notifications.length === 0 ? (
-          <p className="text-sm text-[#475569]">No notifications right now.</p>
+          <p className="text-sm text-[#475569]">
+            {isGu ? 'હાલમાં કોઈ સૂચના નથી.' : 'No notifications right now.'}
+          </p>
         ) : (
           <div className="divide-y divide-[#E2E8F0]">
             {state.notifications.slice(0, 6).map((n) => (
               <div key={n.id} className="py-3 flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <p className="font-medium text-sm text-[#334155]">{lang === 'gu' ? n.title_gu : n.title_en}</p>
-                  <p className="text-xs text-[#475569]">{lang === 'gu' ? n.body_gu : n.body_en}</p>
+                  <p className="font-medium text-sm text-[#334155]">{isGu ? n.title_gu : n.title_en}</p>
+                  <p className="text-xs text-[#475569]">{isGu ? n.body_gu : n.body_en}</p>
                 </div>
                 {!n.is_read && (
-                  <Button size="sm" variant="ghost" onClick={() => markNotificationRead(n.id)}>Mark Read</Button>
+                  <Button size="sm" variant="ghost" onClick={() => markNotificationRead(n.id)}>
+                    {isGu ? 'વાંચેલું કરો' : 'Mark Read'}
+                  </Button>
                 )}
               </div>
             ))}
