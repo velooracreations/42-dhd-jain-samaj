@@ -17,22 +17,22 @@ export function BusinessNetworkPage() {
       />
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <Card className="p-4 sm:p-5">
-          <Briefcase className="h-5 w-5 text-[#1E3A8A] mb-2.5" />
-          <h2 className="font-display text-lg font-semibold text-[#0F172A]">B2B Business Directory</h2>
+          <Briefcase className="h-5 w-5 text-[#263B8C] mb-2.5" />
+          <h2 className="font-display text-lg font-semibold text-[#334155]">B2B Business Directory</h2>
           <p className="mt-1.5 text-xs sm:text-sm text-[#475569]">
             Automatically lists opted-in member businesses from E-Vastipatrak (`{businessMembers.length}` active records).
           </p>
         </Card>
         <Card className="p-4 sm:p-5">
-          <GraduationCap className="h-5 w-5 text-[#1E3A8A] mb-2.5" />
-          <h2 className="font-display text-lg font-semibold text-[#0F172A]">Youth & Career Hub</h2>
+          <GraduationCap className="h-5 w-5 text-[#263B8C] mb-2.5" />
+          <h2 className="font-display text-lg font-semibold text-[#334155]">Youth & Career Hub</h2>
           <p className="mt-1.5 text-xs sm:text-sm text-[#475569]">
             Job referrals, internships, mentorship with CYF (Chaitanya Yuva Forum), and higher-education guidance.
           </p>
         </Card>
         <Card className="p-4 sm:p-5">
-          <HandHeart className="h-5 w-5 text-[#1E3A8A] mb-2.5" />
-          <h2 className="font-display text-lg font-semibold text-[#0F172A]">Jain Seva Coordination</h2>
+          <HandHeart className="h-5 w-5 text-[#263B8C] mb-2.5" />
+          <h2 className="font-display text-lg font-semibold text-[#334155]">Jain Seva Coordination</h2>
           <p className="mt-1.5 text-xs sm:text-sm text-[#475569]">
             Volunteer drives, blood donor emergency lookup via E-Vastipatrak blood group filter, and jivdaya support.
           </p>
@@ -46,7 +46,7 @@ export function BusinessNetworkPage() {
               <Building2 className="h-5 w-5 text-[#92400E] shrink-0 mt-1" />
               <div>
                 <Badge tone="gold">{m.occupation_type}</Badge>
-                <h3 className="mt-2 font-semibold text-[#0F172A]">{m.business_name}</h3>
+                <h3 className="mt-2 font-semibold text-[#334155]">{m.business_name}</h3>
                 <p className="text-xs text-[#475569]">{m.full_name_en} · {m.business_address || m.current_city}</p>
               </div>
             </Card>

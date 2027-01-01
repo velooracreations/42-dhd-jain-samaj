@@ -14,7 +14,7 @@ export function BrandLogo({
   const imgSize = size === 'sm' ? 'h-9 w-9 sm:h-10 sm:w-10' : size === 'lg' ? 'h-14 w-14 sm:h-16 sm:w-16' : 'h-11 w-11';
 
   // High-contrast color matrix (every combination >= 6:1 WCAG AA/AAA!)
-  const textMain = calm && dark ? 'text-white' : calm ? 'text-[#222222]' : dark ? 'text-[#FFFFFF]' : 'text-[#1E3A8A]';
+  const textMain = calm && dark ? 'text-white' : calm ? 'text-[#374151]' : dark ? 'text-[#FFFFFF]' : 'text-[#263B8C]';
   const textSub = calm && dark ? 'text-[#E0DDD7]' : calm ? 'text-[#555555]' : dark ? 'text-[#E7C88B]' : 'text-[#92400E]';
 
   return (
@@ -22,7 +22,7 @@ export function BrandLogo({
       <div
         className={cn(
           'rounded-xl bg-white overflow-hidden shrink-0 flex items-center justify-center p-0.5 ring-1 shadow-sm',
-          calm ? 'ring-[#1F1F1F]/20 grayscale' : dark ? 'ring-[#E7C88B]/60' : 'ring-[#C28E36]/45',
+          calm ? 'ring-[#6B7280]/20 grayscale' : dark ? 'ring-[#E7C88B]/60' : 'ring-[#C28E36]/45',
           imgSize
         )}
       >

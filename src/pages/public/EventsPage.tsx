@@ -35,7 +35,7 @@ export function EventsPage() {
                     <Badge tone="burgundy" className="capitalize">{ev.category.replace('_', ' ')}</Badge>
                     <span className="text-[11px] text-[#475569]">{ev.registered_user_ids.length} RSVP</span>
                   </div>
-                  <h2 className="mt-2 font-display text-base sm:text-lg font-semibold text-[#0F172A] leading-snug">
+                  <h2 className="mt-2 font-display text-base sm:text-lg font-semibold text-[#334155] leading-snug">
                     {lang === 'gu' ? ev.title_gu : ev.title_en}
                   </h2>
                   <p className="mt-1.5 text-xs sm:text-sm text-[#334155] flex-1">{lang === 'gu' ? ev.description_gu : ev.description_en}</p>

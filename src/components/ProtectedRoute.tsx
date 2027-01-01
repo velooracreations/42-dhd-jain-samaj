@@ -23,10 +23,10 @@ export function ProtectedRoute({
     return (
       <div className="max-w-md mx-auto px-4 py-12">
         <Card className="p-6 text-center">
-          <div className="mx-auto mb-3 h-10 w-10 rounded-full bg-[#1E3A8A]/10 text-[#1E3A8A] flex items-center justify-center">
+          <div className="mx-auto mb-3 h-10 w-10 rounded-full bg-[#263B8C]/10 text-[#263B8C] flex items-center justify-center">
             <Lock className="h-5 w-5" />
           </div>
-          <h1 className="font-display text-xl sm:text-2xl font-semibold text-[#1E3A8A]">
+          <h1 className="font-display text-xl sm:text-2xl font-semibold text-[#263B8C]">
             {lang === 'gu' ? 'અધિકૃત પ્રવેશ આવશ્યક' : 'Authorized Access Only'}
           </h1>
           <p className="mt-3 text-sm text-[#475569] leading-relaxed">
@@ -53,7 +53,7 @@ export function ProtectedRoute({
           <div className="mx-auto mb-3 h-10 w-10 rounded-full bg-amber-50 text-amber-700 flex items-center justify-center">
             <Clock className="h-5 w-5" />
           </div>
-          <h1 className="font-display text-xl sm:text-2xl font-semibold text-[#0F172A]">Verification Pending</h1>
+          <h1 className="font-display text-xl sm:text-2xl font-semibold text-[#334155]">Verification Pending</h1>
           <p className="mt-3 text-sm text-[#475569] leading-relaxed">
             Your registration is awaiting approval by an authorized committee administrator or family representative.
           </p>
@@ -69,7 +69,7 @@ export function ProtectedRoute({
           <div className="mx-auto mb-3 h-10 w-10 rounded-full bg-red-50 text-red-700 flex items-center justify-center">
             <ShieldAlert className="h-5 w-5" />
           </div>
-          <h1 className="font-display text-xl sm:text-2xl font-semibold text-[#0F172A]">Admin Role Required</h1>
+          <h1 className="font-display text-xl sm:text-2xl font-semibold text-[#334155]">Admin Role Required</h1>
           <p className="mt-3 text-sm text-[#475569]">
             Your current role (<strong>{session.role}</strong>) does not have administrator permissions.
           </p>
@@ -82,10 +82,10 @@ export function ProtectedRoute({
     return (
       <div className="max-w-md mx-auto px-4 py-12">
         <Card className="p-6 text-center">
-          <div className="mx-auto mb-3 h-10 w-10 rounded-full bg-[#1E3A8A]/10 text-[#1E3A8A] flex items-center justify-center">
+          <div className="mx-auto mb-3 h-10 w-10 rounded-full bg-[#263B8C]/10 text-[#263B8C] flex items-center justify-center">
             <Lock className="h-5 w-5" />
           </div>
-          <h1 className="font-display text-xl sm:text-2xl font-semibold text-[#1E3A8A]">Matrimonial Access Gated</h1>
+          <h1 className="font-display text-xl sm:text-2xl font-semibold text-[#263B8C]">Matrimonial Access Gated</h1>
           <p className="mt-3 text-sm text-[#475569]">
             Only verified eligible members can view Shri Betalis Dasha Hummad Digambar Jain Chokhala Panch Mumukshu Samaj Matrimonial profiles. Request access in your profile settings.
           </p>

@@ -28,7 +28,7 @@ export function NewsPage() {
             key={c}
             onClick={() => setCat(c)}
             className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium border cursor-pointer ${
-              cat === c ? 'bg-[#1E3A8A] text-[#FFFFFF] border-[#1E3A8A]' : 'bg-white text-[#475569] border-[#E2E8F0]'
+              cat === c ? 'bg-[#263B8C] text-[#FFFFFF] border-[#263B8C]' : 'bg-white text-[#475569] border-[#E2E8F0]'
             }`}
           >
             {c === 'all' ? (lang === 'gu' ? 'બધી શ્રેણીઓ' : 'All Categories') : c}
@@ -50,7 +50,7 @@ export function NewsPage() {
                   <Badge tone="gold">{article.category}</Badge>
                   <span className="text-[#475569]">{formatDate(article.published_at, lang)}</span>
                 </div>
-                <h2 className="mt-2 font-display text-base sm:text-lg font-semibold text-[#0F172A] leading-snug">
+                <h2 className="mt-2 font-display text-base sm:text-lg font-semibold text-[#334155] leading-snug">
                   {lang === 'gu' ? article.title_gu : article.title_en}
                 </h2>
                 <p className="mt-1.5 text-xs sm:text-sm text-[#475569] leading-relaxed flex-1">
@@ -86,7 +86,7 @@ export function NewsPage() {
               <span>{active.author_name}</span>
               <span>· {formatDate(active.published_at, lang)}</span>
             </div>
-            <div className="prose max-w-none text-sm sm:text-base text-[#0F172A] leading-relaxed whitespace-pre-line">
+            <div className="prose max-w-none text-sm sm:text-base text-[#334155] leading-relaxed whitespace-pre-line">
               {lang === 'gu' ? active.body_gu : active.body_en}
             </div>
           </div>

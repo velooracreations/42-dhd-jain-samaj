@@ -30,14 +30,14 @@ export function ContactPage() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <Card className="p-5 sm:p-6 flex flex-col gap-4">
           <div className="space-y-1">
-            <h2 className="font-display text-lg sm:text-xl font-semibold text-[#1E3A8A]">
+            <h2 className="font-display text-lg sm:text-xl font-semibold text-[#263B8C]">
               {lang === 'gu' ? ORG_CONTACT.full_trust_gu : ORG_CONTACT.full_trust_en}
             </h2>
             <p className="text-xs font-mono text-[#92400E]">
               {lang === 'gu' ? `રજી. નં.: ${ORG_CONTACT.reg_no_gu}` : `Reg. No.: ${ORG_CONTACT.reg_no_en}`}
             </p>
           </div>
-          <div className="space-y-3 text-sm text-[#0F172A]">
+          <div className="space-y-3 text-sm text-[#334155]">
             <p className="flex items-start gap-3">
               <MapPin className="h-5 w-5 text-[#92400E] shrink-0 mt-0.5" />
               <span>
@@ -46,11 +46,11 @@ export function ContactPage() {
               </span>
             </p>
             {ORG_CONTACT.phone && (
-              <a href={`tel:${ORG_CONTACT.phone_raw}`} className="flex items-center gap-3 hover:text-[#1E3A8A] font-medium">
+              <a href={`tel:${ORG_CONTACT.phone_raw}`} className="flex items-center gap-3 hover:text-[#263B8C] font-medium">
                 <Phone className="h-5 w-5 text-[#92400E]" /> {ORG_CONTACT.phone}
               </a>
             )}
-            <a href={`mailto:${ORG_CONTACT.email}`} className="flex items-center gap-3 hover:text-[#1E3A8A] font-medium break-all">
+            <a href={`mailto:${ORG_CONTACT.email}`} className="flex items-center gap-3 hover:text-[#263B8C] font-medium break-all">
               <Mail className="h-5 w-5 text-[#92400E] shrink-0" /> {ORG_CONTACT.email}
             </a>
           </div>
@@ -72,7 +72,7 @@ export function ContactPage() {
         </Card>
 
         <Card className="p-5 sm:p-6">
-          <h2 className="font-display text-lg sm:text-xl font-semibold text-[#1E3A8A] mb-3">
+          <h2 className="font-display text-lg sm:text-xl font-semibold text-[#263B8C] mb-3">
             {lang === 'gu' ? 'સંદેશ મોકલો' : 'Send an Inquiry'}
           </h2>
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -86,7 +86,7 @@ export function ContactPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <Card id="privacy" className="p-4 sm:p-5 scroll-mt-24">
-          <div className="flex items-center gap-2 text-[#1E3A8A] font-semibold mb-2">
+          <div className="flex items-center gap-2 text-[#263B8C] font-semibold mb-2">
             <Shield className="h-4 w-4" /> {lang === 'gu' ? 'ગોપનીયતા નીતિ' : 'Privacy Policy'}
           </div>
           <p className="text-sm text-[#475569] leading-relaxed">
@@ -96,7 +96,7 @@ export function ContactPage() {
           </p>
         </Card>
         <Card id="terms" className="p-4 sm:p-5 scroll-mt-24">
-          <div className="flex items-center gap-2 text-[#1E3A8A] font-semibold mb-2">
+          <div className="flex items-center gap-2 text-[#263B8C] font-semibold mb-2">
             <Shield className="h-4 w-4" /> {lang === 'gu' ? 'નિયમો અને શરતો' : 'Terms & Conditions'}
           </div>
           <p className="text-sm text-[#475569] leading-relaxed">
@@ -106,7 +106,7 @@ export function ContactPage() {
           </p>
         </Card>
         <Card id="dpdp" className="p-4 sm:p-5 scroll-mt-24">
-          <div className="flex items-center gap-2 text-[#1E3A8A] font-semibold mb-2">
+          <div className="flex items-center gap-2 text-[#263B8C] font-semibold mb-2">
             <Shield className="h-4 w-4" /> {lang === 'gu' ? 'DPDP સંમતિ' : 'DPDP Act Consent'}
           </div>
           <p className="text-sm text-[#475569] leading-relaxed">

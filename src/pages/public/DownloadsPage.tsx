@@ -44,14 +44,14 @@ export function DownloadsPage() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={lang === 'gu' ? 'ફોર્મ અથવા દસ્તાવેજ શોધો...' : 'Search forms or documents...'}
-            className="w-full pl-9 pr-3 py-2 rounded-lg border border-[#CBD5E1] bg-white text-sm min-h-[42px] focus:border-[#1E3A8A] outline-none"
+            className="w-full pl-9 pr-3 py-2 rounded-lg border border-[#CBD5E1] bg-white text-sm min-h-[42px] focus:border-[#263B8C] outline-none"
           />
         </div>
         <select
           aria-label="Filter document category"
           value={cat}
           onChange={(e) => setCat(e.target.value)}
-          className="rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2 text-sm min-h-[42px] focus:border-[#1E3A8A] outline-none"
+          className="rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2 text-sm min-h-[42px] focus:border-[#263B8C] outline-none"
         >
           {DOWNLOAD_CATEGORIES.map((c) => (
             <option key={c.key} value={c.key}>
@@ -67,9 +67,9 @@ export function DownloadsPage() {
           return (
             <div key={doc.id} className="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#F8FAFC]/40 px-2 -mx-2 transition-colors">
               <div className="flex items-start gap-3.5 min-w-0">
-                <FileText className="h-5 w-5 text-[#1E3A8A] shrink-0 mt-0.5" />
+                <FileText className="h-5 w-5 text-[#263B8C] shrink-0 mt-0.5" />
                 <div className="min-w-0">
-                  <h2 className="font-medium text-base text-[#0F172A]">
+                  <h2 className="font-medium text-base text-[#334155]">
                     {lang === 'gu' ? doc.title_gu : doc.title_en}
                   </h2>
                   <p className="mt-1 text-sm text-[#475569] leading-relaxed">
@@ -104,7 +104,7 @@ export function DownloadsPage() {
         {preview && (
           <div className="space-y-4 text-sm text-[#475569]">
             <p>{lang === 'gu' ? preview.description_gu : preview.description_en}</p>
-            <p className="bg-[#F8FAFC] border-l-2 border-[#1E3A8A] p-4 text-[#0F172A]">
+            <p className="bg-[#F8FAFC] border-l-2 border-[#263B8C] p-4 text-[#334155]">
               <strong>Storage Status:</strong> Authorized administrators upload official committee-approved PDFs directly into Supabase Storage (<code>public-media</code> or member-gated paths). No files are imported or downloaded from external websites.
             </p>
           </div>

@@ -67,7 +67,7 @@ export function InvitationsPage() {
 
     return (
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6">
-        <Link to="/invitations" className="no-print inline-flex items-center gap-1.5 text-sm font-medium text-[#1E3A8A] hover:underline">
+        <Link to="/invitations" className="no-print inline-flex items-center gap-1.5 text-sm font-medium text-[#263B8C] hover:underline">
           <ArrowLeft className="h-4 w-4" /> All Invitations
         </Link>
 
@@ -89,10 +89,10 @@ export function InvitationsPage() {
               <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#92400E]">
                 ॥ શ્રી જિનેન્દ્રાય નમઃ ॥
               </p>
-              <h1 className="mt-2 font-display text-xl sm:text-2xl font-semibold text-[#1E3A8A]">
+              <h1 className="mt-2 font-display text-xl sm:text-2xl font-semibold text-[#263B8C]">
                 {lang === 'gu' && inv.title_gu ? inv.title_gu : inv.title_en}
               </h1>
-              <p className="mt-2.5 text-xs sm:text-sm text-[#0F172A] leading-relaxed">
+              <p className="mt-2.5 text-xs sm:text-sm text-[#334155] leading-relaxed">
                 {lang === 'gu' && inv.description_gu ? inv.description_gu : inv.description_en}
               </p>
 
@@ -100,17 +100,17 @@ export function InvitationsPage() {
                 <span className="h-2 w-2 rotate-45 bg-[#C28E36]" />
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm text-[#0F172A]">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm text-[#334155]">
                 <div className="rounded-lg bg-white/90 border border-[#E2E8F0] p-3">
-                  <CalendarDays className="h-4 w-4 text-[#1E3A8A] mx-auto mb-1" />
+                  <CalendarDays className="h-4 w-4 text-[#263B8C] mx-auto mb-1" />
                   <p className="font-semibold">{formatDate(inv.event_date, lang)}</p>
                 </div>
                 <div className="rounded-lg bg-white/90 border border-[#E2E8F0] p-3">
-                  <Clock className="h-4 w-4 text-[#1E3A8A] mx-auto mb-1" />
+                  <Clock className="h-4 w-4 text-[#263B8C] mx-auto mb-1" />
                   <p className="font-semibold">{inv.event_time || 'As scheduled'}</p>
                 </div>
                 <div className="rounded-lg bg-white/90 border border-[#E2E8F0] p-3">
-                  <MapPin className="h-4 w-4 text-[#1E3A8A] mx-auto mb-1" />
+                  <MapPin className="h-4 w-4 text-[#263B8C] mx-auto mb-1" />
                   <p className="font-semibold">{inv.city}</p>
                 </div>
               </div>
@@ -118,7 +118,7 @@ export function InvitationsPage() {
               <p className="mt-5 text-sm text-[#475569]">
                 <strong>Venue:</strong> {inv.venue}
               </p>
-              <p className="mt-2 text-sm text-[#1E3A8A] font-semibold">
+              <p className="mt-2 text-sm text-[#263B8C] font-semibold">
                 With regards: {inv.host_name}
               </p>
               <p className="mt-1 text-xs text-[#475569]">
@@ -154,7 +154,7 @@ export function InvitationsPage() {
 
         {/* RSVP Form */}
         <Card className="no-print p-4 sm:p-5">
-          <h2 className="font-display text-lg font-semibold text-[#1E3A8A]">RSVP Attendance ({inv.rsvps.length})</h2>
+          <h2 className="font-display text-lg font-semibold text-[#263B8C]">RSVP Attendance ({inv.rsvps.length})</h2>
           <form onSubmit={handleRsvp} className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Input label="Guest / Family Name" value={guestName} onChange={(e) => setGuestName(e.target.value)} required />
             <Input label="Total Guests" type="number" min={1} max={25} value={guestCount} onChange={(e) => setGuestCount(Number(e.target.value))} required />
@@ -206,13 +206,13 @@ export function InvitationsPage() {
             );
             return (
               <Card key={inv.id} className="overflow-hidden flex flex-col border-[#C28E36]/35">
-                <div className="h-1.5 bg-[#1E3A8A]" />
+                <div className="h-1.5 bg-[#263B8C]" />
                 <div className="p-4 sm:p-5 flex-1 flex flex-col">
                   <div className="flex items-center justify-between gap-2">
                     <Badge tone="gold" className="capitalize">{inv.category.replace('_', ' ')}</Badge>
                     <span className="text-[11px] text-[#475569]">{inv.rsvps.length} RSVPs</span>
                   </div>
-                  <h2 className="mt-2.5 font-display text-base sm:text-lg font-semibold text-[#1E3A8A] leading-snug">
+                  <h2 className="mt-2.5 font-display text-base sm:text-lg font-semibold text-[#263B8C] leading-snug">
                     {lang === 'gu' && inv.title_gu ? inv.title_gu : inv.title_en}
                   </h2>
                   <p className="mt-1.5 text-xs sm:text-sm text-[#475569] flex-1">{inv.host_name}</p>

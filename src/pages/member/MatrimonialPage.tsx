@@ -100,7 +100,7 @@ export function MatrimonialPage() {
             as="h1"
             align="left"
             eyebrow="Private & Non-Indexed · Mutual Consent"
-            title="Samaj Matrimonial Portal"
+            title="Matrimonial"
             subtitle="Phone numbers stay hidden by default and unlock only after mutual acceptance + explicit consent."
           />
         </div>
@@ -120,7 +120,7 @@ export function MatrimonialPage() {
             key={tItem.id}
             onClick={() => setTab(tItem.id as typeof tab)}
             className={`px-4 py-2 rounded-full text-sm font-medium border cursor-pointer ${
-              tab === tItem.id ? 'bg-[#1E3A8A] text-[#FFFFFF] border-[#1E3A8A]' : 'bg-white text-[#475569] border-[#E2E8F0]'
+              tab === tItem.id ? 'bg-[#263B8C] text-[#FFFFFF] border-[#263B8C]' : 'bg-white text-[#475569] border-[#E2E8F0]'
             }`}
           >
             {tItem.label}
@@ -143,7 +143,7 @@ export function MatrimonialPage() {
                     <Badge tone={intr.status === 'accepted' ? 'green' : intr.status === 'rejected' ? 'red' : 'amber'} className="capitalize">
                       {intr.status}
                     </Badge>
-                    <p className="mt-2 font-semibold text-sm text-[#0F172A]">
+                    <p className="mt-2 font-semibold text-sm text-[#334155]">
                       {isIncoming
                         ? `From: ${sender?.full_name || intr.sender_profile_id}`
                         : `To: ${target?.full_name || intr.target_profile_id} (${target?.profile_code || 'Profile'})`}
@@ -202,7 +202,7 @@ export function MatrimonialPage() {
                           {p.status === 'verified' && <ShieldCheck className="h-4 w-4 text-emerald-700" />}
                         </div>
                       </div>
-                      <h2 className="font-display text-lg font-semibold text-[#0F172A]">{p.full_name}</h2>
+                      <h2 className="font-display text-lg font-semibold text-[#334155]">{p.full_name}</h2>
                       <p className="text-xs text-[#92400E] mt-0.5">{age} yrs · {p.height_cm} cm · {p.marital_status}</p>
                       <div className="mt-4 space-y-1.5 text-sm text-[#475569]">
                         <p><strong>Education:</strong> {p.qualification}</p>
@@ -232,7 +232,7 @@ export function MatrimonialPage() {
       {/* Profile Detail + Express Interest */}
       <Modal open={!!selected} onClose={() => setSelected(null)} title={selected?.full_name || ''} wide>
         {selected && (
-          <div className="space-y-4 text-sm text-[#0F172A]">
+          <div className="space-y-4 text-sm text-[#334155]">
             <div className="flex flex-wrap gap-2">
               <Badge tone="gold">{selected.profile_code}</Badge>
               <Badge tone="burgundy" className="capitalize">{selected.gender}</Badge>
@@ -251,7 +251,7 @@ export function MatrimonialPage() {
             <div className="border-t border-[#E2E8F0] pt-4 space-y-3">
               <Textarea label="Private Family Introduction Message" value={interestMsg} onChange={(e) => setInterestMsg(e.target.value)} placeholder="Namaste / Jai Jinendra..." />
               <label className="flex items-center gap-2 text-xs text-[#475569] cursor-pointer">
-                <input type="checkbox" checked={shareOnSend} onChange={(e) => setShareOnSend(e.target.checked)} className="accent-[#1E3A8A]" />
+                <input type="checkbox" checked={shareOnSend} onChange={(e) => setShareOnSend(e.target.checked)} className="accent-[#263B8C]" />
                 Share my contact details ONLY if they accept this interest request.
               </label>
               <div className="flex flex-wrap gap-2">

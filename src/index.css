@@ -1,18 +1,19 @@
 @import "tailwindcss";
 
 @theme {
-  --color-obsidian: #0F172A;
-  --color-obsidian-soft: #1E293B;
-  --color-sandstone: #1E3A8A;
-  --color-sandstone-deep: #172554;
-  --color-foil: #C28E36;
-  --color-foil-light: #E7C88B;
-  --color-foil-ink: #92400E;
+  /* Official Samaj Logo Color Theme (Royal Blue + Subtle Saffron + Minimal Soft Grey — ZERO pure black!) */
+  --color-obsidian: #334155;
+  --color-obsidian-soft: #475569;
+  --color-sandstone: #263B8C;
+  --color-sandstone-deep: #1D2D6E;
+  --color-foil: #E04F26;
+  --color-foil-light: #F3B391;
+  --color-foil-ink: #B45309;
   --color-paper: #F8FAFC;
   --color-paper-deep: #F1F5F9;
   --color-surface: #FFFFFF;
-  --color-muted: #475569;
-  --color-hairline: rgba(15, 23, 42, 0.08);
+  --color-muted: #64748B;
+  --color-hairline: rgba(51, 65, 85, 0.10);
 
   --font-display-en: "Plus Jakarta Sans", "Noto Sans Gujarati", system-ui, -apple-system, sans-serif;
   --font-display-gu: "Noto Sans Gujarati", "Plus Jakarta Sans", system-ui, sans-serif;
@@ -36,7 +37,7 @@
 :root {
   color-scheme: light;
   --bg: #F8FAFC;
-  --fg: #0F172A;
+  --fg: #334155;
 }
 
 html {
@@ -61,8 +62,8 @@ body {
 }
 
 html.shok-mode body {
-  background-color: #F4F4F5;
-  color: #18181B;
+  background-color: #F3F4F6;
+  color: #4B5563;
 }
 
 html[lang="gu"] body {
@@ -97,26 +98,26 @@ html[lang="gu"] .font-display {
   border-radius: 1rem;
   background: #FFFFFF;
   border: 1px solid #E2E8F0;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -18px rgba(15, 23, 42, 0.14);
+  box-shadow: 0 1px 2px rgba(51, 65, 85, 0.04), 0 8px 24px -18px rgba(51, 65, 85, 0.12);
   transition: border-color 0.25s ease, box-shadow 0.3s ease;
 }
 .group:hover .bezel-inner {
   border-color: #CBD5E1;
-  box-shadow: 0 14px 34px -16px rgba(15, 23, 42, 0.18);
+  box-shadow: 0 14px 34px -16px rgba(38, 59, 140, 0.18);
 }
 .bezel-inner-dark {
   border-radius: 1rem;
-  background: #0F172A;
-  color: #F8FAFC;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 14px 34px -16px rgba(15, 23, 42, 0.35);
+  background: #263B8C;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 14px 34px -16px rgba(38, 59, 140, 0.32);
 }
 .bezel-inner-calm {
   border-radius: 1rem;
-  background: #F4F4F5;
-  color: #18181B;
-  border: 1px solid #E4E4E7;
-  box-shadow: 0 1px 2px rgba(24, 24, 27, 0.04);
+  background: #F3F4F6;
+  color: #4B5563;
+  border: 1px solid #D1D5DB;
+  box-shadow: 0 1px 2px rgba(75, 85, 99, 0.05);
 }
 
 /* Subtle Scroll Reveal (GPU-safe transform + opacity) */
@@ -134,8 +135,17 @@ html[lang="gu"] .font-display {
 
 /* Accessible Focus Rings */
 :focus-visible {
-  outline: 2px solid #1E3A8A;
+  outline: 2px solid #263B8C;
   outline-offset: 2px;
+}
+
+/* Smooth Ken Burns subtle temple slide animation (disabled in reduced-motion) */
+@keyframes kenBurnsSlow {
+  0% { transform: scale(1.0); }
+  100% { transform: scale(1.06); }
+}
+.animate-ken-burns {
+  animation: kenBurnsSlow 7s ease-out both;
 }
 
 @media print {

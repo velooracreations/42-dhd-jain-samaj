@@ -13,13 +13,13 @@ export function Button({
   size?: 'sm' | 'md' | 'lg';
 }) {
   const variants = {
-    primary: 'bg-[#1E3A8A] text-white hover:bg-[#172554] border border-[#1E3A8A] shadow-sm',
-    secondary: 'bg-[#F1F5F9] text-[#0F172A] hover:bg-[#E2E8F0] border border-[#E2E8F0]',
+    primary: 'bg-[#263B8C] text-white hover:bg-[#1D2D6E] border border-[#263B8C] shadow-sm',
+    secondary: 'bg-[#F1F5F9] text-[#334155] hover:bg-[#E2E8F0] border border-[#E2E8F0]',
     gold: 'bg-[#C28E36] text-white hover:bg-[#A8792A] font-semibold border border-[#C28E36]',
-    outline: 'bg-white text-[#0F172A] border border-[#CBD5E1] hover:border-[#1E3A8A] hover:text-[#1E3A8A]',
-    ghost: 'bg-transparent text-[#334155] hover:text-[#0F172A] hover:bg-[#F1F5F9] border border-transparent',
+    outline: 'bg-white text-[#334155] border border-[#CBD5E1] hover:border-[#263B8C] hover:text-[#263B8C]',
+    ghost: 'bg-transparent text-[#334155] hover:text-[#334155] hover:bg-[#F1F5F9] border border-transparent',
     danger: 'bg-[#B91C1C] text-white hover:bg-[#991B1B] border border-[#B91C1C]',
-    shok: 'bg-[#18181B] text-white hover:bg-[#27272A] border border-[#18181B]',
+    shok: 'bg-[#4B5563] text-white hover:bg-[#374151] border border-[#4B5563]',
   };
   const sizes = {
     sm: 'px-3 py-1.5 text-xs min-h-[34px]',
@@ -52,14 +52,14 @@ export function IslandLink({
   className?: string;
 }) {
   const styles = {
-    dark: 'bg-[#0F172A] text-[#F8FAFC] hover:bg-[#1E293B]',
-    light: 'bg-white text-[#0F172A] hover:bg-[#F8FAFC]',
-    sandstone: 'bg-[#1E3A8A] text-white hover:bg-[#172554]',
-    calm: 'bg-[#1F1F1F] text-white hover:bg-[#383838]',
+    dark: 'bg-[#263B8C] text-[#F8FAFC] hover:bg-[#1D2D6E]',
+    light: 'bg-white text-[#334155] hover:bg-[#F8FAFC]',
+    sandstone: 'bg-[#263B8C] text-white hover:bg-[#1D2D6E]',
+    calm: 'bg-[#4B5563] text-white hover:bg-[#374151]',
   };
   const orbStyles = {
     dark: 'bg-white/12 text-[#E7C88B]',
-    light: 'bg-[#0F172A]/8 text-[#0F172A]',
+    light: 'bg-[#475569]/8 text-[#334155]',
     sandstone: 'bg-white/15 text-white',
     calm: 'bg-white/15 text-white',
   };
@@ -105,13 +105,13 @@ export function Badge({
   tone?: 'burgundy' | 'gold' | 'green' | 'amber' | 'neutral' | 'red' | 'shok';
 }) {
   const tones = {
-    burgundy: 'bg-[#1E3A8A]/[0.09] text-[#172554] ring-[#1E3A8A]/20',
+    burgundy: 'bg-[#263B8C]/[0.09] text-[#1D2D6E] ring-[#263B8C]/20',
     gold: 'bg-[#C28E36]/[0.14] text-[#78350F] ring-[#C28E36]/30',
     green: 'bg-emerald-50 text-emerald-900 ring-emerald-200',
     amber: 'bg-amber-50 text-amber-900 ring-amber-200',
-    neutral: 'bg-[#F1F5F9] text-[#334155] ring-[#0F172A]/10',
+    neutral: 'bg-[#F1F5F9] text-[#334155] ring-[#475569]/10',
     red: 'bg-red-50 text-red-900 ring-red-200',
-    shok: 'bg-[#EBEAE6] text-[#1F1F1F] ring-[#CFCBC4]',
+    shok: 'bg-[#EBEAE6] text-[#374151] ring-[#CFCBC4]',
   };
   return (
     <span
@@ -149,7 +149,7 @@ export function SectionHeading({
             'inline-block rounded-full px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.1em] mb-1.5',
             calm
               ? 'bg-[#EBEAE6] text-[#333333]'
-              : 'bg-[#0F172A]/[0.06] text-[#78350F] ring-1 ring-[#0F172A]/[0.08]'
+              : 'bg-[#475569]/[0.06] text-[#78350F] ring-1 ring-[#475569]/[0.08]'
           )}
         >
           {eyebrow}
@@ -159,7 +159,7 @@ export function SectionHeading({
         className={cn(
           'font-display font-semibold tracking-[-0.02em] leading-[1.18]',
           as === 'h1' ? 'text-xl sm:text-2xl lg:text-[28px]' : 'text-lg sm:text-xl lg:text-2xl',
-          calm ? 'text-[#1F1F1F]' : 'text-[#0F172A]'
+          calm ? 'text-[#374151]' : 'text-[#334155]'
         )}
       >
         {title}
@@ -192,7 +192,7 @@ export function Input({
       <input
         id={inputId}
         className={cn(
-          'w-full rounded-lg ring-1 ring-[#0F172A]/15 bg-white px-3.5 py-2.5 text-sm text-[#0F172A] placeholder:text-[#64748B] focus:ring-2 focus:ring-[#1E3A8A]/50 outline-none min-h-[40px] transition-shadow',
+          'w-full rounded-lg ring-1 ring-[#475569]/15 bg-white px-3.5 py-2.5 text-sm text-[#334155] placeholder:text-[#64748B] focus:ring-2 focus:ring-[#263B8C]/50 outline-none min-h-[40px] transition-shadow',
           className
         )}
         {...props}
@@ -221,7 +221,7 @@ export function Select({
       <select
         id={selectId}
         className={cn(
-          'w-full rounded-lg ring-1 ring-[#0F172A]/15 bg-white px-3.5 py-2.5 text-sm text-[#0F172A] focus:ring-2 focus:ring-[#1E3A8A]/50 outline-none min-h-[40px]',
+          'w-full rounded-lg ring-1 ring-[#475569]/15 bg-white px-3.5 py-2.5 text-sm text-[#334155] focus:ring-2 focus:ring-[#263B8C]/50 outline-none min-h-[40px]',
           className
         )}
         {...props}
@@ -251,7 +251,7 @@ export function Textarea({
       <textarea
         id={areaId}
         className={cn(
-          'w-full rounded-lg ring-1 ring-[#0F172A]/15 bg-white px-3.5 py-2.5 text-sm text-[#0F172A] placeholder:text-[#64748B] focus:ring-2 focus:ring-[#1E3A8A]/50 outline-none min-h-[88px]',
+          'w-full rounded-lg ring-1 ring-[#475569]/15 bg-white px-3.5 py-2.5 text-sm text-[#334155] placeholder:text-[#64748B] focus:ring-2 focus:ring-[#263B8C]/50 outline-none min-h-[88px]',
           className
         )}
         {...props}
@@ -297,7 +297,7 @@ export function Modal({
   if (!open) return null;
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/60 backdrop-blur-sm p-4 overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#475569]/60 backdrop-blur-sm p-4 overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-labelledby={titleId}
@@ -311,8 +311,8 @@ export function Modal({
         onClick={(e) => e.stopPropagation()}
       >
         <div className="rounded-[calc(1rem-4px)] bg-[#F8FAFC] overflow-hidden">
-          <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-[#0F172A]/10 bg-[#F8FAFC]/95 backdrop-blur px-5 py-3">
-            <h3 id={titleId} className="font-display text-lg font-semibold text-[#0F172A]">
+          <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-[#CBD5E1]/10 bg-[#F8FAFC]/95 backdrop-blur px-5 py-3">
+            <h3 id={titleId} className="font-display text-lg font-semibold text-[#334155]">
               {title}
             </h3>
             <button
@@ -320,7 +320,7 @@ export function Modal({
               ref={closeBtnRef}
               onClick={onClose}
               aria-label="Close modal"
-              className="rounded-full p-2 text-[#334155] hover:bg-[#0F172A]/8 cursor-pointer min-h-[36px] min-w-[36px] flex items-center justify-center"
+              className="rounded-full p-2 text-[#334155] hover:bg-[#475569]/8 cursor-pointer min-h-[36px] min-w-[36px] flex items-center justify-center"
             >
               <X className="h-4 w-4" strokeWidth={1.6} />
             </button>
@@ -347,11 +347,11 @@ export function EmptyState({
     <div className="bezel-outer">
       <div className="bezel-inner p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-start gap-3.5 max-w-xl">
-          <div className="h-9 w-9 rounded-full bg-[#0F172A]/[0.05] text-[#0F172A] flex items-center justify-center shrink-0">
+          <div className="h-9 w-9 rounded-full bg-[#475569]/[0.05] text-[#334155] flex items-center justify-center shrink-0">
             <Icon className="h-4 w-4" strokeWidth={1.5} />
           </div>
           <div>
-            <h3 className="font-display text-lg font-semibold text-[#0F172A]">{title}</h3>
+            <h3 className="font-display text-lg font-semibold text-[#334155]">{title}</h3>
             <p className="mt-1 text-xs sm:text-sm text-[#334155] leading-relaxed">{description}</p>
           </div>
         </div>

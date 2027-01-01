@@ -188,7 +188,7 @@ export function LoginPage() {
               className="h-full w-full object-contain"
             />
           </div>
-          <h1 className="font-display text-xl sm:text-2xl font-semibold text-[#1E3A8A]">
+          <h1 className="font-display text-xl sm:text-2xl font-semibold text-[#263B8C]">
             {lang === 'gu' ? 'સભ્ય લૉગિન' : 'Member Login'}
           </h1>
           <p className="mt-1.5 text-sm text-[#334155]">
@@ -202,14 +202,14 @@ export function LoginPage() {
           <button
             type="button"
             onClick={() => { setOtpMode(false); setError(''); }}
-            className={`flex-1 py-2 text-sm font-medium rounded-md cursor-pointer min-h-[40px] ${!otpMode ? 'bg-white text-[#1E3A8A] shadow-sm' : 'text-[#334155]'}`}
+            className={`flex-1 py-2 text-sm font-medium rounded-md cursor-pointer min-h-[40px] ${!otpMode ? 'bg-white text-[#263B8C] shadow-sm' : 'text-[#334155]'}`}
           >
             {lang === 'gu' ? 'ઈમેઈલ / પાસવર્ડ' : 'Email / Password'}
           </button>
           <button
             type="button"
             onClick={() => { setOtpMode(true); setError(''); }}
-            className={`flex-1 py-2 text-sm font-medium rounded-md cursor-pointer min-h-[40px] ${otpMode ? 'bg-white text-[#1E3A8A] shadow-sm' : 'text-[#334155]'}`}
+            className={`flex-1 py-2 text-sm font-medium rounded-md cursor-pointer min-h-[40px] ${otpMode ? 'bg-white text-[#263B8C] shadow-sm' : 'text-[#334155]'}`}
           >
             <Phone className="h-3.5 w-3.5 inline mr-1" /> {lang === 'gu' ? 'મોબાઈલ OTP' : 'Mobile OTP'}
           </button>
@@ -265,7 +265,7 @@ export function LoginPage() {
                 required
               />
               <div className="text-right">
-                <Link to="/forgot-password" className="text-xs font-medium text-[#1E3A8A] hover:underline">
+                <Link to="/forgot-password" className="text-xs font-medium text-[#263B8C] hover:underline">
                   {lang === 'gu' ? 'પાસવર્ડ ભૂલી ગયા છો?' : 'Forgot password?'}
                 </Link>
               </div>
@@ -279,15 +279,15 @@ export function LoginPage() {
 
         <div className="mt-5 text-center text-sm text-[#334155]">
           {lang === 'gu' ? 'નવા સભ્ય છો?' : 'New member?'}{' '}
-          <Link to="/register" className="font-semibold text-[#1E3A8A] hover:underline">
+          <Link to="/register" className="font-semibold text-[#263B8C] hover:underline">
             {lang === 'gu' ? 'નોંધણી કરો (ડમી વિકલ્પ ઉપલબ્ધ)' : 'Register for Verification (Dummy Fill Available)'}
           </Link>
         </div>
 
         <div className="mt-7 pt-6 border-t border-[#E2E8F0]">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#0F172A]">
-              <FlaskConical className="h-3.5 w-3.5 text-[#1E3A8A]" />
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#334155]">
+              <FlaskConical className="h-3.5 w-3.5 text-[#263B8C]" />
               {lang === 'gu' ? 'પોર્ટલ ચકાસણી માટે ડમી લૉગિન ID' : 'Portal Verification — Dummy Login IDs'}
             </span>
             <Badge tone="gold">Sandbox • No Real Data</Badge>
@@ -310,7 +310,7 @@ export function LoginPage() {
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="text-sm font-bold text-[#0F172A]">
+                        <span className="text-sm font-bold text-[#334155]">
                           {lang === 'gu' ? acc.labelGu : acc.label}
                         </span>
                         <Badge tone={acc.role === 'super_admin' ? 'burgundy' : 'neutral'}>
@@ -334,12 +334,12 @@ export function LoginPage() {
                     <div className="flex items-center justify-between gap-2 rounded-lg bg-white border border-[#E2E8F0] px-2.5 py-1.5">
                       <div className="min-w-0">
                         <span className="block text-[#334155] font-medium">Email ID</span>
-                        <code className="font-mono text-[#0F172A] break-all">{acc.email}</code>
+                        <code className="font-mono text-[#334155] break-all">{acc.email}</code>
                       </div>
                       <button
                         type="button"
                         onClick={() => copyCredential(`${acc.id}-email`, acc.email)}
-                        className="shrink-0 p-1.5 rounded-md text-[#334155] hover:text-[#0F172A] hover:bg-[#F8FAFC] cursor-pointer"
+                        className="shrink-0 p-1.5 rounded-md text-[#334155] hover:text-[#334155] hover:bg-[#F8FAFC] cursor-pointer"
                         aria-label={`Copy ${acc.label} email`}
                         title="Copy email"
                       >
@@ -349,12 +349,12 @@ export function LoginPage() {
                     <div className="flex items-center justify-between gap-2 rounded-lg bg-white border border-[#E2E8F0] px-2.5 py-1.5">
                       <div className="min-w-0">
                         <span className="block text-[#334155] font-medium">Password</span>
-                        <code className="font-mono text-[#0F172A]">{acc.password}</code>
+                        <code className="font-mono text-[#334155]">{acc.password}</code>
                       </div>
                       <button
                         type="button"
                         onClick={() => copyCredential(`${acc.id}-pass`, acc.password)}
-                        className="shrink-0 p-1.5 rounded-md text-[#334155] hover:text-[#0F172A] hover:bg-[#F8FAFC] cursor-pointer"
+                        className="shrink-0 p-1.5 rounded-md text-[#334155] hover:text-[#334155] hover:bg-[#F8FAFC] cursor-pointer"
                         aria-label={`Copy ${acc.label} password`}
                         title="Copy password"
                       >
@@ -387,10 +387,10 @@ export function ForgotPasswordPage() {
     <div className="max-w-md mx-auto px-4 py-12">
       <Card className="p-5 sm:p-6 space-y-4">
         <div className="text-center">
-          <div className="mx-auto mb-2.5 h-10 w-10 rounded-full bg-[#1E3A8A]/10 text-[#1E3A8A] flex items-center justify-center">
+          <div className="mx-auto mb-2.5 h-10 w-10 rounded-full bg-[#263B8C]/10 text-[#263B8C] flex items-center justify-center">
             <KeyRound className="h-4 w-4" />
           </div>
-          <h1 className="font-display text-xl sm:text-2xl font-semibold text-[#1E3A8A]">
+          <h1 className="font-display text-xl sm:text-2xl font-semibold text-[#263B8C]">
             {lang === 'gu' ? 'પાસવર્ડ રીસેટ કરો' : 'Reset Password'}
           </h1>
           <p className="mt-2 text-sm text-[#334155]">
@@ -399,11 +399,11 @@ export function ForgotPasswordPage() {
         </div>
         <form onSubmit={handleReset} className="space-y-4">
           <Input label="Email Address" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
-          {statusMsg && <p className="text-xs bg-[#F8FAFC] border border-[#CBD5E1] rounded-lg p-3 text-[#0F172A]">{statusMsg}</p>}
+          {statusMsg && <p className="text-xs bg-[#F8FAFC] border border-[#CBD5E1] rounded-lg p-3 text-[#334155]">{statusMsg}</p>}
           <Button type="submit" className="w-full">Send Recovery Link</Button>
         </form>
         <div className="text-center text-sm">
-          <Link to="/login" className="text-[#1E3A8A] font-semibold hover:underline">Back to Login</Link>
+          <Link to="/login" className="text-[#263B8C] font-semibold hover:underline">Back to Login</Link>
         </div>
       </Card>
     </div>
@@ -415,8 +415,8 @@ export function VerifyPage() {
   return (
     <div className="max-w-md mx-auto px-4 py-12">
       <Card className="p-6 text-center space-y-3">
-        <MailCheck className="h-10 w-10 text-[#1E3A8A] mx-auto" />
-        <h1 className="font-display text-xl sm:text-2xl font-bold text-[#1E3A8A]">
+        <MailCheck className="h-10 w-10 text-[#263B8C] mx-auto" />
+        <h1 className="font-display text-xl sm:text-2xl font-bold text-[#263B8C]">
           {lang === 'gu' ? 'ખાતાની ચકાસણી' : 'Account Verification'}
         </h1>
         <p className="text-sm text-[#334155] leading-relaxed">
@@ -471,7 +471,7 @@ export function RegisterPage() {
       <div className="max-w-md mx-auto px-4 py-12">
         <Card className="p-5 sm:p-6 text-center">
           <CheckCircle2 className="h-10 w-10 text-emerald-700 mx-auto mb-3" />
-          <h1 className="font-display text-xl sm:text-2xl font-semibold text-[#1E3A8A]">
+          <h1 className="font-display text-xl sm:text-2xl font-semibold text-[#263B8C]">
             {lang === 'gu' ? 'નોંધણી સબમિટ થઈ' : 'Registration Submitted'}
           </h1>
           <p className="mt-3 text-sm text-[#334155] leading-relaxed">
@@ -480,7 +480,7 @@ export function RegisterPage() {
           </p>
           <div className="mt-5 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] p-4 text-left text-xs space-y-1.5">
             <div className="flex items-center justify-between gap-2">
-              <span className="font-semibold text-[#0F172A]">{form.fullName}</span>
+              <span className="font-semibold text-[#334155]">{form.fullName}</span>
               <Badge tone="gold">Pending Verification</Badge>
             </div>
             <p className="font-mono text-[#334155] break-all">{form.email}</p>
@@ -509,7 +509,7 @@ export function RegisterPage() {
       <Card className="p-5 sm:p-7">
         <div className="mb-5">
           <Badge tone="gold">{lang === 'gu' ? 'સમિતિ ચકાસણી' : 'Committee-Verified Onboarding'}</Badge>
-          <h1 className="mt-2 font-display text-xl sm:text-2xl font-semibold text-[#1E3A8A]">
+          <h1 className="mt-2 font-display text-xl sm:text-2xl font-semibold text-[#263B8C]">
             {lang === 'gu' ? 'નવા સભ્યની નોંધણી' : 'New Member Registration'}
           </h1>
           <p className="mt-2 text-sm text-[#334155]">
@@ -519,8 +519,8 @@ export function RegisterPage() {
 
         <div className="mb-7 rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div className="space-y-0.5">
-            <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#0F172A]">
-              <FlaskConical className="h-3.5 w-3.5 text-[#1E3A8A]" />
+            <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#334155]">
+              <FlaskConical className="h-3.5 w-3.5 text-[#263B8C]" />
               {lang === 'gu' ? 'ડમી નોંધણી ચકાસણી' : 'Verification Sandbox Registration'}
             </div>
             <p className="text-xs text-[#334155]">
@@ -538,7 +538,7 @@ export function RegisterPage() {
               <button
                 type="button"
                 onClick={clearForm}
-                className="text-xs font-semibold text-[#334155] hover:text-[#0F172A] underline px-2 py-1 cursor-pointer"
+                className="text-xs font-semibold text-[#334155] hover:text-[#334155] underline px-2 py-1 cursor-pointer"
               >
                 Clear
               </button>
@@ -575,18 +575,18 @@ export function RegisterPage() {
           </div>
           <Textarea label={lang === 'gu' ? 'રહેઠાણ સરનામું' : 'Residential Address'} value={form.address} onChange={(e) => setForm({ ...form, address: e.target.value })} required />
 
-          <div className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-4 space-y-3 text-sm text-[#0F172A]">
+          <div className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-4 space-y-3 text-sm text-[#334155]">
             <label className="flex items-start gap-2.5 cursor-pointer">
-              <input type="checkbox" required checked={form.dpdpConsent} onChange={(e) => setForm({ ...form, dpdpConsent: e.target.checked })} className="mt-1 h-4 w-4 accent-[#1E3A8A]" />
+              <input type="checkbox" required checked={form.dpdpConsent} onChange={(e) => setForm({ ...form, dpdpConsent: e.target.checked })} className="mt-1 h-4 w-4 accent-[#263B8C]" />
               <span>I explicitly consent under the DPDP Act to store my details for verified Shri Betalis Dasha Hummad Digambar Jain Chokhala Panch Mumukshu Samaj community management. My phone number remains hidden by default.</span>
             </label>
             <label className="flex items-start gap-2.5 cursor-pointer">
-              <input type="checkbox" checked={form.isMinor} onChange={(e) => setForm({ ...form, isMinor: e.target.checked })} className="mt-1 h-4 w-4 accent-[#1E3A8A]" />
+              <input type="checkbox" checked={form.isMinor} onChange={(e) => setForm({ ...form, isMinor: e.target.checked })} className="mt-1 h-4 w-4 accent-[#263B8C]" />
               <span>This registration is for a minor (under 18 years).</span>
             </label>
             {form.isMinor && (
-              <label className="flex items-start gap-2.5 cursor-pointer pl-6 text-[#1E3A8A]">
-                <input type="checkbox" required checked={form.guardianConsent} onChange={(e) => setForm({ ...form, guardianConsent: e.target.checked })} className="mt-1 h-4 w-4 accent-[#1E3A8A]" />
+              <label className="flex items-start gap-2.5 cursor-pointer pl-6 text-[#263B8C]">
+                <input type="checkbox" required checked={form.guardianConsent} onChange={(e) => setForm({ ...form, guardianConsent: e.target.checked })} className="mt-1 h-4 w-4 accent-[#263B8C]" />
                 <span>I confirm parent / legal guardian consent for recording this minor's family record.</span>
               </label>
             )}

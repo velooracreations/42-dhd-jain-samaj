@@ -36,7 +36,7 @@ export function ProfileSettingsPage() {
       />
 
       <Card className="p-4 sm:p-5 space-y-3.5">
-        <h2 className="font-display text-lg font-semibold text-[#1E3A8A] flex items-center gap-2">
+        <h2 className="font-display text-lg font-semibold text-[#263B8C] flex items-center gap-2">
           <Shield className="h-5 w-5" /> {lang === 'gu' ? 'દૃશ્યતા સેટિંગ્સ' : 'Visibility Settings'}
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -73,7 +73,7 @@ export function ProfileSettingsPage() {
       </Card>
 
       <Card className="p-4 sm:p-5 space-y-3.5">
-        <h2 className="font-display text-lg font-semibold text-[#1E3A8A] flex items-center gap-2">
+        <h2 className="font-display text-lg font-semibold text-[#263B8C] flex items-center gap-2">
           <Bell className="h-5 w-5" /> {lang === 'gu' ? 'સૂચના પસંદગીઓ' : 'Notification Opt-Ins'}
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
@@ -87,7 +87,7 @@ export function ProfileSettingsPage() {
                     notificationCategories: { ...settings.notificationCategories, [opt.key]: e.target.checked },
                   })
                 }
-                className="h-4 w-4 accent-[#1E3A8A]"
+                className="h-4 w-4 accent-[#263B8C]"
               />
               <span>{lang === 'gu' ? opt.gu : opt.en}</span>
             </label>
@@ -96,7 +96,7 @@ export function ProfileSettingsPage() {
       </Card>
 
       <Card className="p-4 sm:p-5 space-y-3.5">
-        <h2 className="font-display text-lg font-semibold text-[#1E3A8A]">
+        <h2 className="font-display text-lg font-semibold text-[#263B8C]">
           {lang === 'gu' ? 'DPDP ડેટા વિનંતી' : 'DPDP Data Request'}
         </h2>
         <form onSubmit={handleDpdp} className="space-y-4">

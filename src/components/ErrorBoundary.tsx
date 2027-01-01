@@ -23,7 +23,7 @@ export class ErrorBoundary extends React.Component<{ children: React.ReactNode }
     return (
       <div className="min-h-[50vh] flex items-center justify-center px-4 py-12">
         <div className="max-w-md w-full rounded-xl border border-[#E2E8F0] bg-white p-6 text-center shadow-sm space-y-3">
-          <h1 className="font-display text-xl sm:text-2xl font-semibold text-[#1E3A8A]">
+          <h1 className="font-display text-xl sm:text-2xl font-semibold text-[#263B8C]">
             {this.state.isChunkError ? 'New Version Available' : 'Something went wrong'}
           </h1>
           <p className="text-sm text-[#475569] leading-relaxed">

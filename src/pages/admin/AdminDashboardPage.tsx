@@ -423,26 +423,26 @@ export function AdminDashboardPage() {
 
       {/* Role-gated Tabs (smooth horizontal scroll on narrow mobile/tablet screens) */}
       <div className="flex flex-nowrap overflow-x-auto gap-2 border-b border-[#E2E8F0] pb-3 -mx-1 px-1">
-        <button type="button" onClick={() => setTab('overview')} className={`shrink-0 whitespace-nowrap px-4 py-2 rounded-lg text-sm font-medium cursor-pointer min-h-[40px] ${tab === 'overview' ? 'bg-[#1E3A8A] text-[#FFFFFF]' : 'bg-white border border-[#E2E8F0] text-[#0F172A]'}`}>
+        <button type="button" onClick={() => setTab('overview')} className={`shrink-0 whitespace-nowrap px-4 py-2 rounded-lg text-sm font-medium cursor-pointer min-h-[40px] ${tab === 'overview' ? 'bg-[#263B8C] text-[#FFFFFF]' : 'bg-white border border-[#E2E8F0] text-[#334155]'}`}>
           Overview & Setup
         </button>
         {canApprove && (
-          <button type="button" onClick={() => setTab('approvals')} className={`shrink-0 whitespace-nowrap px-4 py-2 rounded-lg text-sm font-medium cursor-pointer min-h-[40px] ${tab === 'approvals' ? 'bg-[#1E3A8A] text-[#FFFFFF]' : 'bg-white border border-[#E2E8F0] text-[#0F172A]'}`}>
+          <button type="button" onClick={() => setTab('approvals')} className={`shrink-0 whitespace-nowrap px-4 py-2 rounded-lg text-sm font-medium cursor-pointer min-h-[40px] ${tab === 'approvals' ? 'bg-[#263B8C] text-[#FFFFFF]' : 'bg-white border border-[#E2E8F0] text-[#334155]'}`}>
             Approvals ({totalPending})
           </button>
         )}
         {canImportOrBank && (
-          <button type="button" onClick={() => setTab('import')} className={`shrink-0 whitespace-nowrap px-4 py-2 rounded-lg text-sm font-medium cursor-pointer min-h-[40px] ${tab === 'import' ? 'bg-[#1E3A8A] text-[#FFFFFF]' : 'bg-white border border-[#E2E8F0] text-[#0F172A]'}`}>
+          <button type="button" onClick={() => setTab('import')} className={`shrink-0 whitespace-nowrap px-4 py-2 rounded-lg text-sm font-medium cursor-pointer min-h-[40px] ${tab === 'import' ? 'bg-[#263B8C] text-[#FFFFFF]' : 'bg-white border border-[#E2E8F0] text-[#334155]'}`}>
             CSV Importer
           </button>
         )}
         {canCms && (
-          <button type="button" onClick={() => setTab('cms')} className={`shrink-0 whitespace-nowrap px-4 py-2 rounded-lg text-sm font-medium cursor-pointer min-h-[40px] ${tab === 'cms' ? 'bg-[#1E3A8A] text-[#FFFFFF]' : 'bg-white border border-[#E2E8F0] text-[#0F172A]'}`}>
+          <button type="button" onClick={() => setTab('cms')} className={`shrink-0 whitespace-nowrap px-4 py-2 rounded-lg text-sm font-medium cursor-pointer min-h-[40px] ${tab === 'cms' ? 'bg-[#263B8C] text-[#FFFFFF]' : 'bg-white border border-[#E2E8F0] text-[#334155]'}`}>
             CMS & Events
           </button>
         )}
         {canImportOrBank && (
-          <button type="button" onClick={() => setTab('audit')} className={`shrink-0 whitespace-nowrap px-4 py-2 rounded-lg text-sm font-medium cursor-pointer min-h-[40px] ${tab === 'audit' ? 'bg-[#1E3A8A] text-[#FFFFFF]' : 'bg-white border border-[#E2E8F0] text-[#0F172A]'}`}>
+          <button type="button" onClick={() => setTab('audit')} className={`shrink-0 whitespace-nowrap px-4 py-2 rounded-lg text-sm font-medium cursor-pointer min-h-[40px] ${tab === 'audit' ? 'bg-[#263B8C] text-[#FFFFFF]' : 'bg-white border border-[#E2E8F0] text-[#334155]'}`}>
             Audit & Inquiries ({state.auditLogs.length})
           </button>
         )}
@@ -461,21 +461,21 @@ export function AdminDashboardPage() {
             ].map((k) => (
               <Card key={k.label} className="p-3.5 sm:p-4">
                 <p className="text-[11px] text-[#475569]">{k.label}</p>
-                <p className="mt-0.5 font-display text-xl sm:text-2xl font-bold text-[#1E3A8A]">{k.val}</p>
+                <p className="mt-0.5 font-display text-xl sm:text-2xl font-bold text-[#263B8C]">{k.val}</p>
               </Card>
             ))}
           </div>
 
           <Card className="p-4 sm:p-5 bg-[#F8FAFC] border-[#C28E36]/45 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-display text-lg font-semibold text-[#1E3A8A] flex items-center gap-2">
+              <h2 className="font-display text-lg font-semibold text-[#263B8C] flex items-center gap-2">
                 <Shield className="h-5 w-5" /> Supabase Production Database Checklist
               </h2>
               <Badge tone={state.dbStatus === 'live' ? 'green' : 'amber'}>
                 {state.dbStatus === 'live' ? 'Live Connected' : 'SQL Migration Pending'}
               </Badge>
             </div>
-            <ol className="list-decimal list-inside text-sm text-[#0F172A] space-y-1.5">
+            <ol className="list-decimal list-inside text-sm text-[#334155] space-y-1.5">
               <li>Open Supabase SQL Editor for project <code>gjldldvmhhfjprxfayti</code> (<code>42jainsetu@gmail.com</code>).</li>
               <li>Run <code>supabase/schema.sql</code> (39 relational tables + enums + trigram/FK indexes).</li>
               <li>Run <code>supabase/rls.sql</code> (hardened RLS policies, guard triggers, masked directory RPC & Storage buckets).</li>
@@ -485,7 +485,7 @@ export function AdminDashboardPage() {
           </Card>
 
           <Card className="p-4 sm:p-5">
-            <h2 className="font-display text-lg font-semibold text-[#1E3A8A]">
+            <h2 className="font-display text-lg font-semibold text-[#263B8C]">
               Historical 2022 Printed Vastipatrak Distribution (Families by Zone)
             </h2>
             <p className="text-xs text-[#475569] mb-5">
@@ -495,10 +495,10 @@ export function AdminDashboardPage() {
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={chartData}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
-                  <XAxis dataKey="zone" tick={{ fontSize: 12, fill: '#0F172A' }} />
-                  <YAxis tick={{ fontSize: 12, fill: '#0F172A' }} />
+                  <XAxis dataKey="zone" tick={{ fontSize: 12, fill: '#334155' }} />
+                  <YAxis tick={{ fontSize: 12, fill: '#334155' }} />
                   <Tooltip />
-                  <Bar dataKey="families" fill="#1E3A8A" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="families" fill="#263B8C" radius={[6, 6, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -509,7 +509,7 @@ export function AdminDashboardPage() {
       {tab === 'approvals' && canApprove && (
         <div className="space-y-6">
           <Card className="p-4 sm:p-5 space-y-3">
-            <h2 className="font-display text-lg font-semibold text-[#1E3A8A] flex items-center gap-2"><Users className="h-5 w-5" /> Pending Members ({pendingMembers.length})</h2>
+            <h2 className="font-display text-lg font-semibold text-[#263B8C] flex items-center gap-2"><Users className="h-5 w-5" /> Pending Members ({pendingMembers.length})</h2>
             {pendingMembers.length === 0 ? <p className="text-sm text-[#475569]">All clear.</p> : pendingMembers.map((m) => (
               <div key={m.id} className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E2E8F0] pt-3 text-sm">
                 <div><strong>{m.full_name_en}</strong> · {m.native_village} → {m.current_city}</div>
@@ -522,7 +522,7 @@ export function AdminDashboardPage() {
           </Card>
 
           <Card className="p-4 sm:p-5 space-y-3">
-            <h2 className="font-display text-lg font-semibold text-[#1E3A8A]">Invitations ({pendingInv.length}) & Shok Sandesh ({pendingShok.length})</h2>
+            <h2 className="font-display text-lg font-semibold text-[#263B8C]">Invitations ({pendingInv.length}) & Shok Sandesh ({pendingShok.length})</h2>
             {pendingInv.map((inv) => (
               <div key={inv.id} className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E2E8F0] pt-3 text-sm">
                 <div><Badge tone="gold">Invitation</Badge> <strong>{inv.title_en}</strong> · {inv.host_name}</div>
@@ -545,7 +545,7 @@ export function AdminDashboardPage() {
           </Card>
 
           <Card className="p-4 sm:p-5 space-y-3">
-            <h2 className="font-display text-lg font-semibold text-[#1E3A8A]">
+            <h2 className="font-display text-lg font-semibold text-[#263B8C]">
               Matrimonial ({pendingMat.length}), Reports ({pendingReports.length}), Tree ({pendingRels.length}), Scholarships ({pendingApps.length}), DPDP ({pendingDpdp.length})
             </h2>
             {pendingReports.map((rep) => (
@@ -597,21 +597,21 @@ export function AdminDashboardPage() {
       {tab === 'import' && canImportOrBank && (
         <Card className="p-4 sm:p-5 space-y-5">
           <div className="flex items-start gap-3">
-            <Upload className="h-6 w-6 text-[#1E3A8A] mt-1" />
+            <Upload className="h-6 w-6 text-[#263B8C] mt-1" />
             <div>
-              <h2 className="font-display text-lg font-semibold text-[#1E3A8A]">Vastipatrak CSV Staging Importer</h2>
+              <h2 className="font-display text-lg font-semibold text-[#263B8C]">Vastipatrak CSV Staging Importer</h2>
               <p className="text-sm text-[#475569]">
                 Upload verified CSV exports extracted offline from the 334-page Vastipatrak PDF. Automatically creates
                 matching family records and flags duplicates before committing as <strong>Pending</strong>.
               </p>
             </div>
           </div>
-          <input type="file" accept=".csv" onChange={handleCsvUpload} aria-label="Upload Vastipatrak CSV" className="block w-full text-sm file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-[#1E3A8A] file:text-white cursor-pointer" />
+          <input type="file" accept=".csv" onChange={handleCsvUpload} aria-label="Upload Vastipatrak CSV" className="block w-full text-sm file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-[#263B8C] file:text-white cursor-pointer" />
           {staged.length > 0 && (
             <div className="space-y-3">
               <div className="overflow-x-auto border border-[#E2E8F0] rounded-xl">
                 <table className="w-full text-xs text-left">
-                  <thead className="bg-[#F8FAFC] text-[#0F172A]">
+                  <thead className="bg-[#F8FAFC] text-[#334155]">
                     <tr>
                       <th className="p-2.5">Name</th>
                       <th className="p-2.5">Family ID</th>
@@ -645,7 +645,7 @@ export function AdminDashboardPage() {
         <div className="space-y-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <Card className="p-4 sm:p-5">
-              <h2 className="font-display text-lg font-semibold text-[#1E3A8A] mb-4 flex items-center gap-2"><FileText className="h-5 w-5" /> Publish Bilingual News</h2>
+              <h2 className="font-display text-lg font-semibold text-[#263B8C] mb-4 flex items-center gap-2"><FileText className="h-5 w-5" /> Publish Bilingual News</h2>
               <form onSubmit={handleAddNews} className="space-y-3">
                 <Input label="Title (English)" value={newsForm.title_en} onChange={(e) => setNewsForm({ ...newsForm, title_en: e.target.value })} required />
                 <Input label="Title (Gujarati)" value={newsForm.title_gu} onChange={(e) => setNewsForm({ ...newsForm, title_gu: e.target.value })} />
@@ -664,7 +664,7 @@ export function AdminDashboardPage() {
             </Card>
 
             <Card className="p-4 sm:p-5">
-              <h2 className="font-display text-lg font-semibold text-[#1E3A8A] mb-4 flex items-center gap-2"><CalendarPlus className="h-5 w-5" /> Publish Community Event</h2>
+              <h2 className="font-display text-lg font-semibold text-[#263B8C] mb-4 flex items-center gap-2"><CalendarPlus className="h-5 w-5" /> Publish Community Event</h2>
               <form onSubmit={handleAddEvent} className="space-y-3">
                 <Input label="Event Title (EN)" value={eventForm.title_en} onChange={(e) => setEventForm({ ...eventForm, title_en: e.target.value })} required />
                 <Input label="Event Title (GU)" value={eventForm.title_gu} onChange={(e) => setEventForm({ ...eventForm, title_gu: e.target.value })} />
@@ -681,7 +681,7 @@ export function AdminDashboardPage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <Card className="p-4 sm:p-5 space-y-3">
-              <h3 className="font-display text-base sm:text-lg font-semibold text-[#1E3A8A]">Published Articles ({state.news.length})</h3>
+              <h3 className="font-display text-base sm:text-lg font-semibold text-[#263B8C]">Published Articles ({state.news.length})</h3>
               {state.news.map((n) => (
                 <div key={n.id} className="flex items-center justify-between gap-2 border-t border-[#E2E8F0] pt-2.5 text-sm">
                   <span className="truncate">{n.title_en}</span>
@@ -690,7 +690,7 @@ export function AdminDashboardPage() {
               ))}
             </Card>
             <Card className="p-4 sm:p-5 space-y-3">
-              <h3 className="font-display text-base sm:text-lg font-semibold text-[#1E3A8A]">Published Events ({state.events.length})</h3>
+              <h3 className="font-display text-base sm:text-lg font-semibold text-[#263B8C]">Published Events ({state.events.length})</h3>
               {state.events.length === 0 ? <p className="text-sm text-[#475569]">No events published.</p> : state.events.map((ev) => (
                 <div key={ev.id} className="flex items-center justify-between gap-2 border-t border-[#E2E8F0] pt-2.5 text-sm">
                   <span className="truncate">{ev.title_en}</span>
@@ -702,7 +702,7 @@ export function AdminDashboardPage() {
 
           {canImportOrBank && (
             <Card className="p-4 sm:p-5 space-y-4">
-              <h2 className="font-display text-lg font-semibold text-[#1E3A8A] flex items-center gap-2"><Lock className="h-5 w-5" /> Trust Governance Settings</h2>
+              <h2 className="font-display text-lg font-semibold text-[#263B8C] flex items-center gap-2"><Lock className="h-5 w-5" /> Trust Governance Settings</h2>
               <div className="rounded-xl bg-[#F8FAFC] p-4 flex flex-wrap items-center justify-between gap-4 text-sm">
                 <div>
                   <p className="font-semibold">Public Affiliated Trust Bank Details</p>
@@ -720,7 +720,7 @@ export function AdminDashboardPage() {
       {tab === 'audit' && canImportOrBank && (
         <div className="space-y-6">
           <Card className="p-4 sm:p-5 overflow-x-auto">
-            <h2 className="font-display text-lg font-semibold text-[#1E3A8A] mb-4">Contact Inquiries ({state.contactInquiries.length})</h2>
+            <h2 className="font-display text-lg font-semibold text-[#263B8C] mb-4">Contact Inquiries ({state.contactInquiries.length})</h2>
             {state.contactInquiries.length === 0 ? <p className="text-sm text-[#475569]">No inquiries submitted yet.</p> : (
               <div className="divide-y divide-[#E2E8F0] text-sm">
                 {state.contactInquiries.map((inq) => (
@@ -733,7 +733,7 @@ export function AdminDashboardPage() {
           </Card>
 
           <Card className="p-4 sm:p-5 overflow-x-auto">
-            <h2 className="font-display text-lg font-semibold text-[#1E3A8A] mb-4">Immutable Audit Log</h2>
+            <h2 className="font-display text-lg font-semibold text-[#263B8C] mb-4">Immutable Audit Log</h2>
             {state.auditLogs.length === 0 ? (
               <p className="text-sm text-[#475569]">No audit events recorded yet.</p>
             ) : (

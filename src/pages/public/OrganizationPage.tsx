@@ -51,8 +51,8 @@ export function OrganizationPage() {
       </div>
 
       {/* Governance Note */}
-      <div className="bg-[#F8FAFC] border-l-2 border-[#1E3A8A] px-5 py-4 text-sm text-[#334155] leading-relaxed">
-        <strong className="text-[#0F172A]">
+      <div className="bg-[#F8FAFC] border-l-2 border-[#263B8C] px-5 py-4 text-sm text-[#334155] leading-relaxed">
+        <strong className="text-[#334155]">
           {lang === 'gu' ? 'વર્તમાન સમિતિ અને ટ્રસ્ટી મંડળ: ' : 'Executive Committee & Trustees Roster: '}
         </strong>
         {lang === 'gu'
@@ -70,8 +70,8 @@ export function OrganizationPage() {
               onClick={() => setFilter(tp.key)}
               className={`shrink-0 whitespace-nowrap pb-1.5 border-b-2 transition-colors cursor-pointer font-medium ${
                 filter === tp.key
-                  ? 'border-[#1E3A8A] text-[#0F172A]'
-                  : 'border-transparent text-[#475569] hover:text-[#1E3A8A]'
+                  ? 'border-[#263B8C] text-[#334155]'
+                  : 'border-transparent text-[#475569] hover:text-[#263B8C]'
               }`}
             >
               {lang === 'gu' ? tp.gu : tp.en}
@@ -88,7 +88,7 @@ export function OrganizationPage() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={lang === 'gu' ? 'ટ્રસ્ટ અથવા શહેર શોધો...' : 'Filter by name or city...'}
-            className="w-full pl-9 pr-3 py-2 rounded-lg border border-[#CBD5E1] bg-white text-sm min-h-[40px] focus:border-[#1E3A8A] outline-none"
+            className="w-full pl-9 pr-3 py-2 rounded-lg border border-[#CBD5E1] bg-white text-sm min-h-[40px] focus:border-[#263B8C] outline-none"
           />
         </div>
       </div>
@@ -99,9 +99,9 @@ export function OrganizationPage() {
           <div key={org.id} className="py-4 space-y-1.5">
             <div className="flex items-center justify-between gap-2 text-xs font-mono text-[#92400E]">
               <span>{String(idx + 1).padStart(2, '0')} · {org.org_type.replace('_', ' ')}</span>
-              <span className="text-[#0F172A]">{org.city}</span>
+              <span className="text-[#334155]">{org.city}</span>
             </div>
-            <p className="font-medium text-sm text-[#0F172A] leading-snug">
+            <p className="font-medium text-sm text-[#334155] leading-snug">
               {lang === 'gu' ? org.name_gu : org.name_en}
             </p>
           </div>
@@ -112,7 +112,7 @@ export function OrganizationPage() {
       <div className="hidden sm:block overflow-x-auto">
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="border-b border-[#0F172A]/20 text-xs font-mono uppercase tracking-[0.1em] text-[#334155]">
+            <tr className="border-b border-[#CBD5E1]/20 text-xs font-mono uppercase tracking-[0.1em] text-[#334155]">
               <th className="py-3 pr-4 w-12">#</th>
               <th className="py-3 pr-4">Institution / Trust Name</th>
               <th className="py-3 pr-4 hidden sm:table-cell">Type</th>
@@ -127,17 +127,17 @@ export function OrganizationPage() {
                   {String(idx + 1).padStart(2, '0')}
                 </td>
                 <td className="py-4 pr-4 align-top">
-                  <p className="font-medium text-sm sm:text-base text-[#0F172A] leading-snug">
+                  <p className="font-medium text-sm sm:text-base text-[#334155] leading-snug">
                     {lang === 'gu' ? org.name_gu : org.name_en}
                   </p>
                 </td>
                 <td className="py-4 pr-4 text-xs font-mono uppercase tracking-wider text-[#475569] align-top hidden sm:table-cell whitespace-nowrap">
                   {org.org_type.replace('_', ' ')}
                 </td>
-                <td className="py-4 pr-4 text-xs sm:text-sm font-mono text-[#0F172A] align-top whitespace-nowrap">
+                <td className="py-4 pr-4 text-xs sm:text-sm font-mono text-[#334155] align-top whitespace-nowrap">
                   {org.city}
                 </td>
-                <td className="py-4 text-right text-xs font-mono text-[#1E3A8A] align-top hidden md:table-cell whitespace-nowrap">
+                <td className="py-4 text-right text-xs font-mono text-[#263B8C] align-top hidden md:table-cell whitespace-nowrap">
                   {org.is_verified ? '2022 Ref' : 'Pending'}
                 </td>
               </tr>

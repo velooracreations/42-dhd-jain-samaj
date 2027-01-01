@@ -107,7 +107,7 @@ export function DirectoryPage() {
                       <Badge tone={m.status === 'verified' ? 'green' : 'amber'}>{m.status}</Badge>
                     </div>
                   </div>
-                  <h2 className="font-semibold text-base text-[#0F172A]">{m.full_name_en}</h2>
+                  <h2 className="font-semibold text-base text-[#334155]">{m.full_name_en}</h2>
                   <p className="text-xs text-[#92400E] mt-0.5">{m.relation_to_head} · {m.gotra}</p>
                   <div className="mt-3 space-y-1 text-xs text-[#475569]">
                     <p><strong>Native Village:</strong> {m.native_village}</p>
@@ -130,7 +130,7 @@ export function DirectoryPage() {
 
       <Modal open={!!selected} onClose={() => setSelected(null)} title={selected?.full_name_en || ''}>
         {selected && (
-          <div className="space-y-3 text-sm text-[#0F172A]">
+          <div className="space-y-3 text-sm text-[#334155]">
             <div className="flex flex-wrap gap-2">
               <Badge tone="gold">Family: {selected.family_code}</Badge>
               <Badge tone="burgundy">{selected.member_code}</Badge>

@@ -61,7 +61,7 @@ export function ShokSandeshPage() {
           <div className="mx-auto h-14 w-14 rounded-full bg-[#F0EEEA] border border-[#CFCBC4] flex items-center justify-center text-[#3A3A3A]">
             <Flame className="h-6 w-6" />
           </div>
-          <h1 className="mt-3 font-display text-xl sm:text-2xl font-semibold text-[#222222]">
+          <h1 className="mt-3 font-display text-xl sm:text-2xl font-semibold text-[#374151]">
             {lang === 'gu' && item.deceased_name_gu ? item.deceased_name_gu : item.deceased_name_en}
           </h1>
           <p className="mt-1.5 text-sm text-[#5A5A5A]">{item.family_name}</p>
@@ -70,7 +70,7 @@ export function ShokSandeshPage() {
             {item.current_residence && <> · {item.current_residence}</>}
           </p>
 
-          <div className="mt-6 rounded-xl bg-[#F4F3F1] border border-[#E0DDD7] p-5 text-sm text-[#222222] leading-relaxed">
+          <div className="mt-6 rounded-xl bg-[#F4F3F1] border border-[#E0DDD7] p-5 text-sm text-[#374151] leading-relaxed">
             <p className="font-medium">
               Date of Passing: <strong>{formatDate(item.date_of_passing, lang)}</strong>
             </p>
@@ -80,7 +80,7 @@ export function ShokSandeshPage() {
           </div>
 
           {item.besna_date && (
-            <div className="mt-6 rounded-xl border border-[#CFCBC4] p-5 text-left text-sm space-y-2 text-[#222222]">
+            <div className="mt-6 rounded-xl border border-[#CFCBC4] p-5 text-left text-sm space-y-2 text-[#374151]">
               <h2 className="font-display text-xl font-semibold text-center mb-3">
                 {lang === 'gu' ? 'બેસણું / પ્રાર્થના સભા' : 'Besna / Condolence Meeting'}
               </h2>
@@ -95,7 +95,7 @@ export function ShokSandeshPage() {
           <a href={buildWhatsAppUrl(waText)} target="_blank" rel="noreferrer">
             <Button variant="shok"><Share2 className="h-4 w-4" /> Respectful WhatsApp Share</Button>
           </a>
-          <Button variant="secondary" onClick={() => window.print()} className="border-[#CFCBC4] bg-white text-[#222222]">
+          <Button variant="secondary" onClick={() => window.print()} className="border-[#CFCBC4] bg-white text-[#374151]">
             <Printer className="h-4 w-4" /> Print / Save Notice
           </Button>
         </div>
@@ -128,7 +128,7 @@ export function ShokSandeshPage() {
       {visibleNotices.length === 0 ? (
         <div className="rounded-xl border border-[#CFCBC4] bg-white p-7 text-center">
           <Flame className="h-6 w-6 mx-auto text-[#5A5A5A] mb-2.5" />
-          <h2 className="font-display text-lg font-semibold text-[#222222]">
+          <h2 className="font-display text-lg font-semibold text-[#374151]">
             {lang === 'gu' ? 'કોઈ પ્રકાશિત શોક સંદેશ નથી' : 'No Published Notices'}
           </h2>
           <p className="mt-1.5 text-xs sm:text-sm text-[#5A5A5A] max-w-md mx-auto">
@@ -141,13 +141,13 @@ export function ShokSandeshPage() {
             <Link
               key={item.id}
               to={`/shok-sandesh/${item.slug}`}
-              className="block rounded-xl bg-white border border-[#D4D1CC] p-4 sm:p-5 hover:border-[#222222] transition-colors"
+              className="block rounded-xl bg-white border border-[#D4D1CC] p-4 sm:p-5 hover:border-[#6B7280] transition-colors"
             >
               <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                 <Badge tone="shok">Shok Sandesh</Badge>
                 <span className="text-[11px] text-[#5A5A5A]">{formatDate(item.date_of_passing, lang)}</span>
               </div>
-              <h2 className="font-display text-base sm:text-lg font-semibold text-[#222222]">
+              <h2 className="font-display text-base sm:text-lg font-semibold text-[#374151]">
                 {lang === 'gu' && item.deceased_name_gu ? item.deceased_name_gu : item.deceased_name_en}
               </h2>
               <p className="text-sm text-[#5A5A5A] mt-1">

@@ -21,7 +21,7 @@ export function AboutPage() {
           <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#92400E]">
             {lang === 'gu' ? ORG_CONTACT.motto_gu : ORG_CONTACT.motto_en}
           </p>
-          <h1 className="font-display text-xl sm:text-2xl lg:text-[28px] font-semibold text-[#0F172A] leading-[1.18] tracking-[-0.02em]">
+          <h1 className="font-display text-xl sm:text-2xl lg:text-[28px] font-semibold text-[#334155] leading-[1.18] tracking-[-0.02em]">
             {lang === 'gu' ? 'આપણો વારસો, આપણી એકતા' : 'Our Samaj Heritage & Mission'}
           </h1>
           <p className="text-sm sm:text-[15px] text-[#334155] leading-relaxed">
@@ -66,7 +66,7 @@ export function AboutPage() {
         ].map((p) => (
           <div key={p.num} className="space-y-2.5">
             <span className="text-xs font-mono text-[#92400E]">{p.num}</span>
-            <h2 className="font-display text-lg font-semibold text-[#0F172A]">{p.title}</h2>
+            <h2 className="font-display text-lg font-semibold text-[#334155]">{p.title}</h2>
             <p className="text-xs sm:text-sm text-[#334155] leading-relaxed">{p.desc}</p>
           </div>
         ))}
@@ -82,7 +82,7 @@ export function AboutPage() {
         <div className="overflow-x-auto border-t border-[#E2E8F0]">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-[#0F172A]/20 text-xs font-mono uppercase tracking-[0.1em] text-[#334155]">
+              <tr className="border-b border-[#CBD5E1]/20 text-xs font-mono uppercase tracking-[0.1em] text-[#334155]">
                 <th className="py-3 pr-4 w-12">#</th>
                 <th className="py-3 pr-4">Zone</th>
                 <th className="py-3 pr-4 text-right">Families (2022 Book)</th>
@@ -93,18 +93,18 @@ export function AboutPage() {
               {OFFICIAL_ZONES.map((z, i) => (
                 <tr key={z.slug} className="hover:bg-[#F8FAFC]/50 transition-colors">
                   <td className="py-3.5 pr-4 text-xs font-mono text-[#92400E]">{String(i + 1).padStart(2, '0')}</td>
-                  <td className="py-3.5 pr-4 font-medium text-[#0F172A]">
+                  <td className="py-3.5 pr-4 font-medium text-[#334155]">
                     {lang === 'gu' ? z.name_gu : z.name_en}
                   </td>
-                  <td className="py-3.5 pr-3 text-right font-mono text-sm text-[#0F172A] whitespace-nowrap">{z.historical_2022_families}</td>
+                  <td className="py-3.5 pr-3 text-right font-mono text-sm text-[#334155] whitespace-nowrap">{z.historical_2022_families}</td>
                   <td className="py-3.5 text-right font-mono text-sm text-[#475569] whitespace-nowrap">{z.historical_2022_members}</td>
                 </tr>
               ))}
               <tr className="bg-[#F8FAFC] font-semibold">
                 <td className="py-3.5 pr-4" />
-                <td className="py-3.5 pr-4 text-[#0F172A]">Total (Aug 2022 Printed Supplement)</td>
-                <td className="py-3.5 pr-4 text-right font-mono text-sm text-[#0F172A]">{HISTORICAL_2022_SUMMARY.total_families.toLocaleString()}</td>
-                <td className="py-3.5 text-right font-mono text-sm text-[#0F172A]">{HISTORICAL_2022_SUMMARY.total_members.toLocaleString()}</td>
+                <td className="py-3.5 pr-4 text-[#334155]">Total (Aug 2022 Printed Supplement)</td>
+                <td className="py-3.5 pr-4 text-right font-mono text-sm text-[#334155]">{HISTORICAL_2022_SUMMARY.total_families.toLocaleString()}</td>
+                <td className="py-3.5 text-right font-mono text-sm text-[#334155]">{HISTORICAL_2022_SUMMARY.total_members.toLocaleString()}</td>
               </tr>
             </tbody>
           </table>
@@ -124,7 +124,7 @@ export function AboutPage() {
         />
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <Card className="p-4 sm:p-5 space-y-2">
-            <h3 className="font-display text-base sm:text-lg font-semibold text-[#1E3A8A]">
+            <h3 className="font-display text-base sm:text-lg font-semibold text-[#263B8C]">
               {lang === 'gu' ? 'હુમ્મડ જૈન મૂળ' : 'Hummad Jain Roots'}
             </h3>
             <p className="text-sm text-[#334155] leading-relaxed">
@@ -134,7 +134,7 @@ export function AboutPage() {
             </p>
           </Card>
           <Card className="p-4 sm:p-5 space-y-2">
-            <h3 className="font-display text-base sm:text-lg font-semibold text-[#1E3A8A]">
+            <h3 className="font-display text-base sm:text-lg font-semibold text-[#263B8C]">
               {lang === 'gu' ? 'બેતાલીસ (૪૨) ચોખલા પંચ' : 'Betalis (42) Chokhala Panch'}
             </h3>
             <p className="text-sm text-[#334155] leading-relaxed">
@@ -144,7 +144,7 @@ export function AboutPage() {
             </p>
           </Card>
           <Card className="p-4 sm:p-5 space-y-2">
-            <h3 className="font-display text-base sm:text-lg font-semibold text-[#1E3A8A]">
+            <h3 className="font-display text-base sm:text-lg font-semibold text-[#263B8C]">
               {lang === 'gu' ? 'મુમુક્ષુ સમાજ' : 'Mumukshu Samaj'}
             </h3>
             <p className="text-sm text-[#334155] leading-relaxed">
@@ -167,7 +167,7 @@ export function AboutPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {CHAITANYADHAM_CAMPUS.facilities.map((f) => (
             <Card key={f.title_en} className="p-4 sm:p-5 space-y-1.5">
-              <h3 className="font-display text-base font-semibold text-[#0F172A]">
+              <h3 className="font-display text-base font-semibold text-[#334155]">
                 {lang === 'gu' ? f.title_gu : f.title_en}
               </h3>
               <p className="text-xs sm:text-sm text-[#334155] leading-relaxed">
@@ -177,9 +177,9 @@ export function AboutPage() {
           ))}
         </div>
 
-        <Card className="p-4 sm:p-5 bg-[#F1F5F9] border-[#CBD5E1] flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs sm:text-sm text-[#0F172A]">
+        <Card className="p-4 sm:p-5 bg-[#F1F5F9] border-[#CBD5E1] flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs sm:text-sm text-[#334155]">
           <div className="space-y-1.5">
-            <p className="font-semibold text-[#1E3A8A]">
+            <p className="font-semibold text-[#263B8C]">
               {lang === 'gu' ? 'ચૈતન્યધામ સંકુલ કાર્યાલય (ધર્મશાળા/ભોજનાલય સંપર્ક)' : 'Chaitanyadham Campus Office (Stay & Bhojnalay Inquiries)'}
             </p>
             <p className="flex items-start gap-2 text-[#334155]">
@@ -188,10 +188,10 @@ export function AboutPage() {
             </p>
           </div>
           <div className="flex flex-col sm:flex-row gap-3 shrink-0 font-medium">
-            <a href="tel:+919409274139" className="inline-flex items-center gap-1.5 text-[#1E3A8A] hover:underline whitespace-nowrap">
+            <a href="tel:+919409274139" className="inline-flex items-center gap-1.5 text-[#263B8C] hover:underline whitespace-nowrap">
               <Phone className="h-4 w-4" /> {CHAITANYADHAM_CAMPUS.office_phone}
             </a>
-            <a href="mailto:chaitanyadham@gmail.com" className="inline-flex items-center gap-1.5 text-[#1E3A8A] hover:underline whitespace-nowrap">
+            <a href="mailto:chaitanyadham@gmail.com" className="inline-flex items-center gap-1.5 text-[#263B8C] hover:underline whitespace-nowrap">
               <Mail className="h-4 w-4" /> {CHAITANYADHAM_CAMPUS.office_email}
             </a>
           </div>
@@ -213,7 +213,7 @@ export function AboutPage() {
           {GUJARAT_DIGAMBAR_TIRTHS.map((tr) => (
             <Card key={tr.name_en} className="p-4 space-y-1.5">
               <div className="flex items-start justify-between gap-2">
-                <h3 className="font-display text-base font-semibold text-[#0F172A]">
+                <h3 className="font-display text-base font-semibold text-[#334155]">
                   {lang === 'gu' ? tr.name_gu : tr.name_en}
                 </h3>
                 <MapPin className="h-4 w-4 shrink-0 text-[#92400E] mt-1" />

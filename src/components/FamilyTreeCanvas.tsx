@@ -34,8 +34,8 @@ type ViewMode = 'studio' | 'timeline';
 
 const GEN_STYLE = [
   { dot: 'bg-[#C28E36]', badge: 'bg-[#FEF3C7] text-[#92400E] border-[#C28E36]/30', avatar: 'bg-[#FEF3C7] text-[#92400E] ring-[#C28E36]/40', bar: 'bg-[#C28E36]' },
-  { dot: 'bg-[#1E3A8A]', badge: 'bg-[#DBEAFE] text-[#1E3A8A] border-[#1E3A8A]/25', avatar: 'bg-[#DBEAFE] text-[#1E3A8A] ring-[#1E3A8A]/30', bar: 'bg-[#1E3A8A]' },
-  { dot: 'bg-[#0F172A]', badge: 'bg-[#E2E8F0] text-[#0F172A] border-[#CBD5E1]', avatar: 'bg-[#E2E8F0] text-[#0F172A] ring-[#475569]/25', bar: 'bg-[#0F172A]' },
+  { dot: 'bg-[#263B8C]', badge: 'bg-[#DBEAFE] text-[#263B8C] border-[#263B8C]/25', avatar: 'bg-[#DBEAFE] text-[#263B8C] ring-[#263B8C]/30', bar: 'bg-[#263B8C]' },
+  { dot: 'bg-[#263B8C]', badge: 'bg-[#E2E8F0] text-[#334155] border-[#CBD5E1]', avatar: 'bg-[#E2E8F0] text-[#334155] ring-[#475569]/25', bar: 'bg-[#263B8C]' },
   { dot: 'bg-[#475569]', badge: 'bg-[#F1F5F9] text-[#334155] border-[#CBD5E1]', avatar: 'bg-[#F1F5F9] text-[#334155] ring-[#64748B]/25', bar: 'bg-[#475569]' },
 ];
 
@@ -277,7 +277,7 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
             {getInitials(displayName(member))}
           </div>
           <div className="min-w-0 flex-1">
-            <h3 className="font-display text-base font-semibold text-[#0F172A] leading-snug">
+            <h3 className="font-display text-base font-semibold text-[#334155] leading-snug">
               {displayName(member)}
             </h3>
             <p className="text-xs text-[#92400E] font-medium mt-0.5">
@@ -319,7 +319,7 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
         {/* Interactive Clickable Family Connections */}
         <div className="space-y-3 pt-1 border-t border-[#E2E8F0]">
           <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#475569] flex items-center gap-1.5">
-            <Users className="h-3.5 w-3.5 text-[#1E3A8A]" />
+            <Users className="h-3.5 w-3.5 text-[#263B8C]" />
             {lang === 'gu' ? 'જોડાયેલા સભ્યો' : 'Connected Lineage'}
           </p>
 
@@ -332,10 +332,10 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
                     key={p.id}
                     type="button"
                     onClick={() => handleSelectMember(p.id)}
-                    className="w-full text-left rounded-lg border border-[#E2E8F0] hover:border-[#1E3A8A] hover:bg-[#F8FAFC] px-3 py-2 flex items-center justify-between gap-2 text-xs cursor-pointer transition-colors"
+                    className="w-full text-left rounded-lg border border-[#E2E8F0] hover:border-[#263B8C] hover:bg-[#F8FAFC] px-3 py-2 flex items-center justify-between gap-2 text-xs cursor-pointer transition-colors"
                   >
-                    <span className="font-medium text-[#0F172A] truncate">{displayName(p)}</span>
-                    <ArrowUpRight className="h-3.5 w-3.5 text-[#1E3A8A] shrink-0" />
+                    <span className="font-medium text-[#334155] truncate">{displayName(p)}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 text-[#263B8C] shrink-0" />
                   </button>
                 ))}
               </div>
@@ -350,7 +350,7 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
                 onClick={() => handleSelectMember(spouse.id)}
                 className="w-full text-left rounded-lg border border-[#C28E36]/40 bg-[#FEF3C7]/25 hover:border-[#C28E36] px-3 py-2 flex items-center justify-between gap-2 text-xs cursor-pointer transition-colors"
               >
-                <span className="inline-flex items-center gap-1.5 font-medium text-[#0F172A] truncate">
+                <span className="inline-flex items-center gap-1.5 font-medium text-[#334155] truncate">
                   <Heart className="h-3 w-3 fill-[#C28E36] text-[#C28E36] shrink-0" />
                   {displayName(spouse)}
                 </span>
@@ -368,10 +368,10 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
                     key={c.id}
                     type="button"
                     onClick={() => handleSelectMember(c.id)}
-                    className="w-full text-left rounded-lg border border-[#E2E8F0] hover:border-[#1E3A8A] hover:bg-[#F8FAFC] px-3 py-2 flex items-center justify-between gap-2 text-xs cursor-pointer transition-colors"
+                    className="w-full text-left rounded-lg border border-[#E2E8F0] hover:border-[#263B8C] hover:bg-[#F8FAFC] px-3 py-2 flex items-center justify-between gap-2 text-xs cursor-pointer transition-colors"
                   >
-                    <span className="font-medium text-[#0F172A] truncate">{displayName(c)}</span>
-                    <ArrowUpRight className="h-3.5 w-3.5 text-[#1E3A8A] shrink-0" />
+                    <span className="font-medium text-[#334155] truncate">{displayName(c)}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 text-[#263B8C] shrink-0" />
                   </button>
                 ))}
               </div>
@@ -401,7 +401,7 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
               onChange={(e) => setSearch(e.target.value)}
               placeholder={lang === 'gu' ? 'પરિવારના સભ્ય શોધો...' : 'Search member inside tree...'}
               aria-label="Search member inside family tree"
-              className="w-full pl-8 pr-3 py-1 rounded-lg border border-[#CBD5E1] text-xs h-[32px] outline-none focus:border-[#1E3A8A]"
+              className="w-full pl-8 pr-3 py-1 rounded-lg border border-[#CBD5E1] text-xs h-[32px] outline-none focus:border-[#263B8C]"
             />
           </div>
 
@@ -421,7 +421,7 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
                   onClick={() => setViewMode(vm.id)}
                   className={cn(
                     'inline-flex items-center gap-1 rounded-md px-2.5 h-[26px] text-xs font-medium cursor-pointer transition-colors',
-                    active ? 'bg-white text-[#1E3A8A] shadow-sm font-semibold' : 'text-[#475569] hover:text-[#0F172A]'
+                    active ? 'bg-white text-[#263B8C] shadow-sm font-semibold' : 'text-[#475569] hover:text-[#334155]'
                   )}
                 >
                   <Icon className="h-3.5 w-3.5" />
@@ -500,11 +500,11 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
                                 <path
                                   d={`M ${unionX} ${unionY + 9} L ${unionX} ${branchY} L ${cx} ${branchY} L ${cx} ${cy - 3}`}
                                   fill="none"
-                                  stroke={kidActive && selected ? '#1E3A8A' : '#94A3B8'}
+                                  stroke={kidActive && selected ? '#263B8C' : '#94A3B8'}
                                   strokeWidth={kidActive && selected ? 2 : 1.5}
                                   strokeLinejoin="round"
                                 />
-                                <circle cx={cx} cy={cy} r={3.5} fill="#1E3A8A" stroke="#FFFFFF" strokeWidth={1.25} />
+                                <circle cx={cx} cy={cy} r={3.5} fill="#263B8C" stroke="#FFFFFF" strokeWidth={1.25} />
                               </g>
                             );
                           })}
@@ -527,7 +527,7 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
                         return (
                           <g key={`sb-${sb.parentId}-${cid}`} style={{ opacity: isActive ? 1 : 0.22 }}>
                             <path d={`M ${px} ${py} L ${px} ${midY} L ${cx} ${midY} L ${cx} ${cy - 3}`} fill="none" stroke="#64748B" strokeWidth={1.6} strokeLinejoin="round" />
-                            <circle cx={cx} cy={cy} r={3.5} fill="#1E3A8A" stroke="#FFFFFF" strokeWidth={1.25} />
+                            <circle cx={cx} cy={cy} r={3.5} fill="#263B8C" stroke="#FFFFFF" strokeWidth={1.25} />
                           </g>
                         );
                       });
@@ -554,7 +554,7 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
                             type="button"
                             onClick={() => setCollapsed((prev) => ({ ...prev, [u.collapseKey]: !prev[u.collapseKey] }))}
                             style={{ left: unionX, top: leftP.y + CARD_H - 11, transform: 'translateX(-50%)' }}
-                            className="absolute inline-flex items-center gap-0.5 rounded-full bg-white border border-[#CBD5E1] hover:border-[#1E3A8A] text-[#0F172A] px-2 py-0.5 text-[11px] font-semibold shadow-sm cursor-pointer z-10"
+                            className="absolute inline-flex items-center gap-0.5 rounded-full bg-white border border-[#CBD5E1] hover:border-[#263B8C] text-[#334155] px-2 py-0.5 text-[11px] font-semibold shadow-sm cursor-pointer z-10"
                           >
                             {isCol ? <ChevronRight className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
                             <span>{isCol ? '+' : '−'}</span>
@@ -608,7 +608,7 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
                             className={cn(
                               'w-full text-left rounded-xl bg-white overflow-hidden border transition-all cursor-pointer flex flex-col justify-between',
                               isSelected
-                                ? 'border-[#1E3A8A] ring-2 ring-[#1E3A8A]/20 shadow-[0_10px_24px_-10px_rgba(30,58,138,0.28)]'
+                                ? 'border-[#263B8C] ring-2 ring-[#263B8C]/20 shadow-[0_10px_24px_-10px_rgba(30,58,138,0.28)]'
                                 : isMatch
                                 ? 'border-[#C28E36] ring-2 ring-[#C28E36]/30'
                                 : 'border-[#E2E8F0] hover:border-[#94A3B8] shadow-[0_1px_3px_rgba(15,23,42,0.05)]'
@@ -621,14 +621,14 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
                                   {getInitials(displayName(node))}
                                 </div>
                                 <div className="min-w-0 flex-1">
-                                  <p className="font-semibold text-xs text-[#0F172A] leading-tight line-clamp-2">{displayName(node)}</p>
+                                  <p className="font-semibold text-xs text-[#334155] leading-tight line-clamp-2">{displayName(node)}</p>
                                   <p className="text-[11px] text-[#92400E] mt-0.5 truncate">{node.relation_to_head}</p>
                                 </div>
                               </div>
                               <div className="pt-1.5 border-t border-[#F1F5F9] flex items-center justify-between gap-1 text-[11px] text-[#475569]">
                                 <span className="truncate">{node.current_city}</span>
                                 {canShowBlood(node) && (
-                                  <span className="shrink-0 font-mono font-semibold text-[#1E3A8A]">{node.blood_group}</span>
+                                  <span className="shrink-0 font-mono font-semibold text-[#263B8C]">{node.blood_group}</span>
                                 )}
                               </div>
                             </div>
@@ -649,7 +649,7 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
                   <span>{lang === 'gu' ? 'લગ્ન સંબંધ' : 'Spouse'}</span>
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-0.5 w-4 bg-[#1E3A8A] rounded-full" />
+                  <span className="h-0.5 w-4 bg-[#263B8C] rounded-full" />
                   <span>{lang === 'gu' ? 'માતા-પિતા → સંતાન' : 'Lineage'}</span>
                 </span>
               </div>
@@ -678,7 +678,7 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
                 <div key={`tl-${genIdx}`} className="relative space-y-3">
                   <span className={cn('absolute -left-6 sm:-left-8 top-1 h-4 w-4 rounded-full border-2 border-white shadow-sm', pal.dot)} />
                   <div className="flex items-center gap-2">
-                    <h3 className="font-display text-base font-semibold text-[#0F172A]">
+                    <h3 className="font-display text-base font-semibold text-[#334155]">
                       {lang === 'gu' ? `પેઢી ${genIdx + 1}` : `Generation ${genIdx + 1}`}
                     </h3>
                     <span className={cn('rounded-full border px-2 py-0.5 text-xs font-mono font-semibold', pal.badge)}>
@@ -694,7 +694,7 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
                         className={cn(
                           'text-left rounded-xl border p-3.5 transition-all cursor-pointer flex items-center gap-3',
                           selected?.id === node.id
-                            ? 'bg-white border-[#1E3A8A] ring-2 ring-[#1E3A8A]/15'
+                            ? 'bg-white border-[#263B8C] ring-2 ring-[#263B8C]/15'
                             : 'bg-[#F8FAFC] hover:bg-white border-[#E2E8F0] hover:border-[#94A3B8]'
                         )}
                       >
@@ -702,7 +702,7 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
                           {getInitials(displayName(node))}
                         </div>
                         <div className="min-w-0 flex-1">
-                          <p className="font-semibold text-sm text-[#0F172A] truncate">{displayName(node)}</p>
+                          <p className="font-semibold text-sm text-[#334155] truncate">{displayName(node)}</p>
                           <p className="text-xs text-[#92400E] truncate">{node.relation_to_head} · {node.gotra}</p>
                           <p className="text-xs text-[#475569] truncate">{node.native_village} → {node.current_city}</p>
                         </div>

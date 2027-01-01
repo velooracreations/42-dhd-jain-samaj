@@ -38,7 +38,7 @@ export function FamilyPage() {
 
       {/* Digital QR Family Identity Card */}
       <Card className="print-card overflow-hidden border-2 border-[#C28E36]/50">
-        <div className="bg-[#1E3A8A] text-[#FFFFFF] px-5 py-4 flex items-center justify-between gap-3">
+        <div className="bg-[#263B8C] text-[#FFFFFF] px-5 py-4 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <div className="h-12 w-12 rounded-xl bg-white p-0.5 ring-1 ring-[#E7C88B]/70 shrink-0 overflow-hidden shadow-sm">
               <img
@@ -59,10 +59,10 @@ export function FamilyPage() {
         </div>
         <div className="p-4 sm:p-6 flex flex-col sm:flex-row items-center gap-5 bg-[#FFFFFF]">
           <div className="rounded-xl bg-white p-3 border border-[#E2E8F0] shadow-sm shrink-0">
-            <QRCodeSVG value={qrPayload} size={116} fgColor="#1E3A8A" bgColor="#FFFFFF" />
+            <QRCodeSVG value={qrPayload} size={116} fgColor="#263B8C" bgColor="#FFFFFF" />
           </div>
-          <div className="space-y-1.5 text-xs sm:text-sm text-[#0F172A] flex-1">
-            <h3 className="font-display text-lg sm:text-xl font-semibold text-[#1E3A8A]">{family.head_name_en}</h3>
+          <div className="space-y-1.5 text-xs sm:text-sm text-[#334155] flex-1">
+            <h3 className="font-display text-lg sm:text-xl font-semibold text-[#263B8C]">{family.head_name_en}</h3>
             <p><strong>Gotra:</strong> {family.gotra} · <strong>Native Village:</strong> {family.native_village}</p>
             <p><strong>City / Area:</strong> {family.current_city} ({family.sub_area})</p>
             {family.sasara_full_name && (
@@ -77,14 +77,14 @@ export function FamilyPage() {
 
       {/* Family Members List */}
       <Card className="p-4 sm:p-5">
-        <h3 className="font-display text-lg font-semibold text-[#1E3A8A] mb-3 flex items-center gap-2">
+        <h3 className="font-display text-lg font-semibold text-[#263B8C] mb-3 flex items-center gap-2">
           <Users className="h-4 w-4" /> Linked Members ({familyMembers.length})
         </h3>
         <div className="divide-y divide-[#E2E8F0]">
           {familyMembers.map((m) => (
             <div key={m.id} className="py-3 flex flex-wrap items-center justify-between gap-2 text-sm">
               <div>
-                <p className="font-semibold text-[#0F172A]">{m.full_name_en}</p>
+                <p className="font-semibold text-[#334155]">{m.full_name_en}</p>
                 <p className="text-xs text-[#475569]">{m.relation_to_head} · {m.education || '—'} · {m.occupation_type || '—'}</p>
               </div>
               <div className="flex items-center gap-2">

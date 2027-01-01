@@ -45,7 +45,7 @@ export function ScholarshipsPage() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10 items-center">
         <div>
           <Badge tone="gold">Jain Kelvani Mandal & Affiliated Funds</Badge>
-          <h1 className="mt-2 font-display text-xl sm:text-2xl lg:text-[28px] font-semibold text-[#1E3A8A]">
+          <h1 className="mt-2 font-display text-xl sm:text-2xl lg:text-[28px] font-semibold text-[#263B8C]">
             {lang === 'gu' ? 'શિક્ષણ અને શિષ્યવૃત્તિ સહાય' : 'Education & Scholarships'}
           </h1>
           <p className="mt-2.5 text-sm sm:text-[15px] text-[#334155] leading-relaxed">
@@ -71,7 +71,7 @@ export function ScholarshipsPage() {
                 </Badge>
                 <GraduationCap className="h-4 w-4 text-[#92400E]" />
               </div>
-              <h2 className="font-display text-base sm:text-lg font-semibold text-[#0F172A]">
+              <h2 className="font-display text-base sm:text-lg font-semibold text-[#334155]">
                 {lang === 'gu' ? sch.title_gu : sch.title_en}
               </h2>
               <p className="mt-1.5 text-xs sm:text-sm text-[#334155] leading-relaxed">
@@ -104,7 +104,7 @@ export function ScholarshipsPage() {
               .map((a) => (
                 <Card key={a.id} className="p-4 flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <p className="font-semibold text-sm text-[#0F172A]">{a.scholarship_title}</p>
+                    <p className="font-semibold text-sm text-[#334155]">{a.scholarship_title}</p>
                     <p className="text-xs text-[#475569]">{a.applicant_name} · {a.course_name} · {a.academic_year}</p>
                   </div>
                   <Badge tone={a.status === 'approved' ? 'green' : a.status === 'rejected' ? 'red' : 'amber'} className="capitalize">

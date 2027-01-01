@@ -149,8 +149,8 @@ export function GalleryPage() {
                 className={cn(
                   'px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-colors cursor-pointer border min-h-[36px]',
                   active
-                    ? 'bg-[#1E3A8A] text-white border-[#1E3A8A]'
-                    : 'bg-white text-[#334155] border-[#E2E8F0] hover:border-[#1E3A8A] hover:text-[#1E3A8A]'
+                    ? 'bg-[#263B8C] text-white border-[#263B8C]'
+                    : 'bg-white text-[#334155] border-[#E2E8F0] hover:border-[#263B8C] hover:text-[#263B8C]'
                 )}
               >
                 {lang === 'gu' ? c.gu : c.en}
@@ -163,7 +163,7 @@ export function GalleryPage() {
       {/* Count Meta Strip */}
       <div className="flex items-center justify-between text-xs font-mono text-[#475569]">
         <span className="inline-flex items-center gap-1.5">
-          <Images className="h-3.5 w-3.5 text-[#1E3A8A]" />
+          <Images className="h-3.5 w-3.5 text-[#263B8C]" />
           {visible.length} {lang === 'gu' ? 'ફોટા ઉપલબ્ધ' : visible.length === 1 ? 'Photograph' : 'Photographs'}
         </span>
         <span>{lang === 'gu' ? 'મોટો જોવા માટે ફોટા પર ક્લિક કરો' : 'Click any photograph to expand'}</span>
@@ -189,18 +189,18 @@ export function GalleryPage() {
                 decoding="async"
                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
               />
-              <span className="absolute top-2.5 left-2.5 rounded-full bg-[#0F172A]/72 backdrop-blur-md text-white px-2.5 py-0.5 text-[11px] font-medium">
+              <span className="absolute top-2.5 left-2.5 rounded-full bg-[#475569]/72 backdrop-blur-md text-white px-2.5 py-0.5 text-[11px] font-medium">
                 {lang === 'gu' ? item.tag_gu : item.tag_en}
               </span>
               <span
                 aria-hidden="true"
-                className="absolute top-2.5 right-2.5 h-7 w-7 rounded-full bg-white/85 backdrop-blur-md text-[#0F172A] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+                className="absolute top-2.5 right-2.5 h-7 w-7 rounded-full bg-white/85 backdrop-blur-md text-[#334155] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200"
               >
                 <Maximize2 className="h-3.5 w-3.5" />
               </span>
             </div>
             <div className="p-3.5 sm:p-4 flex-1 flex flex-col justify-between gap-1">
-              <h2 className="font-display text-base sm:text-[17px] font-semibold text-[#0F172A] group-hover:text-[#1E3A8A] transition-colors leading-snug">
+              <h2 className="font-display text-base sm:text-[17px] font-semibold text-[#334155] group-hover:text-[#263B8C] transition-colors leading-snug">
                 {lang === 'gu' ? item.title_gu : item.title_en}
               </h2>
               <p className="text-xs sm:text-sm text-[#475569] line-clamp-2 leading-relaxed">
@@ -214,7 +214,7 @@ export function GalleryPage() {
       {/* Fullscreen Keyboard-Navigable Lightbox */}
       {activeItem && selectedIdx !== null && (
         <div
-          className="fixed inset-0 z-50 bg-[#0F172A]/92 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
+          className="fixed inset-0 z-50 bg-[#475569]/92 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
           role="dialog"
           aria-modal="true"
           aria-label={lang === 'gu' ? activeItem.title_gu : activeItem.title_en}
@@ -257,7 +257,7 @@ export function GalleryPage() {
           )}
 
           <div className="max-w-5xl w-full space-y-4" onClick={(e) => e.stopPropagation()}>
-            <div className="rounded-2xl overflow-hidden bg-black/40 border border-white/10">
+            <div className="rounded-2xl overflow-hidden bg-[#4B5563]/40 border border-white/10">
               <img
                 src={activeItem.src}
                 alt={lang === 'gu' ? activeItem.title_gu : activeItem.title_en}

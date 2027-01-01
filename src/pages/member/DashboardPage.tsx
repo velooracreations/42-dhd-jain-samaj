@@ -39,7 +39,7 @@ export function DashboardPage() {
 
   return (
     <div className="max-w-[1440px] 2xl:max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 pt-3 sm:pt-4 pb-8 space-y-5">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl bg-[#1E3A8A] text-[#FFFFFF] p-4 sm:p-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl bg-[#263B8C] text-[#FFFFFF] p-4 sm:p-5">
         <div>
           <h1 className="font-display text-xl sm:text-2xl font-semibold">
             {lang === 'gu' ? `સ્વાગત છે, ${session.full_name}` : `Welcome, ${session.full_name}`}
@@ -70,10 +70,10 @@ export function DashboardPage() {
           return (
             <Link key={c.title} to={c.to}>
               <Card className="p-3.5 sm:p-4 hover:border-[#C28E36] transition-colors h-full">
-                <div className="h-8 w-8 rounded-lg bg-[#1E3A8A]/10 text-[#1E3A8A] flex items-center justify-center mb-2.5">
+                <div className="h-8 w-8 rounded-lg bg-[#263B8C]/10 text-[#263B8C] flex items-center justify-center mb-2.5">
                   <Icon className="h-4 w-4" />
                 </div>
-                <h2 className="text-xs sm:text-sm font-semibold text-[#0F172A] leading-snug">{c.title}</h2>
+                <h2 className="text-xs sm:text-sm font-semibold text-[#334155] leading-snug">{c.title}</h2>
                 <p className="mt-0.5 text-[11px] sm:text-xs text-[#92400E] capitalize">{c.value}</p>
               </Card>
             </Link>
@@ -84,7 +84,7 @@ export function DashboardPage() {
       {/* Notifications */}
       <Card className="p-4 sm:p-5">
         <div className="flex items-center justify-between gap-2 mb-3">
-          <h2 className="font-display text-lg font-semibold text-[#1E3A8A] flex items-center gap-2">
+          <h2 className="font-display text-lg font-semibold text-[#263B8C] flex items-center gap-2">
             <Bell className="h-4 w-4" /> Notifications ({unreadNotifs.length} unread)
           </h2>
         </div>
@@ -95,7 +95,7 @@ export function DashboardPage() {
             {state.notifications.slice(0, 6).map((n) => (
               <div key={n.id} className="py-3 flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <p className="font-medium text-sm text-[#0F172A]">{lang === 'gu' ? n.title_gu : n.title_en}</p>
+                  <p className="font-medium text-sm text-[#334155]">{lang === 'gu' ? n.title_gu : n.title_en}</p>
                   <p className="text-xs text-[#475569]">{lang === 'gu' ? n.body_gu : n.body_en}</p>
                 </div>
                 {!n.is_read && (

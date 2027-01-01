@@ -109,7 +109,7 @@ export interface Invitation {
   slug: string;
   title_en: string;
   title_gu?: string;
-  category: 'marriage' | 'engagement' | 'birthday' | 'anniversary' | 'religious' | 'housewarming' | 'community_gathering' | 'other';
+  category: 'marriage' | 'engagement' | 'birthday' | 'baby_shower' | 'anniversary' | 'religious' | 'housewarming' | 'community_gathering' | 'other';
   host_name: string;
   family_code?: string;
   description_en: string;
