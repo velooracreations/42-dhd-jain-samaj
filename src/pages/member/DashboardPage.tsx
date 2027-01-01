@@ -200,10 +200,17 @@ export function DashboardPage() {
           <div className="divide-y divide-[#E2E8F0]">
             {state.notifications.slice(0, 6).map((n) => (
               <div key={n.id} className="py-3 flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <p className="font-medium text-sm text-[#334155]">{isGu ? n.title_gu : n.title_en}</p>
-                  <p className="text-xs text-[#475569]">{isGu ? n.body_gu : n.body_en}</p>
-                </div>
+                {n.action_url ? (
+                  <Link to={n.action_url} className="min-w-0 flex-1 group">
+                    <p className="font-medium text-sm text-[#263B8C] group-hover:underline">{isGu ? n.title_gu : n.title_en}</p>
+                    <p className="text-xs text-[#475569]">{isGu ? n.body_gu : n.body_en}</p>
+                  </Link>
+                ) : (
+                  <div className="min-w-0 flex-1">
+                    <p className="font-medium text-sm text-[#334155]">{isGu ? n.title_gu : n.title_en}</p>
+                    <p className="text-xs text-[#475569]">{isGu ? n.body_gu : n.body_en}</p>
+                  </div>
+                )}
                 {!n.is_read && (
                   <Button size="sm" variant="ghost" onClick={() => markNotificationRead(n.id)}>
                     {isGu ? 'વાંચેલું કરો' : 'Mark Read'}

@@ -466,12 +466,44 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   };
 
   const updateInvitationStatus = (id: string, status: Invitation['status']) => {
-    setState((prev) => ({
-      ...prev,
-      invitations: prev.invitations.map((i) => (i.id === id ? { ...i, status } : i)),
-      auditLogs: pushAudit(prev, 'INVITATION_STATUS', id, `Invitation marked ${status}`),
-    }));
-    notify(`Invitation status updated to ${status}.`);
+    let notifiedCount = 0;
+    setState((prev) => {
+      const target = prev.invitations.find((i) => i.id === id);
+      const isFreshApproval = Boolean(target && status === 'approved' && target.status !== 'approved');
+      const allowFanout = prev.userSettings.notificationCategories?.invitation !== false;
+      const nextNotifications =
+        isFreshApproval && target && allowFanout
+          ? pushNotif(
+              prev,
+              prev.session?.user_id || 'broadcast',
+              'invitation',
+              `New Invitation: ${target.title_en}`,
+              `નવું આમંત્રણ: ${target.title_gu || target.title_en}`,
+              `From ${target.host_name} · ${target.event_date} · ${target.venue}`,
+              `${target.host_name} પરિવાર તરફથી · ${target.event_date} · ${target.venue}`,
+              `/invitations/${target.slug}`
+            )
+          : prev.notifications;
+      if (isFreshApproval && allowFanout) notifiedCount = 1;
+      return {
+        ...prev,
+        invitations: prev.invitations.map((i) => (i.id === id ? { ...i, status } : i)),
+        notifications: nextNotifications,
+        auditLogs: pushAudit(
+          prev,
+          'INVITATION_STATUS',
+          id,
+          isFreshApproval
+            ? `Invitation approved & fanned out to opted-in in-portal members`
+            : `Invitation marked ${status}`
+        ),
+      };
+    });
+    notify(
+      notifiedCount > 0
+        ? 'Invitation approved & in-portal notification fanned out to members.'
+        : `Invitation status updated to ${status}.`
+    );
   };
 
   const rsvpInvitation: AppContextValue['rsvpInvitation'] = (id, rsvp) => {
@@ -500,12 +532,44 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   };
 
   const updateShokStatus = (id: string, status: ShokSandesh['status']) => {
-    setState((prev) => ({
-      ...prev,
-      shokSandesh: prev.shokSandesh.map((s) => (s.id === id ? { ...s, status } : s)),
-      auditLogs: pushAudit(prev, 'SHOK_STATUS', id, `Shok Sandesh marked ${status}`),
-    }));
-    notify(`Shok Sandesh updated to ${status}.`);
+    let fannedOut = false;
+    setState((prev) => {
+      const target = prev.shokSandesh.find((s) => s.id === id);
+      const isFreshApproval = Boolean(target && status === 'approved' && target.status !== 'approved');
+      const allowFanout = prev.userSettings.notificationCategories?.death_notice !== false;
+      const nextNotifications =
+        isFreshApproval && target && allowFanout
+          ? pushNotif(
+              prev,
+              prev.session?.user_id || 'broadcast',
+              'death_notice',
+              `Shok Sandesh: ${target.deceased_name_en}`,
+              `શોક સંદેશ: ${target.deceased_name_gu || target.deceased_name_en}`,
+              `${target.family_name} · Passing: ${target.date_of_passing}`,
+              `${target.family_name} · દુઃખદ અવસાન: ${target.date_of_passing}`,
+              `/shok-sandesh/${target.slug}`
+            )
+          : prev.notifications;
+      if (isFreshApproval && allowFanout) fannedOut = true;
+      return {
+        ...prev,
+        shokSandesh: prev.shokSandesh.map((s) => (s.id === id ? { ...s, status } : s)),
+        notifications: nextNotifications,
+        auditLogs: pushAudit(
+          prev,
+          'SHOK_STATUS',
+          id,
+          isFreshApproval
+            ? `Shok Sandesh approved & fanned out to opted-in in-portal members`
+            : `Shok Sandesh marked ${status}`
+        ),
+      };
+    });
+    notify(
+      fannedOut
+        ? 'Shok Sandesh verified & dignified in-portal notification sent.'
+        : `Shok Sandesh updated to ${status}.`
+    );
   };
 
   const submitMatrimonial: AppContextValue['submitMatrimonial'] = (p) => {
@@ -607,12 +671,35 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       id: `evt-${Date.now()}`,
       registered_user_ids: [],
     };
-    setState((prev) => ({
-      ...prev,
-      events: [entry, ...prev.events],
-      auditLogs: pushAudit(prev, 'EVENT_CREATE', entry.slug, `Created event: ${entry.title_en}`),
-    }));
-    notify('Event published to community calendar.');
+    setState((prev) => {
+      const allowFanout =
+        entry.status === 'published' && prev.userSettings.notificationCategories?.event !== false;
+      return {
+        ...prev,
+        events: [entry, ...prev.events],
+        notifications: allowFanout
+          ? pushNotif(
+              prev,
+              prev.session?.user_id || 'broadcast',
+              'event',
+              `New Event: ${entry.title_en}`,
+              `નવો કાર્યક્રમ: ${entry.title_gu || entry.title_en}`,
+              `${entry.event_date} · ${entry.venue}`,
+              `${entry.event_date} · ${entry.venue}`,
+              '/events'
+            )
+          : prev.notifications,
+        auditLogs: pushAudit(
+          prev,
+          'EVENT_CREATE',
+          entry.slug,
+          allowFanout
+            ? `Published event & fanned out in-portal notification: ${entry.title_en}`
+            : `Created event: ${entry.title_en}`
+        ),
+      };
+    });
+    notify('Event published & in-portal notification fanned out to members.');
   };
 
   const deleteEvent = (id: string) => {
