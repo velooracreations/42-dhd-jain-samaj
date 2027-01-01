@@ -191,42 +191,78 @@ def ocr_page_with_gemini(image_path: Path, model_name: str, api_key: str) -> dic
 
 def infer_family_edges(members: list[dict[str, Any]]) -> list[tuple[int, int, str]]:
     """
-    Infers directed family tree edges (idx_a, idx_b, relation) within one family block.
-    relation: 'spouse' | 'parent_child'
+    Infers accurate multi-generation (up to 4-gen!) family tree edges
+    (idx_a, idx_b, relation) within one Vastipatrak family block.
+    Handles real Gujarati Vastipatrak ordering such as:
+      Head -> Spouse -> Son -> DIL -> Grandson -> DIL -> Great-Granddaughter
     """
     edges: list[tuple[int, int, str]] = []
-    heads = [i for i, m in enumerate(members) if m.get("relation_role") == "head"]
-    spouses = [i for i, m in enumerate(members) if m.get("relation_role") == "spouse"]
-    parents = [i for i, m in enumerate(members) if m.get("relation_role") in ("father", "mother")]
-    sons = [i for i, m in enumerate(members) if m.get("relation_role") == "son"]
-    daughters = [i for i, m in enumerate(members) if m.get("relation_role") == "daughter"]
-    dils = [i for i, m in enumerate(members) if m.get("relation_role") == "daughter_in_law"]
-    grandchildren = [i for i, m in enumerate(members) if m.get("relation_role") in ("grandson", "granddaughter")]
+    seen: set[tuple[int, int, str]] = set()
 
+    def add(a: int, b: int, rel: str) -> None:
+        if a < 0 or b < 0 or a == b:
+            return
+        key = (a, b, rel)
+        if key not in seen:
+            seen.add(key)
+            edges.append(key)
+
+    heads = [i for i, m in enumerate(members) if m.get("relation_role") == "head"]
     head_idx = heads[0] if heads else (0 if members else -1)
     if head_idx == -1:
         return edges
 
+    spouses = [i for i, m in enumerate(members) if m.get("relation_role") == "spouse"]
+    primary_spouse = spouses[0] if spouses else -1
     for sp in spouses:
-        edges.append((head_idx, sp, "spouse"))
-    for p in parents:
-        edges.append((p, head_idx, "parent_child"))
-    for ch in sons + daughters:
-        edges.append((head_idx, ch, "parent_child"))
-        if spouses:
-            edges.append((spouses[0], ch, "parent_child"))
+        add(head_idx, sp, "spouse")
 
-    # Pair sons & daughters-in-law sequentially when counts align
-    for idx, dil in enumerate(dils):
-        if idx < len(sons):
-            edges.append((sons[idx], dil, "spouse"))
+    last_son = -1
+    last_son_spouse = -1
+    last_grandson = -1
+    last_grandson_spouse = -1
 
-    # Connect grandchildren to primary son/daughter-in-law when unambiguous (or single son)
-    if len(sons) == 1:
-        for gc in grandchildren:
-            edges.append((sons[0], gc, "parent_child"))
-            if dils:
-                edges.append((dils[0], gc, "parent_child"))
+    for i, m in enumerate(members):
+        role = m.get("relation_role", "other")
+        if role in ("father", "mother"):
+            add(i, head_idx, "parent_child")
+        elif role in ("son", "daughter"):
+            add(head_idx, i, "parent_child")
+            if primary_spouse != -1:
+                add(primary_spouse, i, "parent_child")
+            if role == "son":
+                last_son = i
+                last_son_spouse = -1
+        elif role == "daughter_in_law":
+            # Pair with immediately preceding row if it was a grandson or son
+            prev_role = members[i - 1].get("relation_role") if i > 0 else None
+            if prev_role == "grandson":
+                add(i - 1, i, "spouse")
+                last_grandson = i - 1
+                last_grandson_spouse = i
+            elif prev_role == "son":
+                add(i - 1, i, "spouse")
+                last_son = i - 1
+                last_son_spouse = i
+            elif last_grandson != -1 and last_grandson_spouse == -1:
+                add(last_grandson, i, "spouse")
+                last_grandson_spouse = i
+            elif last_son != -1:
+                add(last_son, i, "spouse")
+                last_son_spouse = i
+        elif role in ("grandson", "granddaughter"):
+            # If a grandson + spouse pair already preceded this row, link as 4th-gen child!
+            if last_grandson != -1 and last_grandson_spouse != -1 and i > last_grandson_spouse:
+                add(last_grandson, i, "parent_child")
+                add(last_grandson_spouse, i, "parent_child")
+            elif last_son != -1:
+                add(last_son, i, "parent_child")
+                if last_son_spouse != -1:
+                    add(last_son_spouse, i, "parent_child")
+            if role == "grandson":
+                last_grandson = i
+                last_grandson_spouse = -1
+
     return edges
 
 

@@ -274,22 +274,18 @@ export function AdminDashboardPage() {
       };
     });
 
-    // Auto-build multi-generation Family Tree edges per family group (staged as pending!)
+    // Auto-build accurate multi-generation (up to 4-gen!) Family Tree edges per family group (staged as pending!)
     const inferredEdges: FamilyRelationship[] = [];
+    const seenEdges = new Set<string>();
     byFamily.forEach((group, famCode) => {
-      const heads = group.filter((g) => g.role === 'head');
-      const spouses = group.filter((g) => g.role === 'spouse');
-      const parents = group.filter((g) => g.role === 'father' || g.role === 'mother');
-      const sons = group.filter((g) => g.role === 'son');
-      const daughters = group.filter((g) => g.role === 'daughter');
-      const dils = group.filter((g) => g.role === 'daughter_in_law');
-      const grandchildren = group.filter((g) => g.role === 'grandson' || g.role === 'granddaughter');
-
-      const head = heads[0] || group[0];
+      const head = group.find((g) => g.role === 'head') || group[0];
       if (!head) return;
 
       const pushEdge = (a: string, b: string, relation: FamilyRelationship['relation']) => {
-        if (a === b) return;
+        if (!a || !b || a === b) return;
+        const k = `${a}|${b}|${relation}`;
+        if (seenEdges.has(k)) return;
+        seenEdges.add(k);
         inferredEdges.push({
           id: `rel-imp-${famCode}-${inferredEdges.length}-${ts.toString(36)}`,
           person_a_id: a,
@@ -299,21 +295,56 @@ export function AdminDashboardPage() {
         });
       };
 
+      const spouses = group.filter((g) => g.role === 'spouse');
+      const primarySpouse = spouses[0];
       spouses.forEach((sp) => pushEdge(head.memberId, sp.memberId, 'spouse'));
-      parents.forEach((p) => pushEdge(p.memberId, head.memberId, 'parent_child'));
-      [...sons, ...daughters].forEach((ch) => {
-        pushEdge(head.memberId, ch.memberId, 'parent_child');
-        if (spouses[0]) pushEdge(spouses[0].memberId, ch.memberId, 'parent_child');
+
+      let lastSon = '';
+      let lastSonSpouse = '';
+      let lastGrandson = '';
+      let lastGrandsonSpouse = '';
+
+      group.forEach((g, idx) => {
+        if (g.role === 'father' || g.role === 'mother') {
+          pushEdge(g.memberId, head.memberId, 'parent_child');
+        } else if (g.role === 'son' || g.role === 'daughter') {
+          pushEdge(head.memberId, g.memberId, 'parent_child');
+          if (primarySpouse) pushEdge(primarySpouse.memberId, g.memberId, 'parent_child');
+          if (g.role === 'son') {
+            lastSon = g.memberId;
+            lastSonSpouse = '';
+          }
+        } else if (g.role === 'daughter_in_law') {
+          const prev = idx > 0 ? group[idx - 1] : undefined;
+          if (prev?.role === 'grandson') {
+            pushEdge(prev.memberId, g.memberId, 'spouse');
+            lastGrandson = prev.memberId;
+            lastGrandsonSpouse = g.memberId;
+          } else if (prev?.role === 'son') {
+            pushEdge(prev.memberId, g.memberId, 'spouse');
+            lastSon = prev.memberId;
+            lastSonSpouse = g.memberId;
+          } else if (lastGrandson && !lastGrandsonSpouse) {
+            pushEdge(lastGrandson, g.memberId, 'spouse');
+            lastGrandsonSpouse = g.memberId;
+          } else if (lastSon) {
+            pushEdge(lastSon, g.memberId, 'spouse');
+            lastSonSpouse = g.memberId;
+          }
+        } else if (g.role === 'grandson' || g.role === 'granddaughter') {
+          if (lastGrandson && lastGrandsonSpouse) {
+            pushEdge(lastGrandson, g.memberId, 'parent_child');
+            pushEdge(lastGrandsonSpouse, g.memberId, 'parent_child');
+          } else if (lastSon) {
+            pushEdge(lastSon, g.memberId, 'parent_child');
+            if (lastSonSpouse) pushEdge(lastSonSpouse, g.memberId, 'parent_child');
+          }
+          if (g.role === 'grandson') {
+            lastGrandson = g.memberId;
+            lastGrandsonSpouse = '';
+          }
+        }
       });
-      dils.forEach((dil, i) => {
-        if (sons[i]) pushEdge(sons[i].memberId, dil.memberId, 'spouse');
-      });
-      if (sons.length === 1) {
-        grandchildren.forEach((gc) => {
-          pushEdge(sons[0].memberId, gc.memberId, 'parent_child');
-          if (dils[0]) pushEdge(dils[0].memberId, gc.memberId, 'parent_child');
-        });
-      }
     });
 
     importBulkMembers(created, Array.from(famMap.values()), inferredEdges);
