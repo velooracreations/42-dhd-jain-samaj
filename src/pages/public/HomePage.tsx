@@ -95,7 +95,7 @@ export function HomePage() {
         aria-label="Temple photo showcase"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
-        className="relative w-full min-h-[56svh] sm:min-h-[62svh] md:min-h-[60svh] lg:h-[82svh] lg:min-h-[520px] lg:max-h-[780px] overflow-hidden bg-[#E2E8F0]"
+        className="relative w-full h-[100svh] min-h-[480px] overflow-hidden bg-[#E2E8F0]"
       >
         {HERO_SLIDES.map((slide, idx) => {
           const active = idx === slideIdx;
@@ -138,7 +138,7 @@ export function HomePage() {
           <ChevronRight className="h-4 w-4" />
         </button>
 
-        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 rounded-full bg-white/70 backdrop-blur-md px-3 py-1.5 border border-white/80 shadow-sm">
+        <div className="absolute bottom-24 lg:bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 rounded-full bg-white/70 backdrop-blur-md px-3 py-1.5 border border-white/80 shadow-sm">
           {HERO_SLIDES.map((slide, idx) => (
             <button
               key={slide.src}
