@@ -46,7 +46,12 @@ interface AppContextValue {
   loginSandbox: (role: AppRole, email?: string, fullName?: string) => void;
   loginWithSupabase: (email: string, password: string) => Promise<{ ok: boolean; message: string; role?: AppRole }>;
   loginWithGoogle: () => Promise<{ ok: boolean; message: string }>;
-  registerWithSupabase: (email: string, password: string, fullName: string) => Promise<{ ok: boolean; message: string; needsEmailConfirm?: boolean }>;
+  registerWithSupabase: (
+    email: string,
+    password: string,
+    fullName: string,
+    meta?: Record<string, string | boolean | undefined>
+  ) => Promise<{ ok: boolean; message: string; needsEmailConfirm?: boolean }>;
   resetPassword: (email: string) => Promise<{ ok: boolean; message: string }>;
   registerMember: (data: {
     fullName: string;
@@ -530,14 +535,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  const registerWithSupabase = async (email: string, password: string, fullName: string) => {
+  const registerWithSupabase: AppContextValue['registerWithSupabase'] = async (email, password, fullName, meta) => {
     if (!supabase) return { ok: false, message: 'Supabase client is not configured.' };
     try {
       const { data, error } = await supabase.auth.signUp({
         email,
         password,
         options: {
-          data: { full_name: fullName },
+          data: { full_name: fullName, ...(meta || {}) },
           emailRedirectTo: `${window.location.origin}/verify`,
         },
       });

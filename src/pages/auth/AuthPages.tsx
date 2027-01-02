@@ -472,7 +472,21 @@ export function RegisterPage() {
       }
     }
 
-    const res = await registerWithSupabase(form.email.trim(), form.password, form.fullName.trim());
+    const res = await registerWithSupabase(form.email.trim(), form.password, form.fullName.trim(), {
+      mobile: form.mobile.trim(),
+      dob: form.dob,
+      gender: form.gender,
+      father_name: form.fatherName.trim(),
+      mother_name: form.motherName.trim(),
+      native_village: form.nativeVillage.trim(),
+      current_city: form.currentCity.trim(),
+      zone_slug: form.zoneSlug,
+      gotra: form.gotra,
+      family_code: familyMode === 'existing' ? form.familyCode.trim().toUpperCase() : '',
+      address: combinedAddress,
+      is_minor: isMinorDetected,
+      guardian_consent: isMinorDetected ? form.guardianConsent : true,
+    });
     setLoading(false);
 
     if (!res.ok) {

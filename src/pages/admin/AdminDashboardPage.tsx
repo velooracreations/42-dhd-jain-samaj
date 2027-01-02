@@ -27,6 +27,33 @@ import { computeDuplicateScore, slugify } from '@/lib/utils';
 import type { AppRole, FamilyRecord, FamilyRelationship, MemberProfile, SamajEvent } from '@/lib/types';
 import { Badge, Button, Card, Input, SectionHeading, Select, Textarea } from '@/components/ui/Primitives';
 
+interface OnboardingStats {
+  total_portal_users: number;
+  approved_portal_users: number;
+  pending_approvals: number;
+  rejected_members: number;
+  email_unconfirmed_users: number;
+  verified_directory_members: number;
+  verified_families: number;
+}
+
+interface PortalRegistration {
+  member_id: string;
+  user_id: string | null;
+  member_code: string;
+  family_code: string;
+  full_name_en: string;
+  email: string;
+  mobile_number: string;
+  native_village: string;
+  current_city: string;
+  father_name: string;
+  status: 'pending' | 'verified' | 'rejected' | 'suspended' | 'deceased';
+  role_code: string;
+  email_confirmed: boolean;
+  created_at: string;
+}
+
 interface StagedRow {
   fullName: string;
   fullNameGu: string;
@@ -138,6 +165,109 @@ export function AdminDashboardPage() {
   >([]);
   const [auditLoading, setAuditLoading] = useState(false);
 
+  const [onboardingStats, setOnboardingStats] = useState<OnboardingStats | null>(null);
+  const [registrations, setRegistrations] = useState<PortalRegistration[]>([]);
+  const [regFilter, setRegFilter] = useState<'pending' | 'verified' | 'rejected' | 'all'>('pending');
+  const [regLoading, setRegLoading] = useState(false);
+  const [regError, setRegError] = useState('');
+  const [actingMemberId, setActingMemberId] = useState<string | null>(null);
+  const [confirmingUserId, setConfirmingUserId] = useState<string | null>(null);
+
+  const loadOnboardingData = async () => {
+    if (!supabase || !canApprove || !state.session || state.session.is_sandbox) return;
+    setRegLoading(true);
+    setRegError('');
+    try {
+      const [statsRes, listRes] = await Promise.all([
+        supabase.rpc('admin_get_onboarding_stats'),
+        supabase.rpc('admin_list_member_registrations'),
+      ]);
+      if (!statsRes.error && statsRes.data && typeof statsRes.data === 'object') {
+        const d = statsRes.data as Record<string, unknown>;
+        setOnboardingStats({
+          total_portal_users: Number(d.total_portal_users ?? 0),
+          approved_portal_users: Number(d.approved_portal_users ?? 0),
+          pending_approvals: Number(d.pending_approvals ?? 0),
+          rejected_members: Number(d.rejected_members ?? 0),
+          email_unconfirmed_users: Number(d.email_unconfirmed_users ?? 0),
+          verified_directory_members: Number(d.verified_directory_members ?? 0),
+          verified_families: Number(d.verified_families ?? 0),
+        });
+      }
+      if (listRes.error) {
+        setRegError(
+          lang === 'gu'
+            ? 'સ્ટાન્ડર્ડ ઓનબોર્ડિંગ RPC મળ્યો નથી. કૃપા કરીને એકવાર Supabase SQL Editor માં supabase/standard_onboarding_pipeline.sql ચલાવો.'
+            : `${listRes.error.message} — Run supabase/standard_onboarding_pipeline.sql once in Supabase SQL Editor to enable automated onboarding.`
+        );
+        setRegistrations([]);
+      } else {
+        setRegistrations((Array.isArray(listRes.data) ? listRes.data : []) as PortalRegistration[]);
+      }
+    } catch (e) {
+      setRegError(e instanceof Error ? e.message : 'Unable to load registration queue.');
+    } finally {
+      setRegLoading(false);
+    }
+  };
+
+  const handleRegistrationDecision = async (
+    memberId: string,
+    fullName: string,
+    decision: 'approve' | 'reject'
+  ) => {
+    if (!supabase) return;
+    setActingMemberId(memberId);
+    try {
+      const { error } = await supabase.rpc('admin_approve_or_reject_member', {
+        p_member_id: memberId,
+        p_decision: decision,
+      });
+      if (error) {
+        notify(error.message || 'Unable to update registration status.', 'error');
+      } else {
+        notify(
+          decision === 'approve'
+            ? lang === 'gu'
+              ? `${fullName} નું સભ્યપદ મંજૂર થયું અને ઈમેઈલ કન્ફર્મ થઈ ગયો.`
+              : `Approved ${fullName}. Email confirmed and verified access enabled.`
+            : lang === 'gu'
+            ? `${fullName} ની નોંધણી નામંજૂર કરવામાં આવી.`
+            : `Rejected registration for ${fullName}.`
+        );
+        await loadOnboardingData();
+        if (canImportOrBank) {
+          void loadPortalUsers();
+          void loadLiveAuditLogs();
+        }
+      }
+    } finally {
+      setActingMemberId(null);
+    }
+  };
+
+  const handleConfirmEmail = async (userId: string, email: string) => {
+    if (!supabase) return;
+    setConfirmingUserId(userId);
+    try {
+      const { error } = await supabase.rpc('admin_confirm_user_email', {
+        p_user_id: userId,
+      });
+      if (error) {
+        notify(error.message || 'Unable to confirm email.', 'error');
+      } else {
+        notify(
+          lang === 'gu'
+            ? `${email} નો ઈમેઈલ કન્ફર્મ થયો. હવે તેઓ લૉગિન કરી શકે છે.`
+            : `Confirmed email for ${email}. They can now sign in.`
+        );
+        await loadOnboardingData();
+      }
+    } finally {
+      setConfirmingUserId(null);
+    }
+  };
+
   const loadLiveAuditLogs = async () => {
     if (!supabase || !state.session || state.session.is_sandbox) return;
     setAuditLoading(true);
@@ -198,13 +328,22 @@ export function AdminDashboardPage() {
   };
 
   useEffect(() => {
+    if (canApprove && state.session && !state.session.is_sandbox) {
+      void loadOnboardingData();
+    }
+  }, [canApprove, state.session?.user_id, state.session?.is_sandbox]);
+
+  useEffect(() => {
+    if (tab === 'approvals' && canApprove && state.session && !state.session.is_sandbox) {
+      void loadOnboardingData();
+    }
     if (tab === 'roles' && canImportOrBank) {
       void loadPortalUsers();
     }
     if (tab === 'audit' && canImportOrBank) {
       void loadLiveAuditLogs();
     }
-  }, [tab, canImportOrBank]);
+  }, [tab, canApprove, canImportOrBank, state.session?.is_sandbox]);
 
   const handleSaveRole = async (targetUserId: string, targetEmail: string) => {
     const nextRole = roleDrafts[targetUserId];
@@ -555,8 +694,16 @@ export function AdminDashboardPage() {
     setEventForm({ ...eventForm, title_en: '', title_gu: '', description_en: '', event_date: '', venue: '' });
   };
 
+  const isLiveSession = Boolean(supabase && state.session && !state.session.is_sandbox);
+  const filteredRegistrations = registrations.filter((r) =>
+    regFilter === 'all' ? true : r.status === regFilter
+  );
+  const effectivePendingMembersCount = onboardingStats
+    ? onboardingStats.pending_approvals
+    : pendingMembers.length;
+
   const totalPending =
-    pendingMembers.length +
+    effectivePendingMembersCount +
     pendingRels.length +
     pendingInv.length +
     pendingShok.length +
@@ -574,7 +721,7 @@ export function AdminDashboardPage() {
           eyebrow={`Owner: 42jainsetu@gmail.com · Role: ${role.replace('_', ' ')} · DB: ${state.dbStatus.toUpperCase()}`}
           title={lang === 'gu' ? 'એડમિનિસ્ટ્રેટર કંટ્રોલ પેનલ' : 'Administrator Control Panel'}
         />
-        {canImportOrBank && (
+        {canImportOrBank && state.session?.is_sandbox && (
           <div className="flex flex-wrap gap-2">
             <Button size="sm" variant="gold" onClick={loadSandboxPreviewData}>
               <Database className="h-4 w-4" /> Load [TEST] Data
@@ -620,18 +767,74 @@ export function AdminDashboardPage() {
 
       {tab === 'overview' && (
         <div className="space-y-6">
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {[
-              { label: liveCounts ? 'Members (Live)' : 'Members', val: (liveCounts ? liveCounts.members : state.members.length).toLocaleString() },
-              { label: liveCounts ? 'Families (Live)' : 'Families', val: (liveCounts ? liveCounts.families : state.families.length).toLocaleString() },
-              { label: 'Pending Reg', val: pendingMembers.length },
-              { label: 'Pending Invitations', val: pendingInv.length },
-              { label: 'Pending Shok', val: pendingShok.length },
-              { label: 'Flagged Profiles', val: pendingReports.length },
+              {
+                label: lang === 'gu' ? 'કુલ સભ્યો (લાઇવ)' : liveCounts || onboardingStats ? 'Members (Live)' : 'Members',
+                val: (onboardingStats?.verified_directory_members ?? liveCounts?.members ?? state.members.length).toLocaleString(),
+                tone: 'text-[#263B8C]',
+              },
+              {
+                label: lang === 'gu' ? 'કુલ પરિવારો (લાઇવ)' : liveCounts || onboardingStats ? 'Families (Live)' : 'Families',
+                val: (onboardingStats?.verified_families ?? liveCounts?.families ?? state.families.length).toLocaleString(),
+                tone: 'text-[#263B8C]',
+              },
+              {
+                label: lang === 'gu' ? 'મંજૂરી બાકી' : 'Pending Approvals',
+                val: effectivePendingMembersCount.toLocaleString(),
+                tone: effectivePendingMembersCount > 0 ? 'text-[#B45309]' : 'text-[#263B8C]',
+                onClick: canApprove
+                  ? () => {
+                      setRegFilter('pending');
+                      setTab('approvals');
+                    }
+                  : undefined,
+              },
+              {
+                label: lang === 'gu' ? 'મંજૂર પોર્ટલ યુઝર્સ' : 'Approved Portal Users',
+                val: onboardingStats ? onboardingStats.approved_portal_users.toLocaleString() : '—',
+                tone: 'text-[#166534]',
+                onClick: canApprove
+                  ? () => {
+                      setRegFilter('verified');
+                      setTab('approvals');
+                    }
+                  : undefined,
+              },
+              {
+                label: lang === 'gu' ? 'ઈમેઈલ અકન્ફર્મ' : 'Email Unconfirmed',
+                val: onboardingStats ? onboardingStats.email_unconfirmed_users.toLocaleString() : '—',
+                tone: onboardingStats && onboardingStats.email_unconfirmed_users > 0 ? 'text-[#B45309]' : 'text-[#334155]',
+                onClick: canApprove
+                  ? () => {
+                      setRegFilter('all');
+                      setTab('approvals');
+                    }
+                  : undefined,
+              },
+              {
+                label: lang === 'gu' ? 'આમંત્રણ બાકી' : 'Pending Invitations',
+                val: pendingInv.length,
+                tone: 'text-[#263B8C]',
+              },
+              {
+                label: lang === 'gu' ? 'શોક સંદેશ બાકી' : 'Pending Shok',
+                val: pendingShok.length,
+                tone: 'text-[#263B8C]',
+              },
+              {
+                label: lang === 'gu' ? 'ફ્લેગ કરેલ પ્રોફાઇલ' : 'Flagged Profiles',
+                val: pendingReports.length,
+                tone: pendingReports.length > 0 ? 'text-[#B91C1C]' : 'text-[#263B8C]',
+              },
             ].map((k) => (
-              <Card key={k.label} className="p-3.5 sm:p-4">
+              <Card
+                key={k.label}
+                className={`p-3.5 sm:p-4 ${k.onClick ? 'cursor-pointer hover:border-[#263B8C]/40 transition-colors' : ''}`}
+                onClick={k.onClick}
+              >
                 <p className="text-[11px] text-[#475569]">{k.label}</p>
-                <p className="mt-0.5 font-display text-xl sm:text-2xl font-bold text-[#263B8C]">{k.val}</p>
+                <p className={`mt-0.5 font-display text-xl sm:text-2xl font-bold ${k.tone}`}>{k.val}</p>
               </Card>
             ))}
           </div>
@@ -673,18 +876,222 @@ export function AdminDashboardPage() {
 
       {tab === 'approvals' && canApprove && (
         <div className="space-y-6">
-          <Card className="p-4 sm:p-5 space-y-3">
-            <h2 className="font-display text-lg font-semibold text-[#263B8C] flex items-center gap-2"><Users className="h-5 w-5" /> Pending Members ({pendingMembers.length})</h2>
-            {pendingMembers.length === 0 ? <p className="text-sm text-[#475569]">All clear.</p> : pendingMembers.map((m) => (
-              <div key={m.id} className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E2E8F0] pt-3 text-sm">
-                <div><strong>{m.full_name_en}</strong> · {m.native_village} → {m.current_city}</div>
-                <div className="flex gap-2">
-                  <Button size="sm" onClick={() => updateMemberStatus(m.id, 'verified')}><Check className="h-4 w-4" /> Approve</Button>
-                  <Button size="sm" variant="danger" onClick={() => updateMemberStatus(m.id, 'rejected')}><X className="h-4 w-4" /> Reject</Button>
+          {isLiveSession && (
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+              {[
+                {
+                  key: 'pending' as const,
+                  label: lang === 'gu' ? 'મંજૂરી બાકી' : 'Pending Approval',
+                  val: onboardingStats?.pending_approvals ?? 0,
+                  tone: 'text-[#B45309]',
+                  ring: regFilter === 'pending' ? 'ring-2 ring-[#263B8C]' : '',
+                },
+                {
+                  key: 'verified' as const,
+                  label: lang === 'gu' ? 'મંજૂર પોર્ટલ યુઝર્સ' : 'Approved Portal Users',
+                  val: onboardingStats?.approved_portal_users ?? 0,
+                  tone: 'text-[#166534]',
+                  ring: regFilter === 'verified' ? 'ring-2 ring-[#263B8C]' : '',
+                },
+                {
+                  key: 'all' as const,
+                  label: lang === 'gu' ? 'ઈમેઈલ અકન્ફર્મ' : 'Email Unconfirmed',
+                  val: onboardingStats?.email_unconfirmed_users ?? 0,
+                  tone: (onboardingStats?.email_unconfirmed_users ?? 0) > 0 ? 'text-[#B45309]' : 'text-[#334155]',
+                  ring: regFilter === 'all' ? 'ring-2 ring-[#263B8C]' : '',
+                },
+                {
+                  key: 'rejected' as const,
+                  label: lang === 'gu' ? 'નામંજૂર' : 'Rejected',
+                  val: onboardingStats?.rejected_members ?? 0,
+                  tone: 'text-[#B91C1C]',
+                  ring: regFilter === 'rejected' ? 'ring-2 ring-[#263B8C]' : '',
+                },
+              ].map((stat) => (
+                <Card
+                  key={stat.label}
+                  className={`p-3.5 sm:p-4 cursor-pointer transition-all hover:border-[#263B8C]/40 ${stat.ring}`}
+                  onClick={() => setRegFilter(stat.key)}
+                >
+                  <p className="text-[11px] text-[#475569]">{stat.label}</p>
+                  <p className={`mt-0.5 font-display text-xl sm:text-2xl font-bold ${stat.tone}`}>
+                    {stat.val.toLocaleString()}
+                  </p>
+                </Card>
+              ))}
+            </div>
+          )}
+
+          {isLiveSession ? (
+            <Card className="p-4 sm:p-5 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 className="font-display text-lg font-semibold text-[#263B8C] flex items-center gap-2">
+                    <Users className="h-5 w-5" />
+                    {lang === 'gu' ? 'લાઇવ સભ્ય નોંધણી અને મંજૂરી યાદી' : 'Live Member Registrations'}
+                  </h2>
+                  <p className="text-xs text-[#475569] mt-0.5">
+                    {lang === 'gu'
+                      ? 'નવા સભ્યની નોંધણી આપમેળે અહીં દેખાશે. Approve ક્લિક કરતા ઈમેઈલ કન્ફર્મ અને વેરિફાઈડ એક્સેસ તરત ચાલુ થશે.'
+                      : 'Every new /register signup appears here automatically. Clicking Approve auto-confirms email, creates/links their family record, and upgrades access.'}
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  {(
+                    [
+                      ['pending', lang === 'gu' ? 'બાકી' : 'Pending'],
+                      ['verified', lang === 'gu' ? 'મંજૂર' : 'Approved'],
+                      ['rejected', lang === 'gu' ? 'નામંજૂર' : 'Rejected'],
+                      ['all', lang === 'gu' ? 'બધા' : 'All'],
+                    ] as const
+                  ).map(([val, lbl]) => (
+                    <button
+                      key={val}
+                      type="button"
+                      onClick={() => setRegFilter(val)}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer border transition-colors ${
+                        regFilter === val
+                          ? 'bg-[#263B8C] text-white border-[#263B8C]'
+                          : 'bg-white text-[#334155] border-[#CBD5E1] hover:bg-[#F8FAFC]'
+                      }`}
+                    >
+                      {lbl}
+                    </button>
+                  ))}
+                  <Button size="sm" variant="outline" onClick={() => void loadOnboardingData()} disabled={regLoading}>
+                    {regLoading ? (lang === 'gu' ? 'લોડ...' : 'Refreshing...') : lang === 'gu' ? 'રીફ્રેશ' : 'Refresh'}
+                  </Button>
                 </div>
               </div>
-            ))}
-          </Card>
+
+              {regError && (
+                <p className="text-xs text-[#92400E] bg-[#FEF3C7]/60 border border-[#C28E36]/40 rounded-lg px-3.5 py-2.5">
+                  {regError}
+                </p>
+              )}
+
+              {!regError && filteredRegistrations.length === 0 ? (
+                <p className="text-sm text-[#475569]">
+                  {regLoading
+                    ? lang === 'gu' ? 'નોંધણી યાદી લોડ થઈ રહી છે...' : 'Loading registrations...'
+                    : regFilter === 'pending'
+                    ? lang === 'gu' ? 'કોઈ મંજૂરી બાકી નથી.' : 'All clear — no pending registrations.'
+                    : lang === 'gu' ? 'આ ફિલ્ટરમાં કોઈ સભ્ય મળ્યા નથી.' : 'No registrations found for this filter.'}
+                </p>
+              ) : filteredRegistrations.length > 0 ? (
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                    <thead className="bg-[#F8FAFC] border-b border-[#E2E8F0] text-[11px] uppercase tracking-wider text-[#475569]">
+                      <tr>
+                        <th className="py-2.5 px-3 font-semibold">{lang === 'gu' ? 'સભ્ય' : 'Member'}</th>
+                        <th className="py-2.5 px-3 font-semibold">{lang === 'gu' ? 'ઈમેઈલ' : 'Email'}</th>
+                        <th className="py-2.5 px-3 font-semibold">{lang === 'gu' ? 'વતન / શહેર / મોબાઇલ' : 'Village / City / Mobile'}</th>
+                        <th className="py-2.5 px-3 font-semibold whitespace-nowrap">{lang === 'gu' ? 'રોલ' : 'Role'}</th>
+                        <th className="py-2.5 px-3 font-semibold whitespace-nowrap">{lang === 'gu' ? 'સ્થિતિ' : 'Status'}</th>
+                        <th className="py-2.5 px-3 font-semibold whitespace-nowrap">{lang === 'gu' ? 'તારીખ' : 'Registered'}</th>
+                        <th className="py-2.5 px-3 font-semibold text-right whitespace-nowrap">{lang === 'gu' ? 'ક્રિયા' : 'Actions'}</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#E2E8F0]">
+                      {filteredRegistrations.map((r) => (
+                        <tr key={r.member_id} className="hover:bg-[#F8FAFC] align-top">
+                          <td className="py-2.5 px-3">
+                            <p className="font-semibold text-[#334155]">{r.full_name_en}</p>
+                            <p className="text-[11px] text-[#64748B]">
+                              {r.member_code}
+                              {r.family_code ? ` · ${r.family_code}` : ''}
+                              {r.father_name ? ` · S/D of ${r.father_name}` : ''}
+                            </p>
+                          </td>
+                          <td className="py-2.5 px-3">
+                            <p className="font-mono text-xs text-[#334155] break-all">{r.email || '—'}</p>
+                            {r.user_id && (
+                              <span
+                                className={`inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-medium ${
+                                  r.email_confirmed
+                                    ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                                    : 'bg-amber-50 text-amber-800 border border-amber-200'
+                                }`}
+                              >
+                                {r.email_confirmed
+                                  ? lang === 'gu' ? 'ઈમેઈલ કન્ફર્મ' : 'Confirmed'
+                                  : lang === 'gu' ? 'ઈમેઈલ બાકી' : 'Unconfirmed'}
+                              </span>
+                            )}
+                          </td>
+                          <td className="py-2.5 px-3 text-xs text-[#475569]">
+                            <p>{[r.native_village, r.current_city].filter(Boolean).join(' → ') || '—'}</p>
+                            {r.mobile_number && <p className="font-mono text-[11px] text-[#64748B]">{r.mobile_number}</p>}
+                          </td>
+                          <td className="py-2.5 px-3 whitespace-nowrap">
+                            <Badge tone={['super_admin', 'main_admin'].includes(r.role_code) ? 'burgundy' : r.role_code === 'committee_admin' ? 'gold' : 'neutral'}>
+                              {r.role_code.replace('_', ' ')}
+                            </Badge>
+                          </td>
+                          <td className="py-2.5 px-3 whitespace-nowrap">
+                            <Badge tone={r.status === 'verified' ? 'green' : r.status === 'rejected' ? 'red' : 'amber'}>
+                              {r.status}
+                            </Badge>
+                          </td>
+                          <td className="py-2.5 px-3 text-xs font-mono text-[#64748B] whitespace-nowrap">
+                            {new Date(r.created_at).toLocaleDateString()}
+                          </td>
+                          <td className="py-2.5 px-3 text-right whitespace-nowrap">
+                            <div className="inline-flex flex-wrap justify-end gap-1.5">
+                              {r.status !== 'verified' && (
+                                <Button
+                                  size="sm"
+                                  disabled={actingMemberId === r.member_id}
+                                  onClick={() => void handleRegistrationDecision(r.member_id, r.full_name_en, 'approve')}
+                                >
+                                  <Check className="h-3.5 w-3.5" />
+                                  {actingMemberId === r.member_id ? '...' : lang === 'gu' ? 'મંજૂર' : 'Approve'}
+                                </Button>
+                              )}
+                              {r.user_id && !r.email_confirmed && canImportOrBank && (
+                                <Button
+                                  size="sm"
+                                  variant="outline"
+                                  disabled={confirmingUserId === r.user_id}
+                                  onClick={() => void handleConfirmEmail(r.user_id!, r.email)}
+                                >
+                                  {confirmingUserId === r.user_id ? '...' : lang === 'gu' ? 'ઈમેઈલ કન્ફર્મ' : 'Confirm Email'}
+                                </Button>
+                              )}
+                              {r.status === 'pending' && (
+                                <Button
+                                  size="sm"
+                                  variant="danger"
+                                  disabled={actingMemberId === r.member_id}
+                                  onClick={() => void handleRegistrationDecision(r.member_id, r.full_name_en, 'reject')}
+                                >
+                                  <X className="h-3.5 w-3.5" />
+                                  {lang === 'gu' ? 'નામંજૂર' : 'Reject'}
+                                </Button>
+                              )}
+                            </div>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : null}
+            </Card>
+          ) : (
+            <Card className="p-4 sm:p-5 space-y-3">
+              <h2 className="font-display text-lg font-semibold text-[#263B8C] flex items-center gap-2"><Users className="h-5 w-5" /> Pending Members ({pendingMembers.length})</h2>
+              {pendingMembers.length === 0 ? <p className="text-sm text-[#475569]">All clear.</p> : pendingMembers.map((m) => (
+                <div key={m.id} className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E2E8F0] pt-3 text-sm">
+                  <div><strong>{m.full_name_en}</strong> · {m.native_village} → {m.current_city}</div>
+                  <div className="flex gap-2">
+                    <Button size="sm" onClick={() => updateMemberStatus(m.id, 'verified')}><Check className="h-4 w-4" /> Approve</Button>
+                    <Button size="sm" variant="danger" onClick={() => updateMemberStatus(m.id, 'rejected')}><X className="h-4 w-4" /> Reject</Button>
+                  </div>
+                </div>
+              ))}
+            </Card>
+          )}
 
           <Card className="p-4 sm:p-5 space-y-3">
             <h2 className="font-display text-lg font-semibold text-[#263B8C]">Invitations ({pendingInv.length}) & Shok Sandesh ({pendingShok.length})</h2>
