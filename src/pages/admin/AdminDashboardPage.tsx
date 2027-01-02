@@ -24,7 +24,7 @@ import { useApp } from '@/context/AppContext';
 import { supabase } from '@/lib/supabase';
 import { OFFICIAL_ZONES } from '@/lib/verifiedData';
 import { computeDuplicateScore, slugify } from '@/lib/utils';
-import type { FamilyRecord, FamilyRelationship, MemberProfile, SamajEvent } from '@/lib/types';
+import type { AppRole, FamilyRecord, FamilyRelationship, MemberProfile, SamajEvent } from '@/lib/types';
 import { Badge, Button, Card, Input, SectionHeading, Select, Textarea } from '@/components/ui/Primitives';
 
 interface StagedRow {
@@ -109,7 +109,80 @@ export function AdminDashboardPage() {
   const canImportOrBank = ['super_admin', 'main_admin'].includes(role);
   const canCms = ['super_admin', 'main_admin', 'committee_admin', 'content_editor'].includes(role);
 
-  const [tab, setTab] = useState<'overview' | 'approvals' | 'import' | 'cms' | 'audit'>(canApprove ? 'overview' : 'cms');
+  const [tab, setTab] = useState<'overview' | 'approvals' | 'roles' | 'import' | 'cms' | 'audit'>(canApprove ? 'overview' : 'cms');
+  const [portalUsers, setPortalUsers] = useState<
+    {
+      user_id: string;
+      email: string;
+      full_name: string;
+      member_code: string;
+      role_code: AppRole;
+      member_status: string;
+      is_active: boolean;
+      created_at: string;
+    }[]
+  >([]);
+  const [roleDrafts, setRoleDrafts] = useState<Record<string, AppRole>>({});
+  const [rolesLoading, setRolesLoading] = useState(false);
+  const [rolesError, setRolesError] = useState('');
+  const [savingRoleId, setSavingRoleId] = useState<string | null>(null);
+
+  const loadPortalUsers = async () => {
+    if (!supabase || !state.session || state.session.is_sandbox) return;
+    setRolesLoading(true);
+    setRolesError('');
+    try {
+      const { data, error } = await supabase.rpc('admin_list_portal_users');
+      if (error) {
+        setRolesError(
+          lang === 'gu'
+            ? 'રોલ મેનેજમેન્ટ RPC મળ્યો નથી. કૃપા કરીને Supabase SQL Editor માં supabase/admin_role_management.sql ચલાવો.'
+            : `${error.message} (Run supabase/admin_role_management.sql in Supabase SQL Editor if not yet created.)`
+        );
+        setPortalUsers([]);
+      } else {
+        const rows = (Array.isArray(data) ? data : []) as typeof portalUsers;
+        setPortalUsers(rows);
+        const drafts: Record<string, AppRole> = {};
+        rows.forEach((r) => { drafts[r.user_id] = r.role_code; });
+        setRoleDrafts(drafts);
+      }
+    } catch (e) {
+      setRolesError(e instanceof Error ? e.message : 'Unable to load portal users.');
+    } finally {
+      setRolesLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    if (tab === 'roles' && canImportOrBank) {
+      void loadPortalUsers();
+    }
+  }, [tab, canImportOrBank]);
+
+  const handleSaveRole = async (targetUserId: string, targetEmail: string) => {
+    const nextRole = roleDrafts[targetUserId];
+    if (!nextRole || !supabase) return;
+    setSavingRoleId(targetUserId);
+    try {
+      const { error } = await supabase.rpc('admin_set_user_role', {
+        p_target_user_id: targetUserId,
+        p_role_code: nextRole,
+      });
+      if (error) {
+        notify(error.message || 'Unable to update role.', 'error');
+      } else {
+        notify(
+          lang === 'gu'
+            ? `${targetEmail} નો રોલ અપડેટ થયો (${nextRole.replace('_', ' ')}).`
+            : `Updated role for ${targetEmail} to ${nextRole.replace('_', ' ')}.`
+        );
+        await loadPortalUsers();
+      }
+    } finally {
+      setSavingRoleId(null);
+    }
+  };
   const [staged, setStaged] = useState<StagedRow[]>([]);
   const [newsForm, setNewsForm] = useState({
     title_en: '',
@@ -478,6 +551,11 @@ export function AdminDashboardPage() {
           </button>
         )}
         {canImportOrBank && (
+          <button type="button" onClick={() => setTab('roles')} className={`shrink-0 whitespace-nowrap px-4 py-2 rounded-lg text-sm font-medium cursor-pointer min-h-[40px] ${tab === 'roles' ? 'bg-[#263B8C] text-[#FFFFFF]' : 'bg-white border border-[#E2E8F0] text-[#334155]'}`}>
+            {lang === 'gu' ? 'રોલ અને એડમિન' : 'Roles & Admins'}
+          </button>
+        )}
+        {canImportOrBank && (
           <button type="button" onClick={() => setTab('import')} className={`shrink-0 whitespace-nowrap px-4 py-2 rounded-lg text-sm font-medium cursor-pointer min-h-[40px] ${tab === 'import' ? 'bg-[#263B8C] text-[#FFFFFF]' : 'bg-white border border-[#E2E8F0] text-[#334155]'}`}>
             CSV Importer
           </button>
@@ -756,6 +834,105 @@ export function AdminDashboardPage() {
             </Card>
           )}
         </div>
+      )}
+
+      {tab === 'roles' && canImportOrBank && (
+        <Card className="p-4 sm:p-5 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="font-display text-lg font-semibold text-[#263B8C]">
+                {lang === 'gu' ? 'રોલ અને એડમિન અધિકારો' : 'Portal Users & Admin Role Management'}
+              </h2>
+              <p className="text-xs text-[#475569] mt-0.5">
+                {lang === 'gu'
+                  ? 'સુપર એડમિન અને મુખ્ય એડમિન અન્ય સભ્યોને એડમિન/કમિટી અધિકારો આપી શકે છે. ફક્ત સુપર એડમિન જ સુપર એડમિન બનાવી શકે છે.'
+                  : 'Super Admins and Main Admins can assign admin/committee roles to registered users. Only a Super Admin can grant or modify the Super Admin role.'}
+              </p>
+            </div>
+            <Button size="sm" variant="outline" onClick={() => void loadPortalUsers()} disabled={rolesLoading}>
+              {rolesLoading ? (lang === 'gu' ? 'લોડ થઈ રહ્યું છે...' : 'Refreshing...') : lang === 'gu' ? 'રીફ્રેશ' : 'Refresh'}
+            </Button>
+          </div>
+
+          {rolesError && (
+            <p className="text-xs text-[#92400E] bg-[#FEF3C7]/60 border border-[#C28E36]/40 rounded-lg px-3.5 py-2.5">
+              {rolesError}
+            </p>
+          )}
+
+          {portalUsers.length === 0 && !rolesLoading && !rolesError ? (
+            <p className="text-sm text-[#475569]">
+              {lang === 'gu' ? 'કોઈ નોંધાયેલ પોર્ટલ યુઝર મળ્યો નથી.' : 'No registered portal users found yet.'}
+            </p>
+          ) : portalUsers.length > 0 ? (
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead className="bg-[#F8FAFC] border-b border-[#E2E8F0] text-[11px] uppercase tracking-wider text-[#475569]">
+                  <tr>
+                    <th className="py-2.5 px-3 font-semibold">{lang === 'gu' ? 'નામ' : 'Name'}</th>
+                    <th className="py-2.5 px-3 font-semibold">{lang === 'gu' ? 'ઈમેઈલ' : 'Email'}</th>
+                    <th className="py-2.5 px-3 font-semibold whitespace-nowrap">{lang === 'gu' ? 'હાલનો રોલ' : 'Current Role'}</th>
+                    <th className="py-2.5 px-3 font-semibold min-w-[200px]">{lang === 'gu' ? 'નવો રોલ' : 'Assign Role'}</th>
+                    <th className="py-2.5 px-3 font-semibold text-right whitespace-nowrap">{lang === 'gu' ? 'ક્રિયા' : 'Action'}</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#E2E8F0]">
+                  {portalUsers.map((u) => {
+                    const isSelf = u.user_id === state.session?.user_id;
+                    const targetIsSuper = u.role_code === 'super_admin';
+                    const lockedForMainAdmin = targetIsSuper && role !== 'super_admin';
+                    const draftRole = roleDrafts[u.user_id] ?? u.role_code;
+                    const changed = draftRole !== u.role_code;
+                    return (
+                      <tr key={u.user_id} className="hover:bg-[#F8FAFC]">
+                        <td className="py-2.5 px-3 font-semibold text-[#334155]">
+                          {u.full_name}
+                          {isSelf && <span className="ml-1.5 text-[11px] font-normal text-[#64748B]">({lang === 'gu' ? 'તમે' : 'You'})</span>}
+                        </td>
+                        <td className="py-2.5 px-3 font-mono text-xs text-[#475569]">{u.email}</td>
+                        <td className="py-2.5 px-3 whitespace-nowrap">
+                          <Badge tone={u.role_code === 'super_admin' || u.role_code === 'main_admin' ? 'burgundy' : u.role_code === 'committee_admin' ? 'gold' : 'neutral'}>
+                            {u.role_code.replace('_', ' ')}
+                          </Badge>
+                        </td>
+                        <td className="py-2.5 px-3">
+                          <select
+                            value={draftRole}
+                            disabled={lockedForMainAdmin || savingRoleId === u.user_id}
+                            onChange={(e) => setRoleDrafts((prev) => ({ ...prev, [u.user_id]: e.target.value as AppRole }))}
+                            className="w-full rounded-lg border border-[#CBD5E1] px-2.5 py-1.5 text-xs bg-white disabled:opacity-60"
+                          >
+                            {(role === 'super_admin' || targetIsSuper) && (
+                              <option value="super_admin">Super Admin</option>
+                            )}
+                            <option value="main_admin">Main Admin</option>
+                            <option value="committee_admin">Committee Admin</option>
+                            <option value="content_editor">Content Editor</option>
+                            <option value="family_rep">Family Representative</option>
+                            <option value="matrimonial_member">Matrimonial Member</option>
+                            <option value="verified_member">Verified Member</option>
+                            <option value="pending_member">Pending Member</option>
+                          </select>
+                        </td>
+                        <td className="py-2.5 px-3 text-right whitespace-nowrap">
+                          <Button
+                            size="sm"
+                            disabled={!changed || lockedForMainAdmin || savingRoleId === u.user_id || (isSelf && !['super_admin', 'main_admin'].includes(draftRole))}
+                            onClick={() => void handleSaveRole(u.user_id, u.email)}
+                          >
+                            {savingRoleId === u.user_id
+                              ? lang === 'gu' ? 'સાચવાઈ રહ્યું છે...' : 'Saving...'
+                              : lang === 'gu' ? 'સાચવો' : 'Save Role'}
+                          </Button>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          ) : null}
+        </Card>
       )}
 
       {tab === 'audit' && canImportOrBank && (
