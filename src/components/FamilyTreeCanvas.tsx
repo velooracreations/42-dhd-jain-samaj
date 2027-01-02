@@ -39,16 +39,156 @@ const GEN_STYLE = [
   { dot: 'bg-[#475569]', badge: 'bg-[#F1F5F9] text-[#334155] border-[#CBD5E1]', avatar: 'bg-[#F1F5F9] text-[#334155] ring-[#64748B]/25', bar: 'bg-[#475569]' },
 ];
 
+const TEST_NAME_GU_MAP: Record<string, string> = {
+  '[test] grandparent record (gen 1)': '[પરીક્ષણ] દાદા (પેઢી ૧)',
+  '[test] grandmother record (gen 1)': '[પરીક્ષણ] દાદી (પેઢી ૧)',
+  '[test] son record (gen 2)': '[પરીક્ષણ] પુત્ર (પેઢી ૨)',
+  '[test] daughter-in-law record (gen 2)': '[પરીક્ષણ] પુત્રવધૂ (પેઢી ૨)',
+  '[test] grandchild record (gen 3)': '[પરીક્ષણ] પૌત્રી (પેઢી ૩)',
+};
+
+const RELATION_GU_MAP: Record<string, string> = {
+  head: 'મોભી',
+  self: 'પોતે',
+  spouse: 'જીવનસાથી',
+  wife: 'પત્ની',
+  husband: 'પતિ',
+  son: 'પુત્ર',
+  daughter: 'પુત્રી',
+  'daughter-in-law': 'પુત્રવધૂ',
+  'son-in-law': 'જમાઈ',
+  grandson: 'પૌત્ર',
+  granddaughter: 'પૌત્રી',
+  'great-grandson': 'પ્રપૌત્ર',
+  'great-granddaughter': 'પ્રપૌત્રી',
+  father: 'પિતા',
+  mother: 'માતા',
+  brother: 'ભાઈ',
+  sister: 'બહેન',
+  uncle: 'કાકા',
+  aunt: 'કાકી',
+  nephew: 'ભત્રીજો',
+  niece: 'ભત્રીજી',
+  member: 'સભ્ય',
+};
+
+const PLACE_GU_MAP: Record<string, string> = {
+  ahmedabad: 'અમદાવાદ',
+  gandhinagar: 'ગાંધીનગર',
+  mumbai: 'મુંબઈ',
+  surat: 'સુરત',
+  vadodara: 'વડોદરા',
+  rajkot: 'રાજકોટ',
+  mahiyal: 'મહિયાલ',
+  talod: 'તલોદ',
+  ujediya: 'ઉજેડિયા',
+  himatnagar: 'હિંમતનગર',
+  modasa: 'મોડાસા',
+  prantij: 'પ્રાંતિજ',
+  idar: 'ઈડર',
+  chiloda: 'ચિલોડા',
+  dhanap: 'ધનાપ',
+  dehgam: 'દહેગામ',
+  kapadvanj: 'કપડવંજ',
+  sabarkantha: 'સાબરકાંઠા',
+  aravalli: 'અરવલ્લી',
+  mehsana: 'મહેસાણા',
+  pune: 'પુણે',
+  bengaluru: 'બેંગલુરુ',
+};
+
+const GOTRA_GU_MAP: Record<string, string> = {
+  uttareshwar: 'ઉત્તરેશ્વર',
+  budheshwar: 'બુધેશ્વર',
+  dashahummad: 'દશાહુમ્મડ',
+};
+
+const OCCUPATION_GU_MAP: Record<string, string> = {
+  retired: 'નિવૃત્ત',
+  homemaker: 'ગૃહિણી',
+  professional: 'વ્યાવસાયિક',
+  service: 'નોકરી',
+  business: 'વ્યવસાય',
+  student: 'વિદ્યાર્થી',
+  doctor: 'ડોક્ટર',
+  engineer: 'એન્જિનિયર',
+  teacher: 'શિક્ષક',
+};
+
+const EDUCATION_GU_MAP: Record<string, string> = {
+  graduate: 'સ્નાતક',
+  'post graduate': 'અનુસ્નાતક',
+  'b.com': 'બી.કોમ',
+  'm.com': 'એમ.કોમ',
+  'b.sc': 'બી.એસસી',
+  'm.sc': 'એમ.એસસી',
+  'b.tech': 'બી.ટેક',
+  'm.tech': 'એમ.ટેક',
+  ca: 'સીએ (CA)',
+  mba: 'એમબીએ',
+};
+
+const MARITAL_GU_MAP: Record<string, string> = {
+  single: 'અવિવાહિત',
+  engaged: 'સગાઈ થયેલ',
+  married: 'વિવાહિત',
+  widowed: 'વિધુર / વિધવા',
+  divorced: 'છૂટાછેડા',
+};
+
+const BUSINESS_GU_MAP: Record<string, string> = {
+  '[test] sandbox advisory': '[પરીક્ષણ] સેન્ડબોક્સ સલાહકાર',
+};
+
+function mapTerm(value: string | undefined, dict: Record<string, string>, isGu: boolean): string {
+  if (!value) return '—';
+  if (!isGu) return value;
+  const trimmed = value.trim();
+  return dict[trimmed.toLowerCase()] || trimmed;
+}
+
+export function getMemberDisplayName(m: MemberProfile, isGu: boolean): string {
+  if (!isGu) return m.full_name_en;
+  if (m.full_name_gu?.trim()) return m.full_name_gu.trim();
+  return TEST_NAME_GU_MAP[m.full_name_en.trim().toLowerCase()] || m.full_name_en;
+}
+
+function getFirstGrapheme(word: string): string {
+  try {
+    const intlWithSeg = Intl as typeof Intl & {
+      Segmenter?: new (
+        locales?: string | string[],
+        options?: { granularity: 'grapheme' | 'word' | 'sentence' }
+      ) => { segment: (input: string) => Iterable<{ segment: string }> };
+    };
+    if (intlWithSeg.Segmenter) {
+      const seg = new intlWithSeg.Segmenter(undefined, { granularity: 'grapheme' });
+      const first = seg.segment(word)[Symbol.iterator]().next();
+      if (!first.done && first.value?.segment) return first.value.segment;
+    }
+  } catch {
+    // fallback below
+  }
+  return Array.from(word)[0] || '';
+}
+
 function getInitials(name: string): string {
-  const cleaned = name.replace(/^\[TEST\]\s*/i, '').trim();
+  const cleaned = name
+    .replace(/^\[(TEST|પરીક્ષણ)\]\s*/i, '')
+    .trim();
   const parts = cleaned.split(/\s+/).filter(Boolean);
   if (parts.length === 0) return 'M';
+  const hasGujarati = /[\u0A80-\u0AFF]/.test(cleaned);
+  if (hasGujarati) {
+    return getFirstGrapheme(parts[0]);
+  }
   if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
   return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
 }
 
 export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin = false }: Props) {
-  const { lang } = useApp();
+  const { lang, setLang } = useApp();
+  const isGu = lang === 'gu';
   const [viewMode, setViewMode] = useState<ViewMode>('studio');
   const [zoom, setZoom] = useState(1);
   const [search, setSearch] = useState('');
@@ -248,7 +388,34 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
   const query = search.trim().toLowerCase();
   const activeRelated = selected ? relatedIdsMap.get(selected.id) : null;
 
-  const displayName = (m: MemberProfile) => (lang === 'gu' && m.full_name_gu ? m.full_name_gu : m.full_name_en);
+  const displayName = (m: MemberProfile) => getMemberDisplayName(m, isGu);
+  const displayRelation = (rel: string) => mapTerm(rel, RELATION_GU_MAP, isGu);
+  const displayPlace = (place: string) => mapTerm(place, PLACE_GU_MAP, isGu);
+  const displayGotra = (gotra: string) => mapTerm(gotra, GOTRA_GU_MAP, isGu);
+  const displayOccupation = (occ?: string) => mapTerm(occ, OCCUPATION_GU_MAP, isGu);
+  const displayEducation = (edu?: string) => mapTerm(edu, EDUCATION_GU_MAP, isGu);
+  const displayMarital = (status?: string) => mapTerm(status, MARITAL_GU_MAP, isGu);
+  const displayBusiness = (biz?: string) => (biz ? mapTerm(biz, BUSINESS_GU_MAP, isGu) : '');
+
+  const isMemberMatch = (node: MemberProfile) => {
+    if (!query) return false;
+    const haystack = [
+      node.full_name_en,
+      node.full_name_gu || '',
+      getMemberDisplayName(node, true),
+      node.member_code,
+      node.gotra,
+      displayGotra(node.gotra),
+      node.current_city,
+      displayPlace(node.current_city),
+      node.native_village,
+      displayPlace(node.native_village),
+    ]
+      .join(' ')
+      .toLowerCase();
+    return haystack.includes(query);
+  };
+
   const canShowBlood = (m: MemberProfile) =>
     (isAdmin || m.privacy_settings.blood_group !== 'private') && m.blood_group !== 'unknown';
   const getGenStyle = (genIdx: number) => GEN_STYLE[genIdx % GEN_STYLE.length];
@@ -281,10 +448,10 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
               {displayName(member)}
             </h3>
             <p className="text-xs text-[#92400E] font-medium mt-0.5">
-              {member.relation_to_head} · {member.gotra}
+              {displayRelation(member.relation_to_head)} · {displayGotra(member.gotra)}
             </p>
             <div className="mt-2 flex flex-wrap gap-1.5">
-              <Badge tone="neutral">{lang === 'gu' ? `પેઢી ${genIdx + 1}` : `Gen ${genIdx + 1}`}</Badge>
+              <Badge tone="neutral">{isGu ? `પેઢી ${genIdx + 1}` : `Gen ${genIdx + 1}`}</Badge>
               <Badge tone="burgundy">{member.member_code}</Badge>
               {canShowBlood(member) && <Badge tone="gold">{member.blood_group}</Badge>}
             </div>
@@ -296,36 +463,52 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
           <p className="flex items-center gap-2">
             <MapPin className="h-3.5 w-3.5 text-[#92400E] shrink-0" />
             <span>
-              <strong>{lang === 'gu' ? 'મૂળ વતન' : 'Native'}:</strong> {member.native_village} ·{' '}
-              <strong>{lang === 'gu' ? 'શહેર' : 'City'}:</strong> {member.current_city}
+              <strong>{isGu ? 'મૂળ વતન' : 'Native'}:</strong> {displayPlace(member.native_village)} ·{' '}
+              <strong>{isGu ? 'શહેર' : 'City'}:</strong> {displayPlace(member.current_city)}
+            </span>
+          </p>
+          <p className="flex items-center gap-2">
+            <Users className="h-3.5 w-3.5 text-[#92400E] shrink-0" />
+            <span>
+              <strong>{isGu ? 'ગોત્ર' : 'Gotra'}:</strong> {displayGotra(member.gotra)} ·{' '}
+              <strong>{isGu ? 'વૈવાહિક સ્થિતિ' : 'Status'}:</strong> {displayMarital(member.marital_status)}
             </span>
           </p>
           {member.dob && (
             <p className="flex items-center gap-2">
               <Calendar className="h-3.5 w-3.5 text-[#92400E] shrink-0" />
-              <span><strong>DOB:</strong> {member.dob}</span>
+              <span><strong>{isGu ? 'જન્મ તારીખ' : 'DOB'}:</strong> {member.dob}</span>
             </p>
           )}
           <p className="flex items-center gap-2">
             <GraduationCap className="h-3.5 w-3.5 text-[#92400E] shrink-0" />
-            <span>{member.education || '—'}</span>
+            <span><strong>{isGu ? 'શિક્ષણ' : 'Education'}:</strong> {displayEducation(member.education)}</span>
           </p>
           <p className="flex items-center gap-2">
             <Briefcase className="h-3.5 w-3.5 text-[#92400E] shrink-0" />
-            <span>{member.occupation_type || '—'}{member.business_name ? ` · ${member.business_name}` : ''}</span>
+            <span>
+              <strong>{isGu ? 'વ્યવસાય' : 'Occupation'}:</strong> {displayOccupation(member.occupation_type)}
+              {member.business_name ? ` · ${displayBusiness(member.business_name)}` : ''}
+            </span>
           </p>
+          {member.sasara_details && (
+            <p className="flex items-center gap-2">
+              <Heart className="h-3.5 w-3.5 text-[#92400E] shrink-0" />
+              <span><strong>{isGu ? 'સાસરું' : 'Sasara'}:</strong> {member.sasara_details}</span>
+            </p>
+          )}
         </div>
 
         {/* Interactive Clickable Family Connections */}
         <div className="space-y-3 pt-1 border-t border-[#E2E8F0]">
           <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#475569] flex items-center gap-1.5">
             <Users className="h-3.5 w-3.5 text-[#263B8C]" />
-            {lang === 'gu' ? 'જોડાયેલા સભ્યો' : 'Connected Lineage'}
+            {isGu ? 'જોડાયેલા સભ્યો' : 'Connected Lineage'}
           </p>
 
           {parentNodes.length > 0 && (
             <div className="space-y-1.5">
-              <span className="text-[11px] font-medium text-[#64748B]">{lang === 'gu' ? 'માતા-પિતા' : 'Parents'}</span>
+              <span className="text-[11px] font-medium text-[#64748B]">{isGu ? 'માતા-પિતા' : 'Parents'}</span>
               <div className="flex flex-col gap-1.5">
                 {parentNodes.map((p) => (
                   <button
@@ -344,7 +527,7 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
 
           {spouse && (
             <div className="space-y-1.5">
-              <span className="text-[11px] font-medium text-[#64748B]">{lang === 'gu' ? 'જીવનસાથી' : 'Spouse'}</span>
+              <span className="text-[11px] font-medium text-[#64748B]">{isGu ? 'જીવનસાથી' : 'Spouse'}</span>
               <button
                 type="button"
                 onClick={() => handleSelectMember(spouse.id)}
@@ -361,7 +544,7 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
 
           {childNodes.length > 0 && (
             <div className="space-y-1.5">
-              <span className="text-[11px] font-medium text-[#64748B]">{lang === 'gu' ? 'સંતાનો' : 'Children'} ({childNodes.length})</span>
+              <span className="text-[11px] font-medium text-[#64748B]">{isGu ? 'સંતાનો' : 'Children'} ({childNodes.length})</span>
               <div className="flex flex-col gap-1.5">
                 {childNodes.map((c) => (
                   <button
@@ -380,7 +563,7 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
 
           {parentNodes.length === 0 && !spouse && childNodes.length === 0 && (
             <p className="text-xs text-[#64748B]">
-              {lang === 'gu' ? 'હજી કોઈ જોડાયેલ સંબંધ નથી.' : 'No linked relationships yet.'}
+              {isGu ? 'હજી કોઈ જોડાયેલ સંબંધ નથી.' : 'No linked relationships yet.'}
             </p>
           )}
         </div>
@@ -391,7 +574,7 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
   return (
     <div className="space-y-3">
       {/* Slim Unified Control Toolbar */}
-      <div className="no-print flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white border border-[#E2E8F0] px-2.5 py-1.5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+      <div className="no-print flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white border border-[#E2E8F0] px-2.5 py-1.5 shadow-[0_1px_2px_rgba(51,65,85,0.04)]">
         <div className="flex flex-wrap items-center gap-2 flex-1 min-w-[240px]">
           <div className="relative flex-1 min-w-[180px] max-w-xs">
             <Search className="h-3.5 w-3.5 text-[#475569] absolute left-2.5 top-1/2 -translate-y-1/2" />
@@ -399,16 +582,20 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder={lang === 'gu' ? 'પરિવારના સભ્ય શોધો...' : 'Search member inside tree...'}
-              aria-label="Search member inside family tree"
+              placeholder={isGu ? 'પરિવારના સભ્ય શોધો...' : 'Search member inside tree...'}
+              aria-label={isGu ? 'પરિવાર વૃક્ષમાં સભ્ય શોધો' : 'Search member inside family tree'}
               className="w-full pl-8 pr-3 py-1 rounded-lg border border-[#CBD5E1] text-xs h-[32px] outline-none focus:border-[#263B8C]"
             />
           </div>
 
-          <div className="inline-flex items-center rounded-lg bg-[#F1F5F9] p-0.5 border border-[#E2E8F0]" role="tablist" aria-label="Family tree view mode">
+          <div
+            className="inline-flex items-center rounded-lg bg-[#F1F5F9] p-0.5 border border-[#E2E8F0]"
+            role="tablist"
+            aria-label={isGu ? 'પરિવાર વૃક્ષ દેખાવ' : 'Family tree view mode'}
+          >
             {[
-              { id: 'studio' as const, label: lang === 'gu' ? 'લાઇનેજ સ્ટુડિયો' : 'Lineage Studio', icon: GitBranch },
-              { id: 'timeline' as const, label: lang === 'gu' ? 'પેઢી ક્રમ' : 'Timeline', icon: ListTree },
+              { id: 'studio' as const, label: isGu ? 'લાઇનેજ સ્ટુડિયો' : 'Lineage Studio', icon: GitBranch },
+              { id: 'timeline' as const, label: isGu ? 'પેઢી ક્રમ' : 'Timeline', icon: ListTree },
             ].map((vm) => {
               const Icon = vm.icon;
               const active = viewMode === vm.id;
@@ -433,25 +620,55 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
+          {/* Quick Language Switch synced globally */}
+          <div
+            className="inline-flex items-center rounded-full bg-[#F1F5F9] p-0.5 border border-[#CBD5E1]"
+            role="group"
+            aria-label={isGu ? 'ભાષા પસંદગી' : 'Language toggle'}
+          >
+            <button
+              type="button"
+              onClick={() => setLang('en')}
+              aria-pressed={!isGu}
+              className={cn(
+                'px-2.5 h-[26px] rounded-full text-[11px] font-semibold cursor-pointer transition-colors',
+                !isGu ? 'bg-[#263B8C] text-white shadow-sm' : 'text-[#475569] hover:text-[#334155]'
+              )}
+            >
+              EN
+            </button>
+            <button
+              type="button"
+              onClick={() => setLang('gu')}
+              aria-pressed={isGu}
+              className={cn(
+                'px-2.5 h-[26px] rounded-full text-[11px] font-semibold cursor-pointer transition-colors',
+                isGu ? 'bg-[#263B8C] text-white shadow-sm' : 'text-[#475569] hover:text-[#334155]'
+              )}
+            >
+              ગુ
+            </button>
+          </div>
+
           {viewMode === 'studio' && (
             <>
-              <Button size="sm" variant="secondary" className="min-h-0 h-8 px-2" onClick={() => setZoom((z) => Math.max(0.65, Number((z - 0.1).toFixed(2))))} aria-label="Zoom out">
+              <Button size="sm" variant="secondary" className="min-h-0 h-8 px-2" onClick={() => setZoom((z) => Math.max(0.65, Number((z - 0.1).toFixed(2))))} aria-label={isGu ? 'ઝૂમ આઉટ' : 'Zoom out'}>
                 <ZoomOut className="h-3.5 w-3.5" />
               </Button>
               <span className="text-xs font-mono text-[#475569] w-10 text-center">{Math.round(zoom * 100)}%</span>
-              <Button size="sm" variant="secondary" className="min-h-0 h-8 px-2" onClick={() => setZoom((z) => Math.min(1.35, Number((z + 0.1).toFixed(2))))} aria-label="Zoom in">
+              <Button size="sm" variant="secondary" className="min-h-0 h-8 px-2" onClick={() => setZoom((z) => Math.min(1.35, Number((z + 0.1).toFixed(2))))} aria-label={isGu ? 'ઝૂમ ઇન' : 'Zoom in'}>
                 <ZoomIn className="h-3.5 w-3.5" />
               </Button>
-              <Button size="sm" variant="ghost" className="min-h-0 h-8 px-2" onClick={() => { setZoom(1); setCollapsed({}); }} aria-label="Reset view">
+              <Button size="sm" variant="ghost" className="min-h-0 h-8 px-2" onClick={() => { setZoom(1); setCollapsed({}); }} aria-label={isGu ? 'રીસેટ' : 'Reset view'}>
                 <RotateCcw className="h-3.5 w-3.5" />
               </Button>
             </>
           )}
           <Button size="sm" variant="outline" className="min-h-0 h-8 px-3 text-xs" onClick={() => window.print()}>
-            <Printer className="h-3.5 w-3.5" /> {lang === 'gu' ? 'PDF' : 'Export PDF'}
+            <Printer className="h-3.5 w-3.5" /> {isGu ? 'PDF' : 'Export PDF'}
           </Button>
           <Button size="sm" variant="gold" className="min-h-0 h-8 px-3 text-xs" onClick={onShareLink}>
-            <Share2 className="h-3.5 w-3.5" /> {lang === 'gu' ? 'શેર' : 'Share Link'}
+            <Share2 className="h-3.5 w-3.5" /> {isGu ? 'શેર' : 'Share Link'}
           </Button>
         </div>
       </div>
@@ -467,7 +684,7 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
               className="overflow-auto p-3 sm:p-5"
               style={{
                 backgroundColor: '#F8FAFC',
-                backgroundImage: 'radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px)',
+                backgroundImage: 'radial-gradient(rgba(51, 65, 85, 0.09) 1px, transparent 1px)',
                 backgroundSize: '20px 20px',
               }}
             >
@@ -573,7 +790,7 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
                       <div key={`gl-${genIdx}`} className="absolute left-2 flex items-center gap-1.5" style={{ top: first.y + CARD_H / 2 - 12 }}>
                         <span className={cn('h-2 w-2 rounded-full', pal.dot)} />
                         <span className="text-xs font-mono font-semibold text-[#475569]">
-                          {lang === 'gu' ? `પેઢી ${genIdx + 1}` : `Gen ${genIdx + 1}`}
+                          {isGu ? `પેઢી ${genIdx + 1}` : `Gen ${genIdx + 1}`}
                         </span>
                       </div>
                     );
@@ -586,7 +803,7 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
                       if (!p) return null;
                       const pal = getGenStyle(gi);
                       const isSelected = selected?.id === node.id;
-                      const isMatch = Boolean(query && displayName(node).toLowerCase().includes(query));
+                      const isMatch = isMemberMatch(node);
                       const isDimmed = Boolean(activeRelated && !activeRelated.has(node.id));
 
                       return (
@@ -608,10 +825,10 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
                             className={cn(
                               'w-full text-left rounded-xl bg-white overflow-hidden border transition-all cursor-pointer flex flex-col justify-between',
                               isSelected
-                                ? 'border-[#263B8C] ring-2 ring-[#263B8C]/20 shadow-[0_10px_24px_-10px_rgba(30,58,138,0.28)]'
+                                ? 'border-[#263B8C] ring-2 ring-[#263B8C]/20 shadow-[0_10px_24px_-10px_rgba(38,59,140,0.28)]'
                                 : isMatch
                                 ? 'border-[#C28E36] ring-2 ring-[#C28E36]/30'
-                                : 'border-[#E2E8F0] hover:border-[#94A3B8] shadow-[0_1px_3px_rgba(15,23,42,0.05)]'
+                                : 'border-[#E2E8F0] hover:border-[#94A3B8] shadow-[0_1px_3px_rgba(51,65,85,0.06)]'
                             )}
                           >
                             <div className={cn('h-[3px] w-full shrink-0', pal.bar)} />
@@ -622,11 +839,11 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
                                 </div>
                                 <div className="min-w-0 flex-1">
                                   <p className="font-semibold text-xs text-[#334155] leading-tight line-clamp-2">{displayName(node)}</p>
-                                  <p className="text-[11px] text-[#92400E] mt-0.5 truncate">{node.relation_to_head}</p>
+                                  <p className="text-[11px] text-[#92400E] mt-0.5 truncate">{displayRelation(node.relation_to_head)}</p>
                                 </div>
                               </div>
                               <div className="pt-1.5 border-t border-[#F1F5F9] flex items-center justify-between gap-1 text-[11px] text-[#475569]">
-                                <span className="truncate">{node.current_city}</span>
+                                <span className="truncate">{displayPlace(node.current_city)}</span>
                                 {canShowBlood(node) && (
                                   <span className="shrink-0 font-mono font-semibold text-[#263B8C]">{node.blood_group}</span>
                                 )}
@@ -646,21 +863,23 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
               <div className="flex flex-wrap items-center gap-4">
                 <span className="inline-flex items-center gap-1.5">
                   <Heart className="h-3 w-3 fill-[#C28E36] text-[#C28E36]" />
-                  <span>{lang === 'gu' ? 'લગ્ન સંબંધ' : 'Spouse'}</span>
+                  <span>{isGu ? 'લગ્ન સંબંધ' : 'Spouse'}</span>
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <span className="h-0.5 w-4 bg-[#263B8C] rounded-full" />
-                  <span>{lang === 'gu' ? 'માતા-પિતા → સંતાન' : 'Lineage'}</span>
+                  <span>{isGu ? 'માતા-પિતા → સંતાન' : 'Lineage'}</span>
                 </span>
               </div>
-              <span className="font-mono">{generations.length} {lang === 'gu' ? 'પેઢી' : 'Gen'} · {members.length} {lang === 'gu' ? 'સભ્યો' : 'Members'}</span>
+              <span className="font-mono">{generations.length} {isGu ? 'પેઢી' : 'Gen'} · {members.length} {isGu ? 'સભ્યો' : 'Members'}</span>
             </div>
           </div>
 
           {/* Right Docked Profile & Connections Inspector (Desktop lg+) */}
           <aside className="hidden lg:block lg:col-span-4 xl:col-span-3 rounded-2xl bg-white border border-[#E2E8F0] p-5 sticky top-16">
             {selected ? renderInspector(selected) : (
-              <p className="text-xs text-[#475569]">Select any member to inspect details.</p>
+              <p className="text-xs text-[#475569]">
+                {isGu ? 'વિગતો જોવા માટે કોઈપણ સભ્ય પર ક્લિક કરો.' : 'Select any member to inspect details.'}
+              </p>
             )}
           </aside>
         </div>
@@ -679,7 +898,7 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
                   <span className={cn('absolute -left-6 sm:-left-8 top-1 h-4 w-4 rounded-full border-2 border-white shadow-sm', pal.dot)} />
                   <div className="flex items-center gap-2">
                     <h3 className="font-display text-base font-semibold text-[#334155]">
-                      {lang === 'gu' ? `પેઢી ${genIdx + 1}` : `Generation ${genIdx + 1}`}
+                      {isGu ? `પેઢી ${genIdx + 1}` : `Generation ${genIdx + 1}`}
                     </h3>
                     <span className={cn('rounded-full border px-2 py-0.5 text-xs font-mono font-semibold', pal.badge)}>
                       {nodes.length}
@@ -695,6 +914,8 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
                           'text-left rounded-xl border p-3.5 transition-all cursor-pointer flex items-center gap-3',
                           selected?.id === node.id
                             ? 'bg-white border-[#263B8C] ring-2 ring-[#263B8C]/15'
+                            : isMemberMatch(node)
+                            ? 'bg-white border-[#C28E36] ring-2 ring-[#C28E36]/30'
                             : 'bg-[#F8FAFC] hover:bg-white border-[#E2E8F0] hover:border-[#94A3B8]'
                         )}
                       >
@@ -703,8 +924,12 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
                         </div>
                         <div className="min-w-0 flex-1">
                           <p className="font-semibold text-sm text-[#334155] truncate">{displayName(node)}</p>
-                          <p className="text-xs text-[#92400E] truncate">{node.relation_to_head} · {node.gotra}</p>
-                          <p className="text-xs text-[#475569] truncate">{node.native_village} → {node.current_city}</p>
+                          <p className="text-xs text-[#92400E] truncate">
+                            {displayRelation(node.relation_to_head)} · {displayGotra(node.gotra)}
+                          </p>
+                          <p className="text-xs text-[#475569] truncate">
+                            {displayPlace(node.native_village)} → {displayPlace(node.current_city)}
+                          </p>
                         </div>
                       </button>
                     ))}
