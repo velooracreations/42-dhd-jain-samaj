@@ -237,7 +237,7 @@ export function AdminDashboardPage() {
     if (!supabase || !linkModalReg) return;
     setLinkingTargetId(`${candidate.target_member_id}:${mode}`);
     try {
-      const { error } = await supabase.rpc('admin_link_registration_to_directory', {
+      const { data, error } = await supabase.rpc('admin_link_registration_to_directory', {
         p_reg_member_id: linkModalReg.member_id,
         p_target_member_id: mode === 'link_member' ? candidate.target_member_id : null,
         p_target_family_id: mode === 'join_family' ? candidate.family_id : null,
@@ -246,14 +246,18 @@ export function AdminDashboardPage() {
       if (error) {
         notify(error.message || 'Unable to link registration.', 'error');
       } else {
+        const assignedCode =
+          data && typeof data === 'object' && 'member_code' in data
+            ? String((data as { member_code?: string }).member_code || candidate.member_code)
+            : candidate.member_code;
         notify(
           mode === 'link_member'
             ? lang === 'gu'
-              ? `${linkModalReg.full_name_en} ને ${candidate.member_code} સાથે જોડી દેવામાં આવ્યા.`
-              : `Merged ${linkModalReg.full_name_en} into ${candidate.member_code} (no duplicate created).`
+              ? `${linkModalReg.full_name_en} ને ${assignedCode} સાથે જોડી દેવામાં આવ્યા.`
+              : `Merged ${linkModalReg.full_name_en} into ${assignedCode} (REG ID removed).`
             : lang === 'gu'
-            ? `${linkModalReg.full_name_en} ને પરિવાર ${candidate.family_code} માં જોડી દેવામાં આવ્યા.`
-            : `Connected ${linkModalReg.full_name_en} to family ${candidate.family_code}.`
+            ? `${linkModalReg.full_name_en} ને કાયમી ID ${assignedCode} સાથે પરિવાર ${candidate.family_code} માં જોડવામાં આવ્યા.`
+            : `Assigned ${assignedCode} (REG ID removed) and joined family ${candidate.family_code}.`
         );
         setLinkModalReg(null);
         await loadOnboardingData();
@@ -315,18 +319,22 @@ export function AdminDashboardPage() {
     if (!supabase) return;
     setActingMemberId(memberId);
     try {
-      const { error } = await supabase.rpc('admin_approve_or_reject_member', {
+      const { data, error } = await supabase.rpc('admin_approve_or_reject_member', {
         p_member_id: memberId,
         p_decision: decision,
       });
       if (error) {
         notify(error.message || 'Unable to update registration status.', 'error');
       } else {
+        const assignedCode =
+          data && typeof data === 'object' && 'member_code' in data
+            ? String((data as { member_code?: string }).member_code || '')
+            : '';
         notify(
           decision === 'approve'
             ? lang === 'gu'
-              ? `${fullName} નું સભ્યપદ મંજૂર થયું અને ઈમેઈલ કન્ફર્મ થઈ ગયો.`
-              : `Approved ${fullName}. Email confirmed and verified access enabled.`
+              ? `${fullName} મંજૂર થયા${assignedCode ? ` (કાયમી ID: ${assignedCode})` : ''} અને ઈમેઈલ કન્ફર્મ થઈ ગયો.`
+              : `Approved ${fullName}${assignedCode ? ` — assigned permanent ID ${assignedCode} (REG ID removed)` : ''}.`
             : lang === 'gu'
             ? `${fullName} ની નોંધણી નામંજૂર કરવામાં આવી.`
             : `Rejected registration for ${fullName}.`
@@ -1102,12 +1110,12 @@ export function AdminDashboardPage() {
                   <span className="inline-flex items-center gap-1 rounded-full bg-[#DBEAFE] text-[#263B8C] px-2 py-0.5 font-semibold">
                     DIR
                   </span>
-                  <span>{lang === 'gu' ? 'એક્સેલ ડિરેક્ટરી સાથે જોડાયેલ' : 'Excel Directory / Linked Household'}</span>
+                  <span>{lang === 'gu' ? 'કાયમી સભ્ય ID (મંજૂર / મર્જ થયેલ)' : 'Official Verified Member (Approved / Linked)'}</span>
                   <span className="text-[#CBD5E1]">|</span>
                   <span className="inline-flex items-center gap-1 rounded-full bg-[#FEF3C7] text-[#92400E] px-2 py-0.5 font-semibold">
                     REG
                   </span>
-                  <span>{lang === 'gu' ? 'નવી પોર્ટલ નોંધણી (લિંક બાકી)' : 'New Portal Signup (unlinked)'}</span>
+                  <span>{lang === 'gu' ? 'અસ્થાયી નોંધણી (મંજૂરી બાકી)' : 'Temporary Pending Signup (removed on approval/merge)'}</span>
                 </div>
                 <div className="inline-flex items-center rounded-lg bg-white p-0.5 border border-[#CBD5E1]">
                   {(

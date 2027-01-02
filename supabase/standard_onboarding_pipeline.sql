@@ -290,7 +290,44 @@ $$;
 revoke execute on function public.admin_confirm_user_email(uuid) from public, anon;
 grant execute on function public.admin_confirm_user_email(uuid) to authenticated;
 
--- 6. One-click Admin Approve / Reject Member (auto-confirms email + links family + upgrades role!)
+-- 5b. Thread-safe sequential DIR-Mxxxx / DIR-Fxxxx code generators (advisory-locked)
+create or replace function private.next_dir_member_code()
+returns text
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_max bigint;
+begin
+  perform pg_advisory_xact_lock(420001);
+  select coalesce(max((regexp_replace(member_code, '^DIR-M', ''))::bigint), 0)
+    into v_max
+  from public.member_profiles
+  where member_code ~ '^DIR-M[0-9]+$';
+  return 'DIR-M' || lpad((v_max + 1)::text, greatest(4, length((v_max + 1)::text)), '0');
+end;
+$$;
+
+create or replace function private.next_dir_family_code()
+returns text
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_max bigint;
+begin
+  perform pg_advisory_xact_lock(420002);
+  select coalesce(max((regexp_replace(family_code, '^DIR-F', ''))::bigint), 0)
+    into v_max
+  from public.families
+  where family_code ~ '^DIR-F[0-9]+$';
+  return 'DIR-F' || lpad((v_max + 1)::text, greatest(4, length((v_max + 1)::text)), '0');
+end;
+$$;
+
+-- 6. One-click Admin Approve / Reject Member (auto-promotes REG-* -> DIR-Mxxxx / DIR-Fxxxx!)
 create or replace function public.admin_approve_or_reject_member(
   p_member_id uuid,
   p_decision text
@@ -305,6 +342,7 @@ declare
   v_mp public.member_profiles%rowtype;
   v_family_id uuid;
   v_fam_code text;
+  v_final_member_code text;
 begin
   if not private.is_admin() then
     raise exception 'Access denied: admin role required.';
@@ -320,10 +358,16 @@ begin
   end if;
 
   if p_decision = 'approve' then
-    -- Create household family record if not already linked
+    -- Promote temporary REG-XXXXXXXX member code to permanent sequential DIR-Mxxxx
+    v_final_member_code := case
+      when v_mp.member_code like 'DIR-%' then v_mp.member_code
+      else private.next_dir_member_code()
+    end;
+
+    -- Create permanent DIR-Fxxxx household if not linked, or upgrade existing REG-F* family
     v_family_id := v_mp.family_id;
     if v_family_id is null then
-      v_fam_code := 'REG-F' || upper(substr(replace(v_mp.id::text, '-', ''), 1, 6));
+      v_fam_code := private.next_dir_family_code();
       insert into public.families (
         family_code, head_name_en, native_village_en, current_city,
         residential_address, family_phone, family_email, verification_status, verified_by, verified_at, visibility_scope
@@ -331,12 +375,24 @@ begin
         v_fam_code, v_mp.full_name_en, v_mp.native_village, v_mp.current_city,
         v_mp.residential_address, v_mp.mobile_number, v_mp.email, 'verified', v_actor, now(), 'members_only'
       )
-      on conflict (family_code) do update set updated_at = now()
       returning id into v_family_id;
+    else
+      select family_code into v_fam_code from public.families where id = v_family_id;
+      if coalesce(v_fam_code, '') like 'REG-%' then
+        v_fam_code := private.next_dir_family_code();
+        update public.families
+        set family_code = v_fam_code,
+            verification_status = 'verified',
+            verified_by = v_actor,
+            verified_at = now(),
+            updated_at = now()
+        where id = v_family_id;
+      end if;
     end if;
 
     update public.member_profiles
-    set status = 'verified',
+    set member_code = v_final_member_code,
+        status = 'verified',
         family_id = v_family_id,
         verified_by = v_actor,
         verified_at = now(),
@@ -368,8 +424,8 @@ begin
         'system',
         'Membership Approved',
         'સભ્યપદ મંજૂર થયું',
-        'Welcome! Your Samaj account is now verified. You can access E-Vastipatrak and all member services.',
-        'સ્વાગત છે! તમારું સમાજ ખાતું ચકાસાઈ ગયું છે. હવે તમે ઈ-વસ્તીપત્રક અને તમામ સેવાઓ વાપરી શકો છો.',
+        format('Welcome! Your Samaj account is verified with permanent Member ID %s.', v_final_member_code),
+        format('સ્વાગત છે! તમારું સમાજ ખાતું મંજૂર થયું છે. તમારો કાયમી સભ્ય ID: %s.', v_final_member_code),
         '/directory'
       );
     end if;
@@ -381,10 +437,10 @@ begin
       'MEMBER_APPROVE',
       'member_profiles',
       p_member_id::text,
-      format('Approved member %s (%s)', v_mp.full_name_en, coalesce(v_mp.email, v_mp.member_code))
+      format('Approved %s (%s): promoted %s -> %s (family %s)', v_mp.full_name_en, coalesce(v_mp.email, ''), v_mp.member_code, v_final_member_code, coalesce(v_fam_code, ''))
     );
 
-    return jsonb_build_object('ok', true, 'status', 'verified');
+    return jsonb_build_object('ok', true, 'status', 'verified', 'member_code', v_final_member_code, 'family_code', v_fam_code);
   else
     update public.member_profiles
     set status = 'rejected',
@@ -637,6 +693,7 @@ declare
   v_old_fam_id uuid;
   v_old_fam_code text;
   v_target_fam_code text;
+  v_final_member_code text;
   v_user_id uuid;
   v_actor_role text;
 begin
@@ -761,8 +818,15 @@ begin
       raise exception 'Target family not found.';
     end if;
 
+    -- Promote REG-XXXXXXXX -> permanent sequential DIR-Mxxxx when joining a household
+    v_final_member_code := case
+      when v_reg.member_code like 'DIR-%' then v_reg.member_code
+      else private.next_dir_member_code()
+    end;
+
     update public.member_profiles
-    set family_id = p_target_family_id,
+    set member_code = v_final_member_code,
+        family_id = p_target_family_id,
         status = 'verified',
         verified_by = v_actor,
         verified_at = now(),
@@ -800,8 +864,8 @@ begin
         'family_update',
         'Joined Existing Family Record',
         'તમે તમારા પરિવાર સાથે જોડાઈ ગયા છો',
-        format('Your account is verified and linked to family %s.', v_target_fam_code),
-        format('તમારું ખાતું મંજૂર થયું છે અને પરિવાર %s સાથે જોડાયું છે.', v_target_fam_code),
+        format('Your account is verified as %s and linked to family %s.', v_final_member_code, v_target_fam_code),
+        format('તમારું ખાતું મંજૂર થયું છે (ID: %s) અને પરિવાર %s સાથે જોડાયું છે.', v_final_member_code, v_target_fam_code),
         '/family'
       );
     end if;
@@ -813,15 +877,41 @@ begin
       'MEMBER_JOIN_DIR_FAMILY',
       'families',
       p_target_family_id::text,
-      format('Linked %s (%s) into family %s', v_reg.member_code, coalesce(v_reg.email, v_reg.full_name_en), v_target_fam_code)
+      format('Promoted %s -> %s (%s) and joined family %s', v_reg.member_code, v_final_member_code, coalesce(v_reg.email, v_reg.full_name_en), v_target_fam_code)
     );
 
-    return jsonb_build_object('ok', true, 'mode', 'join_family', 'family_code', v_target_fam_code);
+    return jsonb_build_object('ok', true, 'mode', 'join_family', 'member_code', v_final_member_code, 'family_code', v_target_fam_code);
   end if;
 end;
 $$;
 
 revoke execute on function public.admin_link_registration_to_directory(uuid, uuid, uuid, text) from public, anon;
 grant execute on function public.admin_link_registration_to_directory(uuid, uuid, uuid, text) to authenticated;
+
+-- 10. One-time upgrade: promote any ALREADY-verified REG-* members & families to permanent DIR-* codes
+do $$
+declare
+  r record;
+  v_new_mcode text;
+  v_new_fcode text;
+begin
+  for r in
+    select id from public.families
+    where family_code like 'REG-%' and verification_status = 'verified'
+    order by created_at asc
+  loop
+    v_new_fcode := private.next_dir_family_code();
+    update public.families set family_code = v_new_fcode, updated_at = now() where id = r.id;
+  end loop;
+
+  for r in
+    select id from public.member_profiles
+    where member_code like 'REG-%' and status = 'verified'
+    order by created_at asc
+  loop
+    v_new_mcode := private.next_dir_member_code();
+    update public.member_profiles set member_code = v_new_mcode, updated_at = now() where id = r.id;
+  end loop;
+end $$;
 
 notify pgrst, 'reload schema';
