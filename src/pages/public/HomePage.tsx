@@ -318,8 +318,8 @@ export function HomePage() {
                   : 'Search verified families by name, village, gotra, city, or blood group.',
                 tag: lang === 'gu' ? `${OFFICIAL_ZONES.length} ઝોન` : `${OFFICIAL_ZONES.length} Zones`,
                 meta: lang === 'gu' ? `${verifiedMembersCount} ચકાસાયેલ` : `${verifiedMembersCount} Verified`,
-                img: '/images/community-gathering.webp',
-                alt: 'Heritage hall representing Digital E-Vastipatrak',
+                img: '/images/card-custom-vastipatrak.jpg',
+                alt: 'E-Vastipatrak digital community directory artwork',
                 icon: Users,
                 calm: false,
               },
@@ -331,8 +331,8 @@ export function HomePage() {
                   : 'Hidden contact defaults. Details unlock only upon mutual consent.',
                 tag: lang === 'gu' ? 'ગોપનીય' : 'Private',
                 meta: lang === 'gu' ? `${verifiedMatCount} સક્રિય` : `${verifiedMatCount} Active`,
-                img: '/images/card-matrimonial.webp',
-                alt: 'Floral wedding garlands and gold rings representing Matrimonial',
+                img: '/images/card-custom-matrimonial.jpg',
+                alt: 'JainSetu Matrimonial artwork',
                 icon: Heart,
                 calm: false,
               },
@@ -344,8 +344,8 @@ export function HomePage() {
                   : 'Interactive multi-generation lineage graph with zoom & PDF export.',
                 tag: lang === 'gu' ? 'વંશાવળી' : 'Lineage',
                 meta: lang === 'gu' ? 'ખોલો' : 'Explore',
-                img: '/images/card-family-tree.webp',
-                alt: 'Minimalist royal blue banyan tree representing Family Tree',
+                img: '/images/card-custom-family-tree.jpg',
+                alt: 'Family Tree — Our Family, Our Roots, Our Legacy artwork',
                 icon: GitBranch,
                 calm: false,
               },
@@ -357,8 +357,8 @@ export function HomePage() {
                   : 'Readymade templates, RSVP & WhatsApp cards for every occasion.',
                 tag: lang === 'gu' ? 'ટેમ્પ્લેટ' : 'Templates',
                 meta: lang === 'gu' ? 'જુઓ / બનાવો' : 'View & Create',
-                img: '/images/invitation-motif.webp',
-                alt: 'Ceremonial ivory and gold invitation motif',
+                img: '/images/card-custom-invitations.jpg',
+                alt: 'Ornate floral archway invitation backdrop',
                 icon: MailOpen,
                 calm: false,
               },
@@ -370,8 +370,8 @@ export function HomePage() {
                   : 'Dignified readymade templates & verified condolence notices.',
                 tag: lang === 'gu' ? 'શાંત વિભાગ' : 'Verified',
                 meta: lang === 'gu' ? 'વિભાગ ખોલો' : 'Open Desk',
-                img: '/images/card-shok-sandesh.webp',
-                alt: 'Brass diya lamp and white lotus on pale grey marble',
+                img: '/images/card-custom-shok-sandesh.jpg',
+                alt: 'Shok Sandesh dignified notice artwork',
                 icon: Flame,
                 calm: true,
               },
@@ -383,8 +383,8 @@ export function HomePage() {
                   : 'Kelvani Mandal, Talod Funds, JITO & government scholarships.',
                 tag: lang === 'gu' ? 'શિક્ષણ' : 'Scholarships',
                 meta: lang === 'gu' ? 'અરજી / વિગત' : 'Apply / Details',
-                img: '/images/education-heritage.webp',
-                alt: 'Warm scholarly library representing Education & Scholarships',
+                img: '/images/card-custom-scholarships.jpg',
+                alt: 'Education and Scholarship artwork',
                 icon: GraduationCap,
                 calm: false,
               },
@@ -396,8 +396,8 @@ export function HomePage() {
                   : 'Bandharan, family forms, scholarship forms & publications.',
                 tag: lang === 'gu' ? 'આર્કાઇવ' : 'Archive',
                 meta: lang === 'gu' ? 'ડાઉનલોડ કરો' : 'Browse Files',
-                img: '/images/card-downloads.webp',
-                alt: 'Stacked cream documents with royal blue ribbon scroll',
+                img: '/images/card-custom-downloads.jpg',
+                alt: 'Downloads center artwork with PDF, image, Excel, and Word files',
                 icon: Download,
                 calm: false,
               },
@@ -409,8 +409,8 @@ export function HomePage() {
                   : 'Gatherings & religious events with direct Google Calendar RSVP.',
                 tag: lang === 'gu' ? 'કેલેન્ડર' : 'Calendar',
                 meta: lang === 'gu' ? `${publishedEvents.length} પ્રકાશિત` : `${publishedEvents.length} Scheduled`,
-                img: '/images/card-events.webp',
-                alt: 'Marble courtyard archway with marigold garlands and brass kalash',
+                img: '/images/card-custom-events.jpg',
+                alt: 'Events — Connect, Participate, Celebrate artwork',
                 icon: CalendarDays,
                 calm: false,
               },
@@ -426,15 +426,13 @@ export function HomePage() {
                       : 'bg-white border-[#E2E8F0] hover:border-[#263B8C]/40 hover:shadow-[0_12px_28px_-14px_rgba(38,59,140,0.20)]'
                   }`}
                 >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F1F5F9]">
+                  <div className="relative aspect-[3/2] w-full overflow-hidden bg-white border-b border-[#F1F5F9]">
                     <img
                       src={card.img}
                       alt={card.alt}
                       loading="lazy"
                       decoding="async"
-                      className={`h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 ${
-                        card.calm ? 'grayscale-[45%]' : ''
-                      }`}
+                      className="h-full w-full object-contain transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
                     />
                     <span
                       className={`absolute top-2.5 left-2.5 rounded-full backdrop-blur-md px-2.5 py-0.5 text-[10px] font-mono font-medium uppercase tracking-[0.1em] border ${
