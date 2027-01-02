@@ -63,6 +63,9 @@ export interface MemberProfile {
   business_address?: string;
   native_village: string;
   current_city: string;
+  sub_area?: string;
+  current_state?: string;
+  pincode?: string;
   zone_slug: string;
   gotra: string;
   sasara_details?: string;
@@ -89,6 +92,9 @@ export interface FamilyRecord {
   sasara_gotra?: string;
   sasara_village?: string;
   current_city: string;
+  current_state?: string;
+  pincode?: string;
+  family_phone?: string;
   residential_address?: string;
   qr_token: string;
   verification_status: VerificationStatus;

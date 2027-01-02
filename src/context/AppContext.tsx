@@ -110,7 +110,11 @@ async function fetchAllRows<T>(
   const all: T[] = [];
   for (let from = 0; ; from += pageSize) {
     const { data, error } = await fetchPage(from, from + pageSize - 1);
-    if (error || !data || data.length === 0) break;
+    if (error) {
+      console.error('Supabase directory page fetch error:', error);
+      throw error;
+    }
+    if (!data || data.length === 0) break;
     all.push(...data);
     if (data.length < pageSize) break;
   }
@@ -132,24 +136,26 @@ async function fetchLiveDirectoryFromSupabase(): Promise<{
         client
           .from('families')
           .select(
-            'id, family_code, head_name_en, head_name_gu, zone_id, sub_area, native_village_en, current_city, residential_address, qr_token, verification_status, created_at'
+            'id, family_code, head_name_en, head_name_gu, zone_id, sub_area, native_village_en, current_city, current_state, pincode, family_phone, residential_address, qr_token, verification_status, created_at'
           )
-          .order('family_code')
+          .order('family_code', { ascending: true })
           .range(a, b)
       ),
       fetchAllRows<Record<string, unknown>>((a, b) =>
-        client.rpc('get_masked_directory').range(a, b)
+        client.rpc('get_masked_directory').order('member_code', { ascending: true }).range(a, b)
       ),
       fetchAllRows<Record<string, unknown>>((a, b) =>
         client
           .from('family_members')
           .select('family_id, member_id, relation_to_head_en, is_head')
+          .order('member_id', { ascending: true })
           .range(a, b)
       ),
       fetchAllRows<Record<string, unknown>>((a, b) =>
         client
           .from('family_relationships')
           .select('id, person_a_id, person_b_id, relation, marriage_date, approval_status')
+          .order('id', { ascending: true })
           .range(a, b)
       ),
     ]);
@@ -173,6 +179,9 @@ async function fetchLiveDirectoryFromSupabase(): Promise<{
         native_village: String(f.native_village_en || ''),
         gotra: '',
         current_city: String(f.current_city || ''),
+        current_state: f.current_state ? String(f.current_state) : undefined,
+        pincode: f.pincode ? String(f.pincode) : undefined,
+        family_phone: f.family_phone ? String(f.family_phone) : undefined,
         residential_address: f.residential_address ? String(f.residential_address) : undefined,
         qr_token: String(f.qr_token || ''),
         verification_status: (f.verification_status as MemberProfile['status']) || 'pending',
@@ -194,6 +203,14 @@ async function fetchLiveDirectoryFromSupabase(): Promise<{
       const addressDisplay = mp.address_display ? String(mp.address_display) : undefined;
       const bloodRaw = String(mp.blood_group || 'unknown');
       const bloodHidden = bloodRaw === 'hidden';
+      const resolvedAddress =
+        addressDisplay && addressDisplay !== 'hidden'
+          ? addressDisplay
+          : addressDisplay === 'hidden'
+          ? undefined
+          : fam?.residential_address
+          ? String(fam.residential_address)
+          : undefined;
       return {
         id: String(mp.id),
         member_code: String(mp.member_code || ''),
@@ -213,11 +230,14 @@ async function fetchLiveDirectoryFromSupabase(): Promise<{
         business_name: mp.business_name ? String(mp.business_name) : undefined,
         native_village: String(mp.native_village || fam?.native_village_en || ''),
         current_city: String(mp.current_city || fam?.current_city || ''),
+        sub_area: fam?.sub_area ? String(fam.sub_area) : undefined,
+        current_state: fam?.current_state ? String(fam.current_state) : undefined,
+        pincode: fam?.pincode ? String(fam.pincode) : undefined,
         zone_slug: zoneSlugById.get(String(fam?.zone_id || '')) || 'others-zone',
-        gotra: gotraNameById.get(String(mp.gotra_id || '')) || '—',
+        gotra: gotraNameById.get(String(mp.gotra_id || '')) || '',
         mobile_number: mobileDisplay && mobileDisplay !== 'hidden' ? mobileDisplay : undefined,
         email: emailDisplay && emailDisplay !== 'hidden' ? emailDisplay : undefined,
-        residential_address: addressDisplay && addressDisplay !== 'hidden' ? addressDisplay : undefined,
+        residential_address: resolvedAddress,
         privacy_settings: {
           phone: mobileDisplay === 'hidden' ? 'private' : 'members_only',
           email: emailDisplay === 'hidden' ? 'private' : 'members_only',
@@ -240,7 +260,8 @@ async function fetchLiveDirectoryFromSupabase(): Promise<{
     }));
 
     return { families, members, relationships };
-  } catch {
+  } catch (err) {
+    console.error('fetchLiveDirectoryFromSupabase failed:', err);
     return null;
   }
 }
