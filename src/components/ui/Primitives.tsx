@@ -306,7 +306,7 @@ export function Modal({
       <div
         className={cn(
           'relative w-full rounded-2xl p-1 bg-white/20 ring-1 ring-white/25 max-h-[90vh] overflow-y-auto',
-          wide ? 'max-w-3xl' : 'max-w-xl'
+          wide ? 'max-w-4xl' : 'max-w-xl'
         )}
         onClick={(e) => e.stopPropagation()}
       >
