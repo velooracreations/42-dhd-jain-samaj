@@ -136,12 +136,19 @@ export function loadPersistedState(): PlatformState {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return defaultPlatformState;
     const parsed = JSON.parse(raw) as Partial<PlatformState>;
-    // Drop any retired dummy/sandbox session so users authenticate via real Supabase Auth
+    // Drop any retired dummy/sandbox session or legacy demo audit entries
     const cleanSession = parsed.session && parsed.session.is_sandbox ? null : parsed.session ?? null;
+    const cleanAuditLogs = (parsed.auditLogs || []).filter(
+      (log) =>
+        log.action !== 'SANDBOX_LOAD' &&
+        !String(log.actor_email || '').endsWith('@demo.42dhd.local') &&
+        !String(log.summary || '').includes('(Sandbox)')
+    );
     return {
       ...defaultPlatformState,
       ...parsed,
       session: cleanSession,
+      auditLogs: cleanAuditLogs,
       downloads: parsed.downloads?.length ? parsed.downloads : DOWNLOAD_CATALOG,
       orgs: parsed.orgs?.length ? parsed.orgs : AFFILIATED_ORGS,
       news: parsed.news?.length ? parsed.news : INITIAL_NEWS,

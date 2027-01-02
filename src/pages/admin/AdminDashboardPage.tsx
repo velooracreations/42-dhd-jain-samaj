@@ -126,6 +126,49 @@ export function AdminDashboardPage() {
   const [rolesLoading, setRolesLoading] = useState(false);
   const [rolesError, setRolesError] = useState('');
   const [savingRoleId, setSavingRoleId] = useState<string | null>(null);
+  const [liveAuditLogs, setLiveAuditLogs] = useState<
+    {
+      id: string;
+      actor_email: string;
+      actor_role: string;
+      action: string;
+      summary: string;
+      created_at: string;
+    }[]
+  >([]);
+  const [auditLoading, setAuditLoading] = useState(false);
+
+  const loadLiveAuditLogs = async () => {
+    if (!supabase || !state.session || state.session.is_sandbox) return;
+    setAuditLoading(true);
+    try {
+      const [logsRes, usersRes] = await Promise.all([
+        supabase
+          .from('audit_logs')
+          .select('id, actor_user_id, actor_role, action, target_table, target_id, summary, created_at')
+          .order('created_at', { ascending: false })
+          .limit(200),
+        supabase.from('users').select('id, email'),
+      ]);
+      if (!logsRes.error && Array.isArray(logsRes.data)) {
+        const emailById = new Map<string, string>(
+          ((usersRes.data || []) as { id: string; email: string }[]).map((u) => [u.id, u.email])
+        );
+        setLiveAuditLogs(
+          (logsRes.data as Record<string, unknown>[]).map((row) => ({
+            id: `db-${String(row.id)}`,
+            actor_email: emailById.get(String(row.actor_user_id || '')) || String(row.actor_user_id || 'system'),
+            actor_role: String(row.actor_role || 'system'),
+            action: String(row.action || ''),
+            summary: String(row.summary || `${String(row.target_table || '')} (${String(row.target_id || '')})`),
+            created_at: String(row.created_at || new Date().toISOString()),
+          }))
+        );
+      }
+    } finally {
+      setAuditLoading(false);
+    }
+  };
 
   const loadPortalUsers = async () => {
     if (!supabase || !state.session || state.session.is_sandbox) return;
@@ -157,6 +200,9 @@ export function AdminDashboardPage() {
   useEffect(() => {
     if (tab === 'roles' && canImportOrBank) {
       void loadPortalUsers();
+    }
+    if (tab === 'audit' && canImportOrBank) {
+      void loadLiveAuditLogs();
     }
   }, [tab, canImportOrBank]);
 
@@ -567,7 +613,7 @@ export function AdminDashboardPage() {
         )}
         {canImportOrBank && (
           <button type="button" onClick={() => setTab('audit')} className={`shrink-0 whitespace-nowrap px-4 py-2 rounded-lg text-sm font-medium cursor-pointer min-h-[40px] ${tab === 'audit' ? 'bg-[#263B8C] text-[#FFFFFF]' : 'bg-white border border-[#E2E8F0] text-[#334155]'}`}>
-            Audit & Inquiries ({state.auditLogs.length})
+            Audit & Inquiries ({liveAuditLogs.length > 0 ? liveAuditLogs.length : state.auditLogs.length})
           </button>
         )}
       </div>
@@ -951,25 +997,45 @@ export function AdminDashboardPage() {
           </Card>
 
           <Card className="p-4 sm:p-5 overflow-x-auto">
-            <h2 className="font-display text-lg font-semibold text-[#263B8C] mb-4">Immutable Audit Log</h2>
-            {state.auditLogs.length === 0 ? (
-              <p className="text-sm text-[#475569]">No audit events recorded yet.</p>
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h2 className="font-display text-lg font-semibold text-[#263B8C]">
+                  {lang === 'gu' ? 'ઓડિટ લોગ (લાઇવ Supabase)' : 'Immutable Audit Log'}
+                </h2>
+                <p className="text-xs text-[#475569]">
+                  {liveAuditLogs.length > 0
+                    ? lang === 'gu'
+                      ? `${liveAuditLogs.length} લાઇવ સુરક્ષિત ઘટનાઓ.`
+                      : `Showing ${liveAuditLogs.length} live database audit events.`
+                    : lang === 'gu'
+                    ? 'જુના સેન્ડબોક્સ લોગ્સ દૂર કરવામાં આવ્યા છે.'
+                    : 'Only real portal & database actions are shown (retired sandbox logs cleared).'}
+                </p>
+              </div>
+              <Button size="sm" variant="outline" onClick={() => void loadLiveAuditLogs()} disabled={auditLoading}>
+                {auditLoading ? (lang === 'gu' ? 'લોડ થઈ રહ્યું છે...' : 'Refreshing...') : lang === 'gu' ? 'રીફ્રેશ' : 'Refresh'}
+              </Button>
+            </div>
+            {(liveAuditLogs.length > 0 ? liveAuditLogs : state.auditLogs).length === 0 ? (
+              <p className="text-sm text-[#475569]">
+                {lang === 'gu' ? 'હજી કોઈ લાઇવ ઓડિટ ઘટના નોંધાઈ નથી.' : 'No live audit events recorded yet.'}
+              </p>
             ) : (
               <table className="w-full text-xs text-left">
-                <thead className="bg-[#F8FAFC]">
+                <thead className="bg-[#F8FAFC] border-b border-[#E2E8F0]">
                   <tr>
-                    <th className="p-2.5">Timestamp</th>
-                    <th className="p-2.5">Actor</th>
-                    <th className="p-2.5">Action</th>
-                    <th className="p-2.5">Summary</th>
+                    <th className="p-2.5">{lang === 'gu' ? 'સમય' : 'Timestamp'}</th>
+                    <th className="p-2.5">{lang === 'gu' ? 'યુઝર' : 'Actor'}</th>
+                    <th className="p-2.5">{lang === 'gu' ? 'ક્રિયા' : 'Action'}</th>
+                    <th className="p-2.5">{lang === 'gu' ? 'વિગત' : 'Summary'}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#E2E8F0]">
-                  {state.auditLogs.map((log) => (
-                    <tr key={log.id}>
-                      <td className="p-2.5 font-mono">{new Date(log.created_at).toLocaleString()}</td>
+                  {(liveAuditLogs.length > 0 ? liveAuditLogs : state.auditLogs).map((log) => (
+                    <tr key={log.id} className="hover:bg-[#F8FAFC]">
+                      <td className="p-2.5 font-mono whitespace-nowrap">{new Date(log.created_at).toLocaleString()}</td>
                       <td className="p-2.5">{log.actor_email} ({log.actor_role})</td>
-                      <td className="p-2.5"><Badge tone="burgundy">{log.action}</Badge></td>
+                      <td className="p-2.5 whitespace-nowrap"><Badge tone="burgundy">{log.action}</Badge></td>
                       <td className="p-2.5">{log.summary}</td>
                     </tr>
                   ))}
