@@ -202,12 +202,6 @@ export function HomePage() {
                       active ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'
                     }`}
                   >
-                    <div className="flex items-center justify-center md:justify-end gap-2 mb-1.5">
-                      <span className="h-[2px] w-7 rounded-full bg-gradient-to-r from-[#E04F26] to-[#C28E36]" />
-                      <span className="text-[10px] sm:text-[11px] font-mono font-semibold uppercase tracking-[0.16em] text-[#9A3412]">
-                        {lang === 'gu' ? 'શ્રી ચૈતન્યધામ · ધનાપ' : 'Shree Chaitanyadham · Dhanap'}
-                      </span>
-                    </div>
                     <p className="font-display text-2xl sm:text-3xl lg:text-[2.45rem] font-bold tracking-[-0.02em] leading-[1.14]">
                       <span className="block text-[#263B8C]">
                         {lang === 'gu' ? 'શાશ્વત મૂલ્યો.' : 'Timeless Values.'}
