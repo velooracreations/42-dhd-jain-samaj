@@ -303,69 +303,104 @@ export function RegisterPage() {
   }
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
-      <Card className="p-5 sm:p-7">
-        <div className="mb-6">
+    <div className="max-w-[1440px] 2xl:max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 py-4 sm:py-6">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4">
+        <div>
           <Badge tone="gold">{isGu ? 'સમિતિ ચકાસણી' : 'Committee-Verified Onboarding'}</Badge>
-          <h1 className="mt-2 font-display text-xl sm:text-2xl font-semibold text-[#263B8C]">
+          <h1 className="mt-1.5 font-display text-xl sm:text-2xl font-semibold text-[#263B8C]">
             {isGu ? 'નવા સભ્યની નોંધણી' : 'New Member Registration'}
           </h1>
-          <p className="mt-2 text-sm text-[#475569]">
+          <p className="mt-0.5 text-xs sm:text-sm text-[#475569]">
             {isGu
               ? 'તમારું સાચું ઈમેઈલ અને મજબૂત પાસવર્ડ વાપરીને નોંધણી કરો. સમિતિ મંજૂરી બાદ પૂર્ણ ઍક્સેસ મળશે.'
               : 'Register with your real email address and a secure password. Full directory access unlocks after committee verification.'}
           </p>
         </div>
+        <p className="text-xs sm:text-sm text-[#475569] shrink-0">
+          {isGu ? 'પહેલાથી ખાતું છે?' : 'Already registered?'}{' '}
+          <Link to="/login" className="font-semibold text-[#263B8C] hover:underline">
+            {isGu ? 'લૉગિન કરો' : 'Sign In'}
+          </Link>
+        </p>
+      </div>
 
-        <form onSubmit={handleSubmit} className="space-y-5">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <Input label={isGu ? 'પૂરું નામ' : 'Full Name'} value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} required />
-            <Input label={isGu ? 'મોબાઈલ નંબર' : 'Mobile Number'} type="tel" value={form.mobile} onChange={(e) => setForm({ ...form, mobile: e.target.value })} required />
-            <Input label={isGu ? 'ઈમેઈલ સરનામું' : 'Email Address'} type="email" autoComplete="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} required />
-            <Input label={isGu ? 'જન્મ તારીખ' : 'Date of Birth'} type="date" value={form.dob} onChange={(e) => setForm({ ...form, dob: e.target.value })} required />
-            <Input label={isGu ? 'પાસવર્ડ (ઓછામાં ઓછા ૮ અક્ષર)' : 'Password (min 8 characters)'} type="password" autoComplete="new-password" minLength={8} value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} required />
-            <Input label={isGu ? 'પાસવર્ડ ફરી દાખલ કરો' : 'Confirm Password'} type="password" autoComplete="new-password" minLength={8} value={form.confirmPassword} onChange={(e) => setForm({ ...form, confirmPassword: e.target.value })} required />
-            <Select label={isGu ? 'જાતિ' : 'Gender'} value={form.gender} onChange={(e) => setForm({ ...form, gender: e.target.value as 'male' | 'female' | 'other' })}>
-              <option value="male">{isGu ? 'પુરુષ' : 'Male'}</option>
-              <option value="female">{isGu ? 'સ્ત્રી' : 'Female'}</option>
-              <option value="other">{isGu ? 'અન્ય' : 'Other'}</option>
-            </Select>
-            <Input label={isGu ? 'કુટુંબ ક્રમ (હોય તો)' : 'Family Reference ID (if existing)'} placeholder="e.g. DIR-F0001" value={form.familyCode} onChange={(e) => setForm({ ...form, familyCode: e.target.value })} />
-            <Input label={isGu ? 'પિતાનું નામ' : "Father's Name"} value={form.fatherName} onChange={(e) => setForm({ ...form, fatherName: e.target.value })} required />
-            <Input label={isGu ? 'માતાનું નામ' : "Mother's Name"} value={form.motherName} onChange={(e) => setForm({ ...form, motherName: e.target.value })} required />
-            <Input label={isGu ? 'મૂળ વતન' : 'Native Village'} value={form.nativeVillage} onChange={(e) => setForm({ ...form, nativeVillage: e.target.value })} required />
-            <Input label={isGu ? 'હાલનું શહેર' : 'Current City'} value={form.currentCity} onChange={(e) => setForm({ ...form, currentCity: e.target.value })} required />
-            <Select label={isGu ? 'વિસ્તાર ઝોન' : 'Zone'} value={form.zoneSlug} onChange={(e) => setForm({ ...form, zoneSlug: e.target.value })}>
-              {OFFICIAL_ZONES.map((z) => (
-                <option key={z.slug} value={z.slug}>{isGu ? z.name_gu : z.name_en}</option>
-              ))}
-            </Select>
-            <Select label={isGu ? 'ગોત્ર' : 'Gotra'} value={form.gotra} onChange={(e) => setForm({ ...form, gotra: e.target.value })}>
-              {GOTRA_LIST.map((g) => (
-                <option key={g.en} value={g.en}>{isGu ? g.gu : g.en}</option>
-              ))}
-            </Select>
-          </div>
-          <Textarea label={isGu ? 'રહેઠાણ સરનામું' : 'Residential Address'} value={form.address} onChange={(e) => setForm({ ...form, address: e.target.value })} required />
+      <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        {/* Main Full-Width Form Columns */}
+        <div className="lg:col-span-8 xl:col-span-9 space-y-4">
+          <Card className="p-4 sm:p-5 space-y-3.5">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.1em] text-[#263B8C] border-b border-[#E2E8F0] pb-2">
+              {isGu ? '૧. ખાતા અને વ્યક્તિગત વિગતો' : '1. Account & Personal Details'}
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
+              <Input label={isGu ? 'પૂરું નામ' : 'Full Name'} value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} required />
+              <Input label={isGu ? 'મોબાઈલ નંબર' : 'Mobile Number'} type="tel" value={form.mobile} onChange={(e) => setForm({ ...form, mobile: e.target.value })} required />
+              <Input label={isGu ? 'ઈમેઈલ સરનામું' : 'Email Address'} type="email" autoComplete="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} required />
+              <Input label={isGu ? 'જન્મ તારીખ' : 'Date of Birth'} type="date" value={form.dob} onChange={(e) => setForm({ ...form, dob: e.target.value })} required />
+              <Input label={isGu ? 'પાસવર્ડ (ઓછામાં ઓછા ૮ અક્ષર)' : 'Password (min 8 chars)'} type="password" autoComplete="new-password" minLength={8} value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} required />
+              <Input label={isGu ? 'પાસવર્ડ ફરી દાખલ કરો' : 'Confirm Password'} type="password" autoComplete="new-password" minLength={8} value={form.confirmPassword} onChange={(e) => setForm({ ...form, confirmPassword: e.target.value })} required />
+              <Select label={isGu ? 'જાતિ' : 'Gender'} value={form.gender} onChange={(e) => setForm({ ...form, gender: e.target.value as 'male' | 'female' | 'other' })}>
+                <option value="male">{isGu ? 'પુરુષ' : 'Male'}</option>
+                <option value="female">{isGu ? 'સ્ત્રી' : 'Female'}</option>
+                <option value="other">{isGu ? 'અન્ય' : 'Other'}</option>
+              </Select>
+              <Input label={isGu ? 'કુટુંબ ક્રમ (હોય તો)' : 'Family Ref ID (optional)'} placeholder="e.g. DIR-F0001" value={form.familyCode} onChange={(e) => setForm({ ...form, familyCode: e.target.value })} />
+            </div>
+          </Card>
 
-          <div className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-4 space-y-3 text-sm text-[#334155]">
+          <Card className="p-4 sm:p-5 space-y-3.5">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.1em] text-[#263B8C] border-b border-[#E2E8F0] pb-2">
+              {isGu ? '૨. પરિવાર, વતન અને સરનામું' : '2. Family, Native & Address Details'}
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3.5">
+              <Input label={isGu ? 'પિતાનું નામ' : "Father's Name"} value={form.fatherName} onChange={(e) => setForm({ ...form, fatherName: e.target.value })} required />
+              <Input label={isGu ? 'માતાનું નામ' : "Mother's Name"} value={form.motherName} onChange={(e) => setForm({ ...form, motherName: e.target.value })} required />
+              <Input label={isGu ? 'મૂળ વતન' : 'Native Village'} value={form.nativeVillage} onChange={(e) => setForm({ ...form, nativeVillage: e.target.value })} required />
+              <Input label={isGu ? 'હાલનું શહેર' : 'Current City'} value={form.currentCity} onChange={(e) => setForm({ ...form, currentCity: e.target.value })} required />
+              <Select label={isGu ? 'વિસ્તાર ઝોન' : 'Zone'} value={form.zoneSlug} onChange={(e) => setForm({ ...form, zoneSlug: e.target.value })}>
+                {OFFICIAL_ZONES.map((z) => (
+                  <option key={z.slug} value={z.slug}>{isGu ? z.name_gu : z.name_en}</option>
+                ))}
+              </Select>
+              <Select label={isGu ? 'ગોત્ર' : 'Gotra'} value={form.gotra} onChange={(e) => setForm({ ...form, gotra: e.target.value })}>
+                {GOTRA_LIST.map((g) => (
+                  <option key={g.en} value={g.en}>{isGu ? g.gu : g.en}</option>
+                ))}
+              </Select>
+            </div>
+            <Textarea
+              rows={2}
+              label={isGu ? 'રહેઠાણ સરનામું' : 'Residential Address'}
+              value={form.address}
+              onChange={(e) => setForm({ ...form, address: e.target.value })}
+              required
+            />
+          </Card>
+        </div>
+
+        {/* Sticky Right Consent & Submit Sidebar */}
+        <Card className="lg:col-span-4 xl:col-span-3 p-4 sm:p-5 space-y-4 lg:sticky lg:top-20 bg-[#F8FAFC]">
+          <h2 className="text-xs font-semibold uppercase tracking-[0.1em] text-[#263B8C] border-b border-[#E2E8F0] pb-2">
+            {isGu ? '૩. સંમતિ અને સબમિટ' : '3. Consent & Verification'}
+          </h2>
+
+          <div className="space-y-3 text-xs text-[#334155] leading-relaxed">
             <label className="flex items-start gap-2.5 cursor-pointer">
-              <input type="checkbox" required checked={form.dpdpConsent} onChange={(e) => setForm({ ...form, dpdpConsent: e.target.checked })} className="mt-1 h-4 w-4 accent-[#263B8C]" />
+              <input type="checkbox" required checked={form.dpdpConsent} onChange={(e) => setForm({ ...form, dpdpConsent: e.target.checked })} className="mt-0.5 h-4 w-4 shrink-0 accent-[#263B8C]" />
               <span>
                 {isGu
                   ? 'હું DPDP કાયદા હેઠળ શ્રી બેતાલીસ દશાહુમ્મડ દિગંબર જૈન ચોખલા પંચ મુમુક્ષુ સમાજ ટ્રસ્ટના ચકાસાયેલ સમુદાય પોર્ટલમાં મારી વિગતો સાચવવાની સંમતિ આપું છું. મારો ફોન નંબર ડિફોલ્ટ રૂપે ખાનગી રહેશે.'
-                  : 'I explicitly consent under the DPDP Act to store my details for verified Shri Betalis Dasha Hummad Digambar Jain Chokhala Panch Mumukshu Samaj community management. My phone number remains hidden by default.'}
+                  : 'I consent under the DPDP Act to store my details for verified Shri Betalis Dasha Hummad Digambar Jain Chokhala Panch Mumukshu Samaj community management. My phone stays hidden by default.'}
               </span>
             </label>
             <label className="flex items-start gap-2.5 cursor-pointer">
-              <input type="checkbox" checked={form.isMinor} onChange={(e) => setForm({ ...form, isMinor: e.target.checked })} className="mt-1 h-4 w-4 accent-[#263B8C]" />
+              <input type="checkbox" checked={form.isMinor} onChange={(e) => setForm({ ...form, isMinor: e.target.checked })} className="mt-0.5 h-4 w-4 shrink-0 accent-[#263B8C]" />
               <span>
                 {isGu ? 'આ નોંધણી સગીર (૧૮ વર્ષથી નાના) માટે છે.' : 'This registration is for a minor (under 18 years).'}
               </span>
             </label>
             {form.isMinor && (
               <label className="flex items-start gap-2.5 cursor-pointer pl-6 text-[#263B8C]">
-                <input type="checkbox" required checked={form.guardianConsent} onChange={(e) => setForm({ ...form, guardianConsent: e.target.checked })} className="mt-1 h-4 w-4 accent-[#263B8C]" />
+                <input type="checkbox" required checked={form.guardianConsent} onChange={(e) => setForm({ ...form, guardianConsent: e.target.checked })} className="mt-0.5 h-4 w-4 shrink-0 accent-[#263B8C]" />
                 <span>
                   {isGu
                     ? 'હું આ સગીરના કૌટુંબિક રેકોર્ડ માટે માતા-પિતા / કાનૂની વાલીની સંમતિની પુષ્ટિ કરું છું.'
@@ -373,6 +408,22 @@ export function RegisterPage() {
                 </span>
               </label>
             )}
+          </div>
+
+          <div className="rounded-lg bg-white border border-[#E2E8F0] p-3 text-[11px] text-[#475569] space-y-1">
+            <p className="font-semibold text-[#334155]">
+              {isGu ? 'સુરક્ષા અને ચકાસણી' : 'Privacy & Approval'}
+            </p>
+            <p>
+              {isGu
+                ? '• તમારો મોબાઈલ નંબર ડિફોલ્ટ રૂપે છુપાયેલો રહેશે.'
+                : '• Your mobile number stays private by default.'}
+            </p>
+            <p>
+              {isGu
+                ? '• સમિતિ એડમિનની મંજૂરી બાદ જ પૂર્ણ ઍક્સેસ મળશે.'
+                : '• Full portal access activates after committee verification.'}
+            </p>
           </div>
 
           {error && (
@@ -384,10 +435,10 @@ export function RegisterPage() {
           <Button type="submit" size="lg" className="w-full" disabled={loading}>
             {loading
               ? isGu ? 'ખાતું બની રહ્યું છે...' : 'Creating account...'
-              : isGu ? 'ચકાસણી માટે નોંધણી મોકલો' : 'Create Account & Submit for Verification'}
+              : isGu ? 'નોંધણી મોકલો' : 'Create Account'}
           </Button>
-        </form>
-      </Card>
+        </Card>
+      </form>
     </div>
   );
 }
