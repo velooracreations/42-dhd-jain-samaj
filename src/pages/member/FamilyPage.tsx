@@ -1,11 +1,11 @@
 import { QRCodeSVG } from 'qrcode.react';
-import { Printer, QrCode, Users, Database } from 'lucide-react';
+import { Printer, QrCode, Users, Database, Copy } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import { ORG_CONTACT } from '@/lib/verifiedData';
 import { Badge, Button, Card, EmptyState, SectionHeading } from '@/components/ui/Primitives';
 
 export function FamilyPage() {
-  const { lang, state, loadSandboxPreviewData } = useApp();
+  const { lang, state, loadSandboxPreviewData, notify } = useApp();
   const family =
     state.families.find((f) => f.family_code === state.session?.family_code) ||
     (state.session?.role === 'super_admin' ? state.families[0] : undefined);
@@ -53,9 +53,22 @@ export function FamilyPage() {
               <p className="text-[11px] font-mono text-[#F8FAFC]/90">{lang === 'gu' ? `રજી. નં.: ${ORG_CONTACT.reg_no_gu}` : `Reg. No.: ${ORG_CONTACT.reg_no_en}`}</p>
             </div>
           </div>
-          <span className="inline-flex items-center rounded-full border border-[#E7C88B]/60 bg-white/15 px-2.5 py-0.5 text-[11px] font-semibold text-[#FFFFFF] shrink-0">
-            {family.family_code}
-          </span>
+          <button
+            type="button"
+            onClick={() => {
+              navigator.clipboard?.writeText(family.family_code);
+              notify(
+                lang === 'gu'
+                  ? `Family ID ${family.family_code} કોપી થયો!`
+                  : `Copied Family ID ${family.family_code} — share with spouse, parents & children.`
+              );
+            }}
+            className="no-print inline-flex items-center gap-1.5 rounded-full border border-[#E7C88B]/60 bg-white/15 hover:bg-white/25 px-3 py-1 text-[11px] font-mono font-semibold text-[#FFFFFF] shrink-0 cursor-pointer transition-colors"
+            title={lang === 'gu' ? 'Family ID કોપી કરો' : 'Copy Family ID'}
+          >
+            <Copy className="h-3 w-3" />
+            <span>{family.family_code}</span>
+          </button>
         </div>
         <div className="p-4 sm:p-6 flex flex-col sm:flex-row items-center gap-5 bg-[#FFFFFF]">
           <div className="rounded-xl bg-white p-3 border border-[#E2E8F0] shadow-sm shrink-0">
@@ -69,7 +82,14 @@ export function FamilyPage() {
               <p><strong>Sasara / In-Laws:</strong> {family.sasara_full_name} {family.sasara_village ? `(${family.sasara_village})` : ''}</p>
             )}
             <p className="text-xs text-[#475569] pt-2">
-              Scanning this QR verifies membership inside the authenticated portal. Private contact numbers are never embedded inside the QR payload.
+              {lang === 'gu'
+                ? `જીવનસાથી, માતા-પિતા અથવા સંતાનોની નોંધણી વખતે Family ID "${family.family_code}" વાપરો જેથી બધી પેઢીઓ એક જ પરિવાર વૃક્ષમાં જોડાય.`
+                : `Share Family ID "${family.family_code}" when registering your spouse, parents, or children so every generation connects in one Family Tree.`}
+            </p>
+            <p className="text-[11px] text-[#64748B]">
+              {lang === 'gu'
+                ? 'આ QR સ્કેન કરવાથી સુરક્ષિત પોર્ટલમાં સભ્યપદ ચકાસાય છે. ખાનગી મોબાઇલ નંબર QR માં રાખવામાં આવતો નથી.'
+                : 'Scanning this QR verifies membership inside the authenticated portal. Private contact numbers are never embedded inside the QR payload.'}
             </p>
           </div>
         </div>

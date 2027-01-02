@@ -38,6 +38,7 @@ const EMPTY_REGISTER_FORM = {
   zoneSlug: 'ahmedabad',
   gotra: 'Uttareshwar',
   familyCode: '',
+  relationToHead: 'Spouse',
   houseNo: '',
   societyName: '',
   landmark: '',
@@ -410,8 +411,8 @@ export function RegisterPage() {
     if (familyMode === 'existing' && !form.familyCode.trim()) {
       setError(
         isGu
-          ? 'કૃપા કરીને તમારો Family ID દાખલ કરો (દા.ત. DIR-F0001) અથવા "New Household" પસંદ કરો.'
-          : 'Please enter your existing Family ID (e.g. DIR-F0001) or switch to "New Household".'
+          ? 'કૃપા કરીને તમારો Family ID દાખલ કરો (દા.ત. FAM-0001) અથવા "New Household" પસંદ કરો.'
+          : 'Please enter your existing Family ID (e.g. FAM-0001) or switch to "New Household".'
       );
       return;
     }
@@ -483,6 +484,7 @@ export function RegisterPage() {
       zone_slug: form.zoneSlug,
       gotra: form.gotra,
       family_code: familyMode === 'existing' ? form.familyCode.trim().toUpperCase() : '',
+      relation_to_head: familyMode === 'existing' ? form.relationToHead : 'Head',
       address: combinedAddress,
       is_minor: isMinorDetected,
       guardian_consent: isMinorDetected ? form.guardianConsent : true,
@@ -636,19 +638,39 @@ export function RegisterPage() {
                 <option value="other">{isGu ? 'અન્ય' : 'Other'}</option>
               </Select>
               {familyMode === 'existing' ? (
-                <Input
-                  label={isGu ? 'હાલનો Family ID' : 'Existing Family ID'}
-                  placeholder="e.g. DIR-F0001"
-                  value={form.familyCode}
-                  onChange={(e) => setForm({ ...form, familyCode: e.target.value })}
-                  required
-                />
+                <>
+                  <Input
+                    label={isGu ? 'હાલનો Family ID' : 'Existing Family ID'}
+                    placeholder="e.g. FAM-0001"
+                    value={form.familyCode}
+                    onChange={(e) => setForm({ ...form, familyCode: e.target.value })}
+                    required
+                  />
+                  <Select
+                    label={isGu ? 'મોભી સાથે સંબંધ' : 'Relation to Head'}
+                    value={form.relationToHead}
+                    onChange={(e) => setForm({ ...form, relationToHead: e.target.value })}
+                  >
+                    <option value="Spouse">{isGu ? 'જીવનસાથી (પત્ની / પતિ)' : 'Spouse (Wife / Husband)'}</option>
+                    <option value="Son">{isGu ? 'પુત્ર' : 'Son'}</option>
+                    <option value="Daughter">{isGu ? 'પુત્રી' : 'Daughter'}</option>
+                    <option value="Father">{isGu ? 'પિતા' : 'Father'}</option>
+                    <option value="Mother">{isGu ? 'માતા' : 'Mother'}</option>
+                    <option value="Daughter-in-law">{isGu ? 'પુત્રવધૂ' : 'Daughter-in-law'}</option>
+                    <option value="Son-in-law">{isGu ? 'જમાઈ' : 'Son-in-law'}</option>
+                    <option value="Brother">{isGu ? 'ભાઈ' : 'Brother'}</option>
+                    <option value="Sister">{isGu ? 'બહેન' : 'Sister'}</option>
+                    <option value="Grandson">{isGu ? 'પૌત્ર' : 'Grandson'}</option>
+                    <option value="Granddaughter">{isGu ? 'પૌત્રી' : 'Granddaughter'}</option>
+                    <option value="Family Member">{isGu ? 'અન્ય પરિવાર સભ્ય' : 'Other Family Member'}</option>
+                  </Select>
+                </>
               ) : (
                 <div className="flex flex-col justify-end pb-1">
                   <p className="rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] px-3 py-2 text-[11px] text-[#475569] leading-snug">
                     {isGu
-                      ? 'મંજૂરી બાદ નવો Family ID ફાળવવામાં આવશે.'
-                      : 'A new Family ID will be assigned upon approval.'}
+                      ? 'મંજૂરી બાદ નવો FAM- ID ફાળવવામાં આવશે.'
+                      : 'A shared FAM- ID will be assigned upon approval.'}
                   </p>
                 </div>
               )}

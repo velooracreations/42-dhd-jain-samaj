@@ -37,6 +37,9 @@ interface OnboardingStats {
   email_unconfirmed_users: number;
   verified_directory_members: number;
   verified_families: number;
+  male_members?: number;
+  female_members?: number;
+  gender_unspecified_members?: number;
   dir_linked_users?: number;
   reg_only_users?: number;
 }
@@ -199,6 +202,7 @@ export function AdminDashboardPage() {
   const [dirMatchLoading, setDirMatchLoading] = useState(false);
   const [dirMatchError, setDirMatchError] = useState('');
   const [linkingTargetId, setLinkingTargetId] = useState<string | null>(null);
+  const [joinRelation, setJoinRelation] = useState('Spouse');
 
   const loadDirectoryMatches = async (regMemberId: string, searchText?: string) => {
     if (!supabase) return;
@@ -242,6 +246,7 @@ export function AdminDashboardPage() {
         p_target_member_id: mode === 'link_member' ? candidate.target_member_id : null,
         p_target_family_id: mode === 'join_family' ? candidate.family_id : null,
         p_mode: mode,
+        p_relation: mode === 'join_family' ? joinRelation : 'Head',
       });
       if (error) {
         notify(error.message || 'Unable to link registration.', 'error');
@@ -290,6 +295,9 @@ export function AdminDashboardPage() {
           email_unconfirmed_users: Number(d.email_unconfirmed_users ?? 0),
           verified_directory_members: Number(d.verified_directory_members ?? 0),
           verified_families: Number(d.verified_families ?? 0),
+          male_members: Number(d.male_members ?? 0),
+          female_members: Number(d.female_members ?? 0),
+          gender_unspecified_members: Number(d.gender_unspecified_members ?? 0),
           dir_linked_users: Number(d.dir_linked_users ?? 0),
           reg_only_users: Number(d.reg_only_users ?? 0),
         });
@@ -833,7 +841,10 @@ export function AdminDashboardPage() {
   const isLiveSession = Boolean(supabase && state.session && !state.session.is_sandbox);
   const filteredRegistrations = registrations.filter((r) => {
     const statusOk = regFilter === 'all' ? true : r.status === regFilter;
-    const isDirRecord = r.member_code.startsWith('DIR-') || r.family_code.startsWith('DIR-');
+    const isDirRecord =
+      r.member_code.startsWith('DIR-') ||
+      r.family_code.startsWith('FAM-') ||
+      r.family_code.startsWith('DIR-');
     const sourceOk =
       sourceFilter === 'all' ? true : sourceFilter === 'dir' ? isDirRecord : !isDirRecord;
     return statusOk && sourceOk;
@@ -975,6 +986,37 @@ export function AdminDashboardPage() {
               >
                 <p className="text-[11px] text-[#475569]">{k.label}</p>
                 <p className={`mt-0.5 font-display text-xl sm:text-2xl font-bold ${k.tone}`}>{k.val}</p>
+              </Card>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            {[
+              {
+                label: lang === 'gu' ? 'પુરુષ સભ્યો (DIR-M-)' : 'Male Members (DIR-M-)',
+                val: onboardingStats ? (onboardingStats.male_members ?? 0).toLocaleString() : '—',
+                tone: 'text-[#263B8C]',
+                sub: lang === 'gu' ? 'ચકાસાયેલ પુરુષ રેકોર્ડ' : 'Verified male records',
+              },
+              {
+                label: lang === 'gu' ? 'સ્ત્રી સભ્યો (DIR-F-)' : 'Female Members (DIR-F-)',
+                val: onboardingStats ? (onboardingStats.female_members ?? 0).toLocaleString() : '—',
+                tone: 'text-[#92400E]',
+                sub: lang === 'gu' ? 'ચકાસાયેલ સ્ત્રી રેકોર્ડ' : 'Verified female records',
+              },
+              {
+                label: lang === 'gu' ? 'જાતિ બાકી (DIR-U-)' : 'Gender Pending (DIR-U-)',
+                val: onboardingStats ? (onboardingStats.gender_unspecified_members ?? 0).toLocaleString() : '—',
+                tone: 'text-[#475569]',
+                sub: lang === 'gu' ? 'જાતિ સેટ થતા DIR-M/F થશે' : 'Upgrades to DIR-M/F when gender is set',
+              },
+            ].map((g) => (
+              <Card key={g.label} className="p-3.5 sm:p-4 flex items-center justify-between gap-3">
+                <div>
+                  <p className="text-[11px] font-medium text-[#475569]">{g.label}</p>
+                  <p className="text-[11px] text-[#64748B] mt-0.5">{g.sub}</p>
+                </div>
+                <p className={`font-display text-2xl font-bold shrink-0 ${g.tone}`}>{g.val}</p>
               </Card>
             ))}
           </div>
@@ -1177,11 +1219,11 @@ export function AdminDashboardPage() {
                               <p className="font-semibold text-[#334155]">{r.full_name_en}</p>
                               {r.member_code.startsWith('DIR-') ? (
                                 <span className="rounded-full bg-[#DBEAFE] text-[#263B8C] px-1.5 py-0.5 text-[10px] font-semibold">
-                                  DIR
+                                  {r.member_code.startsWith('DIR-F-') ? 'DIR-F' : r.member_code.startsWith('DIR-M-') ? 'DIR-M' : 'DIR'}
                                 </span>
-                              ) : r.family_code.startsWith('DIR-') ? (
+                              ) : r.family_code.startsWith('FAM-') || r.family_code.startsWith('DIR-') ? (
                                 <span className="rounded-full bg-[#DBEAFE] text-[#263B8C] px-1.5 py-0.5 text-[10px] font-semibold">
-                                  REG → DIR
+                                  REG → FAM
                                 </span>
                               ) : (
                                 <span className="rounded-full bg-[#FEF3C7] text-[#92400E] px-1.5 py-0.5 text-[10px] font-semibold">
@@ -1230,7 +1272,7 @@ export function AdminDashboardPage() {
                           </td>
                           <td className="py-2.5 px-3 text-right whitespace-nowrap">
                             <div className="inline-flex flex-wrap justify-end gap-1.5">
-                              {!r.member_code.startsWith('DIR-') && !r.family_code.startsWith('DIR-') && (
+                              {!r.member_code.startsWith('DIR-') && !r.family_code.startsWith('FAM-') && !r.family_code.startsWith('DIR-') && (
                                 <Button
                                   size="sm"
                                   variant="outline"
@@ -1721,21 +1763,46 @@ export function AdminDashboardPage() {
                 e.preventDefault();
                 void loadDirectoryMatches(linkModalReg.member_id, dirSearch);
               }}
-              className="flex items-center gap-2"
+              className="space-y-2.5"
             >
-              <div className="relative flex-1">
-                <Search className="h-3.5 w-3.5 text-[#475569] absolute left-2.5 top-1/2 -translate-y-1/2" />
-                <input
-                  type="text"
-                  value={dirSearch}
-                  onChange={(e) => setDirSearch(e.target.value)}
-                  placeholder={lang === 'gu' ? 'નામ, DIR-M/F ID, મોબાઇલ, શહેર...' : 'Search DIR name, ID, mobile, city...'}
-                  className="w-full pl-8 pr-3 py-2 rounded-lg border border-[#CBD5E1] text-xs outline-none focus:border-[#263B8C]"
-                />
+              <div className="flex items-center gap-2">
+                <div className="relative flex-1">
+                  <Search className="h-3.5 w-3.5 text-[#475569] absolute left-2.5 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    value={dirSearch}
+                    onChange={(e) => setDirSearch(e.target.value)}
+                    placeholder={lang === 'gu' ? 'નામ, DIR-M/F/U ID, FAM ID, મોબાઇલ...' : 'Search DIR name, DIR-M/F/U, FAM ID, mobile...'}
+                    className="w-full pl-8 pr-3 py-2 rounded-lg border border-[#CBD5E1] text-xs outline-none focus:border-[#263B8C]"
+                  />
+                </div>
+                <Button type="submit" size="sm" variant="outline" disabled={dirMatchLoading}>
+                  {lang === 'gu' ? 'શોધો' : 'Search'}
+                </Button>
               </div>
-              <Button type="submit" size="sm" variant="outline" disabled={dirMatchLoading}>
-                {lang === 'gu' ? 'શોધો' : 'Search'}
-              </Button>
+              <div className="flex flex-wrap items-center gap-2 text-xs">
+                <span className="text-[#475569] font-medium">
+                  {lang === 'gu' ? 'પરિવારમાં જોડતી વખતે સંબંધ:' : 'Relation when joining family:'}
+                </span>
+                <select
+                  value={joinRelation}
+                  onChange={(e) => setJoinRelation(e.target.value)}
+                  className="rounded-lg border border-[#CBD5E1] px-2.5 py-1 text-xs bg-white outline-none focus:border-[#263B8C]"
+                >
+                  <option value="Spouse">{lang === 'gu' ? 'જીવનસાથી' : 'Spouse'}</option>
+                  <option value="Son">{lang === 'gu' ? 'પુત્ર' : 'Son'}</option>
+                  <option value="Daughter">{lang === 'gu' ? 'પુત્રી' : 'Daughter'}</option>
+                  <option value="Father">{lang === 'gu' ? 'પિતા' : 'Father'}</option>
+                  <option value="Mother">{lang === 'gu' ? 'માતા' : 'Mother'}</option>
+                  <option value="Daughter-in-law">{lang === 'gu' ? 'પુત્રવધૂ' : 'Daughter-in-law'}</option>
+                  <option value="Son-in-law">{lang === 'gu' ? 'જમાઈ' : 'Son-in-law'}</option>
+                  <option value="Brother">{lang === 'gu' ? 'ભાઈ' : 'Brother'}</option>
+                  <option value="Sister">{lang === 'gu' ? 'બહેન' : 'Sister'}</option>
+                  <option value="Grandson">{lang === 'gu' ? 'પૌત્ર' : 'Grandson'}</option>
+                  <option value="Granddaughter">{lang === 'gu' ? 'પૌત્રી' : 'Granddaughter'}</option>
+                  <option value="Family Member">{lang === 'gu' ? 'પરિવાર સભ્ય' : 'Family Member'}</option>
+                </select>
+              </div>
             </form>
 
             {dirMatchError && (

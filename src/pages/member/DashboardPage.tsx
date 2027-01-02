@@ -12,6 +12,7 @@ import {
   UserCheck,
   QrCode,
   Briefcase,
+  Copy,
 } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import { Button, Card } from '@/components/ui/Primitives';
@@ -36,7 +37,7 @@ const STATUS_LABELS_GU: Record<string, string> = {
 };
 
 export function DashboardPage() {
-  const { lang, state, markNotificationRead } = useApp();
+  const { lang, state, markNotificationRead, notify } = useApp();
   const session = state.session!;
   const isGu = lang === 'gu';
 
@@ -135,6 +136,30 @@ export function DashboardPage() {
               </>
             )}
           </p>
+          {session.family_code && (
+            <div className="mt-2.5 flex flex-wrap items-center gap-2 text-xs">
+              <button
+                type="button"
+                onClick={() => {
+                  navigator.clipboard?.writeText(session.family_code!);
+                  notify(
+                    isGu
+                      ? `Family ID ${session.family_code} કોપી થયો! જીવનસાથી કે સંતાનોની નોંધણીમાં વાપરો.`
+                      : `Copied Family ID ${session.family_code}! Share when registering spouse or children.`
+                  );
+                }}
+                className="inline-flex items-center gap-1.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 px-3 py-1 font-mono font-semibold text-white cursor-pointer transition-colors"
+              >
+                <Copy className="h-3 w-3" />
+                <span>{session.family_code}</span>
+              </button>
+              <span className="text-[11px] text-[#F8FAFC]/80">
+                {isGu
+                  ? 'જીવનસાથી કે સંતાનોની નોંધણી સમયે આ ID વાપરો (પરિવાર વૃક્ષ આપમેળે જોડાશે).'
+                  : 'Use this same ID when registering spouse, parents, or children to auto-build your Family Tree.'}
+              </span>
+            </div>
+          )}
         </div>
         <Link to="/settings">
           <Button variant="gold">
