@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { CheckCircle2, KeyRound, MailCheck, Lock } from 'lucide-react';
+import { CheckCircle2, KeyRound, MailCheck, Lock, AlertTriangle } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
+import { supabase } from '@/lib/supabase';
 import { GOTRA_LIST, OFFICIAL_ZONES } from '@/lib/verifiedData';
 import { Badge, Button, Card, Input, Select, Textarea } from '@/components/ui/Primitives';
 
@@ -238,10 +239,59 @@ export function RegisterPage() {
   const [submitted, setSubmitted] = useState(false);
   const [confirmMessage, setConfirmMessage] = useState('');
   const [error, setError] = useState('');
+  const [dupWarning, setDupWarning] = useState('');
+  const [familyMode, setFamilyMode] = useState<'new' | 'existing'>('new');
   const [loading, setLoading] = useState(false);
   const [form, setForm] = useState(EMPTY_REGISTER_FORM);
   const calculatedAge = calculateAgeFromDob(form.dob);
   const isMinorDetected = calculatedAge !== null && calculatedAge < 18;
+
+  const checkDuplicateRecord = async () => {
+    if (!supabase) return null;
+    try {
+      const { data, error: rpcErr } = await supabase.rpc('check_registration_duplicate', {
+        p_mobile: form.mobile.trim(),
+        p_full_name: form.fullName.trim(),
+        p_family_code: familyMode === 'existing' ? form.familyCode.trim() : null,
+      });
+      if (rpcErr || !data || typeof data !== 'object') return null;
+      return data as {
+        mobile_matches_existing: boolean;
+        exact_person_exists: boolean;
+        family_code_valid: boolean;
+        similar_name_in_family: boolean;
+      };
+    } catch {
+      return null;
+    }
+  };
+
+  const handleMobileBlur = async () => {
+    const digits = form.mobile.replace(/\D+/g, '');
+    if (digits.length < 10) {
+      setDupWarning('');
+      return;
+    }
+    const res = await checkDuplicateRecord();
+    if (!res) return;
+    if (res.exact_person_exists) {
+      setDupWarning('');
+      setError(
+        isGu
+          ? 'આ નામ અને મોબાઈલ નંબર પહેલેથી જ સમાજ ડિરેક્ટરીમાં નોંધાયેલ છે. કૃપા કરીને નવું ખાતું બનાવવાના બદલે લૉગિન કરો.'
+          : 'A member with this exact name and mobile number is already registered. Please Sign In or contact the committee instead of creating a duplicate.'
+      );
+    } else if (res.mobile_matches_existing) {
+      setError('');
+      setDupWarning(
+        isGu
+          ? 'આ મોબાઈલ નંબર પહેલેથી જ એક પરિવાર સાથે જોડાયેલ છે. જો તમે તે જ પરિવારના અન્ય સભ્ય ઉમેરી રહ્યા છો, તો "Existing Family" પસંદ કરી Family ID દાખલ કરો.'
+          : 'This mobile number is already linked to a household. If you are adding another family member, select "Join Existing Family" and enter your Family ID.'
+      );
+    } else {
+      setDupWarning('');
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -252,6 +302,14 @@ export function RegisterPage() {
         isGu
           ? '૧૮ વર્ષથી નાના સભ્ય માટે માતા-પિતા / વાલીની સંમતિ જરૂરી છે.'
           : 'Parent or legal guardian consent is required for members under 18 years.'
+      );
+      return;
+    }
+    if (familyMode === 'existing' && !form.familyCode.trim()) {
+      setError(
+        isGu
+          ? 'કૃપા કરીને તમારો Family ID દાખલ કરો (દા.ત. DIR-F0001) અથવા "New Household" પસંદ કરો.'
+          : 'Please enter your existing Family ID (e.g. DIR-F0001) or switch to "New Household".'
       );
       return;
     }
@@ -273,6 +331,37 @@ export function RegisterPage() {
     }
 
     setLoading(true);
+    const dupCheck = await checkDuplicateRecord();
+    if (dupCheck) {
+      if (dupCheck.exact_person_exists) {
+        setLoading(false);
+        setError(
+          isGu
+            ? 'ડુપ્લિકેટ અટકાવવામાં આવ્યું: આ નામ અને મોબાઈલ નંબર પહેલેથી જ નોંધાયેલ છે. કૃપા કરીને લૉગિન કરો અથવા સમિતિનો સંપર્ક કરો.'
+            : 'Duplicate prevented: This exact name and mobile number already exist in the Samaj directory. Please Sign In or contact the committee.'
+        );
+        return;
+      }
+      if (familyMode === 'existing' && !dupCheck.family_code_valid) {
+        setLoading(false);
+        setError(
+          isGu
+            ? `Family ID "${form.familyCode.trim().toUpperCase()}" મળ્યો નથી. કૃપા કરીને સાચો ID તપાસો અથવા "New Household" પસંદ કરો.`
+            : `Family ID "${form.familyCode.trim().toUpperCase()}" was not found. Please check the ID or switch to "New Household".`
+        );
+        return;
+      }
+      if (familyMode === 'existing' && dupCheck.similar_name_in_family) {
+        setLoading(false);
+        setError(
+          isGu
+            ? 'આ પરિવારમાં આ જ નામનો સભ્ય પહેલેથી જ નોંધાયેલ છે.'
+            : 'A member with this exact name already exists under that Family ID.'
+        );
+        return;
+      }
+    }
+
     const res = await registerWithSupabase(form.email.trim(), form.password, form.fullName.trim());
     setLoading(false);
 
@@ -281,7 +370,11 @@ export function RegisterPage() {
       return;
     }
 
-    registerMember({ ...form, isMinor: isMinorDetected });
+    registerMember({
+      ...form,
+      familyCode: familyMode === 'existing' ? form.familyCode.trim().toUpperCase() : '',
+      isMinor: isMinorDetected,
+    });
     setConfirmMessage(res.message);
     setSubmitted(true);
   };
@@ -349,12 +442,38 @@ export function RegisterPage() {
         {/* Main Full-Width Form Columns */}
         <div className="lg:col-span-8 xl:col-span-9 space-y-4">
           <Card className="p-4 sm:p-5 space-y-3.5">
-            <h2 className="text-xs font-semibold uppercase tracking-[0.1em] text-[#263B8C] border-b border-[#E2E8F0] pb-2">
-              {isGu ? '૧. ખાતા અને વ્યક્તિગત વિગતો' : '1. Account & Personal Details'}
-            </h2>
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] pb-2">
+              <h2 className="text-xs font-semibold uppercase tracking-[0.1em] text-[#263B8C]">
+                {isGu ? '૧. ખાતા અને વ્યક્તિગત વિગતો' : '1. Account & Personal Details'}
+              </h2>
+              <div
+                className="inline-flex rounded-lg bg-[#F1F5F9] p-0.5 border border-[#E2E8F0]"
+                role="group"
+                aria-label={isGu ? 'પરિવાર નોંધણી પ્રકાર' : 'Family registration type'}
+              >
+                <button
+                  type="button"
+                  onClick={() => { setFamilyMode('new'); setError(''); }}
+                  className={`rounded-md px-2.5 py-1 text-[11px] font-semibold cursor-pointer transition-colors ${
+                    familyMode === 'new' ? 'bg-white text-[#263B8C] shadow-sm' : 'text-[#475569]'
+                  }`}
+                >
+                  {isGu ? 'નવો પરિવાર' : 'New Household'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => { setFamilyMode('existing'); setError(''); }}
+                  className={`rounded-md px-2.5 py-1 text-[11px] font-semibold cursor-pointer transition-colors ${
+                    familyMode === 'existing' ? 'bg-white text-[#263B8C] shadow-sm' : 'text-[#475569]'
+                  }`}
+                >
+                  {isGu ? 'હાલના પરિવારમાં જોડાઓ' : 'Join Existing Family'}
+                </button>
+              </div>
+            </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
               <Input label={isGu ? 'પૂરું નામ' : 'Full Name'} value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} required />
-              <Input label={isGu ? 'મોબાઈલ નંબર' : 'Mobile Number'} type="tel" value={form.mobile} onChange={(e) => setForm({ ...form, mobile: e.target.value })} required />
+              <Input label={isGu ? 'મોબાઈલ નંબર' : 'Mobile Number'} type="tel" value={form.mobile} onChange={(e) => setForm({ ...form, mobile: e.target.value })} onBlur={handleMobileBlur} required />
               <Input label={isGu ? 'ઈમેઈલ સરનામું' : 'Email Address'} type="email" autoComplete="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} required />
               <Input label={isGu ? 'જન્મ તારીખ' : 'Date of Birth'} type="date" value={form.dob} onChange={(e) => setForm({ ...form, dob: e.target.value })} required />
               <Input label={isGu ? 'પાસવર્ડ (ઓછામાં ઓછા ૮ અક્ષર)' : 'Password (min 8 chars)'} type="password" autoComplete="new-password" minLength={8} value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} required />
@@ -364,8 +483,30 @@ export function RegisterPage() {
                 <option value="female">{isGu ? 'સ્ત્રી' : 'Female'}</option>
                 <option value="other">{isGu ? 'અન્ય' : 'Other'}</option>
               </Select>
-              <Input label={isGu ? 'કુટુંબ ક્રમ (હોય તો)' : 'Family Ref ID (optional)'} placeholder="e.g. DIR-F0001" value={form.familyCode} onChange={(e) => setForm({ ...form, familyCode: e.target.value })} />
+              {familyMode === 'existing' ? (
+                <Input
+                  label={isGu ? 'હાલનો Family ID' : 'Existing Family ID'}
+                  placeholder="e.g. DIR-F0001"
+                  value={form.familyCode}
+                  onChange={(e) => setForm({ ...form, familyCode: e.target.value })}
+                  required
+                />
+              ) : (
+                <div className="flex flex-col justify-end pb-1">
+                  <p className="rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] px-3 py-2 text-[11px] text-[#475569] leading-snug">
+                    {isGu
+                      ? 'મંજૂરી બાદ નવો Family ID ફાળવવામાં આવશે.'
+                      : 'A new Family ID will be assigned upon approval.'}
+                  </p>
+                </div>
+              )}
             </div>
+            {dupWarning && (
+              <p className="flex items-start gap-2 rounded-lg bg-[#FEF3C7]/60 border border-[#C28E36]/40 px-3 py-2 text-xs text-[#92400E]">
+                <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
+                <span>{dupWarning}</span>
+              </p>
+            )}
           </Card>
 
           <Card className="p-4 sm:p-5 space-y-3.5">
