@@ -76,6 +76,7 @@ interface AppContextValue {
     guardianConsent: boolean;
   }) => void;
   logout: (globalScope?: boolean) => Promise<void>;
+  refreshSession: () => Promise<void>;
   loadSandboxPreviewData: () => void;
   clearSandboxPreviewData: () => void;
   updateMemberStatus: (id: string, status: MemberProfile['status']) => void;
@@ -1208,6 +1209,34 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setState((prev) => ({ ...prev, auditLogs: pushAudit(prev, action, target, summary) }));
   };
 
+  const refreshSession = useCallback(async () => {
+    if (!supabase || !state.session || state.session.is_sandbox) return;
+    try {
+      const { data } = await supabase.auth.getUser();
+      const user = data?.user;
+      if (!user) return;
+      const hydrated = await hydrateSupabaseSession(
+        user.id,
+        user.email || state.session.email,
+        (user.user_metadata?.full_name as string) || state.session.full_name
+      );
+      setState((prev) => ({
+        ...prev,
+        session: hydrated,
+      }));
+      if (hydrated.member_status === 'verified') {
+        notify(lang === 'gu' ? 'તમારું ખાતું મંજૂર થઈ ગયું છે!' : 'Your account has been verified!');
+      } else {
+        notify(
+          lang === 'gu' ? 'હજી કમિટીની મંજૂરી બાકી છે.' : 'Still awaiting committee approval.',
+          'info'
+        );
+      }
+    } catch {
+      notify(lang === 'gu' ? 'સ્ટેટસ ચકાસી શકાયું નથી.' : 'Unable to refresh status right now.', 'error');
+    }
+  }, [state.session, lang, notify]);
+
   const markNotificationRead = (id: string) => {
     setState((prev) => ({
       ...prev,
@@ -1232,6 +1261,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         resetPassword,
         registerMember,
         logout,
+        refreshSession,
         loadSandboxPreviewData,
         clearSandboxPreviewData,
         updateMemberStatus,

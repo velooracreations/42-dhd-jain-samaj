@@ -16,8 +16,18 @@ export function ProtectedRoute({
   requireMatrimonial?: boolean;
   allowedRoles?: AppRole[];
 }) {
-  const { lang, state } = useApp();
+  const { lang, state, refreshSession, logout } = useApp();
   const session = state.session;
+  const [checking, setChecking] = React.useState(false);
+
+  const handleCheckStatus = async () => {
+    setChecking(true);
+    try {
+      await refreshSession();
+    } finally {
+      setChecking(false);
+    }
+  };
 
   if (!session) {
     return (
@@ -47,16 +57,35 @@ export function ProtectedRoute({
   }
 
   if (session.member_status === 'pending') {
+    const isGu = lang === 'gu';
     return (
       <div className="max-w-md mx-auto px-4 py-12">
-        <Card className="p-6 text-center">
-          <div className="mx-auto mb-3 h-10 w-10 rounded-full bg-amber-50 text-amber-700 flex items-center justify-center">
+        <Card className="p-6 text-center space-y-4">
+          <div className="mx-auto h-10 w-10 rounded-full bg-amber-50 text-amber-700 flex items-center justify-center">
             <Clock className="h-5 w-5" />
           </div>
-          <h1 className="font-display text-xl sm:text-2xl font-semibold text-[#334155]">Verification Pending</h1>
-          <p className="mt-3 text-sm text-[#475569] leading-relaxed">
-            Your registration is awaiting approval by an authorized committee administrator or family representative.
-          </p>
+          <div>
+            <h1 className="font-display text-xl sm:text-2xl font-semibold text-[#334155]">
+              {isGu ? 'ચકાસણી બાકી છે' : 'Verification Pending'}
+            </h1>
+            <p className="mt-2 text-sm text-[#475569] leading-relaxed">
+              {isGu
+                ? 'તમારી નોંધણી કમિટી એડમિનિસ્ટ્રેટરની મંજૂરી માટે બાકી છે. મંજૂરી મળતા નીચેના બટન પર ક્લિક કરો.'
+                : 'Your registration is awaiting approval by an authorized committee administrator. Once approved, click Check Status below.'}
+            </p>
+            <p className="mt-2 text-xs font-mono text-[#64748B]">{session.email}</p>
+          </div>
+          <div className="flex flex-wrap justify-center gap-2 pt-2">
+            <Button size="sm" onClick={() => void handleCheckStatus()} disabled={checking}>
+              {checking ? (isGu ? 'ચકાસાઈ રહ્યું છે...' : 'Checking...') : isGu ? 'સ્ટેટસ ચકાસો' : 'Check Status'}
+            </Button>
+            <Link to="/">
+              <Button size="sm" variant="outline">{isGu ? 'હોમ' : 'Home'}</Button>
+            </Link>
+            <Button size="sm" variant="ghost" onClick={() => void logout()}>
+              {isGu ? 'લૉગ આઉટ' : 'Sign Out'}
+            </Button>
+          </div>
         </Card>
       </div>
     );

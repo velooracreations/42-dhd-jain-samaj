@@ -109,11 +109,15 @@ begin
   insert into public.user_role_assignments (user_id, role_code, assigned_by)
   values (p_target_user_id, p_role_code, v_actor_id);
 
-  -- Auto-verify linked member profile when granting member/admin rights
+  -- Auto-verify linked member profile and confirm email when granting member/admin rights
   if p_role_code in ('super_admin', 'main_admin', 'committee_admin', 'content_editor', 'family_rep', 'matrimonial_member', 'verified_member') then
     update public.member_profiles
     set status = 'verified', verified_by = v_actor_id, verified_at = now()
     where user_id = p_target_user_id and status = 'pending';
+
+    update auth.users
+    set email_confirmed_at = coalesce(email_confirmed_at, now())
+    where id = p_target_user_id;
   end if;
 
   -- Record immutable audit log
