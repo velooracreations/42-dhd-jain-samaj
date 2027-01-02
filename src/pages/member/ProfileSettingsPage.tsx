@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Shield, Bell, LogOut, UserPen, CheckCircle2, Camera, X } from 'lucide-react';
+import { Shield, Bell, LogOut, UserPen, CheckCircle2, Camera, X, Link2, Search } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import { supabase } from '@/lib/supabase';
 import { GOTRA_LIST } from '@/lib/verifiedData';
@@ -89,6 +89,101 @@ export function ProfileSettingsPage() {
   const [savingProfile, setSavingProfile] = useState(false);
   const [profileError, setProfileError] = useState('');
   const [savedOk, setSavedOk] = useState(false);
+
+  // Known Family ID selector state
+  const [famQuery, setFamQuery] = useState('');
+  const [famResults, setFamResults] = useState<
+    { family_id: string; family_code: string; head_name_en: string; current_city: string; native_village: string }[]
+  >([]);
+  const [famOpen, setFamOpen] = useState(false);
+  const [famSearching, setFamSearching] = useState(false);
+  const [famLinking, setFamLinking] = useState(false);
+  const [selectedFam, setSelectedFam] = useState<{ family_id: string; family_code: string; head_name_en: string } | null>(null);
+  const [famRelation, setFamRelation] = useState('Head');
+  const [famError, setFamError] = useState('');
+
+  const searchFamilies = async (q: string) => {
+    setFamError('');
+    if (!isLive || !supabase) {
+      const lower = q.trim().toLowerCase();
+      setFamResults(
+        state.families
+          .filter(
+            (f) =>
+              !lower ||
+              f.family_code.toLowerCase().includes(lower) ||
+              f.head_name_en.toLowerCase().includes(lower) ||
+              f.current_city.toLowerCase().includes(lower)
+          )
+          .slice(0, 12)
+          .map((f) => ({
+            family_id: f.id,
+            family_code: f.family_code,
+            head_name_en: f.head_name_en,
+            current_city: f.current_city,
+            native_village: f.native_village,
+          }))
+      );
+      setFamOpen(true);
+      return;
+    }
+    setFamSearching(true);
+    try {
+      const { data, error } = await supabase.rpc('member_search_families', { p_query: q.trim() });
+      if (error) {
+        setFamError(
+          isGu
+            ? 'Family ID શોધ માટે supabase/link_family_selector.sql એકવાર ચલાવો.'
+            : `${error.message} (Run supabase/link_family_selector.sql once in Supabase SQL Editor.)`
+        );
+        setFamResults([]);
+      } else {
+        setFamResults((Array.isArray(data) ? data : []) as typeof famResults);
+        setFamOpen(true);
+      }
+    } finally {
+      setFamSearching(false);
+    }
+  };
+
+  const handleLinkSelectedFamily = async () => {
+    if (!selectedFam) return;
+    if (!isLive || !supabase) {
+      setFamilyCode(selectedFam.family_code);
+      setSelectedFam(null);
+      setFamQuery('');
+      notify(isGu ? `Family ID ${selectedFam.family_code} જોડાયો (પ્રીવ્યૂ).` : `Linked to ${selectedFam.family_code} (preview).`);
+      return;
+    }
+    setFamLinking(true);
+    setFamError('');
+    try {
+      const { data, error } = await supabase.rpc('member_link_own_family', {
+        p_family_id: selectedFam.family_id,
+        p_relation: famRelation,
+      });
+      if (error) {
+        setFamError(error.message);
+        notify(error.message, 'error');
+      } else {
+        const res = data as { family_code?: string; member_code?: string } | null;
+        const nextFam = res?.family_code || selectedFam.family_code;
+        setFamilyCode(nextFam);
+        if (res?.member_code) setMemberCode(res.member_code);
+        setSelectedFam(null);
+        setFamQuery('');
+        setFamOpen(false);
+        notify(
+          isGu
+            ? `તમારું ખાતું Family ID ${nextFam} સાથે જોડાઈ ગયું!`
+            : `Linked to Family ID ${nextFam}${res?.member_code ? ` (ID: ${res.member_code})` : ''}!`
+        );
+        void refreshSession();
+      }
+    } finally {
+      setFamLinking(false);
+    }
+  };
 
   const occLabels = getOccupationLabels(profile.occupation_type, isGu);
   const formattedAddress = formatUniformAddress(address);
@@ -257,6 +352,131 @@ export function ProfileSettingsPage() {
             {profileError}
           </p>
         )}
+
+        {/* Link Existing Family ID Selector (if known) */}
+        <div className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-3.5 sm:p-4 space-y-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#263B8C] flex items-center gap-1.5">
+              <Link2 className="h-3.5 w-3.5" />
+              {isGu ? 'હાલનો Family ID પસંદ કરો (જો ખબર હોય તો)' : 'Select Existing Family ID (If Known)'}
+            </p>
+            {familyCode && (
+              <span className="text-[11px] text-[#475569]">
+                {isGu ? 'હાલનો ID:' : 'Current:'}{' '}
+                <strong className="font-mono text-[#263B8C]">{familyCode}</strong>
+              </span>
+            )}
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-end">
+            <div className="md:col-span-6 relative">
+              <div className="relative">
+                <Search className="h-3.5 w-3.5 text-[#475569] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="text"
+                  value={selectedFam ? `${selectedFam.family_code} — ${selectedFam.head_name_en}` : famQuery}
+                  onFocus={() => { if (!selectedFam && famResults.length > 0) setFamOpen(true); }}
+                  onChange={(e) => {
+                    setSelectedFam(null);
+                    setFamQuery(e.target.value);
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') {
+                      e.preventDefault();
+                      void searchFamilies(famQuery);
+                    }
+                  }}
+                  placeholder={isGu ? 'FAM-0001, મોભીનું નામ અથવા શહેર શોધો...' : 'Search FAM-0001, head name, or city...'}
+                  className="w-full pl-8 pr-20 h-[38px] rounded-lg border border-[#CBD5E1] bg-white text-xs text-[#334155] outline-none focus:border-[#263B8C]"
+                />
+                <button
+                  type="button"
+                  onClick={() => void searchFamilies(famQuery)}
+                  disabled={famSearching}
+                  className="absolute right-1.5 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-md bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[11px] font-semibold text-[#263B8C] cursor-pointer"
+                >
+                  {famSearching ? '...' : isGu ? 'શોધો' : 'Find'}
+                </button>
+              </div>
+              {famOpen && !selectedFam && (
+                <div className="absolute left-0 right-0 top-[42px] z-30 rounded-xl bg-white border border-[#CBD5E1] shadow-lg overflow-hidden max-h-56 overflow-y-auto">
+                  {famResults.length === 0 ? (
+                    <p className="px-3 py-2.5 text-xs text-[#64748B]">
+                      {isGu ? 'કોઈ Family ID મળ્યો નથી.' : 'No matching families found.'}
+                    </p>
+                  ) : (
+                    famResults.map((f) => (
+                      <button
+                        key={f.family_id}
+                        type="button"
+                        onClick={() => {
+                          setSelectedFam({ family_id: f.family_id, family_code: f.family_code, head_name_en: f.head_name_en });
+                          setFamOpen(false);
+                        }}
+                        className="w-full text-left px-3 py-2 hover:bg-[#F8FAFC] border-b border-[#F1F5F9] last:border-0 flex items-center justify-between gap-2 text-xs cursor-pointer"
+                      >
+                        <div className="min-w-0">
+                          <span className="font-semibold text-[#334155]">{f.head_name_en}</span>
+                          <p className="text-[11px] text-[#64748B] truncate">
+                            {[f.current_city, f.native_village].filter(Boolean).join(' · ') || '—'}
+                          </p>
+                        </div>
+                        <span className="shrink-0 font-mono text-[11px] font-semibold text-[#263B8C] bg-[#DBEAFE]/70 px-2 py-0.5 rounded-full">
+                          {f.family_code}
+                        </span>
+                      </button>
+                    ))
+                  )}
+                </div>
+              )}
+            </div>
+            <div className="md:col-span-3">
+              <select
+                value={famRelation}
+                onChange={(e) => setFamRelation(e.target.value)}
+                aria-label={isGu ? 'મોભી સાથે સંબંધ' : 'Relation to Head'}
+                className="w-full h-[38px] rounded-lg border border-[#CBD5E1] bg-white px-2.5 text-xs text-[#334155] outline-none focus:border-[#263B8C]"
+              >
+                <option value="Head">{isGu ? 'મોભી (Head)' : 'Head'}</option>
+                <option value="Spouse">{isGu ? 'જીવનસાથી' : 'Spouse'}</option>
+                <option value="Son">{isGu ? 'પુત્ર' : 'Son'}</option>
+                <option value="Daughter">{isGu ? 'પુત્રી' : 'Daughter'}</option>
+                <option value="Father">{isGu ? 'પિતા' : 'Father'}</option>
+                <option value="Mother">{isGu ? 'માતા' : 'Mother'}</option>
+                <option value="Grandfather">{isGu ? 'દાદા' : 'Grandfather'}</option>
+                <option value="Grandmother">{isGu ? 'દાદી' : 'Grandmother'}</option>
+                <option value="Daughter-in-law">{isGu ? 'પુત્રવધૂ' : 'Daughter-in-law'}</option>
+                <option value="Son-in-law">{isGu ? 'જમાઈ' : 'Son-in-law'}</option>
+                <option value="Brother">{isGu ? 'ભાઈ' : 'Brother'}</option>
+                <option value="Sister">{isGu ? 'બહેન' : 'Sister'}</option>
+                <option value="Family Member">{isGu ? 'પરિવાર સભ્ય' : 'Family Member'}</option>
+              </select>
+            </div>
+            <div className="md:col-span-3 flex gap-2">
+              <Button
+                type="button"
+                size="sm"
+                className="w-full h-[38px]"
+                disabled={!selectedFam || famLinking}
+                onClick={() => void handleLinkSelectedFamily()}
+              >
+                {famLinking ? (isGu ? 'જોડાઈ રહ્યું છે...' : 'Linking...') : isGu ? 'Family ID જોડો' : 'Link Family ID'}
+              </Button>
+              {selectedFam && (
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="ghost"
+                  className="h-[38px] px-2"
+                  onClick={() => { setSelectedFam(null); setFamQuery(''); }}
+                  aria-label="Clear selected family"
+                >
+                  <X className="h-4 w-4" />
+                </Button>
+              )}
+            </div>
+          </div>
+          {famError && <p className="text-[11px] text-[#92400E]">{famError}</p>}
+        </div>
 
         {loadingProfile ? (
           <p className="text-sm text-[#475569]">
