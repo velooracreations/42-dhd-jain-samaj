@@ -24,6 +24,11 @@ import { IslandLink } from '@/components/ui/Primitives';
 
 const HERO_SLIDES = [
   {
+    src: '/images/chaitanyadham-hero.webp',
+    alt: 'Chaitanyadham Digambar Jain Teerth-Dham — Shree Kund-Kund Kahan Swadhyay Bhavan, Dhanap, Gandhinagar',
+    position: 'object-[50%_20%] sm:object-[50%_25%] lg:object-[50%_28%]',
+  },
+  {
     src: '/images/hero-heritage.webp',
     alt: 'Warm ivory marble Jain temple archway in daylight',
     position: 'object-[70%_28%] sm:object-[66%_22%] lg:object-[62%_20%]',

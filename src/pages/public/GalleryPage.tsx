@@ -18,6 +18,17 @@ interface GalleryItem {
 
 const ALBUMS: GalleryItem[] = [
   {
+    id: 'gal-0',
+    category: 'heritage',
+    tag_en: 'Teerth-Dham',
+    tag_gu: 'તીર્થધામ',
+    title_en: 'Chaitanyadham — Shree Kund-Kund Kahan Swadhyay Bhavan',
+    title_gu: 'ચૈતન્યધામ — શ્રી કુંદ-કુંદ કહાન સ્વાધ્યાય ભવન',
+    caption_en: 'Registered campus of the Trust at NH-48, Dhanap, Dist. Gandhinagar, Gujarat.',
+    caption_gu: 'ટ્રસ્ટનું રજીસ્ટર્ડ સંકુલ — ને.હા.-૪૮, ધણપ, જી. ગાંધીનગર, ગુજરાત.',
+    src: '/images/chaitanyadham-hero.webp',
+  },
+  {
     id: 'gal-1',
     category: 'heritage',
     tag_en: 'Architecture',
