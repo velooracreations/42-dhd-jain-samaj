@@ -136,6 +136,16 @@ export function ProfileSettingsPage() {
   const handleSaveProfile = async (e: React.FormEvent) => {
     e.preventDefault();
     setSavedOk(false);
+    const digitsOnly = profile.mobile_number.replace(/\D/g, '');
+    if (digitsOnly && digitsOnly.length !== 10) {
+      const msg = isGu
+        ? 'કૃપા કરીને ૧૦ અંકનો સાચો મોબાઈલ નંબર દાખલ કરો.'
+        : 'Please enter a valid 10-digit phone number.';
+      setProfileError(msg);
+      notify(msg, 'error');
+      return;
+    }
+    const cleanPayload = { ...profile, mobile_number: digitsOnly };
     if (!isLive || !supabase) {
       notify(isGu ? 'પ્રોફાઇલ ફેરફારો સાચવાયા (લોકલ પ્રીવ્યૂ).' : 'Profile updated (local preview).');
       return;
@@ -144,7 +154,7 @@ export function ProfileSettingsPage() {
     setProfileError('');
     try {
       const { data, error } = await supabase.rpc('member_update_own_profile', {
-        p_payload: profile,
+        p_payload: cleanPayload,
       });
       if (error) {
         setProfileError(error.message);
@@ -255,18 +265,13 @@ export function ProfileSettingsPage() {
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
               <Input
-                label={isGu ? 'પૂરું નામ (English)' : 'Full Name (English)'}
+                label={isGu ? 'પૂરું નામ' : 'Full Name'}
                 value={profile.full_name_en}
                 onChange={(e) => setProfile({ ...profile, full_name_en: e.target.value })}
                 required
               />
-              <Input
-                label={isGu ? 'પૂરું નામ (ગુજરાતી)' : 'Full Name (Gujarati)'}
-                value={profile.full_name_gu}
-                onChange={(e) => setProfile({ ...profile, full_name_gu: e.target.value })}
-              />
               <Select
-                label={isGu ? 'જાતિ (DIR-M / DIR-F માટે)' : 'Gender (Sets DIR-M / DIR-F)'}
+                label={isGu ? 'જાતિ' : 'Gender'}
                 value={profile.gender}
                 onChange={(e) => setProfile({ ...profile, gender: e.target.value })}
               >
@@ -303,10 +308,16 @@ export function ProfileSettingsPage() {
                 <option value="divorced">{isGu ? 'છૂટાછેડા' : 'Divorced'}</option>
               </Select>
               <Input
-                label={isGu ? 'મોબાઈલ નંબર' : 'Phone Number'}
+                label={isGu ? 'મોબાઈલ નંબર (૧૦ અંક)' : 'Phone Number'}
                 type="tel"
+                inputMode="numeric"
+                maxLength={10}
+                pattern="[0-9]{10}"
+                placeholder={isGu ? '૧૦ અંકનો મોબાઈલ નંબર' : '10-digit mobile number'}
                 value={profile.mobile_number}
-                onChange={(e) => setProfile({ ...profile, mobile_number: e.target.value })}
+                onChange={(e) =>
+                  setProfile({ ...profile, mobile_number: e.target.value.replace(/\D/g, '').slice(0, 10) })
+                }
               />
               <Input
                 label={isGu ? 'અભ્યાસ / લાયકાત' : 'Qualification / Education'}

@@ -243,6 +243,16 @@ export function FamilyPage() {
   const handleSaveMember = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.full_name_en.trim()) return;
+    const digitsOnly = form.mobile_number.replace(/\D/g, '');
+    if (digitsOnly && digitsOnly.length !== 10) {
+      notify(
+        isGu
+          ? 'કૃપા કરીને ૧૦ અંકનો સાચો મોબાઈલ નંબર દાખલ કરો.'
+          : 'Please enter a valid 10-digit phone number.',
+        'error'
+      );
+      return;
+    }
     if (!isLive || !supabase) {
       notify(isGu ? 'કૃપા કરીને લાઇવ એકાઉન્ટથી લૉગિન કરો.' : 'Please sign in with a live account to save.', 'error');
       return;
@@ -250,7 +260,7 @@ export function FamilyPage() {
     setSaving(true);
     try {
       const { data, error } = await supabase.rpc('member_upsert_family_member', {
-        p_payload: form,
+        p_payload: { ...form, mobile_number: digitsOnly },
       });
       if (error) {
         notify(error.message, 'error');
@@ -542,15 +552,10 @@ export function FamilyPage() {
               <option value="other">{isGu ? 'અન્ય' : 'Other'}</option>
             </Select>
             <Input
-              label={isGu ? 'પૂરું નામ (English)' : 'Full Name (English)'}
+              label={isGu ? 'પૂરું નામ' : 'Full Name'}
               value={form.full_name_en}
               onChange={(e) => setForm({ ...form, full_name_en: e.target.value })}
               required
-            />
-            <Input
-              label={isGu ? 'પૂરું નામ (ગુજરાતી)' : 'Full Name (Gujarati)'}
-              value={form.full_name_gu}
-              onChange={(e) => setForm({ ...form, full_name_gu: e.target.value })}
             />
             <Input
               label={isGu ? 'જન્મ તારીખ' : 'Birth Date (DOB)'}
@@ -581,10 +586,16 @@ export function FamilyPage() {
               <option value="divorced">{isGu ? 'છૂટાછેડા' : 'Divorced'}</option>
             </Select>
             <Input
-              label={isGu ? 'મોબાઈલ નંબર' : 'Phone Number'}
+              label={isGu ? 'મોબાઈલ નંબર (૧૦ અંક)' : 'Phone Number'}
               type="tel"
+              inputMode="numeric"
+              maxLength={10}
+              pattern="[0-9]{10}"
+              placeholder={isGu ? '૧૦ અંકનો મોબાઈલ નંબર' : '10-digit mobile number'}
               value={form.mobile_number}
-              onChange={(e) => setForm({ ...form, mobile_number: e.target.value })}
+              onChange={(e) =>
+                setForm({ ...form, mobile_number: e.target.value.replace(/\D/g, '').slice(0, 10) })
+              }
             />
             <Input
               label={isGu ? 'અભ્યાસ / લાયકાત' : 'Qualification / Education'}
