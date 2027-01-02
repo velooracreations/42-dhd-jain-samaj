@@ -196,15 +196,27 @@ export function HomePage() {
                 }`}
               />
               {idx === 0 && slide.taglineEn && (
-                <div className="pointer-events-none absolute inset-x-0 top-20 sm:top-24 lg:top-28 px-4 flex justify-center">
-                  <p
-                    className="font-display text-center text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white max-w-4xl leading-tight"
-                    style={{
-                      textShadow: '0 2px 16px rgba(38, 59, 140, 0.58), 0 1px 4px rgba(51, 65, 85, 0.72)',
-                    }}
+                <div className="pointer-events-none absolute inset-x-0 top-20 sm:top-24 md:top-20 lg:top-24 px-4 sm:px-8 lg:px-14 xl:px-20 flex justify-center md:justify-end">
+                  <div
+                    className={`rounded-2xl bg-[#FFFDF9]/72 backdrop-blur-md border border-[#E7C88B]/65 px-5 py-3.5 sm:px-6 sm:py-4 shadow-[0_14px_38px_-16px_rgba(38,59,140,0.32)] text-center md:text-right max-w-[340px] sm:max-w-[440px] lg:max-w-[500px] transition-all duration-700 ${
+                      active ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'
+                    }`}
                   >
-                    {lang === 'gu' ? slide.taglineGu : slide.taglineEn}
-                  </p>
+                    <div className="flex items-center justify-center md:justify-end gap-2 mb-1.5">
+                      <span className="h-[2px] w-7 rounded-full bg-gradient-to-r from-[#E04F26] to-[#C28E36]" />
+                      <span className="text-[10px] sm:text-[11px] font-mono font-semibold uppercase tracking-[0.16em] text-[#9A3412]">
+                        {lang === 'gu' ? 'શ્રી ચૈતન્યધામ · ધનાપ' : 'Shree Chaitanyadham · Dhanap'}
+                      </span>
+                    </div>
+                    <p className="font-display text-2xl sm:text-3xl lg:text-[2.45rem] font-bold tracking-[-0.02em] leading-[1.14]">
+                      <span className="block text-[#263B8C]">
+                        {lang === 'gu' ? 'શાશ્વત મૂલ્યો.' : 'Timeless Values.'}
+                      </span>
+                      <span className="block bg-gradient-to-r from-[#8C4A2F] via-[#B45309] to-[#C28E36] bg-clip-text text-transparent">
+                        {lang === 'gu' ? 'જોડાયેલી પેઢીઓ.' : 'Connected Generations.'}
+                      </span>
+                    </p>
+                  </div>
                 </div>
               )}
             </div>
