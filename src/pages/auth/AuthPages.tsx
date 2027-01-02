@@ -22,9 +22,21 @@ const EMPTY_REGISTER_FORM = {
   familyCode: '',
   address: '',
   dpdpConsent: false,
-  isMinor: false,
   guardianConsent: false,
 };
+
+function calculateAgeFromDob(dob: string): number | null {
+  if (!dob) return null;
+  const birth = new Date(`${dob}T00:00:00`);
+  if (Number.isNaN(birth.getTime())) return null;
+  const today = new Date();
+  let age = today.getFullYear() - birth.getFullYear();
+  const monthDiff = today.getMonth() - birth.getMonth();
+  if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birth.getDate())) {
+    age -= 1;
+  }
+  return age >= 0 ? age : null;
+}
 
 export function LoginPage() {
   const { lang, state, loginWithSupabase } = useApp();
@@ -228,12 +240,21 @@ export function RegisterPage() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const [form, setForm] = useState(EMPTY_REGISTER_FORM);
+  const calculatedAge = calculateAgeFromDob(form.dob);
+  const isMinorDetected = calculatedAge !== null && calculatedAge < 18;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
     if (!form.dpdpConsent) return;
-    if (form.isMinor && !form.guardianConsent) return;
+    if (isMinorDetected && !form.guardianConsent) {
+      setError(
+        isGu
+          ? '૧૮ વર્ષથી નાના સભ્ય માટે માતા-પિતા / વાલીની સંમતિ જરૂરી છે.'
+          : 'Parent or legal guardian consent is required for members under 18 years.'
+      );
+      return;
+    }
     if (form.password.length < 8) {
       setError(
         isGu
@@ -260,7 +281,7 @@ export function RegisterPage() {
       return;
     }
 
-    registerMember(form);
+    registerMember({ ...form, isMinor: isMinorDetected });
     setConfirmMessage(res.message);
     setSubmitted(true);
   };
@@ -392,21 +413,28 @@ export function RegisterPage() {
                   : 'I consent under the DPDP Act to store my details for verified Shri Betalis Dasha Hummad Digambar Jain Chokhala Panch Mumukshu Samaj community management. My phone stays hidden by default.'}
               </span>
             </label>
-            <label className="flex items-start gap-2.5 cursor-pointer">
-              <input type="checkbox" checked={form.isMinor} onChange={(e) => setForm({ ...form, isMinor: e.target.checked })} className="mt-0.5 h-4 w-4 shrink-0 accent-[#263B8C]" />
-              <span>
-                {isGu ? 'આ નોંધણી સગીર (૧૮ વર્ષથી નાના) માટે છે.' : 'This registration is for a minor (under 18 years).'}
-              </span>
-            </label>
-            {form.isMinor && (
-              <label className="flex items-start gap-2.5 cursor-pointer pl-6 text-[#263B8C]">
-                <input type="checkbox" required checked={form.guardianConsent} onChange={(e) => setForm({ ...form, guardianConsent: e.target.checked })} className="mt-0.5 h-4 w-4 shrink-0 accent-[#263B8C]" />
-                <span>
+            {isMinorDetected && (
+              <div className="rounded-lg border border-[#263B8C]/25 bg-[#263B8C]/5 p-3 space-y-2">
+                <p className="text-[11px] font-semibold text-[#263B8C]">
                   {isGu
-                    ? 'હું આ સગીરના કૌટુંબિક રેકોર્ડ માટે માતા-પિતા / કાનૂની વાલીની સંમતિની પુષ્ટિ કરું છું.'
-                    : "I confirm parent / legal guardian consent for recording this minor's family record."}
-                </span>
-              </label>
+                    ? `જન્મ તારીખ મુજબ ઉંમર ${calculatedAge} વર્ષ (૧૮ થી નાના)`
+                    : `Age ${calculatedAge} detected from Date of Birth (under 18)`}
+                </p>
+                <label className="flex items-start gap-2.5 cursor-pointer text-[#263B8C]">
+                  <input
+                    type="checkbox"
+                    required
+                    checked={form.guardianConsent}
+                    onChange={(e) => setForm({ ...form, guardianConsent: e.target.checked })}
+                    className="mt-0.5 h-4 w-4 shrink-0 accent-[#263B8C]"
+                  />
+                  <span>
+                    {isGu
+                      ? 'હું આ સગીરના કૌટુંબિક રેકોર્ડ માટે માતા-પિતા / કાનૂની વાલીની સંમતિની પુષ્ટિ કરું છું.'
+                      : "I confirm parent / legal guardian consent for recording this minor's family record."}
+                  </span>
+                </label>
+              </div>
             )}
           </div>
 
