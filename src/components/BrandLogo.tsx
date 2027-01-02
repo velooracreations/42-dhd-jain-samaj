@@ -40,8 +40,15 @@ export function BrandLogo({
             <div className={`font-display font-bold tracking-tight text-[12px] sm:text-[13px] leading-[1.2] whitespace-nowrap ${textMain}`}>
               {lang === 'gu' ? 'શ્રી બેતાલીસ દશાહુમ્મડ' : 'Shri Betalis Dasha Hummad'}
             </div>
-            <div className={`text-[10.5px] sm:text-[11px] font-medium tracking-[0.02em] leading-[1.2] whitespace-nowrap ${textSub}`}>
-              {lang === 'gu' ? 'દિ. જૈન ચોખલા પંચ મુમુક્ષુ સમાજ' : 'Digambar Jain Chokhala Panch'}
+            <div className={`text-[10px] sm:text-[10.5px] font-medium tracking-[0.01em] leading-[1.2] whitespace-nowrap ${textSub}`}>
+              {lang === 'gu' ? (
+                'દિ. જૈન ચોખલા પંચ મુમુક્ષુ સમાજ'
+              ) : (
+                <>
+                  <span className="sm:hidden">Digambar Jain Chokhala Panch</span>
+                  <span className="hidden sm:inline">Digambar Jain Chokhala Panch Mumukshu Samaj</span>
+                </>
+              )}
             </div>
           </>
         ) : (
