@@ -6,6 +6,24 @@ interface State {
   isChunkError: boolean;
 }
 
+const RELOAD_GUARD_KEY = '42dhd_chunk_reload_at';
+
+function tryAutoReloadOnce(): boolean {
+  try {
+    const last = Number(sessionStorage.getItem(RELOAD_GUARD_KEY) || 0);
+    if (Date.now() - last > 15000) {
+      sessionStorage.setItem(RELOAD_GUARD_KEY, String(Date.now()));
+      const url = new URL(window.location.href);
+      url.searchParams.set('_v', String(Date.now()));
+      window.location.replace(url.toString());
+      return true;
+    }
+  } catch {
+    // Fallback to manual reload button below
+  }
+  return false;
+}
+
 export class ErrorBoundary extends React.Component<{ children: React.ReactNode }, State> {
   state: State = { hasError: false, isChunkError: false };
 
@@ -17,6 +35,28 @@ export class ErrorBoundary extends React.Component<{ children: React.ReactNode }
       msg.includes('Loading chunk');
     return { hasError: true, isChunkError: isChunk };
   }
+
+  componentDidCatch(error: Error) {
+    const msg = error?.message || '';
+    const isChunk =
+      msg.includes('Failed to fetch dynamically imported module') ||
+      msg.includes('Importing a module script failed') ||
+      msg.includes('Loading chunk');
+    if (isChunk) {
+      tryAutoReloadOnce();
+    }
+  }
+
+  handleHardReload = () => {
+    try {
+      sessionStorage.removeItem(RELOAD_GUARD_KEY);
+    } catch {
+      // ignore
+    }
+    const url = new URL(window.location.href);
+    url.searchParams.set('_v', String(Date.now()));
+    window.location.replace(url.toString());
+  };
 
   render() {
     if (!this.state.hasError) return this.props.children;
@@ -31,7 +71,7 @@ export class ErrorBoundary extends React.Component<{ children: React.ReactNode }
               ? 'An updated version of the platform was deployed. Reload to load the latest page cleanly.'
               : 'Please reload the page to continue safely.'}
           </p>
-          <Button onClick={() => window.location.reload()}>Reload Page</Button>
+          <Button onClick={this.handleHardReload}>Reload Page</Button>
         </div>
       </div>
     );
