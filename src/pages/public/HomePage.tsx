@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import { t } from '@/lib/i18n';
+import { supabase } from '@/lib/supabase';
 import { HISTORICAL_2022_SUMMARY, OFFICIAL_ZONES, ORG_CONTACT } from '@/lib/verifiedData';
 import { buildGoogleCalendarUrl, buildWhatsAppUrl, formatDate, formatInvitationWhatsApp } from '@/lib/utils';
 import { useReveal } from '@/lib/useReveal';
@@ -66,14 +67,76 @@ export function HomePage() {
     return () => window.clearInterval(id);
   }, [paused]);
 
+  const [liveStats, setLiveStats] = useState<{
+    registered_families: number;
+    registered_members: number;
+    matrimonial_profiles: number;
+    community_zones: number;
+    upcoming_events: number;
+    affiliated_trusts?: number;
+  } | null>(null);
+  const [liveZones, setLiveZones] = useState<
+    { slug: string; name_en: string; name_gu: string; count: number }[] | null
+  >(null);
+
+  useEffect(() => {
+    let active = true;
+    if (!supabase) return () => { active = false; };
+    const client = supabase;
+    (async () => {
+      try {
+        const [statsRes, orgsRes, zonesRes] = await Promise.all([
+          client.rpc('get_verified_public_stats'),
+          client.from('public_organizations_view').select('*', { count: 'exact', head: true }),
+          client.rpc('get_public_zone_counts'),
+        ]);
+        if (!active) return;
+        if (statsRes.data && typeof statsRes.data === 'object') {
+          const s = statsRes.data as Record<string, number>;
+          setLiveStats({
+            registered_families: Number(s.registered_families ?? 0),
+            registered_members: Number(s.registered_members ?? 0),
+            matrimonial_profiles: Number(s.matrimonial_profiles ?? 0),
+            community_zones: Number(s.community_zones ?? OFFICIAL_ZONES.length),
+            upcoming_events: Number(s.upcoming_events ?? 0),
+            affiliated_trusts: typeof orgsRes.count === 'number' ? orgsRes.count : undefined,
+          });
+        }
+        if (Array.isArray(zonesRes.data) && zonesRes.data.length > 0 && !zonesRes.error) {
+          setLiveZones(
+            (zonesRes.data as { slug: string; name_en: string; name_gu: string; live_families: number }[]).map(
+              (z) => ({
+                slug: z.slug,
+                name_en: z.name_en,
+                name_gu: z.name_gu,
+                count: Number(z.live_families ?? 0),
+              })
+            )
+          );
+        }
+      } catch {
+        // Keep graceful fallback to local state / verified 2022 reference
+      }
+    })();
+    return () => {
+      active = false;
+    };
+  }, []);
+
   const approvedInvitations = state.invitations.filter((i) => i.status === 'approved' && i.visibility === 'public');
   const approvedShok = state.shokSandesh.filter((s) => s.status === 'approved' && s.visibility === 'public');
   const publishedEvents = state.events.filter((e) => e.status === 'published');
   const publishedNews = state.news.filter((n) => n.status === 'published');
 
-  const verifiedFamiliesCount = state.families.filter((f) => f.verification_status === 'verified').length;
-  const verifiedMembersCount = state.members.filter((m) => m.status === 'verified').length;
-  const verifiedMatCount = state.matrimonialProfiles.filter((p) => p.status === 'verified').length;
+  const localFamiliesCount = state.families.filter((f) => f.verification_status === 'verified').length;
+  const localMembersCount = state.members.filter((m) => m.status === 'verified').length;
+  const verifiedFamiliesCount = liveStats ? liveStats.registered_families : localFamiliesCount;
+  const verifiedMembersCount = liveStats ? liveStats.registered_members : localMembersCount;
+  const verifiedMatCount = liveStats
+    ? liveStats.matrimonial_profiles
+    : state.matrimonialProfiles.filter((p) => p.status === 'verified').length;
+  const displayZonesCount = liveStats?.community_zones ?? OFFICIAL_ZONES.length;
+  const displayOrgsCount = liveStats?.affiliated_trusts ?? state.orgs.length;
 
   const filteredNotices =
     noticeFilter === 'all'
@@ -84,8 +147,16 @@ export function HomePage() {
       ? publishedNews.filter((n) => n.category === 'Educational Updates')
       : [];
 
-  const topZones = OFFICIAL_ZONES.slice(0, 6);
-  const maxZoneFam = topZones[0]?.historical_2022_families || 354;
+  const usingLiveZones = Boolean(liveZones && liveZones.length > 0 && liveZones.some((z) => z.count > 0));
+  const topZones = usingLiveZones
+    ? liveZones!.slice(0, 6)
+    : OFFICIAL_ZONES.slice(0, 6).map((z) => ({
+        slug: z.slug,
+        name_en: z.name_en,
+        name_gu: z.name_gu,
+        count: z.historical_2022_families,
+      }));
+  const maxZoneFam = Math.max(1, topZones[0]?.count || 354);
 
   const nextSlide = () => setSlideIdx((i) => (i + 1) % HERO_SLIDES.length);
   const prevSlide = () => setSlideIdx((i) => (i - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
@@ -436,16 +507,32 @@ export function HomePage() {
               </h2>
             </div>
             <p className="text-[11px] font-mono text-[#E2E8F0] max-w-xs leading-relaxed">
-              Live DB: {verifiedFamiliesCount} families · {verifiedMembersCount} members. Zero fabricated counts.
+              {liveStats
+                ? lang === 'gu'
+                  ? `લાઇવ DB: ${verifiedFamiliesCount.toLocaleString()} પરિવારો · ${verifiedMembersCount.toLocaleString()} સભ્યો. ચકાસાયેલ આંકડા.`
+                  : `Live DB: ${verifiedFamiliesCount.toLocaleString()} families · ${verifiedMembersCount.toLocaleString()} members. Verified Supabase counts.`
+                : lang === 'gu'
+                ? `સંદર્ભ: ${HISTORICAL_2022_SUMMARY.total_families.toLocaleString()} પરિવારો · ${HISTORICAL_2022_SUMMARY.total_members.toLocaleString()} સભ્યો (૨૦૨૨ બુક).`
+                : `Live DB: ${verifiedFamiliesCount} families · ${verifiedMembersCount} members. Zero fabricated counts.`}
             </p>
           </div>
 
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
             {[
-              { num: OFFICIAL_ZONES.length, label: lang === 'gu' ? 'સત્તાવાર ઝોન' : 'Official Zones' },
-              { num: state.orgs.length, label: lang === 'gu' ? 'સંલગ્ન ટ્રસ્ટો' : 'Affiliated Trusts' },
-              { num: HISTORICAL_2022_SUMMARY.total_families.toLocaleString(), label: lang === 'gu' ? 'પરિવારો (૨૦૨૨ બુક)' : 'Families (2022 Ref)' },
-              { num: HISTORICAL_2022_SUMMARY.total_members.toLocaleString(), label: lang === 'gu' ? 'સભ્યો (૨૦૨૨ બુક)' : 'Members (2022 Ref)' },
+              { num: displayZonesCount.toLocaleString(), label: lang === 'gu' ? 'સત્તાવાર ઝોન' : 'Official Zones' },
+              { num: displayOrgsCount.toLocaleString(), label: lang === 'gu' ? 'સંલગ્ન ટ્રસ્ટો' : 'Affiliated Trusts' },
+              {
+                num: (liveStats ? verifiedFamiliesCount : HISTORICAL_2022_SUMMARY.total_families).toLocaleString(),
+                label: liveStats
+                  ? lang === 'gu' ? 'ચકાસાયેલ પરિવારો (લાઇવ)' : 'Verified Families (Live)'
+                  : lang === 'gu' ? 'પરિવારો (૨૦૨૨ બુક)' : 'Families (2022 Ref)',
+              },
+              {
+                num: (liveStats ? verifiedMembersCount : HISTORICAL_2022_SUMMARY.total_members).toLocaleString(),
+                label: liveStats
+                  ? lang === 'gu' ? 'ચકાસાયેલ સભ્યો (લાઇવ)' : 'Verified Members (Live)'
+                  : lang === 'gu' ? 'સભ્યો (૨૦૨૨ બુક)' : 'Members (2022 Ref)',
+              },
             ].map((stat) => (
               <div key={stat.label} className="space-y-1 border-l border-white/25 pl-4">
                 <div className="font-display text-2xl sm:text-4xl font-medium text-[#FDE68A] tabular-nums">
@@ -458,19 +545,26 @@ export function HomePage() {
             ))}
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-3 pt-4 border-t border-white/15">
-            {topZones.map((z) => (
-              <div key={z.slug} className="flex items-center gap-4 text-xs">
-                <span className="w-28 truncate text-white">{lang === 'gu' ? z.name_gu : z.name_en}</span>
-                <div className="flex-1 h-[3px] rounded-full bg-white/18 overflow-hidden">
-                  <div
-                    className="h-full bg-[#E04F26]"
-                    style={{ width: `${Math.max(10, Math.round((z.historical_2022_families / maxZoneFam) * 100))}%` }}
-                  />
+          <div className="space-y-2.5 pt-4 border-t border-white/15">
+            <p className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#CBD5E1]">
+              {usingLiveZones
+                ? lang === 'gu' ? 'ઝોન મુજબ લાઇવ પરિવારો' : 'Live Families by Zone'
+                : lang === 'gu' ? 'ઝોન મુજબ પરિવારો (૨૦૨૨ સંદર્ભ)' : 'Families by Zone (2022 Reference)'}
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-3">
+              {topZones.map((z) => (
+                <div key={z.slug} className="flex items-center gap-4 text-xs">
+                  <span className="w-28 truncate text-white">{lang === 'gu' ? z.name_gu : z.name_en}</span>
+                  <div className="flex-1 h-[3px] rounded-full bg-white/18 overflow-hidden">
+                    <div
+                      className="h-full bg-[#E04F26]"
+                      style={{ width: `${Math.max(10, Math.round((z.count / maxZoneFam) * 100))}%` }}
+                    />
+                  </div>
+                  <span className="w-8 text-right font-mono text-[#FDE68A]">{z.count}</span>
                 </div>
-                <span className="w-8 text-right font-mono text-[#FDE68A]">{z.historical_2022_families}</span>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </section>
