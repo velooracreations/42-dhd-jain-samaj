@@ -28,21 +28,23 @@ const HERO_SLIDES = [
     src: '/images/chaitanyadham-hero.webp',
     alt: 'Chaitanyadham Digambar Jain Teerth-Dham — Shree Kund-Kund Kahan Swadhyay Bhavan, Dhanap, Gandhinagar',
     position: 'object-[50%_20%] sm:object-[50%_25%] lg:object-[50%_28%]',
+    taglineEn: 'Timeless Values. Connected Generations.',
+    taglineGu: 'શાશ્વત મૂલ્યો. જોડાયેલી પેઢીઓ.',
   },
   {
-    src: '/images/hero-heritage.webp',
-    alt: 'Warm ivory marble Jain temple archway in daylight',
-    position: 'object-[70%_28%] sm:object-[66%_22%] lg:object-[62%_20%]',
+    src: '/images/hero-chaitanyadham-courtyard.jpg',
+    alt: 'Chaitanyadham Digambar Jain Teerth-Dham courtyard, statue, and Swadhyay Bhavan',
+    position: 'object-[50%_45%]',
   },
   {
-    src: '/images/marble-pillars-hd.webp',
-    alt: 'Intricately carved marble temple pillars (Representative Heritage · Photo: Banerjeedebasis, CC BY-SA 4.0)',
-    position: 'object-center',
+    src: '/images/hero-chaitanyadham-steps.jpg',
+    alt: 'Community members gathered on the grand marble steps of Chaitanyadham temple',
+    position: 'object-[50%_38%]',
   },
   {
-    src: '/images/community-gathering.webp',
-    alt: 'Warm marble courtyard and community gathering hall',
-    position: 'object-center',
+    src: '/images/hero-chaitanyadham-archway.jpg',
+    alt: 'Carved ivory entrance archway leading to Chaitanyadham Digambar Jain Temple',
+    position: 'object-[50%_42%]',
   },
 ];
 
@@ -193,6 +195,18 @@ export function HomePage() {
                   active ? 'animate-ken-burns' : ''
                 }`}
               />
+              {idx === 0 && slide.taglineEn && (
+                <div className="pointer-events-none absolute inset-x-0 top-20 sm:top-24 lg:top-28 px-4 flex justify-center">
+                  <p
+                    className="font-display text-center text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white max-w-4xl leading-tight"
+                    style={{
+                      textShadow: '0 2px 16px rgba(38, 59, 140, 0.58), 0 1px 4px rgba(51, 65, 85, 0.72)',
+                    }}
+                  >
+                    {lang === 'gu' ? slide.taglineGu : slide.taglineEn}
+                  </p>
+                </div>
+              )}
             </div>
           );
         })}
