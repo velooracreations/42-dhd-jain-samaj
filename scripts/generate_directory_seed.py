@@ -214,8 +214,8 @@ def main() -> int:
         zone_counts[zone_slug] += 1
 
         # Unique stable code derived from Excel serial number (idempotent re-runs!)
-        fam_code = f"DIR-F{sr_no:04d}"
-        mem_code = f"DIR-M{sr_no:04d}"
+        fam_code = f"FAM-{sr_no:04d}"
+        mem_code = f"DIR-U-{sr_no:04d}"
 
         cleaned.append({
             "sr_no": str(sr_no),
