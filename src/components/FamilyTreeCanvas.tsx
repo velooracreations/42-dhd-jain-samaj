@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ZoomIn,
   ZoomOut,
@@ -8,6 +8,7 @@ import {
   Search,
   ChevronDown,
   ChevronRight,
+  ChevronLeft,
   GitBranch,
   ListTree,
   Heart,
@@ -17,6 +18,7 @@ import {
   Users,
   Calendar,
   ArrowUpRight,
+  X,
 } from 'lucide-react';
 import type { FamilyRelationship, MemberProfile } from '@/lib/types';
 import { useApp } from '@/context/AppContext';
@@ -192,9 +194,13 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
   const [viewMode, setViewMode] = useState<ViewMode>('studio');
   const [zoom, setZoom] = useState(1);
   const [search, setSearch] = useState('');
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [activeResultIdx, setActiveResultIdx] = useState(0);
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
   const [selectedId, setSelectedId] = useState<string | null>(() => members[0]?.id || null);
   const [mobileModalOpen, setMobileModalOpen] = useState(false);
+  const searchContainerRef = useRef<HTMLDivElement>(null);
+  const canvasScrollRef = useRef<HTMLDivElement>(null);
 
   const approvedRels = useMemo(
     () => relationships.filter((r) => r.approval_status === 'approved'),
@@ -397,32 +403,96 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
   const displayMarital = (status?: string) => mapTerm(status, MARITAL_GU_MAP, isGu);
   const displayBusiness = (biz?: string) => (biz ? mapTerm(biz, BUSINESS_GU_MAP, isGu) : '');
 
-  const isMemberMatch = (node: MemberProfile) => {
-    if (!query) return false;
-    const haystack = [
-      node.full_name_en,
-      node.full_name_gu || '',
-      getMemberDisplayName(node, true),
-      node.member_code,
-      node.gotra,
-      displayGotra(node.gotra),
-      node.current_city,
-      displayPlace(node.current_city),
-      node.native_village,
-      displayPlace(node.native_village),
-    ]
-      .join(' ')
-      .toLowerCase();
-    return haystack.includes(query);
-  };
+  const searchMatches = useMemo(() => {
+    if (!query) return [] as MemberProfile[];
+    const scored: { member: MemberProfile; rank: number }[] = [];
+    for (const node of members) {
+      const enName = node.full_name_en.toLowerCase();
+      const guName = (node.full_name_gu || getMemberDisplayName(node, true)).toLowerCase();
+      const code = node.member_code.toLowerCase();
+      const fam = (node.family_code || '').toLowerCase();
+      const father = (node.father_name || '').toLowerCase();
+      const city = `${node.current_city} ${displayPlace(node.current_city)}`.toLowerCase();
+      const village = `${node.native_village} ${displayPlace(node.native_village)}`.toLowerCase();
+      const gotra = `${node.gotra} ${displayGotra(node.gotra)}`.toLowerCase();
+      const rel = `${node.relation_to_head} ${displayRelation(node.relation_to_head)}`.toLowerCase();
+      const mobile = (node.mobile_number || '').toLowerCase();
+
+      if (
+        enName.startsWith(query) ||
+        guName.startsWith(query) ||
+        code.startsWith(query) ||
+        fam.startsWith(query)
+      ) {
+        scored.push({ member: node, rank: 0 });
+      } else if (enName.includes(query) || guName.includes(query)) {
+        scored.push({ member: node, rank: 1 });
+      } else if (
+        code.includes(query) ||
+        fam.includes(query) ||
+        father.includes(query) ||
+        city.includes(query) ||
+        village.includes(query) ||
+        gotra.includes(query) ||
+        rel.includes(query) ||
+        mobile.includes(query)
+      ) {
+        scored.push({ member: node, rank: 2 });
+      }
+    }
+    scored.sort((a, b) => a.rank - b.rank || a.member.full_name_en.localeCompare(b.member.full_name_en));
+    return scored.map((s) => s.member);
+  }, [members, query, isGu]);
+
+  const searchMatchIds = useMemo(() => new Set(searchMatches.map((m) => m.id)), [searchMatches]);
+  const isMemberMatch = (node: MemberProfile) => Boolean(query && searchMatchIds.has(node.id));
+
+  useEffect(() => {
+    setActiveResultIdx(0);
+  }, [query]);
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (searchContainerRef.current && !searchContainerRef.current.contains(e.target as Node)) {
+        setSearchOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
 
   const canShowBlood = (m: MemberProfile) =>
     (isAdmin || m.privacy_settings.blood_group !== 'private') && m.blood_group !== 'unknown';
   const getGenStyle = (genIdx: number) => GEN_STYLE[genIdx % GEN_STYLE.length];
 
-  const handleSelectMember = (id: string) => {
+  const scrollToMember = (id: string) => {
+    if (viewMode !== 'studio') return;
+    window.setTimeout(() => {
+      const container = canvasScrollRef.current;
+      const pos = coords.get(id);
+      if (!container || !pos) return;
+      const targetLeft = Math.max(0, (pos.x + CARD_W / 2) * zoom - container.clientWidth / 2);
+      const targetTop = Math.max(0, (pos.y + CARD_H / 2) * zoom - container.clientHeight / 2);
+      container.scrollTo({ left: targetLeft, top: targetTop, behavior: 'smooth' });
+    }, 30);
+  };
+
+  const handleSelectMember = (id: string, shouldScroll = false) => {
+    if (!coords.has(id) && Object.keys(collapsed).length > 0) {
+      setCollapsed({});
+    }
     setSelectedId(id);
+    if (shouldScroll) scrollToMember(id);
     if (window.innerWidth < 1024) setMobileModalOpen(true);
+  };
+
+  const handleJumpToMatch = (idx: number, closeDropdown = false) => {
+    if (searchMatches.length === 0) return;
+    const wrapped = (idx + searchMatches.length) % searchMatches.length;
+    const target = searchMatches[wrapped];
+    setActiveResultIdx(wrapped);
+    if (closeDropdown) setSearchOpen(false);
+    handleSelectMember(target.id, true);
   };
 
   // Shared Inspector Profile body (used in docked right panel on desktop & modal on mobile/tablet!)
@@ -514,7 +584,7 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
                   <button
                     key={p.id}
                     type="button"
-                    onClick={() => handleSelectMember(p.id)}
+                    onClick={() => handleSelectMember(p.id, true)}
                     className="w-full text-left rounded-lg border border-[#E2E8F0] hover:border-[#263B8C] hover:bg-[#F8FAFC] px-3 py-2 flex items-center justify-between gap-2 text-xs cursor-pointer transition-colors"
                   >
                     <span className="font-medium text-[#334155] truncate">{displayName(p)}</span>
@@ -530,7 +600,7 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
               <span className="text-[11px] font-medium text-[#64748B]">{isGu ? 'જીવનસાથી' : 'Spouse'}</span>
               <button
                 type="button"
-                onClick={() => handleSelectMember(spouse.id)}
+                onClick={() => handleSelectMember(spouse.id, true)}
                 className="w-full text-left rounded-lg border border-[#C28E36]/40 bg-[#FEF3C7]/25 hover:border-[#C28E36] px-3 py-2 flex items-center justify-between gap-2 text-xs cursor-pointer transition-colors"
               >
                 <span className="inline-flex items-center gap-1.5 font-medium text-[#334155] truncate">
@@ -550,7 +620,7 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
                   <button
                     key={c.id}
                     type="button"
-                    onClick={() => handleSelectMember(c.id)}
+                    onClick={() => handleSelectMember(c.id, true)}
                     className="w-full text-left rounded-lg border border-[#E2E8F0] hover:border-[#263B8C] hover:bg-[#F8FAFC] px-3 py-2 flex items-center justify-between gap-2 text-xs cursor-pointer transition-colors"
                   >
                     <span className="font-medium text-[#334155] truncate">{displayName(c)}</span>
@@ -576,16 +646,140 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
       {/* Slim Unified Control Toolbar */}
       <div className="no-print flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white border border-[#E2E8F0] px-2.5 py-1.5 shadow-[0_1px_2px_rgba(51,65,85,0.04)]">
         <div className="flex flex-wrap items-center gap-2 flex-1 min-w-[240px]">
-          <div className="relative flex-1 min-w-[180px] max-w-xs">
-            <Search className="h-3.5 w-3.5 text-[#475569] absolute left-2.5 top-1/2 -translate-y-1/2" />
+          <div ref={searchContainerRef} className="relative flex-1 min-w-[210px] max-w-sm">
+            <Search className="h-3.5 w-3.5 text-[#475569] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder={isGu ? 'પરિવારના સભ્ય શોધો...' : 'Search member inside tree...'}
+              onFocus={() => setSearchOpen(true)}
+              onChange={(e) => {
+                setSearch(e.target.value);
+                setSearchOpen(true);
+              }}
+              onKeyDown={(e) => {
+                if (e.key === 'ArrowDown' && searchMatches.length > 0) {
+                  e.preventDefault();
+                  setSearchOpen(true);
+                  setActiveResultIdx((i) => (i + 1) % Math.min(searchMatches.length, 12));
+                } else if (e.key === 'ArrowUp' && searchMatches.length > 0) {
+                  e.preventDefault();
+                  setSearchOpen(true);
+                  const cap = Math.min(searchMatches.length, 12);
+                  setActiveResultIdx((i) => (i - 1 + cap) % cap);
+                } else if (e.key === 'Enter' && searchMatches.length > 0) {
+                  e.preventDefault();
+                  handleJumpToMatch(activeResultIdx, true);
+                } else if (e.key === 'Escape') {
+                  setSearchOpen(false);
+                }
+              }}
+              placeholder={isGu ? 'નામ, શહેર, ગામ, Family ID શોધો...' : 'Search name, city, village, ID...'}
               aria-label={isGu ? 'પરિવાર વૃક્ષમાં સભ્ય શોધો' : 'Search member inside family tree'}
-              className="w-full pl-8 pr-3 py-1 rounded-lg border border-[#CBD5E1] text-xs h-[32px] outline-none focus:border-[#263B8C]"
+              aria-expanded={searchOpen && Boolean(query)}
+              aria-controls="tree-search-results"
+              className={cn(
+                'w-full pl-8 py-1 rounded-lg border border-[#CBD5E1] text-xs h-[32px] outline-none focus:border-[#263B8C] focus:ring-2 focus:ring-[#263B8C]/15 transition-shadow',
+                query ? 'pr-28' : 'pr-3'
+              )}
             />
+            {query && (
+              <div className="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center gap-0.5">
+                {searchMatches.length > 0 && (
+                  <>
+                    <span className="text-[10px] font-mono text-[#475569] px-1">
+                      {activeResultIdx + 1}/{searchMatches.length}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => handleJumpToMatch(activeResultIdx - 1)}
+                      aria-label={isGu ? 'અગાઉનું પરિણામ' : 'Previous match'}
+                      className="h-5 w-5 inline-flex items-center justify-center rounded text-[#475569] hover:bg-[#F1F5F9] hover:text-[#263B8C] cursor-pointer"
+                    >
+                      <ChevronLeft className="h-3.5 w-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleJumpToMatch(activeResultIdx + 1)}
+                      aria-label={isGu ? 'આગળનું પરિણામ' : 'Next match'}
+                      className="h-5 w-5 inline-flex items-center justify-center rounded text-[#475569] hover:bg-[#F1F5F9] hover:text-[#263B8C] cursor-pointer"
+                    >
+                      <ChevronRight className="h-3.5 w-3.5" />
+                    </button>
+                  </>
+                )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearch('');
+                    setSearchOpen(false);
+                  }}
+                  aria-label={isGu ? 'શોધ સાફ કરો' : 'Clear search'}
+                  className="h-5 w-5 inline-flex items-center justify-center rounded text-[#64748B] hover:bg-[#F1F5F9] hover:text-[#334155] cursor-pointer"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            )}
+
+            {/* Instant Active Search Dropdown */}
+            {searchOpen && query && (
+              <div
+                id="tree-search-results"
+                role="listbox"
+                className="absolute left-0 right-0 top-[36px] z-40 rounded-xl bg-white border border-[#CBD5E1] shadow-[0_14px_32px_-12px_rgba(38,59,140,0.28)] overflow-hidden"
+              >
+                <div className="px-3 py-1.5 bg-[#F8FAFC] border-b border-[#E2E8F0] flex items-center justify-between text-[11px] text-[#475569]">
+                  <span>
+                    {searchMatches.length === 0
+                      ? isGu ? 'કોઈ સભ્ય મળ્યો નથી' : 'No matching members'
+                      : isGu
+                      ? `${searchMatches.length} માંથી ${Math.min(searchMatches.length, 12)} પરિણામો`
+                      : `Showing ${Math.min(searchMatches.length, 12)} of ${searchMatches.length} match${searchMatches.length === 1 ? '' : 'es'}`}
+                  </span>
+                  {searchMatches.length > 0 && (
+                    <span className="text-[10px] text-[#64748B]">{isGu ? 'Enter થી જુઓ' : 'Enter to jump'}</span>
+                  )}
+                </div>
+
+                {searchMatches.length > 0 && (
+                  <ul className="max-h-64 overflow-y-auto divide-y divide-[#F1F5F9]">
+                    {searchMatches.slice(0, 12).map((m, idx) => {
+                      const gIdx = coords.get(m.id)?.gen ?? 0;
+                      const pal = getGenStyle(gIdx);
+                      const isActive = idx === activeResultIdx;
+                      return (
+                        <li key={m.id} role="option" aria-selected={isActive}>
+                          <button
+                            type="button"
+                            onMouseEnter={() => setActiveResultIdx(idx)}
+                            onClick={() => handleJumpToMatch(idx, true)}
+                            className={cn(
+                              'w-full text-left px-3 py-2 flex items-center gap-2.5 transition-colors cursor-pointer',
+                              isActive ? 'bg-[#263B8C]/[0.07]' : 'hover:bg-[#F8FAFC]'
+                            )}
+                          >
+                            <div className={cn('h-7 w-7 rounded-lg ring-1 flex items-center justify-center shrink-0 text-[10px] font-bold', pal.avatar)}>
+                              {getInitials(displayName(m))}
+                            </div>
+                            <div className="min-w-0 flex-1">
+                              <p className="text-xs font-semibold text-[#334155] truncate">{displayName(m)}</p>
+                              <p className="text-[11px] text-[#64748B] truncate">
+                                {m.member_code}
+                                {m.family_code ? ` · ${m.family_code}` : ''}
+                                {m.current_city ? ` · ${displayPlace(m.current_city)}` : ''}
+                              </p>
+                            </div>
+                            <span className="shrink-0 text-[10px] font-mono font-semibold text-[#263B8C] bg-[#DBEAFE]/60 px-1.5 py-0.5 rounded">
+                              {isGu ? `પેઢી ${gIdx + 1}` : `G${gIdx + 1}`}
+                            </span>
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+              </div>
+            )}
           </div>
 
           <div
@@ -681,6 +875,7 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
           {/* Left / Main Pedigree Drafting Canvas */}
           <div className="lg:col-span-8 xl:col-span-9 print-card rounded-2xl border border-[#E2E8F0] bg-white overflow-hidden">
             <div
+              ref={canvasScrollRef}
               className="overflow-auto p-3 sm:p-5"
               style={{
                 backgroundColor: '#F8FAFC',
@@ -890,54 +1085,67 @@ export function FamilyTreeCanvas({ members, relationships, onShareLink, isAdmin 
       ===================================================================== */}
       {viewMode === 'timeline' && (
         <div className="rounded-xl bg-white border border-[#E2E8F0] p-4 sm:p-5">
-          <div className="relative pl-6 sm:pl-8 space-y-7 before:content-[''] before:absolute before:left-2 sm:before:left-2.5 before:top-2 before:bottom-2 before:w-[2px] before:bg-[#E2E8F0]">
-            {generations.map(([genIdx, nodes], gi) => {
-              const pal = getGenStyle(gi);
-              return (
-                <div key={`tl-${genIdx}`} className="relative space-y-3">
-                  <span className={cn('absolute -left-6 sm:-left-8 top-1 h-4 w-4 rounded-full border-2 border-white shadow-sm', pal.dot)} />
-                  <div className="flex items-center gap-2">
-                    <h3 className="font-display text-base font-semibold text-[#334155]">
-                      {isGu ? `પેઢી ${genIdx + 1}` : `Generation ${genIdx + 1}`}
-                    </h3>
-                    <span className={cn('rounded-full border px-2 py-0.5 text-xs font-mono font-semibold', pal.badge)}>
-                      {nodes.length}
-                    </span>
+          {query && searchMatches.length === 0 ? (
+            <div className="py-10 text-center space-y-2">
+              <p className="text-sm font-medium text-[#334155]">
+                {isGu ? `"${search}" માટે કોઈ સભ્ય મળ્યો નથી.` : `No members match "${search}".`}
+              </p>
+              <Button size="sm" variant="outline" onClick={() => setSearch('')}>
+                {isGu ? 'શોધ સાફ કરો' : 'Clear search'}
+              </Button>
+            </div>
+          ) : (
+            <div className="relative pl-6 sm:pl-8 space-y-7 before:content-[''] before:absolute before:left-2 sm:before:left-2.5 before:top-2 before:bottom-2 before:w-[2px] before:bg-[#E2E8F0]">
+              {generations.map(([genIdx, nodes], gi) => {
+                const visibleNodes = query ? nodes.filter((n) => searchMatchIds.has(n.id)) : nodes;
+                if (visibleNodes.length === 0) return null;
+                const pal = getGenStyle(gi);
+                return (
+                  <div key={`tl-${genIdx}`} className="relative space-y-3">
+                    <span className={cn('absolute -left-6 sm:-left-8 top-1 h-4 w-4 rounded-full border-2 border-white shadow-sm', pal.dot)} />
+                    <div className="flex items-center gap-2">
+                      <h3 className="font-display text-base font-semibold text-[#334155]">
+                        {isGu ? `પેઢી ${genIdx + 1}` : `Generation ${genIdx + 1}`}
+                      </h3>
+                      <span className={cn('rounded-full border px-2 py-0.5 text-xs font-mono font-semibold', pal.badge)}>
+                        {visibleNodes.length}
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
+                      {visibleNodes.map((node) => (
+                        <button
+                          key={node.id}
+                          type="button"
+                          onClick={() => handleSelectMember(node.id)}
+                          className={cn(
+                            'text-left rounded-xl border p-3.5 transition-all cursor-pointer flex items-center gap-3',
+                            selected?.id === node.id
+                              ? 'bg-white border-[#263B8C] ring-2 ring-[#263B8C]/15'
+                              : isMemberMatch(node)
+                              ? 'bg-white border-[#C28E36] ring-2 ring-[#C28E36]/30'
+                              : 'bg-[#F8FAFC] hover:bg-white border-[#E2E8F0] hover:border-[#94A3B8]'
+                          )}
+                        >
+                          <div className={cn('h-9 w-9 rounded-lg ring-1 flex items-center justify-center shrink-0 text-xs font-bold', pal.avatar)}>
+                            {getInitials(displayName(node))}
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <p className="font-semibold text-sm text-[#334155] truncate">{displayName(node)}</p>
+                            <p className="text-xs text-[#92400E] truncate">
+                              {displayRelation(node.relation_to_head)} · {displayGotra(node.gotra)}
+                            </p>
+                            <p className="text-xs text-[#475569] truncate">
+                              {displayPlace(node.native_village)} → {displayPlace(node.current_city)}
+                            </p>
+                          </div>
+                        </button>
+                      ))}
+                    </div>
                   </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
-                    {nodes.map((node) => (
-                      <button
-                        key={node.id}
-                        type="button"
-                        onClick={() => handleSelectMember(node.id)}
-                        className={cn(
-                          'text-left rounded-xl border p-3.5 transition-all cursor-pointer flex items-center gap-3',
-                          selected?.id === node.id
-                            ? 'bg-white border-[#263B8C] ring-2 ring-[#263B8C]/15'
-                            : isMemberMatch(node)
-                            ? 'bg-white border-[#C28E36] ring-2 ring-[#C28E36]/30'
-                            : 'bg-[#F8FAFC] hover:bg-white border-[#E2E8F0] hover:border-[#94A3B8]'
-                        )}
-                      >
-                        <div className={cn('h-9 w-9 rounded-lg ring-1 flex items-center justify-center shrink-0 text-xs font-bold', pal.avatar)}>
-                          {getInitials(displayName(node))}
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <p className="font-semibold text-sm text-[#334155] truncate">{displayName(node)}</p>
-                          <p className="text-xs text-[#92400E] truncate">
-                            {displayRelation(node.relation_to_head)} · {displayGotra(node.gotra)}
-                          </p>
-                          <p className="text-xs text-[#475569] truncate">
-                            {displayPlace(node.native_village)} → {displayPlace(node.current_city)}
-                          </p>
-                        </div>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+                );
+              })}
+            </div>
+          )}
         </div>
       )}
 
