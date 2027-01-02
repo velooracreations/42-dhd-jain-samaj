@@ -101,6 +101,149 @@ interface AppContextValue {
 
 const AppContext = createContext<AppContextValue | null>(null);
 
+// Paginate PostgREST queries cleanly past Supabase's default 1,000-row cap
+async function fetchAllRows<T>(
+  fetchPage: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: unknown }>,
+  pageSize = 1000
+): Promise<T[]> {
+  const all: T[] = [];
+  for (let from = 0; ; from += pageSize) {
+    const { data, error } = await fetchPage(from, from + pageSize - 1);
+    if (error || !data || data.length === 0) break;
+    all.push(...data);
+    if (data.length < pageSize) break;
+  }
+  return all;
+}
+
+async function fetchLiveDirectoryFromSupabase(): Promise<{
+  families: FamilyRecord[];
+  members: MemberProfile[];
+  relationships: FamilyRelationship[];
+} | null> {
+  if (!supabase) return null;
+  const client = supabase;
+  try {
+    const [zonesRes, gotrasRes, rawFamilies, rawMembers, rawLinks, rawRels] = await Promise.all([
+      client.from('zones').select('id, slug'),
+      client.from('gotra_records').select('id, name_en'),
+      fetchAllRows<Record<string, unknown>>((a, b) =>
+        client
+          .from('families')
+          .select(
+            'id, family_code, head_name_en, head_name_gu, zone_id, sub_area, native_village_en, current_city, residential_address, qr_token, verification_status, created_at'
+          )
+          .order('family_code')
+          .range(a, b)
+      ),
+      fetchAllRows<Record<string, unknown>>((a, b) =>
+        client.rpc('get_masked_directory').range(a, b)
+      ),
+      fetchAllRows<Record<string, unknown>>((a, b) =>
+        client
+          .from('family_members')
+          .select('family_id, member_id, relation_to_head_en, is_head')
+          .range(a, b)
+      ),
+      fetchAllRows<Record<string, unknown>>((a, b) =>
+        client
+          .from('family_relationships')
+          .select('id, person_a_id, person_b_id, relation, marriage_date, approval_status')
+          .range(a, b)
+      ),
+    ]);
+
+    const zoneSlugById = new Map<string, string>(
+      ((zonesRes.data || []) as { id: string; slug: string }[]).map((z) => [z.id, z.slug])
+    );
+    const gotraNameById = new Map<string, string>(
+      ((gotrasRes.data || []) as { id: string; name_en: string }[]).map((g) => [g.id, g.name_en])
+    );
+    const familyById = new Map<string, Record<string, unknown>>();
+    const families: FamilyRecord[] = rawFamilies.map((f) => {
+      familyById.set(String(f.id), f);
+      return {
+        id: String(f.id),
+        family_code: String(f.family_code || ''),
+        head_name_en: String(f.head_name_en || ''),
+        head_name_gu: f.head_name_gu ? String(f.head_name_gu) : undefined,
+        zone_slug: zoneSlugById.get(String(f.zone_id || '')) || 'others-zone',
+        sub_area: String(f.sub_area || ''),
+        native_village: String(f.native_village_en || ''),
+        gotra: '',
+        current_city: String(f.current_city || ''),
+        residential_address: f.residential_address ? String(f.residential_address) : undefined,
+        qr_token: String(f.qr_token || ''),
+        verification_status: (f.verification_status as MemberProfile['status']) || 'pending',
+        created_at: String(f.created_at || new Date().toISOString()),
+      };
+    });
+
+    const relToHeadByMember = new Map<string, string>();
+    rawLinks.forEach((lk) => {
+      if (lk.member_id && lk.relation_to_head_en) {
+        relToHeadByMember.set(String(lk.member_id), String(lk.relation_to_head_en));
+      }
+    });
+
+    const members: MemberProfile[] = rawMembers.map((mp) => {
+      const fam = familyById.get(String(mp.family_id || ''));
+      const mobileDisplay = mp.mobile_display ? String(mp.mobile_display) : undefined;
+      const emailDisplay = mp.email_display ? String(mp.email_display) : undefined;
+      const addressDisplay = mp.address_display ? String(mp.address_display) : undefined;
+      const bloodRaw = String(mp.blood_group || 'unknown');
+      const bloodHidden = bloodRaw === 'hidden';
+      return {
+        id: String(mp.id),
+        member_code: String(mp.member_code || ''),
+        family_id: String(mp.family_id || ''),
+        family_code: fam ? String(fam.family_code || '') : '',
+        full_name_en: String(mp.full_name_en || ''),
+        full_name_gu: mp.full_name_gu ? String(mp.full_name_gu) : undefined,
+        gender: (mp.gender as MemberProfile['gender']) || 'other',
+        dob_precision: 'year',
+        father_name: '',
+        mother_name: '',
+        relation_to_head: relToHeadByMember.get(String(mp.id)) || 'Head',
+        marital_status: (mp.marital_status as MemberProfile['marital_status']) || 'married',
+        blood_group: (bloodHidden ? 'unknown' : bloodRaw) as MemberProfile['blood_group'],
+        education: mp.education ? String(mp.education) : undefined,
+        occupation_type: mp.occupation_type ? String(mp.occupation_type) : undefined,
+        business_name: mp.business_name ? String(mp.business_name) : undefined,
+        native_village: String(mp.native_village || fam?.native_village_en || ''),
+        current_city: String(mp.current_city || fam?.current_city || ''),
+        zone_slug: zoneSlugById.get(String(fam?.zone_id || '')) || 'others-zone',
+        gotra: gotraNameById.get(String(mp.gotra_id || '')) || '—',
+        mobile_number: mobileDisplay && mobileDisplay !== 'hidden' ? mobileDisplay : undefined,
+        email: emailDisplay && emailDisplay !== 'hidden' ? emailDisplay : undefined,
+        residential_address: addressDisplay && addressDisplay !== 'hidden' ? addressDisplay : undefined,
+        privacy_settings: {
+          phone: mobileDisplay === 'hidden' ? 'private' : 'members_only',
+          email: emailDisplay === 'hidden' ? 'private' : 'members_only',
+          address: addressDisplay === 'hidden' ? 'private' : 'members_only',
+          photo: 'members_only',
+          blood_group: bloodHidden ? 'private' : 'members_only',
+        },
+        status: (mp.status as MemberProfile['status']) || 'verified',
+        created_at: new Date().toISOString(),
+      };
+    });
+
+    const relationships: FamilyRelationship[] = rawRels.map((r) => ({
+      id: String(r.id),
+      person_a_id: String(r.person_a_id),
+      person_b_id: String(r.person_b_id),
+      relation: (r.relation as FamilyRelationship['relation']) || 'parent_child',
+      marriage_date: r.marriage_date ? String(r.marriage_date) : undefined,
+      approval_status: (r.approval_status as FamilyRelationship['approval_status']) || 'approved',
+    }));
+
+    return { families, members, relationships };
+  } catch {
+    return null;
+  }
+}
+
 async function hydrateSupabaseSession(userId: string, email: string, fallbackName: string): Promise<AuthSession> {
   if (!supabase) {
     return {
@@ -201,7 +344,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     const { data: sub } = supabase.auth.onAuthStateChange(async (event, supaSession) => {
       if (!active) return;
       if (event === 'SIGNED_OUT') {
-        setState((prev) => (prev.session && !prev.session.is_sandbox ? { ...prev, session: null } : prev));
+        setState((prev) =>
+          prev.session && !prev.session.is_sandbox
+            ? { ...prev, session: null, families: [], members: [], relationships: [] }
+            : prev
+        );
         return;
       }
       if (supaSession?.user) {
@@ -219,6 +366,30 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       sub.subscription.unsubscribe();
     };
   }, []);
+
+  // Automatically fetch RLS-protected directory rows when a real verified user logs in
+  const liveSessionId = state.session && !state.session.is_sandbox ? state.session.user_id : null;
+  const liveSessionVerified = Boolean(
+    liveSessionId &&
+      (state.session?.member_status === 'verified' ||
+        ['super_admin', 'main_admin', 'committee_admin'].includes(state.session?.role || ''))
+  );
+  useEffect(() => {
+    if (state.dbStatus !== 'live' || !liveSessionId || !liveSessionVerified) return;
+    let active = true;
+    fetchLiveDirectoryFromSupabase().then((data) => {
+      if (!active || !data) return;
+      setState((prev) => ({
+        ...prev,
+        families: data.families,
+        members: data.members,
+        relationships: data.relationships,
+      }));
+    });
+    return () => {
+      active = false;
+    };
+  }, [state.dbStatus, liveSessionId, liveSessionVerified]);
 
   const pushAudit = (prev: PlatformState, action: string, target: string, summary: string): AuditLogEntry[] => [
     {

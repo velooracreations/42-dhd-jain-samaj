@@ -150,7 +150,12 @@ export function loadPersistedState(): PlatformState {
 
 export function persistState(state: PlatformState): void {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    // Never cache live Supabase member/family PII inside browser localStorage
+    const isLiveAuth = Boolean(state.session && !state.session.is_sandbox && state.dbStatus === 'live');
+    const toStore: PlatformState = isLiveAuth
+      ? { ...state, families: [], members: [], relationships: [] }
+      : state;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(toStore));
   } catch {
     // Ignore storage quota issues safely
   }

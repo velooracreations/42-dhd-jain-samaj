@@ -13,6 +13,7 @@ export function DirectoryPage() {
   const [gotra, setGotra] = useState('all');
   const [blood, setBlood] = useState('all');
   const [selected, setSelected] = useState<MemberProfile | null>(null);
+  const [visibleCount, setVisibleCount] = useState(30);
 
   const isAdmin = ['super_admin', 'main_admin', 'committee_admin'].includes(state.session?.role || '');
 
@@ -54,30 +55,37 @@ export function DirectoryPage() {
             <input
               type="text"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => { setQuery(e.target.value); setVisibleCount(30); }}
               placeholder="Name, Family ID, Village..."
               className="w-full pl-9 pr-3 py-2.5 rounded-lg border border-[#CBD5E1] text-sm min-h-[44px]"
             />
           </div>
-          <select value={zone} onChange={(e) => setZone(e.target.value)} className="rounded-lg border border-[#CBD5E1] px-3 py-2.5 text-sm min-h-[44px]">
+          <select value={zone} onChange={(e) => { setZone(e.target.value); setVisibleCount(30); }} className="rounded-lg border border-[#CBD5E1] px-3 py-2.5 text-sm min-h-[44px]">
             <option value="all">All 10 Zones</option>
             {OFFICIAL_ZONES.map((z) => (
               <option key={z.slug} value={z.slug}>{lang === 'gu' ? z.name_gu : z.name_en}</option>
             ))}
           </select>
-          <select value={gotra} onChange={(e) => setGotra(e.target.value)} className="rounded-lg border border-[#CBD5E1] px-3 py-2.5 text-sm min-h-[44px]">
+          <select value={gotra} onChange={(e) => { setGotra(e.target.value); setVisibleCount(30); }} className="rounded-lg border border-[#CBD5E1] px-3 py-2.5 text-sm min-h-[44px]">
             <option value="all">All Gotras</option>
             {GOTRA_LIST.map((g) => (
               <option key={g.en} value={g.en}>{lang === 'gu' ? g.gu : g.en}</option>
             ))}
           </select>
-          <select value={blood} onChange={(e) => setBlood(e.target.value)} className="rounded-lg border border-[#CBD5E1] px-3 py-2.5 text-sm min-h-[44px]">
+          <select value={blood} onChange={(e) => { setBlood(e.target.value); setVisibleCount(30); }} className="rounded-lg border border-[#CBD5E1] px-3 py-2.5 text-sm min-h-[44px]">
             <option value="all">Any Blood Group</option>
             {['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'].map((b) => (
               <option key={b} value={b}>{b}</option>
             ))}
           </select>
         </div>
+        {verified.length > 0 && (
+          <p className="mt-3 text-xs text-[#475569]">
+            {lang === 'gu'
+              ? `${verified.length} માંથી ${Math.min(visibleCount, verified.length)} સભ્યો દર્શાવવામાં આવ્યા છે.`
+              : `Showing ${Math.min(visibleCount, verified.length)} of ${verified.length} verified records.`}
+          </p>
+        )}
       </Card>
 
       {verified.length === 0 ? (
@@ -92,8 +100,9 @@ export function DirectoryPage() {
           }
         />
       ) : (
+        <div className="space-y-5">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {verified.map((m) => {
+          {verified.slice(0, visibleCount).map((m) => {
             const canSeePhone = isAdmin || m.privacy_settings.phone !== 'private';
             return (
               <Card key={m.id} className="p-5 hover:border-[#C28E36] transition-colors flex flex-col justify-between">
@@ -110,8 +119,11 @@ export function DirectoryPage() {
                   <h2 className="font-semibold text-base text-[#334155]">{m.full_name_en}</h2>
                   <p className="text-xs text-[#92400E] mt-0.5">{m.relation_to_head} · {m.gotra}</p>
                   <div className="mt-3 space-y-1 text-xs text-[#475569]">
-                    <p><strong>Native Village:</strong> {m.native_village}</p>
-                    <p><strong>Current City:</strong> {m.current_city}</p>
+                    <p><strong>Native Village:</strong> {m.native_village || '—'}</p>
+                    <p><strong>Current City:</strong> {m.current_city || '—'}</p>
+                    {m.residential_address && (
+                      <p className="line-clamp-2"><strong>Address:</strong> {m.residential_address}</p>
+                    )}
                     <p><strong>Education / Work:</strong> {m.education || '—'} · {m.occupation_type || '—'}</p>
                     <p className="flex items-center gap-1">
                       <Lock className="h-3 w-3 text-[#92400E]" />
@@ -125,6 +137,16 @@ export function DirectoryPage() {
               </Card>
             );
           })}
+        </div>
+        {verified.length > visibleCount && (
+          <div className="flex justify-center pt-1">
+            <Button variant="outline" onClick={() => setVisibleCount((c) => c + 30)}>
+              {lang === 'gu'
+                ? `વધુ બતાવો (${verified.length - visibleCount} બાકી)`
+                : `Load More (${verified.length - visibleCount} remaining)`}
+            </Button>
+          </div>
+        )}
         </div>
       )}
 
@@ -148,6 +170,9 @@ export function DirectoryPage() {
               <p><strong>Occupation:</strong> {selected.occupation_type || '—'}</p>
               <p><strong>Phone:</strong> {isAdmin || selected.privacy_settings.phone !== 'private' ? (selected.mobile_number || '—') : 'Hidden by member preference'}</p>
             </div>
+            {(isAdmin || selected.privacy_settings.address !== 'private') && selected.residential_address && (
+              <p className="pt-2 border-t border-[#E2E8F0]"><strong>Address:</strong> {selected.residential_address}</p>
+            )}
             {selected.business_name && (
               <p className="pt-2 border-t border-[#E2E8F0]"><strong>Business / Org:</strong> {selected.business_name}</p>
             )}
