@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Papa from 'papaparse';
 import {
   BarChart,
@@ -21,6 +21,7 @@ import {
   CalendarPlus,
 } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
+import { supabase } from '@/lib/supabase';
 import { OFFICIAL_ZONES } from '@/lib/verifiedData';
 import { computeDuplicateScore, slugify } from '@/lib/utils';
 import type { FamilyRecord, FamilyRelationship, MemberProfile, SamajEvent } from '@/lib/types';
@@ -139,10 +140,56 @@ export function AdminDashboardPage() {
   const pendingDpdp = state.dataRequests.filter((d) => d.status === 'pending');
   const pendingReports = state.matrimonialReports.filter((r) => r.status === 'pending');
 
-  const chartData = OFFICIAL_ZONES.map((z) => ({
-    zone: z.name_en.replace('Dehgam-Rakhiyal', 'Dehgam').replace('Others Zone', 'Others'),
-    families: z.historical_2022_families,
-  }));
+  const [liveCounts, setLiveCounts] = useState<{
+    families: number;
+    members: number;
+    zones?: { zone: string; families: number }[];
+  } | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    if (!supabase) return () => { active = false; };
+    const client = supabase;
+    (async () => {
+      try {
+        const [statsRes, zonesRes] = await Promise.all([
+          client.rpc('get_verified_public_stats'),
+          client.rpc('get_public_zone_counts'),
+        ]);
+        if (!active) return;
+        const s = (statsRes.data && typeof statsRes.data === 'object'
+          ? (statsRes.data as Record<string, number>)
+          : null);
+        const z =
+          Array.isArray(zonesRes.data) && !zonesRes.error && zonesRes.data.length > 0
+            ? (zonesRes.data as { name_en: string; live_families: number }[]).map((row) => ({
+                zone: row.name_en.replace('Dehgam-Rakhiyal', 'Dehgam').replace('Others Zone', 'Others'),
+                families: Number(row.live_families ?? 0),
+              }))
+            : undefined;
+        if (s) {
+          setLiveCounts({
+            families: Number(s.registered_families ?? 0),
+            members: Number(s.registered_members ?? 0),
+            zones: z && z.some((row) => row.families > 0) ? z : undefined,
+          });
+        }
+      } catch {
+        // Keep local fallback if offline
+      }
+    })();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const hasLiveZones = Boolean(liveCounts?.zones && liveCounts.zones.length > 0);
+  const chartData = hasLiveZones
+    ? liveCounts!.zones!
+    : OFFICIAL_ZONES.map((z) => ({
+        zone: z.name_en.replace('Dehgam-Rakhiyal', 'Dehgam').replace('Others Zone', 'Others'),
+        families: z.historical_2022_families,
+      }));
 
   const handleCsvUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -448,11 +495,11 @@ export function AdminDashboardPage() {
       </div>
 
       {tab === 'overview' && (
-        <div className="space-y-8">
+        <div className="space-y-6">
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
             {[
-              { label: 'Members', val: state.members.length },
-              { label: 'Families', val: state.families.length },
+              { label: liveCounts ? 'Members (Live)' : 'Members', val: (liveCounts ? liveCounts.members : state.members.length).toLocaleString() },
+              { label: liveCounts ? 'Families (Live)' : 'Families', val: (liveCounts ? liveCounts.families : state.families.length).toLocaleString() },
               { label: 'Pending Reg', val: pendingMembers.length },
               { label: 'Pending Invitations', val: pendingInv.length },
               { label: 'Pending Shok', val: pendingShok.length },
@@ -465,12 +512,25 @@ export function AdminDashboardPage() {
             ))}
           </div>
 
+          {state.session?.is_sandbox && liveCounts && (
+            <p className="text-xs text-[#92400E] bg-[#FEF3C7]/60 border border-[#C28E36]/35 rounded-lg px-3.5 py-2.5">
+              Showing live aggregate totals from Supabase ({liveCounts.families.toLocaleString()} families ·{' '}
+              {liveCounts.members.toLocaleString()} members). To view individual names, phone numbers, or addresses in{' '}
+              <strong>E-Vastipatrak</strong>, sign in with a real verified Supabase Admin account — sandbox demo login
+              does not bypass Row-Level Security.
+            </p>
+          )}
+
           <Card className="p-4 sm:p-5">
             <h2 className="font-display text-lg font-semibold text-[#263B8C]">
-              Historical 2022 Printed Vastipatrak Distribution (Families by Zone)
+              {hasLiveZones
+                ? 'Live Families by Zone (Supabase Database)'
+                : 'Historical 2022 Printed Vastipatrak Distribution (Families by Zone)'}
             </h2>
             <p className="text-xs text-[#475569] mb-5">
-              Reference data from Aug 2022 Supplement Page 7 (1,001 total families). Not live DB member counts.
+              {hasLiveZones
+                ? `Verified live counts across ${chartData.length} official zones (${liveCounts!.families.toLocaleString()} total families).`
+                : 'Reference data from Aug 2022 Supplement Page 7 (1,001 total families). Run supabase/public_zone_counts.sql to switch this chart to live zone counts.'}
             </p>
             <div className="h-56 w-full">
               <ResponsiveContainer width="100%" height="100%">
