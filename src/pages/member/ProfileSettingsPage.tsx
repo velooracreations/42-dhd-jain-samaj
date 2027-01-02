@@ -436,6 +436,7 @@ export function ProfileSettingsPage() {
                 aria-label={isGu ? 'મોભી સાથે સંબંધ' : 'Relation to Head'}
                 className="w-full h-[38px] rounded-lg border border-[#CBD5E1] bg-white px-2.5 text-xs text-[#334155] outline-none focus:border-[#263B8C]"
               >
+                <option value="Self">{isGu ? 'સ્વયં (Self)' : 'Self'}</option>
                 <option value="Head">{isGu ? 'મોભી (Head)' : 'Head'}</option>
                 <option value="Spouse">{isGu ? 'જીવનસાથી' : 'Spouse'}</option>
                 <option value="Son">{isGu ? 'પુત્ર' : 'Son'}</option>

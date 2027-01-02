@@ -1789,6 +1789,7 @@ export function AdminDashboardPage() {
                   onChange={(e) => setJoinRelation(e.target.value)}
                   className="rounded-lg border border-[#CBD5E1] px-2.5 py-1 text-xs bg-white outline-none focus:border-[#263B8C]"
                 >
+                  <option value="Self">{lang === 'gu' ? 'સ્વયં (Self)' : 'Self'}</option>
                   <option value="Spouse">{lang === 'gu' ? 'જીવનસાથી' : 'Spouse'}</option>
                   <option value="Son">{lang === 'gu' ? 'પુત્ર' : 'Son'}</option>
                   <option value="Daughter">{lang === 'gu' ? 'પુત્રી' : 'Daughter'}</option>

@@ -651,6 +651,7 @@ export function RegisterPage() {
                     value={form.relationToHead}
                     onChange={(e) => setForm({ ...form, relationToHead: e.target.value })}
                   >
+                    <option value="Self">{isGu ? 'સ્વયં (Self)' : 'Self'}</option>
                     <option value="Spouse">{isGu ? 'જીવનસાથી (પત્ની / પતિ)' : 'Spouse (Wife / Husband)'}</option>
                     <option value="Son">{isGu ? 'પુત્ર' : 'Son'}</option>
                     <option value="Daughter">{isGu ? 'પુત્રી' : 'Daughter'}</option>

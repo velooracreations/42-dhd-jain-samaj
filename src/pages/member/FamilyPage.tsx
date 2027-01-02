@@ -82,6 +82,8 @@ async function compressFamilyAvatar(file: File): Promise<string> {
 }
 
 const RELATIONS = [
+  { val: 'Self', gu: 'સ્વયં (Self)' },
+  { val: 'Head', gu: 'મોભી' },
   { val: 'Spouse', gu: 'જીવનસાથી (પત્ની / પતિ)' },
   { val: 'Son', gu: 'પુત્ર' },
   { val: 'Daughter', gu: 'પુત્રી' },
@@ -95,7 +97,6 @@ const RELATIONS = [
   { val: 'Granddaughter', gu: 'પૌત્રી' },
   { val: 'Brother', gu: 'ભાઈ' },
   { val: 'Sister', gu: 'બહેન' },
-  { val: 'Head', gu: 'મોભી' },
   { val: 'Family Member', gu: 'અન્ય પરિવાર સભ્ય' },
 ];
 

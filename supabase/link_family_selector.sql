@@ -70,7 +70,7 @@ declare
   v_old_fam_id uuid;
   v_old_fam_code text;
   v_rel text := coalesce(nullif(trim(p_relation), ''), 'Family Member');
-  v_is_head boolean := (lower(v_rel) = 'head');
+  v_is_head boolean := (lower(v_rel) in ('head', 'self'));
   v_new_code text;
 begin
   if v_uid is null then
