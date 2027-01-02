@@ -471,16 +471,56 @@ export function AdminDashboardPage() {
               <h2 className="font-display text-lg font-semibold text-[#263B8C] flex items-center gap-2">
                 <Shield className="h-5 w-5" /> Supabase Production Database Checklist
               </h2>
-              <Badge tone={state.dbStatus === 'live' ? 'green' : 'amber'}>
-                {state.dbStatus === 'live' ? 'Live Connected' : 'SQL Migration Pending'}
+              <Badge
+                tone={
+                  state.dbStatus === 'live'
+                    ? 'green'
+                    : state.dbStatus === 'checking'
+                    ? 'neutral'
+                    : 'amber'
+                }
+              >
+                {state.dbStatus === 'live'
+                  ? 'Live Connected'
+                  : state.dbStatus === 'checking'
+                  ? 'Checking Connection...'
+                  : state.dbStatus === 'offline'
+                  ? 'Env Vars Missing / Offline'
+                  : 'SQL Migration Pending'}
               </Badge>
             </div>
+            {state.dbStatus === 'offline' && (
+              <p className="text-sm text-[#92400E] bg-[#FEF3C7]/60 border border-[#C28E36]/35 rounded-lg px-3 py-2">
+                This deployment cannot reach Supabase because <code>VITE_SUPABASE_URL</code> and{' '}
+                <code>VITE_SUPABASE_PUBLISHABLE_KEY</code> are not set in the hosting environment (Vercel → Project
+                Settings → Environment Variables). Add them and trigger a redeploy. Your live database tables do{' '}
+                <strong>not</strong> need to be re-created if already migrated.
+              </p>
+            )}
             <ol className="list-decimal list-inside text-sm text-[#334155] space-y-1.5">
-              <li>Open Supabase SQL Editor for project <code>gjldldvmhhfjprxfayti</code> (<code>42jainsetu@gmail.com</code>).</li>
-              <li>Run <code>supabase/schema.sql</code> (39 relational tables + enums + trigram/FK indexes).</li>
-              <li>Run <code>supabase/rls.sql</code> (hardened RLS policies, guard triggers, masked directory RPC & Storage buckets).</li>
-              <li>Run <code>supabase/seed_public_metadata.sql</code> (10 zones, 22 affiliated trusts, roles, news categories — zero private data).</li>
-              <li>Assign the initial <code>super_admin</code> role inside <code>public.user_role_assignments</code> for the verified trust administrator.</li>
+              <li>
+                Open Supabase SQL Editor for project <code>gjldldvmhhfjprxfayti</code> (
+                <code>42jainsetu@gmail.com</code>).
+              </li>
+              <li>
+                Run <code>supabase/schema.sql</code> (39 relational tables + enums + trigram/FK indexes).
+              </li>
+              <li>
+                Run <code>supabase/rls.sql</code> (hardened RLS policies, guard triggers, masked directory RPC &
+                Storage buckets).
+              </li>
+              <li>
+                Run <code>supabase/seed_public_metadata.sql</code> (10 zones, 22 affiliated trusts, roles, news
+                categories — zero private data).
+              </li>
+              <li>
+                Run <code>supabase/fix_grants_and_dedupe.sql</code> and{' '}
+                <code>supabase/auto_notification_fanout.sql</code>.
+              </li>
+              <li>
+                Assign the initial <code>super_admin</code> role inside <code>public.user_role_assignments</code> for
+                the verified trust administrator.
+              </li>
             </ol>
           </Card>
 
