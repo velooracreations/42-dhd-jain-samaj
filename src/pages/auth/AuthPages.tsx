@@ -39,6 +39,8 @@ function calculateAgeFromDob(dob: string): number | null {
   return age >= 0 ? age : null;
 }
 
+const GOOGLE_AUTH_ENABLED = import.meta.env.VITE_ENABLE_GOOGLE_AUTH === 'true';
+
 function GoogleIcon() {
   return (
     <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" aria-hidden="true">
@@ -116,27 +118,31 @@ export function LoginPage() {
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
-          <button
-            type="button"
-            onClick={handleGoogleLogin}
-            disabled={googleLoading || loading}
-            className="w-full min-h-[44px] inline-flex items-center justify-center gap-2.5 rounded-lg border border-[#CBD5E1] bg-white hover:bg-[#F8FAFC] px-4 py-2.5 text-sm font-semibold text-[#334155] shadow-sm transition-colors cursor-pointer disabled:opacity-60"
-          >
-            <GoogleIcon />
-            <span>
-              {googleLoading
-                ? isGu ? 'Google સાથે જોડાઈ રહ્યું છે...' : 'Connecting to Google...'
-                : isGu ? 'Google / Gmail થી લૉગિન કરો' : 'Continue with Google'}
-            </span>
-          </button>
+          {GOOGLE_AUTH_ENABLED && (
+            <>
+              <button
+                type="button"
+                onClick={handleGoogleLogin}
+                disabled={googleLoading || loading}
+                className="w-full min-h-[44px] inline-flex items-center justify-center gap-2.5 rounded-lg border border-[#CBD5E1] bg-white hover:bg-[#F8FAFC] px-4 py-2.5 text-sm font-semibold text-[#334155] shadow-sm transition-colors cursor-pointer disabled:opacity-60"
+              >
+                <GoogleIcon />
+                <span>
+                  {googleLoading
+                    ? isGu ? 'Google સાથે જોડાઈ રહ્યું છે...' : 'Connecting to Google...'
+                    : isGu ? 'Google / Gmail થી લૉગિન કરો' : 'Continue with Google'}
+                </span>
+              </button>
 
-          <div className="relative flex items-center py-0.5">
-            <div className="flex-grow border-t border-[#E2E8F0]" />
-            <span className="shrink-0 mx-3 text-[11px] uppercase tracking-wider text-[#64748B]">
-              {isGu ? 'અથવા ઈમેઈલથી' : 'or with email'}
-            </span>
-            <div className="flex-grow border-t border-[#E2E8F0]" />
-          </div>
+              <div className="relative flex items-center py-0.5">
+                <div className="flex-grow border-t border-[#E2E8F0]" />
+                <span className="shrink-0 mx-3 text-[11px] uppercase tracking-wider text-[#64748B]">
+                  {isGu ? 'અથવા ઈમેઈલથી' : 'or with email'}
+                </span>
+                <div className="flex-grow border-t border-[#E2E8F0]" />
+              </div>
+            </>
+          )}
 
           <Input
             label={isGu ? 'ઈમેઈલ સરનામું' : 'Email Address'}
@@ -493,26 +499,28 @@ export function RegisterPage() {
         </p>
       </div>
 
-      <Card className="mb-4 p-3.5 sm:px-5 sm:py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#F8FAFC]">
-        <p className="text-xs text-[#475569]">
-          {isGu
-            ? 'પાસવર્ડ વગર ઝડપથી ખાતું બનાવવા અથવા લૉગિન કરવા તમારા Gmail / Google એકાઉન્ટનો ઉપયોગ કરો.'
-            : 'Quickest option: sign up or sign in instantly using your Gmail / Google account (no password needed).'}
-        </p>
-        <button
-          type="button"
-          onClick={handleGoogleSignUp}
-          disabled={googleLoading || loading}
-          className="shrink-0 min-h-[40px] inline-flex items-center justify-center gap-2 rounded-lg border border-[#CBD5E1] bg-white hover:bg-[#F8FAFC] px-4 py-2 text-xs sm:text-sm font-semibold text-[#334155] shadow-sm transition-colors cursor-pointer disabled:opacity-60"
-        >
-          <GoogleIcon />
-          <span>
-            {googleLoading
-              ? isGu ? 'Google સાથે જોડાઈ રહ્યું છે...' : 'Connecting...'
-              : isGu ? 'Google / Gmail થી સાઈન અપ' : 'Sign up with Google'}
-          </span>
-        </button>
-      </Card>
+      {GOOGLE_AUTH_ENABLED && (
+        <Card className="mb-4 p-3.5 sm:px-5 sm:py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#F8FAFC]">
+          <p className="text-xs text-[#475569]">
+            {isGu
+              ? 'પાસવર્ડ વગર ઝડપથી ખાતું બનાવવા અથવા લૉગિન કરવા તમારા Gmail / Google એકાઉન્ટનો ઉપયોગ કરો.'
+              : 'Quickest option: sign up or sign in instantly using your Gmail / Google account (no password needed).'}
+          </p>
+          <button
+            type="button"
+            onClick={handleGoogleSignUp}
+            disabled={googleLoading || loading}
+            className="shrink-0 min-h-[40px] inline-flex items-center justify-center gap-2 rounded-lg border border-[#CBD5E1] bg-white hover:bg-[#F8FAFC] px-4 py-2 text-xs sm:text-sm font-semibold text-[#334155] shadow-sm transition-colors cursor-pointer disabled:opacity-60"
+          >
+            <GoogleIcon />
+            <span>
+              {googleLoading
+                ? isGu ? 'Google સાથે જોડાઈ રહ્યું છે...' : 'Connecting...'
+                : isGu ? 'Google / Gmail થી સાઈન અપ' : 'Sign up with Google'}
+            </span>
+          </button>
+        </Card>
+      )}
 
       <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
         {/* Main Full-Width Form Columns */}
