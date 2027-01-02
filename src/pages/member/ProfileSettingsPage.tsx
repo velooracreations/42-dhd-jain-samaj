@@ -1,7 +1,9 @@
-import React, { useState } from 'react';
-import { Shield, Bell, LogOut } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Shield, Bell, LogOut, UserPen, CheckCircle2, Camera, X } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
-import { Button, Card, SectionHeading, Select, Textarea } from '@/components/ui/Primitives';
+import { supabase } from '@/lib/supabase';
+import { GOTRA_LIST } from '@/lib/verifiedData';
+import { Button, Card, Input, SectionHeading, Select, Textarea } from '@/components/ui/Primitives';
 
 const NOTIF_OPTIONS = [
   { key: 'invitations', en: 'Invitations', gu: 'આમંત્રણ પત્રિકાઓ' },
@@ -12,36 +14,396 @@ const NOTIF_OPTIONS = [
   { key: 'scholarships', en: 'Scholarship Updates', gu: 'શિષ્યવૃત્તિ અપડેટ્સ' },
 ];
 
+const BLOOD_GROUPS = ['unknown', 'A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
+const OCCUPATIONS = ['Business', 'Service', 'Professional', 'Homemaker', 'Student', 'Retired', 'Other'];
+
+const EMPTY_PROFILE = {
+  full_name_en: '',
+  full_name_gu: '',
+  gender: 'male',
+  dob: '',
+  blood_group: 'unknown',
+  marital_status: 'married',
+  education: '',
+  occupation_type: '',
+  business_name: '',
+  business_address: '',
+  mobile_number: '',
+  native_village: '',
+  current_city: '',
+  gotra: 'Uttareshwar',
+  father_name: '',
+  mother_name: '',
+  spouse_name: '',
+  residential_address: '',
+  photo_url: '',
+};
+
+async function compressAvatarFile(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('Could not read image file.'));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error('Invalid image file.'));
+      img.onload = () => {
+        const size = 280;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return reject(new Error('Canvas unavailable.'));
+        const scale = Math.max(size / img.width, size / img.height);
+        const w = img.width * scale;
+        const h = img.height * scale;
+        ctx.drawImage(img, (size - w) / 2, (size - h) / 2, w, h);
+        resolve(canvas.toDataURL('image/webp', 0.8));
+      };
+      img.src = String(reader.result);
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
 export function ProfileSettingsPage() {
-  const { lang, state, seniorFont, toggleSeniorFont, updateUserSettings, submitDataRequest, logout } = useApp();
-  const [reqType, setReqType] = useState<'correction' | 'export' | 'deletion'>('correction');
-  const [reqDetails, setReqDetails] = useState('');
-
+  const { lang, state, seniorFont, toggleSeniorFont, updateUserSettings, logout, refreshSession, notify } = useApp();
+  const isGu = lang === 'gu';
   const settings = state.userSettings;
+  const isLive = Boolean(supabase && state.session && !state.session.is_sandbox);
 
-  const handleDpdp = (e: React.FormEvent) => {
+  const [profile, setProfile] = useState(EMPTY_PROFILE);
+  const [memberCode, setMemberCode] = useState('');
+  const [familyCode, setFamilyCode] = useState(state.session?.family_code || '');
+  const [loadingProfile, setLoadingProfile] = useState(false);
+  const [savingProfile, setSavingProfile] = useState(false);
+  const [profileError, setProfileError] = useState('');
+  const [savedOk, setSavedOk] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    if (!isLive || !supabase) return;
+    const client = supabase;
+    (async () => {
+      setLoadingProfile(true);
+      setProfileError('');
+      try {
+        const { data, error } = await client.rpc('member_get_own_family_bundle');
+        if (!active) return;
+        if (error) {
+          setProfileError(
+            isGu
+              ? 'પ્રોફાઇલ અપડેટ માટે supabase/family_and_profile_rpc.sql એકવાર ચલાવો.'
+              : `${error.message} (Run supabase/family_and_profile_rpc.sql once in Supabase SQL Editor.)`
+          );
+          return;
+        }
+        const bundle = data as { profile?: Record<string, string> | null; family?: { family_code?: string } | null };
+        if (bundle?.family?.family_code) setFamilyCode(bundle.family.family_code);
+        if (bundle?.profile) {
+          const p = bundle.profile;
+          setMemberCode(p.member_code || '');
+          setProfile({
+            full_name_en: p.full_name_en || '',
+            full_name_gu: p.full_name_gu || '',
+            gender: p.gender || 'other',
+            dob: p.dob || '',
+            blood_group: p.blood_group || 'unknown',
+            marital_status: p.marital_status || 'single',
+            education: p.education || '',
+            occupation_type: p.occupation_type || '',
+            business_name: p.business_name || '',
+            business_address: p.business_address || '',
+            mobile_number: p.mobile_number || '',
+            native_village: p.native_village || '',
+            current_city: p.current_city || '',
+            gotra: p.gotra || 'Uttareshwar',
+            father_name: p.father_name || '',
+            mother_name: p.mother_name || '',
+            spouse_name: p.spouse_name || '',
+            residential_address: p.residential_address || '',
+            photo_url: p.photo_url || '',
+          });
+        }
+      } finally {
+        if (active) setLoadingProfile(false);
+      }
+    })();
+    return () => {
+      active = false;
+    };
+  }, [isLive, state.session?.user_id, isGu]);
+
+  const handleSaveProfile = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!reqDetails.trim()) return;
-    submitDataRequest(reqType, reqDetails);
-    setReqDetails('');
+    setSavedOk(false);
+    if (!isLive || !supabase) {
+      notify(isGu ? 'પ્રોફાઇલ ફેરફારો સાચવાયા (લોકલ પ્રીવ્યૂ).' : 'Profile updated (local preview).');
+      return;
+    }
+    setSavingProfile(true);
+    setProfileError('');
+    try {
+      const { data, error } = await supabase.rpc('member_update_own_profile', {
+        p_payload: profile,
+      });
+      if (error) {
+        setProfileError(error.message);
+        notify(error.message, 'error');
+      } else {
+        const res = data as { member_code?: string } | null;
+        if (res?.member_code) setMemberCode(res.member_code);
+        setSavedOk(true);
+        notify(
+          isGu
+            ? `તમારી પ્રોફાઇલ સફળતાપૂર્વક અપડેટ થઈ ગઈ!${res?.member_code ? ` (ID: ${res.member_code})` : ''}`
+            : `Profile updated successfully!${res?.member_code ? ` (ID: ${res.member_code})` : ''}`
+        );
+        void refreshSession();
+      }
+    } finally {
+      setSavingProfile(false);
+    }
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12 space-y-8">
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6">
       <SectionHeading
         as="h1"
         align="left"
-        eyebrow={lang === 'gu' ? 'DPDP ગોપનીયતા અને સૂચના પસંદગીઓ' : 'DPDP Privacy & Notification Preferences'}
-        title={lang === 'gu' ? 'પ્રોફાઇલ અને ગોપનીયતા નિયંત્રણો' : 'Profile & Privacy Controls'}
+        eyebrow={isGu ? 'પ્રોફાઇલ અને ગોપનીયતા પસંદગીઓ' : 'Profile & Privacy Preferences'}
+        title={isGu ? 'પ્રોફાઇલ અને ગોપનીયતા નિયંત્રણો' : 'Profile & Privacy Controls'}
       />
+
+      {/* Update Profile Details */}
+      <Card className="p-4 sm:p-6 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] pb-3">
+          <h2 className="font-display text-lg font-semibold text-[#263B8C] flex items-center gap-2">
+            <UserPen className="h-5 w-5" />
+            {isGu ? 'મારી પ્રોફાઇલ વિગતો અપડેટ કરો' : 'Update Profile Details'}
+          </h2>
+          <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono">
+            {memberCode && (
+              <span className="rounded-full bg-[#DBEAFE] text-[#263B8C] px-2.5 py-0.5 font-semibold">
+                {memberCode}
+              </span>
+            )}
+            {familyCode && (
+              <span className="rounded-full bg-[#FEF3C7] text-[#92400E] px-2.5 py-0.5 font-semibold">
+                {familyCode}
+              </span>
+            )}
+          </div>
+        </div>
+
+        {profileError && (
+          <p className="text-xs text-[#92400E] bg-[#FEF3C7]/60 border border-[#C28E36]/40 rounded-lg px-3.5 py-2.5">
+            {profileError}
+          </p>
+        )}
+
+        {loadingProfile ? (
+          <p className="text-sm text-[#475569]">
+            {isGu ? 'તમારી વિગતો લોડ થઈ રહી છે...' : 'Loading your profile details...'}
+          </p>
+        ) : (
+          <form onSubmit={handleSaveProfile} className="space-y-4">
+            <div className="flex flex-wrap items-center gap-4 pb-2">
+              <div className="h-20 w-20 rounded-full overflow-hidden border-2 border-[#C28E36]/50 bg-[#F1F5F9] flex items-center justify-center shrink-0">
+                {profile.photo_url ? (
+                  <img src={profile.photo_url} alt={profile.full_name_en || 'Profile'} className="h-full w-full object-cover" />
+                ) : (
+                  <span className="text-lg font-bold text-[#263B8C]">
+                    {(profile.full_name_en || 'M').slice(0, 2).toUpperCase()}
+                  </span>
+                )}
+              </div>
+              <div className="space-y-1.5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <label className="inline-flex items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-white hover:bg-[#F8FAFC] px-3 py-1.5 text-xs font-semibold text-[#334155] cursor-pointer transition-colors">
+                    <Camera className="h-3.5 w-3.5 text-[#263B8C]" />
+                    <span>{isGu ? 'ફોટો અપલોડ કરો' : 'Upload Profile Photo'}</span>
+                    <input
+                      type="file"
+                      accept="image/png,image/jpeg,image/webp"
+                      className="hidden"
+                      onChange={async (e) => {
+                        const file = e.target.files?.[0];
+                        if (!file) return;
+                        try {
+                          const dataUrl = await compressAvatarFile(file);
+                          setProfile((prev) => ({ ...prev, photo_url: dataUrl }));
+                        } catch (err) {
+                          notify(err instanceof Error ? err.message : 'Photo upload failed.', 'error');
+                        }
+                      }}
+                    />
+                  </label>
+                  {profile.photo_url && (
+                    <button
+                      type="button"
+                      onClick={() => setProfile((prev) => ({ ...prev, photo_url: '' }))}
+                      className="inline-flex items-center gap-1 text-xs text-red-700 hover:underline cursor-pointer"
+                    >
+                      <X className="h-3.5 w-3.5" /> {isGu ? 'દૂર કરો' : 'Remove'}
+                    </button>
+                  )}
+                </div>
+                <p className="text-[11px] text-[#64748B]">
+                  {isGu ? 'JPG, PNG અથવા WebP (આપમેળે હળવી સાઈઝ થશે).' : 'JPG, PNG, or WebP — auto-compressed for fast loading.'}
+                </p>
+              </div>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+              <Input
+                label={isGu ? 'પૂરું નામ (English)' : 'Full Name (English)'}
+                value={profile.full_name_en}
+                onChange={(e) => setProfile({ ...profile, full_name_en: e.target.value })}
+                required
+              />
+              <Input
+                label={isGu ? 'પૂરું નામ (ગુજરાતી)' : 'Full Name (Gujarati)'}
+                value={profile.full_name_gu}
+                onChange={(e) => setProfile({ ...profile, full_name_gu: e.target.value })}
+              />
+              <Select
+                label={isGu ? 'જાતિ (DIR-M / DIR-F માટે)' : 'Gender (Sets DIR-M / DIR-F)'}
+                value={profile.gender}
+                onChange={(e) => setProfile({ ...profile, gender: e.target.value })}
+              >
+                <option value="male">{isGu ? 'પુરુષ' : 'Male'}</option>
+                <option value="female">{isGu ? 'સ્ત્રી' : 'Female'}</option>
+                <option value="other">{isGu ? 'અન્ય' : 'Other'}</option>
+              </Select>
+              <Input
+                label={isGu ? 'જન્મ તારીખ' : 'Date of Birth'}
+                type="date"
+                value={profile.dob}
+                onChange={(e) => setProfile({ ...profile, dob: e.target.value })}
+              />
+              <Select
+                label={isGu ? 'બ્લડ ગ્રુપ' : 'Blood Group'}
+                value={profile.blood_group}
+                onChange={(e) => setProfile({ ...profile, blood_group: e.target.value })}
+              >
+                {BLOOD_GROUPS.map((bg) => (
+                  <option key={bg} value={bg}>
+                    {bg === 'unknown' ? (isGu ? 'જાણ નથી' : 'Unknown') : bg}
+                  </option>
+                ))}
+              </Select>
+              <Select
+                label={isGu ? 'વૈવાહિક સ્થિતિ' : 'Marital Status'}
+                value={profile.marital_status}
+                onChange={(e) => setProfile({ ...profile, marital_status: e.target.value })}
+              >
+                <option value="single">{isGu ? 'અવિવાહિત' : 'Single'}</option>
+                <option value="engaged">{isGu ? 'સગાઈ થયેલ' : 'Engaged'}</option>
+                <option value="married">{isGu ? 'પરિણીત' : 'Married'}</option>
+                <option value="widowed">{isGu ? 'વિધુર / વિધવા' : 'Widowed'}</option>
+                <option value="divorced">{isGu ? 'છૂટાછેડા' : 'Divorced'}</option>
+              </Select>
+              <Input
+                label={isGu ? 'મોબાઈલ નંબર' : 'Phone Number'}
+                type="tel"
+                value={profile.mobile_number}
+                onChange={(e) => setProfile({ ...profile, mobile_number: e.target.value })}
+              />
+              <Input
+                label={isGu ? 'અભ્યાસ / લાયકાત' : 'Qualification / Education'}
+                value={profile.education}
+                onChange={(e) => setProfile({ ...profile, education: e.target.value })}
+                placeholder="e.g. B.Com, M.Tech, CA"
+              />
+              <Select
+                label={isGu ? 'વ્યવસાય' : 'Occupation'}
+                value={profile.occupation_type}
+                onChange={(e) => setProfile({ ...profile, occupation_type: e.target.value })}
+              >
+                <option value="">{isGu ? 'પસંદ કરો...' : 'Select...'}</option>
+                {OCCUPATIONS.map((occ) => (
+                  <option key={occ} value={occ}>{occ}</option>
+                ))}
+              </Select>
+              <Input
+                label={isGu ? 'વ્યવસાય / કંપનીનું નામ' : 'Business / Company Name'}
+                value={profile.business_name}
+                onChange={(e) => setProfile({ ...profile, business_name: e.target.value })}
+              />
+              <Select
+                label={isGu ? 'ગોત્ર' : 'Gotra'}
+                value={profile.gotra}
+                onChange={(e) => setProfile({ ...profile, gotra: e.target.value })}
+              >
+                {GOTRA_LIST.map((g) => (
+                  <option key={g.en} value={g.en}>{isGu ? g.gu : g.en}</option>
+                ))}
+              </Select>
+              <Input
+                label={isGu ? 'મૂળ વતન' : 'Native Place'}
+                value={profile.native_village}
+                onChange={(e) => setProfile({ ...profile, native_village: e.target.value })}
+              />
+              <Input
+                label={isGu ? 'હાલનું શહેર' : 'Current City'}
+                value={profile.current_city}
+                onChange={(e) => setProfile({ ...profile, current_city: e.target.value })}
+              />
+              <Input
+                label={isGu ? 'પિતાનું નામ' : "Father's Name"}
+                value={profile.father_name}
+                onChange={(e) => setProfile({ ...profile, father_name: e.target.value })}
+              />
+              <Input
+                label={isGu ? 'માતાનું નામ' : "Mother's Name"}
+                value={profile.mother_name}
+                onChange={(e) => setProfile({ ...profile, mother_name: e.target.value })}
+              />
+              <Input
+                label={isGu ? 'જીવનસાથીનું નામ' : "Spouse's Name"}
+                value={profile.spouse_name}
+                onChange={(e) => setProfile({ ...profile, spouse_name: e.target.value })}
+              />
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              <Textarea
+                label={isGu ? 'વ્યવસાય / ઓફિસનું સરનામું' : 'Occupation / Business Address'}
+                value={profile.business_address}
+                onChange={(e) => setProfile({ ...profile, business_address: e.target.value })}
+                rows={2}
+              />
+              <Textarea
+                label={isGu ? 'સંપૂર્ણ રહેઠાણ સરનામું' : 'Full Residential Address'}
+                value={profile.residential_address}
+                onChange={(e) => setProfile({ ...profile, residential_address: e.target.value })}
+                rows={2}
+              />
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <Button type="submit" disabled={savingProfile}>
+                {savingProfile
+                  ? isGu ? 'સાચવાઈ રહ્યું છે...' : 'Saving...'
+                  : isGu ? 'પ્રોફાઇલ અપડેટ કરો' : 'Save Profile Details'}
+              </Button>
+              {savedOk && (
+                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700">
+                  <CheckCircle2 className="h-4 w-4" />
+                  {isGu ? 'ફેરફારો સાચવાયા' : 'Changes saved'}
+                </span>
+              )}
+            </div>
+          </form>
+        )}
+      </Card>
 
       <Card className="p-4 sm:p-5 space-y-3.5">
         <h2 className="font-display text-lg font-semibold text-[#263B8C] flex items-center gap-2">
-          <Shield className="h-5 w-5" /> {lang === 'gu' ? 'દૃશ્યતા સેટિંગ્સ' : 'Visibility Settings'}
+          <Shield className="h-5 w-5" /> {isGu ? 'દૃશ્યતા સેટિંગ્સ' : 'Visibility Settings'}
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <Select
-            label={lang === 'gu' ? 'મોબાઈલ નંબર' : 'Mobile Number'}
+            label={isGu ? 'મોબાઈલ નંબર' : 'Mobile Number'}
             value={settings.phoneVisibility}
             onChange={(e) => updateUserSettings({ phoneVisibility: e.target.value as 'private' | 'members_only' })}
           >
@@ -49,7 +411,7 @@ export function ProfileSettingsPage() {
             <option value="members_only">Verified Members Only</option>
           </Select>
           <Select
-            label={lang === 'gu' ? 'રહેઠાણ સરનામું' : 'Residential Address'}
+            label={isGu ? 'રહેઠાણ સરનામું' : 'Residential Address'}
             value={settings.addressVisibility}
             onChange={(e) => updateUserSettings({ addressVisibility: e.target.value as 'private' | 'members_only' })}
           >
@@ -57,7 +419,7 @@ export function ProfileSettingsPage() {
             <option value="private">Private (Admin Only)</option>
           </Select>
           <Select
-            label={lang === 'gu' ? 'બ્લડ ગ્રુપ' : 'Blood Group'}
+            label={isGu ? 'બ્લડ ગ્રુપ' : 'Blood Group'}
             value={settings.bloodGroupVisibility}
             onChange={(e) => updateUserSettings({ bloodGroupVisibility: e.target.value as 'private' | 'members_only' })}
           >
@@ -67,14 +429,14 @@ export function ProfileSettingsPage() {
         </div>
         <div className="flex flex-wrap gap-3 pt-2">
           <Button size="sm" variant="secondary" onClick={toggleSeniorFont}>
-            {seniorFont ? 'Switch to Normal Text' : 'Enable Senior Large Text (A+)'}
+            {seniorFont ? (isGu ? 'સામાન્ય અક્ષર' : 'Switch to Normal Text') : isGu ? 'મોટા અક્ષર (A+)' : 'Enable Senior Large Text (A+)'}
           </Button>
         </div>
       </Card>
 
       <Card className="p-4 sm:p-5 space-y-3.5">
         <h2 className="font-display text-lg font-semibold text-[#263B8C] flex items-center gap-2">
-          <Bell className="h-5 w-5" /> {lang === 'gu' ? 'સૂચના પસંદગીઓ' : 'Notification Opt-Ins'}
+          <Bell className="h-5 w-5" /> {isGu ? 'સૂચના પસંદગીઓ' : 'Notification Opt-Ins'}
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
           {NOTIF_OPTIONS.map((opt) => (
@@ -89,30 +451,26 @@ export function ProfileSettingsPage() {
                 }
                 className="h-4 w-4 accent-[#263B8C]"
               />
-              <span>{lang === 'gu' ? opt.gu : opt.en}</span>
+              <span>{isGu ? opt.gu : opt.en}</span>
             </label>
           ))}
         </div>
       </Card>
 
-      <Card className="p-4 sm:p-5 space-y-3.5">
-        <h2 className="font-display text-lg font-semibold text-[#263B8C]">
-          {lang === 'gu' ? 'DPDP ડેટા વિનંતી' : 'DPDP Data Request'}
-        </h2>
-        <form onSubmit={handleDpdp} className="space-y-4">
-          <Select label="Request Type" value={reqType} onChange={(e) => setReqType(e.target.value as typeof reqType)}>
-            <option value="correction">Data Correction</option>
-            <option value="export">Download My Data Export</option>
-            <option value="deletion">Account / Profile Deletion Request</option>
-          </Select>
-          <Textarea label="Details" value={reqDetails} onChange={(e) => setReqDetails(e.target.value)} required placeholder="Describe the correction, export, or deletion request..." />
-          <div className="flex flex-wrap gap-3">
-            <Button type="submit">{lang === 'gu' ? 'વિનંતી મોકલો' : 'Submit Request'}</Button>
-            <Button type="button" variant="danger" onClick={() => logout(true)}>
-              <LogOut className="h-4 w-4" /> {lang === 'gu' ? 'તમામ ઉપકરણોમાંથી લૉગઆઉટ' : 'Logout All Devices'}
-            </Button>
-          </div>
-        </form>
+      <Card className="p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p className="text-sm font-semibold text-[#334155]">
+            {isGu ? 'સત્ર સુરક્ષા' : 'Account Session'}
+          </p>
+          <p className="text-xs text-[#64748B]">
+            {isGu
+              ? 'તમામ મોબાઇલ અને કમ્પ્યુટરમાંથી સુરક્ષિત રીતે લૉગઆઉટ કરો.'
+              : 'Sign out from all active browsers and mobile devices.'}
+          </p>
+        </div>
+        <Button type="button" variant="danger" size="sm" onClick={() => logout(true)}>
+          <LogOut className="h-4 w-4" /> {isGu ? 'તમામ ઉપકરણોમાંથી લૉગઆઉટ' : 'Logout All Devices'}
+        </Button>
       </Card>
     </div>
   );
