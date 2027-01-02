@@ -44,7 +44,8 @@ interface AppContextValue {
   toasts: ToastMsg[];
   notify: (text: string, tone?: ToastMsg['tone']) => void;
   loginSandbox: (role: AppRole, email?: string, fullName?: string) => void;
-  loginWithSupabase: (email: string, password: string) => Promise<{ ok: boolean; message: string }>;
+  loginWithSupabase: (email: string, password: string) => Promise<{ ok: boolean; message: string; role?: AppRole }>;
+  registerWithSupabase: (email: string, password: string, fullName: string) => Promise<{ ok: boolean; message: string; needsEmailConfirm?: boolean }>;
   resetPassword: (email: string) => Promise<{ ok: boolean; message: string }>;
   registerMember: (data: {
     fullName: string;
@@ -462,18 +463,49 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     try {
       const { data, error } = await supabase.auth.signInWithPassword({ email, password });
       if (error || !data.user) {
-        return { ok: false, message: error?.message || 'Invalid credentials.' };
+        return { ok: false, message: error?.message || 'Invalid email or password.' };
       }
       const hydrated = await hydrateSupabaseSession(
         data.user.id,
         data.user.email || email,
         (data.user.user_metadata?.full_name as string) || email.split('@')[0]
       );
-      setState((prev) => ({ ...prev, session: hydrated }));
-      notify(lang === 'gu' ? 'Supabase લૉગિન સફળ.' : 'Signed in via Supabase Auth.');
-      return { ok: true, message: 'Signed in' };
+      setState((prev) => ({
+        ...prev,
+        session: hydrated,
+        families: [],
+        members: [],
+        relationships: [],
+      }));
+      notify(lang === 'gu' ? 'લૉગિન સફળ થયું.' : 'Signed in successfully.');
+      return { ok: true, message: 'Signed in', role: hydrated.role };
     } catch (e) {
       return { ok: false, message: e instanceof Error ? e.message : 'Login error.' };
+    }
+  };
+
+  const registerWithSupabase = async (email: string, password: string, fullName: string) => {
+    if (!supabase) return { ok: false, message: 'Supabase client is not configured.' };
+    try {
+      const { data, error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          data: { full_name: fullName },
+          emailRedirectTo: `${window.location.origin}/verify`,
+        },
+      });
+      if (error) return { ok: false, message: error.message };
+      const needsEmailConfirm = !data.session;
+      return {
+        ok: true,
+        needsEmailConfirm,
+        message: needsEmailConfirm
+          ? 'Account created! Please check your email inbox to confirm your address before signing in.'
+          : 'Account created and signed in.',
+      };
+    } catch (e) {
+      return { ok: false, message: e instanceof Error ? e.message : 'Registration error.' };
     }
   };
 
@@ -1078,6 +1110,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         notify,
         loginSandbox,
         loginWithSupabase,
+        registerWithSupabase,
         resetPassword,
         registerMember,
         logout,

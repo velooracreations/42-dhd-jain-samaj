@@ -1,62 +1,15 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Shield, CheckCircle2, Phone, KeyRound, MailCheck, Copy, Check, ArrowRight, UserPlus, FlaskConical } from 'lucide-react';
+import { CheckCircle2, KeyRound, MailCheck, Lock } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
-import type { AppRole } from '@/lib/types';
 import { GOTRA_LIST, OFFICIAL_ZONES } from '@/lib/verifiedData';
 import { Badge, Button, Card, Input, Select, Textarea } from '@/components/ui/Primitives';
-
-interface DemoAccount {
-  id: string;
-  label: string;
-  labelGu: string;
-  role: AppRole;
-  email: string;
-  password: string;
-  name: string;
-  redirect: string;
-  description: string;
-}
-
-const DEMO_ACCOUNTS: DemoAccount[] = [
-  {
-    id: 'admin',
-    label: 'Super Admin',
-    labelGu: 'સુપર એડમિન',
-    role: 'super_admin',
-    email: 'admin@demo.42dhd.local',
-    password: 'Admin@1234',
-    name: 'Demo Super Admin [TEST]',
-    redirect: '/admin',
-    description: 'Approvals, events, news, CSV import & audit logs',
-  },
-  {
-    id: 'member',
-    label: 'Verified Member',
-    labelGu: 'ચકાસાયેલ સભ્ય',
-    role: 'verified_member',
-    email: 'member@demo.42dhd.local',
-    password: 'Member@1234',
-    name: 'Demo Verified Member [TEST]',
-    redirect: '/dashboard',
-    description: 'Directory, family QR card, matrimonial & invitations',
-  },
-  {
-    id: 'rep',
-    label: 'Family Rep',
-    labelGu: 'પરિવાર પ્રતિનિધિ',
-    role: 'family_rep',
-    email: 'rep@demo.42dhd.local',
-    password: 'Rep@1234',
-    name: 'Demo Family Rep [TEST]',
-    redirect: '/family-tree',
-    description: 'Manage family tree branch & member updates',
-  },
-];
 
 const EMPTY_REGISTER_FORM = {
   fullName: '',
   email: '',
+  password: '',
+  confirmPassword: '',
   mobile: '',
   dob: '',
   gender: 'male' as 'male' | 'female' | 'other',
@@ -73,114 +26,43 @@ const EMPTY_REGISTER_FORM = {
   guardianConsent: false,
 };
 
-const DUMMY_REGISTER_FORM = {
-  fullName: '[TEST] Aarav Jain',
-  email: 'test.member@demo.42dhd.local',
-  mobile: '+91 90000 12345',
-  dob: '1996-05-15',
-  gender: 'male' as 'male' | 'female' | 'other',
-  fatherName: '[TEST] Rajeshbhai Jain',
-  motherName: '[TEST] Sunitaben Jain',
-  nativeVillage: 'Mahiyal',
-  currentCity: 'Ahmedabad',
-  zoneSlug: 'ahmedabad',
-  gotra: 'Uttareshwar',
-  familyCode: 'TEST-F001',
-  address: '[TEST] Sample Address, Near Chaitanyadham, Dhanap, Gandhinagar, Gujarat',
-  dpdpConsent: true,
-  isMinor: false,
-  guardianConsent: false,
-};
-
 export function LoginPage() {
-  const { lang, state, loginSandbox, loginWithSupabase, loadSandboxPreviewData, notify } = useApp();
+  const { lang, state, loginWithSupabase } = useApp();
+  const isGu = lang === 'gu';
   const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [otpMode, setOtpMode] = useState(false);
-  const [mobile, setMobile] = useState('');
-  const [otpCode, setOtpCode] = useState('');
-  const [otpSent, setOtpSent] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-  const [copiedKey, setCopiedKey] = useState<string | null>(null);
-
-  const ensureSandboxFixtures = () => {
-    if (state.members.length === 0) {
-      loadSandboxPreviewData();
-    }
-  };
-
-  const signInDemo = (account: DemoAccount) => {
-    ensureSandboxFixtures();
-    loginSandbox(account.role, account.email, account.name);
-    navigate(account.redirect);
-  };
-
-  const copyCredential = async (key: string, value: string) => {
-    try {
-      await navigator.clipboard.writeText(value);
-      setCopiedKey(key);
-      notify(lang === 'gu' ? 'કૉપિ થઈ ગયું.' : `Copied: ${value}`, 'info');
-      window.setTimeout(() => setCopiedKey((curr) => (curr === key ? null : curr)), 1800);
-    } catch {
-      notify('Unable to copy automatically — please select and copy the text.', 'error');
-    }
-  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
-    if (otpMode) {
-      if (!otpSent) {
-        setOtpSent(true);
-        notify(
-          lang === 'gu'
-            ? 'સેન્ડબોક્સ મોડ: ચકાસણી માટે કોઈપણ 6 અંકનો OTP દાખલ કરો (દા.ત. 123456).'
-            : 'Sandbox mode: enter any 6-digit code (e.g. 123456) to verify.',
-          'info'
-        );
-      } else {
-        if (!/^\d{6}$/.test(otpCode.trim())) {
-          setError(lang === 'gu' ? 'કૃપા કરીને 6 અંકનો OTP દાખલ કરો.' : 'Please enter a 6-digit OTP code (e.g. 123456).');
-          return;
-        }
-        ensureSandboxFixtures();
-        loginSandbox('verified_member', `${mobile.replace(/\s+/g, '') || 'demo'}@otp.demo.local`, 'Verified OTP Member [TEST]');
-        navigate('/dashboard');
-      }
-      return;
-    }
 
-    // Check dummy sandbox credentials first so portal verification always works
-    const normalizedEmail = email.trim().toLowerCase();
-    const demoMatch = DEMO_ACCOUNTS.find(
-      (acc) => acc.email.toLowerCase() === normalizedEmail && acc.password === password
-    );
-    if (demoMatch) {
-      signInDemo(demoMatch);
-      return;
-    }
-
-    if (state.dbStatus === 'live') {
-      setLoading(true);
-      const res = await loginWithSupabase(email.trim(), password);
-      setLoading(false);
-      if (res.ok) navigate('/dashboard');
-      else setError(res.message);
-    } else {
+    if (state.dbStatus === 'offline') {
       setError(
-        lang === 'gu'
-          ? 'આ ઈમેઈલ/પાસવર્ડ મેળ ખાતા નથી. ચકાસણી માટે નીચેના ડમી લૉગિન ID વાપરો અથવા સીધું Login દબાવો.'
-          : 'Invalid credentials for sandbox mode. Enter one of the Dummy Verification IDs listed below or click its Login button.'
+        isGu
+          ? 'હાલમાં લૉગિન સેવા ઉપલબ્ધ નથી. કૃપા કરીને થોડી વાર પછી ફરી પ્રયાસ કરો.'
+          : 'Authentication service is currently unavailable. Please try again shortly.'
       );
+      return;
+    }
+
+    setLoading(true);
+    const res = await loginWithSupabase(email.trim(), password);
+    setLoading(false);
+    if (res.ok) {
+      const isAdmin = ['super_admin', 'main_admin', 'committee_admin', 'content_editor'].includes(res.role || '');
+      navigate(isAdmin ? '/admin' : '/dashboard');
+    } else {
+      setError(res.message);
     }
   };
 
   return (
-    <div className="max-w-xl mx-auto px-4 py-8 sm:py-10">
-      <Card className="p-5 sm:p-6">
-        <div className="text-center mb-5">
+    <div className="max-w-md mx-auto px-4 py-10 sm:py-14">
+      <Card className="p-6 sm:p-7">
+        <div className="text-center mb-6">
           <div className="mx-auto mb-3 h-14 w-14 rounded-xl bg-white p-1 ring-1 ring-[#E2E8F0] shadow-sm flex items-center justify-center overflow-hidden">
             <img
               src="/images/trust-seal.png?v=2026"
@@ -189,183 +71,62 @@ export function LoginPage() {
             />
           </div>
           <h1 className="font-display text-xl sm:text-2xl font-semibold text-[#263B8C]">
-            {lang === 'gu' ? 'સભ્ય લૉગિન' : 'Member Login'}
+            {isGu ? 'સભ્ય લૉગિન' : 'Member Login'}
           </h1>
-          <p className="mt-1.5 text-sm text-[#334155]">
-            {lang === 'gu'
+          <p className="mt-1.5 text-sm text-[#475569]">
+            {isGu
               ? 'ઈ-વસ્તીપત્રક, પરિવાર વૃક્ષ, લગ્ન પરિચય અને આમંત્રણો સુરક્ષિત રીતે જુઓ.'
-              : 'Access E-Vastipatrak, Family Tree, Matrimonial, and Invitations securely.'}
+              : 'Sign in with your verified account to access E-Vastipatrak, Family Tree, and portal services.'}
           </p>
-        </div>
-
-        <div className="flex rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] p-1 mb-6">
-          <button
-            type="button"
-            onClick={() => { setOtpMode(false); setError(''); }}
-            className={`flex-1 py-2 text-sm font-medium rounded-md cursor-pointer min-h-[40px] ${!otpMode ? 'bg-white text-[#263B8C] shadow-sm' : 'text-[#334155]'}`}
-          >
-            {lang === 'gu' ? 'ઈમેઈલ / પાસવર્ડ' : 'Email / Password'}
-          </button>
-          <button
-            type="button"
-            onClick={() => { setOtpMode(true); setError(''); }}
-            className={`flex-1 py-2 text-sm font-medium rounded-md cursor-pointer min-h-[40px] ${otpMode ? 'bg-white text-[#263B8C] shadow-sm' : 'text-[#334155]'}`}
-          >
-            <Phone className="h-3.5 w-3.5 inline mr-1" /> {lang === 'gu' ? 'મોબાઈલ OTP' : 'Mobile OTP'}
-          </button>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
-          {otpMode ? (
-            <>
-              <Input
-                label={lang === 'gu' ? 'નોંધાયેલ મોબાઈલ નંબર' : 'Registered Mobile Number'}
-                type="tel"
-                placeholder="+91 90000 12345"
-                value={mobile}
-                onChange={(e) => setMobile(e.target.value)}
-                required
-              />
-              {otpSent && (
-                <div className="space-y-1.5">
-                  <Input
-                    label={lang === 'gu' ? '6 અંકનો OTP (સેન્ડબોક્સ)' : 'Enter 6-Digit OTP (Sandbox Preview)'}
-                    placeholder="123456"
-                    value={otpCode}
-                    onChange={(e) => setOtpCode(e.target.value)}
-                    maxLength={6}
-                    required
-                  />
-                  <p className="text-xs text-[#334155]">
-                    {lang === 'gu' ? 'પરીક્ષણ માટે કોઈપણ 6 અંક દાખલ કરો (દા.ત. 123456).' : 'Use any 6-digit code such as 123456 for sandbox verification.'}
-                  </p>
-                </div>
-              )}
-              {error && <p className="text-xs text-red-900 bg-red-50 border border-red-200 rounded-lg p-3">{error}</p>}
-              <Button type="submit" className="w-full">
-                {otpSent ? (lang === 'gu' ? 'ચકાસો અને લૉગિન કરો' : 'Verify & Sign In') : (lang === 'gu' ? 'OTP મોકલો' : 'Send OTP')}
-              </Button>
-            </>
-          ) : (
-            <>
-              <Input
-                label={lang === 'gu' ? 'ઈમેઈલ' : 'Email Address'}
-                type="email"
-                placeholder="admin@demo.42dhd.local"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-              />
-              <Input
-                label={lang === 'gu' ? 'પાસવર્ડ' : 'Password'}
-                type="password"
-                placeholder="••••••••"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-              />
-              <div className="text-right">
-                <Link to="/forgot-password" className="text-xs font-medium text-[#263B8C] hover:underline">
-                  {lang === 'gu' ? 'પાસવર્ડ ભૂલી ગયા છો?' : 'Forgot password?'}
-                </Link>
-              </div>
-              {error && <p className="text-xs text-red-900 bg-red-50 border border-red-200 rounded-lg p-3">{error}</p>}
-              <Button type="submit" className="w-full" disabled={loading}>
-                {loading ? 'Signing in...' : (lang === 'gu' ? 'લૉગિન કરો' : 'Sign In')}
-              </Button>
-            </>
+          <Input
+            label={isGu ? 'ઈમેઈલ સરનામું' : 'Email Address'}
+            type="email"
+            autoComplete="email"
+            placeholder="name@example.com"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
+          <Input
+            label={isGu ? 'પાસવર્ડ' : 'Password'}
+            type="password"
+            autoComplete="current-password"
+            placeholder="••••••••"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
+          <div className="text-right">
+            <Link to="/forgot-password" className="text-xs font-medium text-[#263B8C] hover:underline">
+              {isGu ? 'પાસવર્ડ ભૂલી ગયા છો?' : 'Forgot password?'}
+            </Link>
+          </div>
+          {error && (
+            <p className="text-xs text-red-800 bg-red-50 border border-red-200 rounded-lg p-3">
+              {error}
+            </p>
           )}
+          <Button type="submit" className="w-full" disabled={loading}>
+            {loading ? (isGu ? 'લૉગિન થઈ રહ્યું છે...' : 'Signing in...') : isGu ? 'લૉગિન કરો' : 'Sign In'}
+          </Button>
         </form>
 
-        <div className="mt-5 text-center text-sm text-[#334155]">
-          {lang === 'gu' ? 'નવા સભ્ય છો?' : 'New member?'}{' '}
-          <Link to="/register" className="font-semibold text-[#263B8C] hover:underline">
-            {lang === 'gu' ? 'નોંધણી કરો (ડમી વિકલ્પ ઉપલબ્ધ)' : 'Register for Verification (Dummy Fill Available)'}
-          </Link>
-        </div>
-
-        <div className="mt-7 pt-6 border-t border-[#E2E8F0]">
-          <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#334155]">
-              <FlaskConical className="h-3.5 w-3.5 text-[#263B8C]" />
-              {lang === 'gu' ? 'પોર્ટલ ચકાસણી માટે ડમી લૉગિન ID' : 'Portal Verification — Dummy Login IDs'}
-            </span>
-            <Badge tone="gold">Sandbox • No Real Data</Badge>
-          </div>
-          <p className="text-xs text-[#334155] mb-4 leading-relaxed">
-            {lang === 'gu'
-              ? 'ઉપરના ફોર્મમાં ID/પાસવર્ડ દાખલ કરો અથવા સીધું Login બટન દબાવો. [TEST] ડેટા આપમેળે લોડ થશે.'
-              : 'Type any ID & password into the form above, or click Login directly. Sample [TEST] records auto-load if empty.'}
+        <div className="mt-5 pt-4 border-t border-[#E2E8F0] text-center space-y-2">
+          <p className="text-sm text-[#475569]">
+            {isGu ? 'નવા સભ્ય છો?' : 'New member?'}{' '}
+            <Link to="/register" className="font-semibold text-[#263B8C] hover:underline">
+              {isGu ? 'ખાતું બનાવો' : 'Create Account'}
+            </Link>
           </p>
-
-          <div className="space-y-3">
-            {DEMO_ACCOUNTS.map((acc) => {
-              const emailCopied = copiedKey === `${acc.id}-email`;
-              const passCopied = copiedKey === `${acc.id}-pass`;
-              return (
-                <div
-                  key={acc.id}
-                  className="rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] p-3.5 sm:p-4 flex flex-col gap-3"
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <span className="text-sm font-bold text-[#334155]">
-                          {lang === 'gu' ? acc.labelGu : acc.label}
-                        </span>
-                        <Badge tone={acc.role === 'super_admin' ? 'burgundy' : 'neutral'}>
-                          {acc.role.replace('_', ' ')}
-                        </Badge>
-                      </div>
-                      <p className="text-xs text-[#334155] mt-0.5">{acc.description}</p>
-                    </div>
-                    <Button
-                      size="sm"
-                      variant={acc.role === 'super_admin' ? 'primary' : 'outline'}
-                      onClick={() => signInDemo(acc)}
-                    >
-                      {acc.role === 'super_admin' && <Shield className="h-3.5 w-3.5" />}
-                      {lang === 'gu' ? 'લૉગિન' : 'Login'}
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </Button>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                    <div className="flex items-center justify-between gap-2 rounded-lg bg-white border border-[#E2E8F0] px-2.5 py-1.5">
-                      <div className="min-w-0">
-                        <span className="block text-[#334155] font-medium">Email ID</span>
-                        <code className="font-mono text-[#334155] break-all">{acc.email}</code>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => copyCredential(`${acc.id}-email`, acc.email)}
-                        className="shrink-0 p-1.5 rounded-md text-[#334155] hover:text-[#334155] hover:bg-[#F8FAFC] cursor-pointer"
-                        aria-label={`Copy ${acc.label} email`}
-                        title="Copy email"
-                      >
-                        {emailCopied ? <Check className="h-3.5 w-3.5 text-emerald-700" /> : <Copy className="h-3.5 w-3.5" />}
-                      </button>
-                    </div>
-                    <div className="flex items-center justify-between gap-2 rounded-lg bg-white border border-[#E2E8F0] px-2.5 py-1.5">
-                      <div className="min-w-0">
-                        <span className="block text-[#334155] font-medium">Password</span>
-                        <code className="font-mono text-[#334155]">{acc.password}</code>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => copyCredential(`${acc.id}-pass`, acc.password)}
-                        className="shrink-0 p-1.5 rounded-md text-[#334155] hover:text-[#334155] hover:bg-[#F8FAFC] cursor-pointer"
-                        aria-label={`Copy ${acc.label} password`}
-                        title="Copy password"
-                      >
-                        {passCopied ? <Check className="h-3.5 w-3.5 text-emerald-700" /> : <Copy className="h-3.5 w-3.5" />}
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+          <p className="inline-flex items-center gap-1.5 text-[11px] text-[#64748B]">
+            <Lock className="h-3 w-3" />
+            {isGu
+              ? 'સુરક્ષિત Supabase Auth અને Row-Level Security દ્વારા રક્ષિત.'
+              : 'Protected by encrypted authentication & Row-Level Security.'}
+          </p>
         </div>
       </Card>
     </div>
@@ -374,12 +135,15 @@ export function LoginPage() {
 
 export function ForgotPasswordPage() {
   const { lang, resetPassword } = useApp();
+  const isGu = lang === 'gu';
   const [email, setEmail] = useState('');
   const [statusMsg, setStatusMsg] = useState('');
+  const [isError, setIsError] = useState(false);
 
   const handleReset = async (e: React.FormEvent) => {
     e.preventDefault();
-    const res = await resetPassword(email);
+    const res = await resetPassword(email.trim());
+    setIsError(!res.ok);
     setStatusMsg(res.message);
   };
 
@@ -391,19 +155,42 @@ export function ForgotPasswordPage() {
             <KeyRound className="h-4 w-4" />
           </div>
           <h1 className="font-display text-xl sm:text-2xl font-semibold text-[#263B8C]">
-            {lang === 'gu' ? 'પાસવર્ડ રીસેટ કરો' : 'Reset Password'}
+            {isGu ? 'પાસવર્ડ રીસેટ કરો' : 'Reset Password'}
           </h1>
-          <p className="mt-2 text-sm text-[#334155]">
-            Enter your registered email address to receive a secure recovery link.
+          <p className="mt-2 text-sm text-[#475569]">
+            {isGu
+              ? 'સુરક્ષિત રીસેટ લિંક મેળવવા તમારું નોંધાયેલ ઈમેઈલ સરનામું દાખલ કરો.'
+              : 'Enter your registered email address to receive a secure recovery link.'}
           </p>
         </div>
         <form onSubmit={handleReset} className="space-y-4">
-          <Input label="Email Address" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
-          {statusMsg && <p className="text-xs bg-[#F8FAFC] border border-[#CBD5E1] rounded-lg p-3 text-[#334155]">{statusMsg}</p>}
-          <Button type="submit" className="w-full">Send Recovery Link</Button>
+          <Input
+            label={isGu ? 'ઈમેઈલ સરનામું' : 'Email Address'}
+            type="email"
+            autoComplete="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
+          {statusMsg && (
+            <p
+              className={`text-xs rounded-lg p-3 border ${
+                isError
+                  ? 'bg-red-50 border-red-200 text-red-800'
+                  : 'bg-[#F8FAFC] border-[#CBD5E1] text-[#334155]'
+              }`}
+            >
+              {statusMsg}
+            </p>
+          )}
+          <Button type="submit" className="w-full">
+            {isGu ? 'રીસેટ લિંક મોકલો' : 'Send Recovery Link'}
+          </Button>
         </form>
         <div className="text-center text-sm">
-          <Link to="/login" className="text-[#263B8C] font-semibold hover:underline">Back to Login</Link>
+          <Link to="/login" className="text-[#263B8C] font-semibold hover:underline">
+            {isGu ? 'લૉગિન પર પાછા જાઓ' : 'Back to Login'}
+          </Link>
         </div>
       </Card>
     </div>
@@ -412,58 +199,70 @@ export function ForgotPasswordPage() {
 
 export function VerifyPage() {
   const { lang } = useApp();
+  const isGu = lang === 'gu';
   return (
     <div className="max-w-md mx-auto px-4 py-12">
       <Card className="p-6 text-center space-y-3">
         <MailCheck className="h-10 w-10 text-[#263B8C] mx-auto" />
         <h1 className="font-display text-xl sm:text-2xl font-bold text-[#263B8C]">
-          {lang === 'gu' ? 'ખાતાની ચકાસણી' : 'Account Verification'}
+          {isGu ? 'ખાતાની ચકાસણી' : 'Account Verification'}
         </h1>
-        <p className="text-sm text-[#334155] leading-relaxed">
-          If you opened this page from a Supabase confirmation email, your email is confirmed. Membership access unlocks
-          once an authorized committee administrator verifies your Samaj record.
+        <p className="text-sm text-[#475569] leading-relaxed">
+          {isGu
+            ? 'જો તમે ઈમેઈલ કન્ફર્મેશન લિંકથી આ પેજ ખોલ્યું છે, તો તમારું ઈમેઈલ ચકાસાઈ ગયું છે. સમિતિ એડમિનની મંજૂરી બાદ પૂર્ણ સભ્યપદ સક્રિય થશે.'
+            : 'If you opened this page from a confirmation email, your email address is verified. Full member access unlocks once an authorized committee administrator approves your Samaj record.'}
         </p>
-        <Link to="/login"><Button>Proceed to Login</Button></Link>
+        <Link to="/login">
+          <Button>{isGu ? 'લૉગિન પર જાઓ' : 'Proceed to Login'}</Button>
+        </Link>
       </Card>
     </div>
   );
 }
 
 export function RegisterPage() {
-  const { lang, registerMember, loginSandbox, notify } = useApp();
-  const navigate = useNavigate();
+  const { lang, registerMember, registerWithSupabase } = useApp();
+  const isGu = lang === 'gu';
   const [submitted, setSubmitted] = useState(false);
-  const [dummyFilled, setDummyFilled] = useState(false);
+  const [confirmMessage, setConfirmMessage] = useState('');
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
   const [form, setForm] = useState(EMPTY_REGISTER_FORM);
 
-  const fillDummyData = () => {
-    setForm(DUMMY_REGISTER_FORM);
-    setDummyFilled(true);
-    notify(
-      lang === 'gu'
-        ? 'ચકાસણી માટે [TEST] ડમી વિગતો ભરાઈ ગઈ છે.'
-        : 'Filled [TEST] dummy registration data for verification.',
-      'info'
-    );
-  };
-
-  const clearForm = () => {
-    setForm(EMPTY_REGISTER_FORM);
-    setDummyFilled(false);
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setError('');
     if (!form.dpdpConsent) return;
     if (form.isMinor && !form.guardianConsent) return;
-    registerMember(form);
-    setSubmitted(true);
-  };
+    if (form.password.length < 8) {
+      setError(
+        isGu
+          ? 'પાસવર્ડ ઓછામાં ઓછા ૮ અક્ષરોનો હોવો જોઈએ.'
+          : 'Password must be at least 8 characters long.'
+      );
+      return;
+    }
+    if (form.password !== form.confirmPassword) {
+      setError(
+        isGu
+          ? 'બંને પાસવર્ડ એકસરખા નથી.'
+          : 'Passwords do not match.'
+      );
+      return;
+    }
 
-  const openAdminToApprove = () => {
-    const adminAcc = DEMO_ACCOUNTS[0];
-    loginSandbox(adminAcc.role, adminAcc.email, adminAcc.name);
-    navigate('/admin');
+    setLoading(true);
+    const res = await registerWithSupabase(form.email.trim(), form.password, form.fullName.trim());
+    setLoading(false);
+
+    if (!res.ok) {
+      setError(res.message);
+      return;
+    }
+
+    registerMember(form);
+    setConfirmMessage(res.message);
+    setSubmitted(true);
   };
 
   if (submitted) {
@@ -472,32 +271,31 @@ export function RegisterPage() {
         <Card className="p-5 sm:p-6 text-center">
           <CheckCircle2 className="h-10 w-10 text-emerald-700 mx-auto mb-3" />
           <h1 className="font-display text-xl sm:text-2xl font-semibold text-[#263B8C]">
-            {lang === 'gu' ? 'નોંધણી સબમિટ થઈ' : 'Registration Submitted'}
+            {isGu ? 'નોંધણી સબમિટ થઈ' : 'Registration Submitted'}
           </h1>
-          <p className="mt-3 text-sm text-[#334155] leading-relaxed">
-            Your application is marked <strong>Pending Verification</strong>. An authorized committee administrator or
-            designated Family Representative will review duplicate checks and approve your membership.
+          <p className="mt-3 text-sm text-[#475569] leading-relaxed">
+            {confirmMessage ||
+              (isGu
+                ? 'તમારી અરજી ચકાસણી માટે મોકલાઈ ગઈ છે. સમિતિ એડમિનની મંજૂરી બાદ તમારું ખાતું સક્રિય થશે.'
+                : 'Your application is marked Pending Verification. Please verify your email address and await committee approval.')}
           </p>
           <div className="mt-5 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] p-4 text-left text-xs space-y-1.5">
             <div className="flex items-center justify-between gap-2">
               <span className="font-semibold text-[#334155]">{form.fullName}</span>
-              <Badge tone="gold">Pending Verification</Badge>
+              <Badge tone="gold">{isGu ? 'ચકાસણી બાકી' : 'Pending Verification'}</Badge>
             </div>
-            <p className="font-mono text-[#334155] break-all">{form.email}</p>
-            <p className="text-[#334155]">
-              {form.currentCity} · {form.gotra} · {form.familyCode || 'New Family'}
+            <p className="font-mono text-[#475569] break-all">{form.email}</p>
+            <p className="text-[#475569]">
+              {form.currentCity} · {form.gotra} · {form.familyCode || (isGu ? 'નવો પરિવાર' : 'New Family')}
             </p>
           </div>
-          <div className="mt-6 flex flex-col gap-2.5">
-            <Button size="lg" className="w-full" onClick={openAdminToApprove}>
-              <Shield className="h-4 w-4" />
-              {lang === 'gu' ? 'મંજૂર કરવા માટે એડમિન પેનલ ખોલો' : 'Login as Admin to Approve'}
-              <ArrowRight className="h-4 w-4" />
-            </Button>
-            <div className="flex flex-wrap justify-center gap-3 pt-1">
-              <Link to="/"><Button variant="outline" size="sm">Return Home</Button></Link>
-              <Link to="/login"><Button variant="secondary" size="sm">Back to Login</Button></Link>
-            </div>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <Link to="/login">
+              <Button>{isGu ? 'લૉગિન કરો' : 'Go to Login'}</Button>
+            </Link>
+            <Link to="/">
+              <Button variant="outline">{isGu ? 'મુખ્ય પેજ' : 'Return Home'}</Button>
+            </Link>
           </div>
         </Card>
       </div>
@@ -507,93 +305,86 @@ export function RegisterPage() {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
       <Card className="p-5 sm:p-7">
-        <div className="mb-5">
-          <Badge tone="gold">{lang === 'gu' ? 'સમિતિ ચકાસણી' : 'Committee-Verified Onboarding'}</Badge>
+        <div className="mb-6">
+          <Badge tone="gold">{isGu ? 'સમિતિ ચકાસણી' : 'Committee-Verified Onboarding'}</Badge>
           <h1 className="mt-2 font-display text-xl sm:text-2xl font-semibold text-[#263B8C]">
-            {lang === 'gu' ? 'નવા સભ્યની નોંધણી' : 'New Member Registration'}
+            {isGu ? 'નવા સભ્યની નોંધણી' : 'New Member Registration'}
           </h1>
-          <p className="mt-2 text-sm text-[#334155]">
-            All registrations remain pending until approved. Duplicate checks prevent duplicate family records.
+          <p className="mt-2 text-sm text-[#475569]">
+            {isGu
+              ? 'તમારું સાચું ઈમેઈલ અને મજબૂત પાસવર્ડ વાપરીને નોંધણી કરો. સમિતિ મંજૂરી બાદ પૂર્ણ ઍક્સેસ મળશે.'
+              : 'Register with your real email address and a secure password. Full directory access unlocks after committee verification.'}
           </p>
-        </div>
-
-        <div className="mb-7 rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <div className="space-y-0.5">
-            <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#334155]">
-              <FlaskConical className="h-3.5 w-3.5 text-[#263B8C]" />
-              {lang === 'gu' ? 'ડમી નોંધણી ચકાસણી' : 'Verification Sandbox Registration'}
-            </div>
-            <p className="text-xs text-[#334155]">
-              {lang === 'gu'
-                ? 'એક ક્લિકથી [TEST] વિગતો ભરીને Register → Pending → Admin Approve પ્રક્રિયા ચકાસો.'
-                : 'Auto-fill labeled [TEST] values in one click to verify the Register → Pending → Admin Approve workflow.'}
-            </p>
-          </div>
-          <div className="flex items-center gap-2 shrink-0">
-            <Button type="button" size="sm" variant="primary" onClick={fillDummyData}>
-              <UserPlus className="h-3.5 w-3.5" />
-              {lang === 'gu' ? 'ડમી ડેટા ભરો' : 'Fill Dummy Data'}
-            </Button>
-            {dummyFilled && (
-              <button
-                type="button"
-                onClick={clearForm}
-                className="text-xs font-semibold text-[#334155] hover:text-[#334155] underline px-2 py-1 cursor-pointer"
-              >
-                Clear
-              </button>
-            )}
-          </div>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-5">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <Input label={lang === 'gu' ? 'પૂરું નામ' : 'Full Name'} value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} required />
-            <Input label={lang === 'gu' ? 'મોબાઈલ નંબર' : 'Mobile Number'} type="tel" value={form.mobile} onChange={(e) => setForm({ ...form, mobile: e.target.value })} required />
-            <Input label={lang === 'gu' ? 'ઈમેઈલ સરનામું' : 'Email Address'} type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} required />
-            <Input label={lang === 'gu' ? 'જન્મ તારીખ' : 'Date of Birth'} type="date" value={form.dob} onChange={(e) => setForm({ ...form, dob: e.target.value })} required />
-            <Select label={lang === 'gu' ? 'જાતિ' : 'Gender'} value={form.gender} onChange={(e) => setForm({ ...form, gender: e.target.value as 'male' | 'female' | 'other' })}>
-              <option value="male">{lang === 'gu' ? 'પુરુષ' : 'Male'}</option>
-              <option value="female">{lang === 'gu' ? 'સ્ત્રી' : 'Female'}</option>
-              <option value="other">{lang === 'gu' ? 'અન્ય' : 'Other'}</option>
+            <Input label={isGu ? 'પૂરું નામ' : 'Full Name'} value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} required />
+            <Input label={isGu ? 'મોબાઈલ નંબર' : 'Mobile Number'} type="tel" value={form.mobile} onChange={(e) => setForm({ ...form, mobile: e.target.value })} required />
+            <Input label={isGu ? 'ઈમેઈલ સરનામું' : 'Email Address'} type="email" autoComplete="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} required />
+            <Input label={isGu ? 'જન્મ તારીખ' : 'Date of Birth'} type="date" value={form.dob} onChange={(e) => setForm({ ...form, dob: e.target.value })} required />
+            <Input label={isGu ? 'પાસવર્ડ (ઓછામાં ઓછા ૮ અક્ષર)' : 'Password (min 8 characters)'} type="password" autoComplete="new-password" minLength={8} value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} required />
+            <Input label={isGu ? 'પાસવર્ડ ફરી દાખલ કરો' : 'Confirm Password'} type="password" autoComplete="new-password" minLength={8} value={form.confirmPassword} onChange={(e) => setForm({ ...form, confirmPassword: e.target.value })} required />
+            <Select label={isGu ? 'જાતિ' : 'Gender'} value={form.gender} onChange={(e) => setForm({ ...form, gender: e.target.value as 'male' | 'female' | 'other' })}>
+              <option value="male">{isGu ? 'પુરુષ' : 'Male'}</option>
+              <option value="female">{isGu ? 'સ્ત્રી' : 'Female'}</option>
+              <option value="other">{isGu ? 'અન્ય' : 'Other'}</option>
             </Select>
-            <Input label={lang === 'gu' ? 'કુટુંબ ક્રમ (હોય તો)' : 'Family Reference ID (if existing)'} placeholder="e.g. TEST-F001" value={form.familyCode} onChange={(e) => setForm({ ...form, familyCode: e.target.value })} />
-            <Input label={lang === 'gu' ? 'પિતાનું નામ' : "Father's Name"} value={form.fatherName} onChange={(e) => setForm({ ...form, fatherName: e.target.value })} required />
-            <Input label={lang === 'gu' ? 'માતાનું નામ' : "Mother's Name"} value={form.motherName} onChange={(e) => setForm({ ...form, motherName: e.target.value })} required />
-            <Input label={lang === 'gu' ? 'મૂળ વતન' : 'Native Village'} value={form.nativeVillage} onChange={(e) => setForm({ ...form, nativeVillage: e.target.value })} required />
-            <Input label={lang === 'gu' ? 'હાલનું શહેર' : 'Current City'} value={form.currentCity} onChange={(e) => setForm({ ...form, currentCity: e.target.value })} required />
-            <Select label={lang === 'gu' ? 'વિસ્તાર ઝોન' : 'Zone'} value={form.zoneSlug} onChange={(e) => setForm({ ...form, zoneSlug: e.target.value })}>
+            <Input label={isGu ? 'કુટુંબ ક્રમ (હોય તો)' : 'Family Reference ID (if existing)'} placeholder="e.g. DIR-F0001" value={form.familyCode} onChange={(e) => setForm({ ...form, familyCode: e.target.value })} />
+            <Input label={isGu ? 'પિતાનું નામ' : "Father's Name"} value={form.fatherName} onChange={(e) => setForm({ ...form, fatherName: e.target.value })} required />
+            <Input label={isGu ? 'માતાનું નામ' : "Mother's Name"} value={form.motherName} onChange={(e) => setForm({ ...form, motherName: e.target.value })} required />
+            <Input label={isGu ? 'મૂળ વતન' : 'Native Village'} value={form.nativeVillage} onChange={(e) => setForm({ ...form, nativeVillage: e.target.value })} required />
+            <Input label={isGu ? 'હાલનું શહેર' : 'Current City'} value={form.currentCity} onChange={(e) => setForm({ ...form, currentCity: e.target.value })} required />
+            <Select label={isGu ? 'વિસ્તાર ઝોન' : 'Zone'} value={form.zoneSlug} onChange={(e) => setForm({ ...form, zoneSlug: e.target.value })}>
               {OFFICIAL_ZONES.map((z) => (
-                <option key={z.slug} value={z.slug}>{lang === 'gu' ? z.name_gu : z.name_en}</option>
+                <option key={z.slug} value={z.slug}>{isGu ? z.name_gu : z.name_en}</option>
               ))}
             </Select>
-            <Select label={lang === 'gu' ? 'ગોત્ર' : 'Gotra'} value={form.gotra} onChange={(e) => setForm({ ...form, gotra: e.target.value })}>
+            <Select label={isGu ? 'ગોત્ર' : 'Gotra'} value={form.gotra} onChange={(e) => setForm({ ...form, gotra: e.target.value })}>
               {GOTRA_LIST.map((g) => (
-                <option key={g.en} value={g.en}>{lang === 'gu' ? g.gu : g.en}</option>
+                <option key={g.en} value={g.en}>{isGu ? g.gu : g.en}</option>
               ))}
             </Select>
           </div>
-          <Textarea label={lang === 'gu' ? 'રહેઠાણ સરનામું' : 'Residential Address'} value={form.address} onChange={(e) => setForm({ ...form, address: e.target.value })} required />
+          <Textarea label={isGu ? 'રહેઠાણ સરનામું' : 'Residential Address'} value={form.address} onChange={(e) => setForm({ ...form, address: e.target.value })} required />
 
           <div className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-4 space-y-3 text-sm text-[#334155]">
             <label className="flex items-start gap-2.5 cursor-pointer">
               <input type="checkbox" required checked={form.dpdpConsent} onChange={(e) => setForm({ ...form, dpdpConsent: e.target.checked })} className="mt-1 h-4 w-4 accent-[#263B8C]" />
-              <span>I explicitly consent under the DPDP Act to store my details for verified Shri Betalis Dasha Hummad Digambar Jain Chokhala Panch Mumukshu Samaj community management. My phone number remains hidden by default.</span>
+              <span>
+                {isGu
+                  ? 'હું DPDP કાયદા હેઠળ શ્રી બેતાલીસ દશાહુમ્મડ દિગંબર જૈન ચોખલા પંચ મુમુક્ષુ સમાજ ટ્રસ્ટના ચકાસાયેલ સમુદાય પોર્ટલમાં મારી વિગતો સાચવવાની સંમતિ આપું છું. મારો ફોન નંબર ડિફોલ્ટ રૂપે ખાનગી રહેશે.'
+                  : 'I explicitly consent under the DPDP Act to store my details for verified Shri Betalis Dasha Hummad Digambar Jain Chokhala Panch Mumukshu Samaj community management. My phone number remains hidden by default.'}
+              </span>
             </label>
             <label className="flex items-start gap-2.5 cursor-pointer">
               <input type="checkbox" checked={form.isMinor} onChange={(e) => setForm({ ...form, isMinor: e.target.checked })} className="mt-1 h-4 w-4 accent-[#263B8C]" />
-              <span>This registration is for a minor (under 18 years).</span>
+              <span>
+                {isGu ? 'આ નોંધણી સગીર (૧૮ વર્ષથી નાના) માટે છે.' : 'This registration is for a minor (under 18 years).'}
+              </span>
             </label>
             {form.isMinor && (
               <label className="flex items-start gap-2.5 cursor-pointer pl-6 text-[#263B8C]">
                 <input type="checkbox" required checked={form.guardianConsent} onChange={(e) => setForm({ ...form, guardianConsent: e.target.checked })} className="mt-1 h-4 w-4 accent-[#263B8C]" />
-                <span>I confirm parent / legal guardian consent for recording this minor's family record.</span>
+                <span>
+                  {isGu
+                    ? 'હું આ સગીરના કૌટુંબિક રેકોર્ડ માટે માતા-પિતા / કાનૂની વાલીની સંમતિની પુષ્ટિ કરું છું.'
+                    : "I confirm parent / legal guardian consent for recording this minor's family record."}
+                </span>
               </label>
             )}
           </div>
 
-          <Button type="submit" size="lg" className="w-full">
-            {lang === 'gu' ? 'ચકાસણી માટે નોંધણી મોકલો' : 'Submit Registration for Verification'}
+          {error && (
+            <p className="text-xs text-red-800 bg-red-50 border border-red-200 rounded-lg p-3">
+              {error}
+            </p>
+          )}
+
+          <Button type="submit" size="lg" className="w-full" disabled={loading}>
+            {loading
+              ? isGu ? 'ખાતું બની રહ્યું છે...' : 'Creating account...'
+              : isGu ? 'ચકાસણી માટે નોંધણી મોકલો' : 'Create Account & Submit for Verification'}
           </Button>
         </form>
       </Card>
