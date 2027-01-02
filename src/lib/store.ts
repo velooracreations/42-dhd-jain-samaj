@@ -161,7 +161,7 @@ export function loadPersistedState(): PlatformState {
 export function persistState(state: PlatformState): void {
   try {
     // Never cache live Supabase member/family PII inside browser localStorage
-    const isLiveAuth = Boolean(state.session && !state.session.is_sandbox && state.dbStatus === 'live');
+    const isLiveAuth = Boolean(state.session && !state.session.is_sandbox);
     const toStore: PlatformState = isLiveAuth
       ? { ...state, families: [], members: [], relationships: [] }
       : state;

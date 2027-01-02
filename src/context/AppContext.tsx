@@ -364,12 +364,16 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   }, [seniorFont]);
 
   useEffect(() => {
-    persistState(state);
+    const t = window.setTimeout(() => {
+      persistState(state);
+    }, 300);
+    return () => window.clearTimeout(t);
   }, [state]);
 
   // Live schema probe + Supabase auth state listener
   useEffect(() => {
     let active = true;
+    let lastHydratedUid: string | null = null;
     probeSupabaseSchema().then((status) => {
       if (active) setState((prev) => ({ ...prev, dbStatus: status }));
     });
@@ -378,6 +382,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     const { data: sub } = supabase.auth.onAuthStateChange(async (event, supaSession) => {
       if (!active) return;
       if (event === 'SIGNED_OUT') {
+        lastHydratedUid = null;
         setState((prev) =>
           prev.session && !prev.session.is_sandbox
             ? { ...prev, session: null, families: [], members: [], relationships: [] }
@@ -385,7 +390,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         );
         return;
       }
+      // Avoid redundant DB round-trips on token refresh / tab refocus for same user
+      if (event === 'TOKEN_REFRESHED') return;
       if (supaSession?.user) {
+        if (event === 'SIGNED_IN' && lastHydratedUid === supaSession.user.id) return;
+        lastHydratedUid = supaSession.user.id;
         const hydrated = await hydrateSupabaseSession(
           supaSession.user.id,
           supaSession.user.email || '',
@@ -408,11 +417,22 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       (state.session?.member_status === 'verified' ||
         ['super_admin', 'main_admin', 'committee_admin'].includes(state.session?.role || ''))
   );
+  const fetchedDirUidRef = React.useRef<string | null>(null);
   useEffect(() => {
-    if (state.dbStatus !== 'live' || !liveSessionId || !liveSessionVerified) return;
+    if (!liveSessionId) {
+      fetchedDirUidRef.current = null;
+      return;
+    }
+    if (state.dbStatus !== 'live' || !liveSessionVerified) return;
+    if (fetchedDirUidRef.current === liveSessionId) return;
+    fetchedDirUidRef.current = liveSessionId;
     let active = true;
     fetchLiveDirectoryFromSupabase().then((data) => {
-      if (!active || !data) return;
+      if (!active) return;
+      if (!data) {
+        fetchedDirUidRef.current = null;
+        return;
+      }
       setState((prev) => ({
         ...prev,
         families: data.families,

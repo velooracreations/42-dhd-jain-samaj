@@ -1,4 +1,4 @@
-import { Suspense, lazy } from 'react';
+import { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter, Route, Routes, Navigate } from 'react-router-dom';
 import { AppProvider } from '@/context/AppContext';
 import { Layout } from '@/components/Layout';
@@ -47,6 +47,30 @@ function PageLoader() {
 }
 
 export default function App() {
+  // Warm frequently-visited route chunks during idle time so clicks feel instant
+  useEffect(() => {
+    const warm = () => {
+      void import('@/pages/member/DashboardPage');
+      void import('@/pages/member/DirectoryPage');
+      void import('@/pages/member/FamilyPage');
+      void import('@/pages/member/FamilyTreePage');
+      void import('@/pages/member/ProfileSettingsPage');
+      void import('@/pages/admin/AdminDashboardPage');
+      void import('@/pages/public/AboutPage');
+      void import('@/pages/public/ContactPage');
+    };
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (w.requestIdleCallback) {
+      const id = w.requestIdleCallback(warm, { timeout: 2500 });
+      return () => w.cancelIdleCallback?.(id);
+    }
+    const t = window.setTimeout(warm, 1400);
+    return () => window.clearTimeout(t);
+  }, []);
+
   return (
     <AppProvider>
       <BrowserRouter>

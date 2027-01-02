@@ -479,12 +479,12 @@ export function AdminDashboardPage() {
 
   useEffect(() => {
     if (tab === 'approvals' && canApprove && state.session && !state.session.is_sandbox) {
-      void loadOnboardingData();
+      if (!onboardingStats && registrations.length === 0) void loadOnboardingData();
     }
-    if (tab === 'roles' && canImportOrBank) {
+    if (tab === 'roles' && canImportOrBank && portalUsers.length === 0) {
       void loadPortalUsers();
     }
-    if (tab === 'audit' && canImportOrBank) {
+    if (tab === 'audit' && canImportOrBank && liveAuditLogs.length === 0) {
       void loadLiveAuditLogs();
     }
   }, [tab, canApprove, canImportOrBank, state.session?.is_sandbox]);
