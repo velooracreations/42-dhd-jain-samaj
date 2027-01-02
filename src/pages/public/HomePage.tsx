@@ -196,19 +196,64 @@ export function HomePage() {
                 }`}
               />
               {idx === 0 && slide.taglineEn && (
-                <div className="pointer-events-none absolute inset-x-0 top-20 sm:top-24 md:top-20 lg:top-24 px-4 sm:px-8 lg:px-14 xl:px-20 flex justify-center md:justify-end">
+                <div className="pointer-events-none absolute inset-x-0 top-20 sm:top-24 md:top-16 lg:top-20 px-5 sm:px-8 lg:px-14 xl:px-20 flex justify-center md:justify-end">
                   <div
-                    className={`rounded-2xl bg-[#FFFDF9]/72 backdrop-blur-md border border-[#E7C88B]/65 px-5 py-3.5 sm:px-6 sm:py-4 shadow-[0_14px_38px_-16px_rgba(38,59,140,0.32)] text-center md:text-right max-w-[340px] sm:max-w-[440px] lg:max-w-[500px] transition-all duration-700 ${
+                    className={`flex flex-col items-center md:items-end text-center md:text-right max-w-[340px] sm:max-w-[460px] lg:max-w-[540px] transition-all duration-700 ${
                       active ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'
                     }`}
                   >
-                    <p className="font-display text-2xl sm:text-3xl lg:text-[2.45rem] font-bold tracking-[-0.02em] leading-[1.14]">
-                      <span className="block text-[#263B8C]">
-                        {lang === 'gu' ? 'શાશ્વત મૂલ્યો.' : 'Timeless Values.'}
-                      </span>
-                      <span className="block bg-gradient-to-r from-[#8C4A2F] via-[#B45309] to-[#C28E36] bg-clip-text text-transparent">
-                        {lang === 'gu' ? 'જોડાયેલી પેઢીઓ.' : 'Connected Generations.'}
-                      </span>
+                    <p
+                      className="font-display text-2xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.025em] leading-[1.08] text-[#1D327A]"
+                      style={{
+                        textShadow: '0 1px 12px rgba(255,255,255,0.92), 0 0 26px rgba(255,255,255,0.68)',
+                      }}
+                    >
+                      {lang === 'gu' ? 'શાશ્વત મૂલ્યો.' : 'Timeless Values.'}
+                    </p>
+
+                    {/* Unique minimalist lotus + hairline ornament (100% transparent) */}
+                    <div className="my-1.5 sm:my-2 flex items-center gap-2.5 w-full max-w-[210px] sm:max-w-[260px] justify-center md:justify-end">
+                      <span className="h-[1.5px] flex-1 bg-gradient-to-r from-transparent via-[#C28E36] to-[#B45309] opacity-85" />
+                      <svg
+                        viewBox="0 0 32 18"
+                        className="h-4 w-7 shrink-0 drop-shadow-[0_1px_6px_rgba(255,255,255,0.9)]"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M16 1C13.5 5.2 13.5 10.5 16 14C18.5 10.5 18.5 5.2 16 1Z"
+                          fill="#C28E36"
+                        />
+                        <path
+                          d="M15.2 14C11.2 12.6 8.2 9.4 7.2 4.8C11.2 6.2 13.8 9.4 15.2 14Z"
+                          fill="#E04F26"
+                          opacity="0.88"
+                        />
+                        <path
+                          d="M16.8 14C20.8 12.6 23.8 9.4 24.8 4.8C20.8 6.2 18.2 9.4 16.8 14Z"
+                          fill="#E04F26"
+                          opacity="0.88"
+                        />
+                        <path
+                          d="M14.4 14.5C9.4 14.6 5.2 13.2 2.2 10.5C6.8 10 11 11.4 14.4 14.5Z"
+                          fill="#263B8C"
+                          opacity="0.78"
+                        />
+                        <path
+                          d="M17.6 14.5C22.6 14.6 26.8 13.2 29.8 10.5C25.2 10 21 11.4 17.6 14.5Z"
+                          fill="#263B8C"
+                          opacity="0.78"
+                        />
+                      </svg>
+                      <span className="h-[1.5px] w-6 bg-gradient-to-r from-[#B45309] to-transparent opacity-85" />
+                    </div>
+
+                    <p
+                      className="font-display italic text-xl sm:text-3xl lg:text-[2.25rem] font-semibold tracking-[-0.015em] leading-[1.12] text-[#7C3A1E]"
+                      style={{
+                        textShadow: '0 1px 12px rgba(255,255,255,0.92), 0 0 26px rgba(255,255,255,0.68)',
+                      }}
+                    >
+                      {lang === 'gu' ? 'જોડાયેલી પેઢીઓ.' : 'Connected Generations.'}
                     </p>
                   </div>
                 </div>
