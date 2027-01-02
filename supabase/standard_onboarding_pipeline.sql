@@ -409,4 +409,78 @@ $$;
 revoke execute on function public.admin_approve_or_reject_member(uuid, text) from public, anon;
 grant execute on function public.admin_approve_or_reject_member(uuid, text) to authenticated;
 
+-- 7. One-click Admin Delete Portal Registration (removes trial/duplicate auth user + profile + empty REG family)
+create or replace function public.admin_delete_portal_registration(p_member_id uuid)
+returns jsonb
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_actor uuid := (select auth.uid());
+  v_mp public.member_profiles%rowtype;
+  v_fam_code text;
+  v_is_super_target boolean := false;
+  v_remaining_members integer := 0;
+begin
+  if not private.is_super_or_main_admin() then
+    raise exception 'Access denied: only super_admin or main_admin can delete portal registrations.';
+  end if;
+
+  select * into v_mp from public.member_profiles where id = p_member_id;
+  if not found then
+    raise exception 'Member profile not found.';
+  end if;
+
+  if v_mp.user_id is not null and v_mp.user_id = v_actor then
+    raise exception 'Self-delete prevented: you cannot delete your own admin account.';
+  end if;
+
+  if v_mp.user_id is not null then
+    select exists (
+      select 1 from public.user_role_assignments
+      where user_id = v_mp.user_id and role_code = 'super_admin'
+    ) into v_is_super_target;
+    if v_is_super_target then
+      raise exception 'Protected account: super_admin accounts cannot be deleted from the portal.';
+    end if;
+  end if;
+
+  -- Clean family link & check if auto-created REG-* household will become empty
+  if v_mp.family_id is not null then
+    select family_code into v_fam_code from public.families where id = v_mp.family_id;
+    delete from public.family_members where member_id = p_member_id;
+    select count(*) into v_remaining_members from public.member_profiles where family_id = v_mp.family_id and id <> p_member_id;
+  end if;
+
+  -- Remove profile row
+  delete from public.member_profiles where id = p_member_id;
+
+  -- Delete empty auto-generated REG-* family record only (never delete DIR-* households blindly unless empty)
+  if v_mp.family_id is not null and v_remaining_members = 0 and coalesce(v_fam_code, '') like 'REG-%' then
+    delete from public.families where id = v_mp.family_id;
+  end if;
+
+  -- Remove auth user (cascades public.users, user_role_assignments, notifications, consents)
+  if v_mp.user_id is not null then
+    delete from auth.users where id = v_mp.user_id;
+  end if;
+
+  insert into public.audit_logs (actor_user_id, actor_role, action, target_table, target_id, summary)
+  values (
+    v_actor,
+    case when private.has_any_role(array['super_admin']::public.app_role[]) then 'super_admin' else 'main_admin' end,
+    'USER_DELETE',
+    'member_profiles',
+    p_member_id::text,
+    format('Permanently deleted portal registration %s (%s)', v_mp.full_name_en, coalesce(v_mp.email, v_mp.member_code))
+  );
+
+  return jsonb_build_object('ok', true, 'deleted_email', coalesce(v_mp.email, ''));
+end;
+$$;
+
+revoke execute on function public.admin_delete_portal_registration(uuid) from public, anon;
+grant execute on function public.admin_delete_portal_registration(uuid) to authenticated;
+
 notify pgrst, 'reload schema';

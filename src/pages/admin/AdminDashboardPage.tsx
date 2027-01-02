@@ -172,6 +172,8 @@ export function AdminDashboardPage() {
   const [regError, setRegError] = useState('');
   const [actingMemberId, setActingMemberId] = useState<string | null>(null);
   const [confirmingUserId, setConfirmingUserId] = useState<string | null>(null);
+  const [deletingRegId, setDeletingRegId] = useState<string | null>(null);
+  const [pendingDeleteRegId, setPendingDeleteRegId] = useState<string | null>(null);
 
   const loadOnboardingData = async () => {
     if (!supabase || !canApprove || !state.session || state.session.is_sandbox) return;
@@ -265,6 +267,38 @@ export function AdminDashboardPage() {
       }
     } finally {
       setConfirmingUserId(null);
+    }
+  };
+
+  const handleDeleteRegistration = async (memberId: string, fullName: string, email: string) => {
+    if (!supabase) return;
+    setDeletingRegId(memberId);
+    try {
+      const { error } = await supabase.rpc('admin_delete_portal_registration', {
+        p_member_id: memberId,
+      });
+      if (error) {
+        notify(
+          lang === 'gu'
+            ? `${error.message} (કૃપા કરીને supabase/standard_onboarding_pipeline.sql ફરી એકવાર ચલાવો.)`
+            : `${error.message} (Re-run supabase/standard_onboarding_pipeline.sql once if this function is not installed yet.)`,
+          'error'
+        );
+      } else {
+        notify(
+          lang === 'gu'
+            ? `${fullName} (${email || '—'}) નું ખાતું કાયમી ધોરણે દૂર કરવામાં આવ્યું.`
+            : `Permanently removed ${fullName} (${email || '—'}).`
+        );
+        setPendingDeleteRegId(null);
+        await loadOnboardingData();
+        if (canImportOrBank) {
+          void loadPortalUsers();
+          void loadLiveAuditLogs();
+        }
+      }
+    } finally {
+      setDeletingRegId(null);
     }
   };
 
@@ -1069,6 +1103,40 @@ export function AdminDashboardPage() {
                                   {lang === 'gu' ? 'નામંજૂર' : 'Reject'}
                                 </Button>
                               )}
+                              {canImportOrBank &&
+                                r.role_code !== 'super_admin' &&
+                                r.user_id !== state.session?.user_id &&
+                                (pendingDeleteRegId === r.member_id ? (
+                                  <div className="inline-flex items-center gap-1">
+                                    <Button
+                                      size="sm"
+                                      variant="danger"
+                                      disabled={deletingRegId === r.member_id}
+                                      onClick={() => void handleDeleteRegistration(r.member_id, r.full_name_en, r.email)}
+                                    >
+                                      {deletingRegId === r.member_id ? '...' : lang === 'gu' ? 'કાઢી નાખો' : 'Confirm Delete'}
+                                    </Button>
+                                    <Button
+                                      size="sm"
+                                      variant="ghost"
+                                      disabled={deletingRegId === r.member_id}
+                                      onClick={() => setPendingDeleteRegId(null)}
+                                    >
+                                      {lang === 'gu' ? 'રદ' : 'Cancel'}
+                                    </Button>
+                                  </div>
+                                ) : (
+                                  <Button
+                                    size="sm"
+                                    variant="ghost"
+                                    className="text-red-700 hover:bg-red-50"
+                                    aria-label={`Delete ${r.full_name_en}`}
+                                    title={lang === 'gu' ? 'ખાતું કાયમ માટે દૂર કરો' : 'Permanently delete registration'}
+                                    onClick={() => setPendingDeleteRegId(r.member_id)}
+                                  >
+                                    <Trash2 className="h-3.5 w-3.5" />
+                                  </Button>
+                                ))}
                             </div>
                           </td>
                         </tr>
