@@ -19,13 +19,15 @@ import {
   Lock,
   Trash2,
   CalendarPlus,
+  Link2,
+  Search,
 } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import { supabase } from '@/lib/supabase';
 import { OFFICIAL_ZONES } from '@/lib/verifiedData';
 import { computeDuplicateScore, slugify } from '@/lib/utils';
 import type { AppRole, FamilyRecord, FamilyRelationship, MemberProfile, SamajEvent } from '@/lib/types';
-import { Badge, Button, Card, Input, SectionHeading, Select, Textarea } from '@/components/ui/Primitives';
+import { Badge, Button, Card, Input, Modal, SectionHeading, Select, Textarea } from '@/components/ui/Primitives';
 
 interface OnboardingStats {
   total_portal_users: number;
@@ -35,6 +37,22 @@ interface OnboardingStats {
   email_unconfirmed_users: number;
   verified_directory_members: number;
   verified_families: number;
+  dir_linked_users?: number;
+  reg_only_users?: number;
+}
+
+interface DirMatchCandidate {
+  target_member_id: string;
+  member_code: string;
+  family_id: string;
+  family_code: string;
+  full_name_en: string;
+  mobile_number: string;
+  current_city: string;
+  native_village: string;
+  already_linked: boolean;
+  match_score: number;
+  match_reason: string;
 }
 
 interface PortalRegistration {
@@ -174,6 +192,80 @@ export function AdminDashboardPage() {
   const [confirmingUserId, setConfirmingUserId] = useState<string | null>(null);
   const [deletingRegId, setDeletingRegId] = useState<string | null>(null);
   const [pendingDeleteRegId, setPendingDeleteRegId] = useState<string | null>(null);
+  const [sourceFilter, setSourceFilter] = useState<'all' | 'dir' | 'reg'>('all');
+  const [linkModalReg, setLinkModalReg] = useState<PortalRegistration | null>(null);
+  const [dirSearch, setDirSearch] = useState('');
+  const [dirMatches, setDirMatches] = useState<DirMatchCandidate[]>([]);
+  const [dirMatchLoading, setDirMatchLoading] = useState(false);
+  const [dirMatchError, setDirMatchError] = useState('');
+  const [linkingTargetId, setLinkingTargetId] = useState<string | null>(null);
+
+  const loadDirectoryMatches = async (regMemberId: string, searchText?: string) => {
+    if (!supabase) return;
+    setDirMatchLoading(true);
+    setDirMatchError('');
+    try {
+      const { data, error } = await supabase.rpc('admin_find_directory_matches', {
+        p_member_id: regMemberId,
+        p_search: searchText && searchText.trim() ? searchText.trim() : null,
+      });
+      if (error) {
+        setDirMatchError(
+          lang === 'gu'
+            ? `${error.message} (કૃપા કરીને supabase/standard_onboarding_pipeline.sql ફરી એકવાર ચલાવો.)`
+            : `${error.message} (Re-run supabase/standard_onboarding_pipeline.sql once in Supabase SQL Editor.)`
+        );
+        setDirMatches([]);
+      } else {
+        setDirMatches((Array.isArray(data) ? data : []) as DirMatchCandidate[]);
+      }
+    } finally {
+      setDirMatchLoading(false);
+    }
+  };
+
+  const openLinkModal = (reg: PortalRegistration) => {
+    setLinkModalReg(reg);
+    setDirSearch('');
+    void loadDirectoryMatches(reg.member_id);
+  };
+
+  const handleLinkToDirectory = async (
+    candidate: DirMatchCandidate,
+    mode: 'link_member' | 'join_family'
+  ) => {
+    if (!supabase || !linkModalReg) return;
+    setLinkingTargetId(`${candidate.target_member_id}:${mode}`);
+    try {
+      const { error } = await supabase.rpc('admin_link_registration_to_directory', {
+        p_reg_member_id: linkModalReg.member_id,
+        p_target_member_id: mode === 'link_member' ? candidate.target_member_id : null,
+        p_target_family_id: mode === 'join_family' ? candidate.family_id : null,
+        p_mode: mode,
+      });
+      if (error) {
+        notify(error.message || 'Unable to link registration.', 'error');
+      } else {
+        notify(
+          mode === 'link_member'
+            ? lang === 'gu'
+              ? `${linkModalReg.full_name_en} ને ${candidate.member_code} સાથે જોડી દેવામાં આવ્યા.`
+              : `Merged ${linkModalReg.full_name_en} into ${candidate.member_code} (no duplicate created).`
+            : lang === 'gu'
+            ? `${linkModalReg.full_name_en} ને પરિવાર ${candidate.family_code} માં જોડી દેવામાં આવ્યા.`
+            : `Connected ${linkModalReg.full_name_en} to family ${candidate.family_code}.`
+        );
+        setLinkModalReg(null);
+        await loadOnboardingData();
+        if (canImportOrBank) {
+          void loadPortalUsers();
+          void loadLiveAuditLogs();
+        }
+      }
+    } finally {
+      setLinkingTargetId(null);
+    }
+  };
 
   const loadOnboardingData = async () => {
     if (!supabase || !canApprove || !state.session || state.session.is_sandbox) return;
@@ -194,6 +286,8 @@ export function AdminDashboardPage() {
           email_unconfirmed_users: Number(d.email_unconfirmed_users ?? 0),
           verified_directory_members: Number(d.verified_directory_members ?? 0),
           verified_families: Number(d.verified_families ?? 0),
+          dir_linked_users: Number(d.dir_linked_users ?? 0),
+          reg_only_users: Number(d.reg_only_users ?? 0),
         });
       }
       if (listRes.error) {
@@ -729,9 +823,13 @@ export function AdminDashboardPage() {
   };
 
   const isLiveSession = Boolean(supabase && state.session && !state.session.is_sandbox);
-  const filteredRegistrations = registrations.filter((r) =>
-    regFilter === 'all' ? true : r.status === regFilter
-  );
+  const filteredRegistrations = registrations.filter((r) => {
+    const statusOk = regFilter === 'all' ? true : r.status === regFilter;
+    const isDirRecord = r.member_code.startsWith('DIR-') || r.family_code.startsWith('DIR-');
+    const sourceOk =
+      sourceFilter === 'all' ? true : sourceFilter === 'dir' ? isDirRecord : !isDirRecord;
+    return statusOk && sourceOk;
+  });
   const effectivePendingMembersCount = onboardingStats
     ? onboardingStats.pending_approvals
     : pendingMembers.length;
@@ -998,6 +1096,43 @@ export function AdminDashboardPage() {
                 </div>
               </div>
 
+              {/* Source Bifurcation Strip: DIR (Excel Directory) vs REG (Portal Signup) */}
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] px-3 py-2 text-[11px]">
+                <div className="flex flex-wrap items-center gap-2 text-[#475569]">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[#DBEAFE] text-[#263B8C] px-2 py-0.5 font-semibold">
+                    DIR
+                  </span>
+                  <span>{lang === 'gu' ? 'એક્સેલ ડિરેક્ટરી સાથે જોડાયેલ' : 'Excel Directory / Linked Household'}</span>
+                  <span className="text-[#CBD5E1]">|</span>
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[#FEF3C7] text-[#92400E] px-2 py-0.5 font-semibold">
+                    REG
+                  </span>
+                  <span>{lang === 'gu' ? 'નવી પોર્ટલ નોંધણી (લિંક બાકી)' : 'New Portal Signup (unlinked)'}</span>
+                </div>
+                <div className="inline-flex items-center rounded-lg bg-white p-0.5 border border-[#CBD5E1]">
+                  {(
+                    [
+                      ['all', lang === 'gu' ? 'બધા' : 'All Sources'],
+                      ['dir', 'DIR'],
+                      ['reg', 'REG'],
+                    ] as const
+                  ).map(([val, lbl]) => (
+                    <button
+                      key={val}
+                      type="button"
+                      onClick={() => setSourceFilter(val)}
+                      className={`px-2.5 py-1 rounded-md text-[11px] font-semibold cursor-pointer transition-colors ${
+                        sourceFilter === val
+                          ? 'bg-[#263B8C] text-white'
+                          : 'text-[#475569] hover:text-[#334155]'
+                      }`}
+                    >
+                      {lbl}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
               {regError && (
                 <p className="text-xs text-[#92400E] bg-[#FEF3C7]/60 border border-[#C28E36]/40 rounded-lg px-3.5 py-2.5">
                   {regError}
@@ -1030,7 +1165,22 @@ export function AdminDashboardPage() {
                       {filteredRegistrations.map((r) => (
                         <tr key={r.member_id} className="hover:bg-[#F8FAFC] align-top">
                           <td className="py-2.5 px-3">
-                            <p className="font-semibold text-[#334155]">{r.full_name_en}</p>
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <p className="font-semibold text-[#334155]">{r.full_name_en}</p>
+                              {r.member_code.startsWith('DIR-') ? (
+                                <span className="rounded-full bg-[#DBEAFE] text-[#263B8C] px-1.5 py-0.5 text-[10px] font-semibold">
+                                  DIR
+                                </span>
+                              ) : r.family_code.startsWith('DIR-') ? (
+                                <span className="rounded-full bg-[#DBEAFE] text-[#263B8C] px-1.5 py-0.5 text-[10px] font-semibold">
+                                  REG → DIR
+                                </span>
+                              ) : (
+                                <span className="rounded-full bg-[#FEF3C7] text-[#92400E] px-1.5 py-0.5 text-[10px] font-semibold">
+                                  REG
+                                </span>
+                              )}
+                            </div>
                             <p className="text-[11px] text-[#64748B]">
                               {r.member_code}
                               {r.family_code ? ` · ${r.family_code}` : ''}
@@ -1072,6 +1222,17 @@ export function AdminDashboardPage() {
                           </td>
                           <td className="py-2.5 px-3 text-right whitespace-nowrap">
                             <div className="inline-flex flex-wrap justify-end gap-1.5">
+                              {!r.member_code.startsWith('DIR-') && !r.family_code.startsWith('DIR-') && (
+                                <Button
+                                  size="sm"
+                                  variant="outline"
+                                  onClick={() => openLinkModal(r)}
+                                  title={lang === 'gu' ? 'એક્સેલ DIR સભ્ય સાથે જોડો' : 'Match & link with Excel Directory (DIR-*)'}
+                                >
+                                  <Link2 className="h-3.5 w-3.5" />
+                                  {lang === 'gu' ? 'DIR જોડો' : 'Link DIR'}
+                                </Button>
+                              )}
                               {r.status !== 'verified' && (
                                 <Button
                                   size="sm"
@@ -1520,6 +1681,141 @@ export function AdminDashboardPage() {
           </Card>
         </div>
       )}
+      {/* Match & Link REG-* Registration to Existing DIR-* Excel Record */}
+      <Modal
+        open={Boolean(linkModalReg)}
+        onClose={() => setLinkModalReg(null)}
+        title={
+          lang === 'gu'
+            ? 'એક્સેલ ડિરેક્ટરી (DIR) સાથે જોડો'
+            : 'Link Registration to Excel Directory (DIR)'
+        }
+      >
+        {linkModalReg && (
+          <div className="space-y-4">
+            <div className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-3 text-xs space-y-1">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-semibold text-[#334155]">{linkModalReg.full_name_en}</span>
+                <span className="rounded-full bg-[#FEF3C7] text-[#92400E] px-2 py-0.5 text-[10px] font-semibold">
+                  {linkModalReg.member_code}
+                </span>
+              </div>
+              <p className="text-[#475569] font-mono text-[11px]">{linkModalReg.email || '—'}</p>
+              <p className="text-[#64748B]">
+                {[linkModalReg.mobile_number, linkModalReg.native_village, linkModalReg.current_city]
+                  .filter(Boolean)
+                  .join(' · ') || 'No phone/city provided yet'}
+              </p>
+            </div>
+
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                void loadDirectoryMatches(linkModalReg.member_id, dirSearch);
+              }}
+              className="flex items-center gap-2"
+            >
+              <div className="relative flex-1">
+                <Search className="h-3.5 w-3.5 text-[#475569] absolute left-2.5 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  value={dirSearch}
+                  onChange={(e) => setDirSearch(e.target.value)}
+                  placeholder={lang === 'gu' ? 'નામ, DIR-M/F ID, મોબાઇલ, શહેર...' : 'Search DIR name, ID, mobile, city...'}
+                  className="w-full pl-8 pr-3 py-2 rounded-lg border border-[#CBD5E1] text-xs outline-none focus:border-[#263B8C]"
+                />
+              </div>
+              <Button type="submit" size="sm" variant="outline" disabled={dirMatchLoading}>
+                {lang === 'gu' ? 'શોધો' : 'Search'}
+              </Button>
+            </form>
+
+            {dirMatchError && (
+              <p className="text-xs text-[#92400E] bg-[#FEF3C7]/60 border border-[#C28E36]/40 rounded-lg px-3 py-2">
+                {dirMatchError}
+              </p>
+            )}
+
+            <div className="space-y-2 max-h-72 overflow-y-auto">
+              {dirMatchLoading ? (
+                <p className="text-xs text-[#475569] py-4 text-center">
+                  {lang === 'gu' ? 'DIR રેકોર્ડ શોધાઈ રહ્યા છે...' : 'Searching directory records...'}
+                </p>
+              ) : dirMatches.length === 0 ? (
+                <p className="text-xs text-[#475569] py-4 text-center">
+                  {lang === 'gu'
+                    ? 'કોઈ મેળ ખાતો DIR રેકોર્ડ મળ્યો નથી. ઉપરથી જાતે શોધો અથવા સામાન્ય Approve વાપરો.'
+                    : 'No automatic DIR matches found. Try manual search above, or use regular Approve for a new household.'}
+                </p>
+              ) : (
+                dirMatches.map((c) => (
+                  <div
+                    key={c.target_member_id}
+                    className="rounded-xl border border-[#E2E8F0] bg-white p-3 space-y-2"
+                  >
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="font-semibold text-xs text-[#334155]">{c.full_name_en}</span>
+                          <span className="rounded-full bg-[#DBEAFE] text-[#263B8C] px-1.5 py-0.5 text-[10px] font-semibold">
+                            {c.member_code}
+                          </span>
+                          {c.family_code && (
+                            <span className="text-[10px] font-mono text-[#64748B]">{c.family_code}</span>
+                          )}
+                        </div>
+                        <p className="text-[11px] text-[#64748B] mt-0.5">
+                          {[c.mobile_number, c.current_city, c.native_village].filter(Boolean).join(' · ') || '—'}
+                        </p>
+                      </div>
+                      <Badge tone={c.match_score >= 95 ? 'green' : c.match_score >= 85 ? 'gold' : 'neutral'}>
+                        {c.match_reason}
+                      </Badge>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-[#F1F5F9]">
+                      {c.already_linked ? (
+                        <Badge tone="neutral">{lang === 'gu' ? 'પહેલેથી જોડાયેલ' : 'Already Linked'}</Badge>
+                      ) : (
+                        <Button
+                          size="sm"
+                          disabled={linkingTargetId !== null}
+                          onClick={() => void handleLinkToDirectory(c, 'link_member')}
+                        >
+                          {linkingTargetId === `${c.target_member_id}:link_member`
+                            ? '...'
+                            : lang === 'gu'
+                            ? 'આ જ વ્યક્તિ (મર્જ)'
+                            : 'Link Same Person'}
+                        </Button>
+                      )}
+                      {c.family_id && (
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          disabled={linkingTargetId !== null}
+                          onClick={() => void handleLinkToDirectory(c, 'join_family')}
+                        >
+                          {linkingTargetId === `${c.target_member_id}:join_family`
+                            ? '...'
+                            : lang === 'gu'
+                            ? `પરિવાર ${c.family_code} માં જોડો`
+                            : `Join Family ${c.family_code}`}
+                        </Button>
+                      )}
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+            <p className="text-[11px] text-[#64748B]">
+              <strong>{lang === 'gu' ? 'આ જ વ્યક્તિ:' : 'Link Same Person:'}</strong>{' '}
+              {lang === 'gu'
+                ? 'REG રેકોર્ડ દૂર કરી DIR-M સાથે લૉગિન જોડે છે (કોઈ ડુપ્લિકેટ નહીં).'
+                : 'Merges login into the permanent DIR-M record and removes the temporary REG row (zero duplicates).'}
+            </p>
+          </div>
+        )}
+      </Modal>
     </div>
   );
 }

@@ -173,7 +173,9 @@ begin
     'rejected_members', (select count(*) from public.member_profiles where status = 'rejected'),
     'email_unconfirmed_users', (select count(*) from auth.users where email_confirmed_at is null),
     'verified_directory_members', (select count(*) from public.member_profiles where status = 'verified'),
-    'verified_families', (select count(*) from public.families where verification_status = 'verified')
+    'verified_families', (select count(*) from public.families where verification_status = 'verified'),
+    'dir_linked_users', (select count(*) from public.member_profiles where user_id is not null and member_code like 'DIR-%'),
+    'reg_only_users', (select count(*) from public.member_profiles where user_id is not null and member_code like 'REG-%')
   );
 end;
 $$;
@@ -482,5 +484,344 @@ $$;
 
 revoke execute on function public.admin_delete_portal_registration(uuid) from public, anon;
 grant execute on function public.admin_delete_portal_registration(uuid) to authenticated;
+
+-- 8. Admin-only: find matching Excel Directory (DIR-*) records for a REG-* portal registration
+create or replace function public.admin_find_directory_matches(
+  p_member_id uuid,
+  p_search text default null
+)
+returns table (
+  target_member_id uuid,
+  member_code text,
+  family_id uuid,
+  family_code text,
+  full_name_en text,
+  mobile_number text,
+  current_city text,
+  native_village text,
+  already_linked boolean,
+  match_score integer,
+  match_reason text
+)
+language plpgsql
+security definer
+stable
+set search_path = ''
+as $$
+declare
+  v_reg public.member_profiles%rowtype;
+  v_reg_fcode text := '';
+  v_reg_last10 text := '';
+  v_reg_name text := '';
+  v_q text := lower(trim(coalesce(p_search, '')));
+begin
+  if not private.is_admin() then
+    raise exception 'Access denied: admin role required.';
+  end if;
+
+  select * into v_reg from public.member_profiles where id = p_member_id;
+  if not found then
+    return;
+  end if;
+
+  if v_reg.family_id is not null then
+    select upper(trim(f.family_code)) into v_reg_fcode from public.families f where f.id = v_reg.family_id;
+  end if;
+
+  v_reg_last10 := right(regexp_replace(coalesce(v_reg.mobile_number, ''), '\D', '', 'g'), 10);
+  v_reg_name := lower(trim(coalesce(v_reg.full_name_en, '')));
+
+  if v_q <> '' then
+    return query
+    select
+      mp.id,
+      mp.member_code,
+      mp.family_id,
+      coalesce(f.family_code, '') as family_code,
+      mp.full_name_en,
+      coalesce(mp.mobile_number, '') as mobile_number,
+      coalesce(mp.current_city, '') as current_city,
+      coalesce(mp.native_village, '') as native_village,
+      (mp.user_id is not null) as already_linked,
+      case
+        when lower(mp.member_code) = v_q or lower(coalesce(f.family_code, '')) = v_q then 100
+        when length(regexp_replace(v_q, '\D', '', 'g')) >= 6
+             and regexp_replace(coalesce(mp.mobile_number, ''), '\D', '', 'g') like '%' || regexp_replace(v_q, '\D', '', 'g') || '%' then 95
+        when lower(mp.full_name_en) like v_q || '%' then 85
+        else 70
+      end as match_score,
+      'Manual Search'::text as match_reason
+    from public.member_profiles mp
+    left join public.families f on f.id = mp.family_id
+    where mp.member_code like 'DIR-%'
+      and mp.id <> p_member_id
+      and (
+        lower(mp.full_name_en) like '%' || v_q || '%'
+        or lower(mp.member_code) like '%' || v_q || '%'
+        or lower(coalesce(f.family_code, '')) like '%' || v_q || '%'
+        or lower(coalesce(mp.current_city, '')) like '%' || v_q || '%'
+        or (length(regexp_replace(v_q, '\D', '', 'g')) >= 4
+            and regexp_replace(coalesce(mp.mobile_number, ''), '\D', '', 'g') like '%' || regexp_replace(v_q, '\D', '', 'g') || '%')
+      )
+    order by match_score desc, mp.full_name_en asc
+    limit 12;
+    return;
+  end if;
+
+  return query
+  select *
+  from (
+    select
+      mp.id as target_member_id,
+      mp.member_code,
+      mp.family_id,
+      coalesce(f.family_code, '') as family_code,
+      mp.full_name_en,
+      coalesce(mp.mobile_number, '') as mobile_number,
+      coalesce(mp.current_city, '') as current_city,
+      coalesce(mp.native_village, '') as native_village,
+      (mp.user_id is not null) as already_linked,
+      case
+        when v_reg_last10 <> '' and length(v_reg_last10) = 10
+             and right(regexp_replace(coalesce(mp.mobile_number, ''), '\D', '', 'g'), 10) = v_reg_last10
+             and lower(trim(mp.full_name_en)) = v_reg_name then 100
+        when v_reg_last10 <> '' and length(v_reg_last10) = 10
+             and right(regexp_replace(coalesce(mp.mobile_number, ''), '\D', '', 'g'), 10) = v_reg_last10 then 95
+        when v_reg_fcode <> '' and upper(trim(coalesce(f.family_code, ''))) = v_reg_fcode then 90
+        when v_reg_name <> '' and lower(trim(mp.full_name_en)) = v_reg_name then 85
+        when v_reg_name <> '' and length(v_reg_name) >= 4
+             and (lower(mp.full_name_en) like '%' || v_reg_name || '%'
+                  or lower(mp.full_name_en) like '%' || split_part(v_reg_name, ' ', 1) || '%') then 65
+        else 0
+      end as match_score,
+      case
+        when v_reg_last10 <> '' and length(v_reg_last10) = 10
+             and right(regexp_replace(coalesce(mp.mobile_number, ''), '\D', '', 'g'), 10) = v_reg_last10
+             and lower(trim(mp.full_name_en)) = v_reg_name then 'Exact Name + Mobile'
+        when v_reg_last10 <> '' and length(v_reg_last10) = 10
+             and right(regexp_replace(coalesce(mp.mobile_number, ''), '\D', '', 'g'), 10) = v_reg_last10 then 'Same Mobile'
+        when v_reg_fcode <> '' and upper(trim(coalesce(f.family_code, ''))) = v_reg_fcode then 'Same Family ID'
+        when v_reg_name <> '' and lower(trim(mp.full_name_en)) = v_reg_name then 'Exact Name'
+        else 'Similar Name'
+      end as match_reason
+    from public.member_profiles mp
+    left join public.families f on f.id = mp.family_id
+    where mp.member_code like 'DIR-%'
+      and mp.id <> p_member_id
+  ) scored
+  where scored.match_score > 0
+  order by scored.match_score desc, scored.full_name_en asc
+  limit 10;
+end;
+$$;
+
+revoke execute on function public.admin_find_directory_matches(uuid, text) from public, anon;
+grant execute on function public.admin_find_directory_matches(uuid, text) to authenticated;
+
+-- 9. Admin-only: link a REG-* registration into an existing DIR-Mxxxx member OR join a DIR-Fxxxx family
+create or replace function public.admin_link_registration_to_directory(
+  p_reg_member_id uuid,
+  p_target_member_id uuid default null,
+  p_target_family_id uuid default null,
+  p_mode text default 'link_member'
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_actor uuid := (select auth.uid());
+  v_reg public.member_profiles%rowtype;
+  v_target public.member_profiles%rowtype;
+  v_old_fam_id uuid;
+  v_old_fam_code text;
+  v_target_fam_code text;
+  v_user_id uuid;
+  v_actor_role text;
+begin
+  if not private.is_admin() then
+    raise exception 'Access denied: admin role required.';
+  end if;
+
+  if p_mode not in ('link_member', 'join_family') then
+    raise exception 'Invalid mode: expected link_member or join_family.';
+  end if;
+
+  v_actor_role := case
+    when private.has_any_role(array['super_admin']::public.app_role[]) then 'super_admin'
+    when private.has_any_role(array['main_admin']::public.app_role[]) then 'main_admin'
+    else 'committee_admin'
+  end;
+
+  select * into v_reg from public.member_profiles where id = p_reg_member_id;
+  if not found then
+    raise exception 'Registration profile not found.';
+  end if;
+
+  if v_reg.member_code like 'DIR-%' then
+    raise exception 'This record is already linked to a DIR-* directory entry.';
+  end if;
+
+  v_user_id := v_reg.user_id;
+  v_old_fam_id := v_reg.family_id;
+  if v_old_fam_id is not null then
+    select family_code into v_old_fam_code from public.families where id = v_old_fam_id;
+  end if;
+
+  if p_mode = 'link_member' then
+    if p_target_member_id is null then
+      raise exception 'Target DIR member ID is required.';
+    end if;
+
+    select * into v_target from public.member_profiles where id = p_target_member_id;
+    if not found then
+      raise exception 'Target directory member not found.';
+    end if;
+
+    if v_target.user_id is not null and v_target.user_id <> coalesce(v_user_id, '00000000-0000-0000-0000-000000000000'::uuid) then
+      raise exception 'This DIR member (%) is already linked to another login account.', v_target.member_code;
+    end if;
+
+    -- Free unique user_id on the temporary REG-* row before moving it onto DIR-Mxxxx
+    delete from public.family_members where member_id = p_reg_member_id;
+    update public.member_profiles set user_id = null where id = p_reg_member_id;
+    delete from public.member_profiles where id = p_reg_member_id;
+
+    -- Attach login + email + fill only blank fields on the permanent DIR-Mxxxx record
+    update public.member_profiles
+    set user_id = coalesce(v_user_id, user_id),
+        email = coalesce(nullif(trim(v_reg.email), ''), email),
+        dob = coalesce(dob, v_reg.dob),
+        gender = coalesce(gender, v_reg.gender),
+        father_name = coalesce(nullif(trim(father_name), ''), v_reg.father_name),
+        mother_name = coalesce(nullif(trim(mother_name), ''), v_reg.mother_name),
+        native_village = coalesce(nullif(trim(native_village), ''), v_reg.native_village),
+        gotra_id = coalesce(gotra_id, v_reg.gotra_id),
+        mobile_number = coalesce(nullif(trim(mobile_number), ''), v_reg.mobile_number),
+        mobile_hash = coalesce(nullif(trim(mobile_hash), ''), v_reg.mobile_hash),
+        residential_address = coalesce(nullif(trim(residential_address), ''), v_reg.residential_address),
+        status = 'verified',
+        verified_by = v_actor,
+        verified_at = now(),
+        updated_at = now()
+    where id = p_target_member_id;
+
+    -- Clean up empty temporary REG-* family record
+    if v_old_fam_id is not null
+       and coalesce(v_old_fam_code, '') like 'REG-%'
+       and not exists (select 1 from public.member_profiles where family_id = v_old_fam_id) then
+      delete from public.families where id = v_old_fam_id;
+    end if;
+
+    if v_user_id is not null then
+      update auth.users
+      set email_confirmed_at = coalesce(email_confirmed_at, now())
+      where id = v_user_id;
+
+      delete from public.user_role_assignments
+      where user_id = v_user_id and role_code = 'pending_member';
+
+      if not exists (select 1 from public.user_role_assignments where user_id = v_user_id) then
+        insert into public.user_role_assignments (user_id, role_code, assigned_by)
+        values (v_user_id, 'verified_member', v_actor);
+      end if;
+
+      insert into public.notifications (user_id, category, title_en, title_gu, body_en, body_gu, action_url)
+      values (
+        v_user_id,
+        'system',
+        'Directory Profile Linked & Approved',
+        'સમાજ ડિરેક્ટરી પ્રોફાઇલ જોડાઈ ગઈ છે',
+        format('Your account has been linked to your official directory record (%s).', v_target.member_code),
+        format('તમારું ખાતું તમારા અધિકૃત ડિરેક્ટરી રેકોર્ડ (%s) સાથે જોડાઈ ગયું છે.', v_target.member_code),
+        '/directory'
+      );
+    end if;
+
+    insert into public.audit_logs (actor_user_id, actor_role, action, target_table, target_id, summary)
+    values (
+      v_actor,
+      v_actor_role,
+      'MEMBER_LINK_DIR',
+      'member_profiles',
+      p_target_member_id::text,
+      format('Merged %s (%s) into directory record %s (%s)', v_reg.member_code, coalesce(v_reg.email, v_reg.full_name_en), v_target.member_code, v_target.full_name_en)
+    );
+
+    return jsonb_build_object('ok', true, 'mode', 'link_member', 'member_code', v_target.member_code);
+  else
+    -- join_family: keep this person's own profile & attach them to existing DIR-Fxxxx household
+    if p_target_family_id is null then
+      raise exception 'Target DIR family ID is required.';
+    end if;
+
+    select family_code into v_target_fam_code from public.families where id = p_target_family_id;
+    if v_target_fam_code is null then
+      raise exception 'Target family not found.';
+    end if;
+
+    update public.member_profiles
+    set family_id = p_target_family_id,
+        status = 'verified',
+        verified_by = v_actor,
+        verified_at = now(),
+        updated_at = now()
+    where id = p_reg_member_id;
+
+    delete from public.family_members where member_id = p_reg_member_id and family_id <> p_target_family_id;
+    insert into public.family_members (family_id, member_id, relation_to_head_en, is_head, sort_order)
+    values (p_target_family_id, p_reg_member_id, 'Family Member', false, 2)
+    on conflict (family_id, member_id) do nothing;
+
+    if v_old_fam_id is not null
+       and v_old_fam_id <> p_target_family_id
+       and coalesce(v_old_fam_code, '') like 'REG-%'
+       and not exists (select 1 from public.member_profiles where family_id = v_old_fam_id) then
+      delete from public.families where id = v_old_fam_id;
+    end if;
+
+    if v_user_id is not null then
+      update auth.users
+      set email_confirmed_at = coalesce(email_confirmed_at, now())
+      where id = v_user_id;
+
+      delete from public.user_role_assignments
+      where user_id = v_user_id and role_code = 'pending_member';
+
+      if not exists (select 1 from public.user_role_assignments where user_id = v_user_id) then
+        insert into public.user_role_assignments (user_id, role_code, assigned_by)
+        values (v_user_id, 'verified_member', v_actor);
+      end if;
+
+      insert into public.notifications (user_id, category, title_en, title_gu, body_en, body_gu, action_url)
+      values (
+        v_user_id,
+        'family_update',
+        'Joined Existing Family Record',
+        'તમે તમારા પરિવાર સાથે જોડાઈ ગયા છો',
+        format('Your account is verified and linked to family %s.', v_target_fam_code),
+        format('તમારું ખાતું મંજૂર થયું છે અને પરિવાર %s સાથે જોડાયું છે.', v_target_fam_code),
+        '/family'
+      );
+    end if;
+
+    insert into public.audit_logs (actor_user_id, actor_role, action, target_table, target_id, summary)
+    values (
+      v_actor,
+      v_actor_role,
+      'MEMBER_JOIN_DIR_FAMILY',
+      'families',
+      p_target_family_id::text,
+      format('Linked %s (%s) into family %s', v_reg.member_code, coalesce(v_reg.email, v_reg.full_name_en), v_target_fam_code)
+    );
+
+    return jsonb_build_object('ok', true, 'mode', 'join_family', 'family_code', v_target_fam_code);
+  end if;
+end;
+$$;
+
+revoke execute on function public.admin_link_registration_to_directory(uuid, uuid, uuid, text) from public, anon;
+grant execute on function public.admin_link_registration_to_directory(uuid, uuid, uuid, text) to authenticated;
 
 notify pgrst, 'reload schema';
