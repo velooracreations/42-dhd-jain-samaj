@@ -62,6 +62,10 @@ interface AppContextValue {
     gotra: string;
     familyCode: string;
     address: string;
+    areaName?: string;
+    stateName?: string;
+    pincode?: string;
+    countryName?: string;
     dpdpConsent: boolean;
     isMinor: boolean;
     guardianConsent: boolean;
@@ -581,6 +585,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       blood_group: 'unknown',
       native_village: data.nativeVillage,
       current_city: data.currentCity,
+      sub_area: data.areaName?.trim() || undefined,
+      current_state:
+        data.stateName?.trim()
+          ? data.countryName && data.countryName.toLowerCase() !== 'india'
+            ? `${data.stateName.trim()}, ${data.countryName.trim()}`
+            : data.stateName.trim()
+          : undefined,
+      pincode: data.pincode?.trim() || undefined,
       zone_slug: data.zoneSlug || 'ahmedabad',
       gotra: data.gotra || 'Uttareshwar',
       mobile_number: data.mobile,

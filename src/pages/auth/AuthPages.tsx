@@ -4,7 +4,24 @@ import { CheckCircle2, KeyRound, MailCheck, Lock, AlertTriangle } from 'lucide-r
 import { useApp } from '@/context/AppContext';
 import { supabase } from '@/lib/supabase';
 import { GOTRA_LIST, OFFICIAL_ZONES } from '@/lib/verifiedData';
-import { Badge, Button, Card, Input, Select, Textarea } from '@/components/ui/Primitives';
+import { Badge, Button, Card, Input, Select } from '@/components/ui/Primitives';
+
+const INDIA_STATES = [
+  'Gujarat',
+  'Maharashtra',
+  'Rajasthan',
+  'Madhya Pradesh',
+  'Karnataka',
+  'Delhi',
+  'Tamil Nadu',
+  'Telangana',
+  'Uttar Pradesh',
+  'West Bengal',
+  'Goa',
+  'Other',
+];
+
+const COUNTRIES = ['India', 'USA', 'Canada', 'Australia', 'UK', 'UAE', 'Kenya', 'Other'];
 
 const EMPTY_REGISTER_FORM = {
   fullName: '',
@@ -21,10 +38,33 @@ const EMPTY_REGISTER_FORM = {
   zoneSlug: 'ahmedabad',
   gotra: 'Uttareshwar',
   familyCode: '',
-  address: '',
+  houseNo: '',
+  societyName: '',
+  landmark: '',
+  areaName: '',
+  stateName: 'Gujarat',
+  pincode: '',
+  countryName: 'India',
   dpdpConsent: false,
   guardianConsent: false,
 };
+
+function formatUniformAddress(f: typeof EMPTY_REGISTER_FORM): string {
+  const street = [f.houseNo, f.societyName, f.landmark]
+    .map((v) => v.trim())
+    .filter(Boolean)
+    .join(', ');
+  const cityState = [f.areaName.trim(), f.currentCity.trim(), f.stateName.trim()]
+    .filter(Boolean)
+    .join(', ');
+  const tail = f.pincode.trim()
+    ? `${cityState ? `${cityState} - ` : ''}${f.pincode.trim()}`
+    : cityState;
+  const country = f.countryName.trim() && f.countryName.trim().toLowerCase() !== 'india'
+    ? f.countryName.trim()
+    : '';
+  return [street, tail, country].filter(Boolean).join(', ');
+}
 
 function calculateAgeFromDob(dob: string): number | null {
   if (!dob) return null;
@@ -296,6 +336,7 @@ export function RegisterPage() {
   const [form, setForm] = useState(EMPTY_REGISTER_FORM);
   const calculatedAge = calculateAgeFromDob(form.dob);
   const isMinorDetected = calculatedAge !== null && calculatedAge < 18;
+  const combinedAddress = formatUniformAddress(form);
 
   const handleGoogleSignUp = async () => {
     setError('');
@@ -390,6 +431,14 @@ export function RegisterPage() {
       );
       return;
     }
+    if (form.countryName === 'India' && !/^\d{6}$/.test(form.pincode.trim())) {
+      setError(
+        isGu
+          ? 'ભારત માટે કૃપા કરીને સાચો 6 અંકનો પિનકોડ દાખલ કરો.'
+          : 'Please enter a valid 6-digit Indian pincode.'
+      );
+      return;
+    }
 
     setLoading(true);
     const dupCheck = await checkDuplicateRecord();
@@ -433,6 +482,11 @@ export function RegisterPage() {
 
     registerMember({
       ...form,
+      address: combinedAddress,
+      areaName: form.areaName.trim(),
+      stateName: form.stateName.trim(),
+      pincode: form.pincode.trim(),
+      countryName: form.countryName.trim(),
       familyCode: familyMode === 'existing' ? form.familyCode.trim().toUpperCase() : '',
       isMinor: isMinorDetected,
     });
@@ -593,33 +647,131 @@ export function RegisterPage() {
             )}
           </Card>
 
-          <Card className="p-4 sm:p-5 space-y-3.5">
+          <Card className="p-4 sm:p-5 space-y-4">
             <h2 className="text-xs font-semibold uppercase tracking-[0.1em] text-[#263B8C] border-b border-[#E2E8F0] pb-2">
-              {isGu ? '૨. પરિવાર, વતન અને સરનામું' : '2. Family, Native & Address Details'}
+              {isGu ? '૨. પરિવાર, વતન અને સમાન સરનામું' : '2. Family, Native & Structured Address'}
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3.5">
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
               <Input label={isGu ? 'પિતાનું નામ' : "Father's Name"} value={form.fatherName} onChange={(e) => setForm({ ...form, fatherName: e.target.value })} required />
               <Input label={isGu ? 'માતાનું નામ' : "Mother's Name"} value={form.motherName} onChange={(e) => setForm({ ...form, motherName: e.target.value })} required />
               <Input label={isGu ? 'મૂળ વતન' : 'Native Village'} value={form.nativeVillage} onChange={(e) => setForm({ ...form, nativeVillage: e.target.value })} required />
-              <Input label={isGu ? 'હાલનું શહેર' : 'Current City'} value={form.currentCity} onChange={(e) => setForm({ ...form, currentCity: e.target.value })} required />
-              <Select label={isGu ? 'વિસ્તાર ઝોન' : 'Zone'} value={form.zoneSlug} onChange={(e) => setForm({ ...form, zoneSlug: e.target.value })}>
-                {OFFICIAL_ZONES.map((z) => (
-                  <option key={z.slug} value={z.slug}>{isGu ? z.name_gu : z.name_en}</option>
-                ))}
-              </Select>
               <Select label={isGu ? 'ગોત્ર' : 'Gotra'} value={form.gotra} onChange={(e) => setForm({ ...form, gotra: e.target.value })}>
                 {GOTRA_LIST.map((g) => (
                   <option key={g.en} value={g.en}>{isGu ? g.gu : g.en}</option>
                 ))}
               </Select>
             </div>
-            <Textarea
-              rows={2}
-              label={isGu ? 'રહેઠાણ સરનામું' : 'Residential Address'}
-              value={form.address}
-              onChange={(e) => setForm({ ...form, address: e.target.value })}
-              required
-            />
+
+            <div className="pt-2 border-t border-[#E2E8F0] space-y-3.5">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#475569]">
+                {isGu ? 'રહેઠાણ સરનામું (સમાન ફોર્મેટ)' : 'Residential Address (Uniform Format)'}
+              </p>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3.5">
+                <Input
+                  label={isGu ? 'ફ્લેટ / મકાન / બંગલા નં.' : 'Flat / House / Bungalow No.'}
+                  placeholder="e.g. B/302"
+                  value={form.houseNo}
+                  onChange={(e) => setForm({ ...form, houseNo: e.target.value })}
+                  required
+                />
+                <Input
+                  label={isGu ? 'બિલ્ડિંગ / સોસાયટીનું નામ' : 'Building / Society Name'}
+                  placeholder="e.g. Siddharth Apartment"
+                  value={form.societyName}
+                  onChange={(e) => setForm({ ...form, societyName: e.target.value })}
+                  required
+                />
+                <Input
+                  label={isGu ? 'રોડ / લેન્ડમાર્ક (મરજિયાત)' : 'Road / Landmark (optional)'}
+                  placeholder="e.g. Nr. Anjali Cross Road"
+                  value={form.landmark}
+                  onChange={(e) => setForm({ ...form, landmark: e.target.value })}
+                />
+                <Input
+                  label={isGu ? 'વિસ્તાર / એરિયા' : 'Area / Locality'}
+                  placeholder="e.g. Paldi / Vasna / Malad (E)"
+                  value={form.areaName}
+                  onChange={(e) => setForm({ ...form, areaName: e.target.value })}
+                  required
+                />
+                <Input
+                  label={isGu ? 'શહેર' : 'City'}
+                  placeholder="e.g. Ahmedabad"
+                  value={form.currentCity}
+                  onChange={(e) => setForm({ ...form, currentCity: e.target.value })}
+                  required
+                />
+                <Select label={isGu ? 'વિસ્તાર ઝોન' : 'Zone'} value={form.zoneSlug} onChange={(e) => setForm({ ...form, zoneSlug: e.target.value })}>
+                  {OFFICIAL_ZONES.map((z) => (
+                    <option key={z.slug} value={z.slug}>{isGu ? z.name_gu : z.name_en}</option>
+                  ))}
+                </Select>
+                <Select
+                  label={isGu ? 'દેશ' : 'Country'}
+                  value={form.countryName}
+                  onChange={(e) => {
+                    const nextCountry = e.target.value;
+                    setForm({
+                      ...form,
+                      countryName: nextCountry,
+                      stateName: nextCountry === 'India' ? 'Gujarat' : '',
+                      pincode: '',
+                    });
+                  }}
+                >
+                  {COUNTRIES.map((c) => (
+                    <option key={c} value={c}>{c}</option>
+                  ))}
+                </Select>
+                {form.countryName === 'India' ? (
+                  <Select
+                    label={isGu ? 'રાજ્ય' : 'State'}
+                    value={form.stateName}
+                    onChange={(e) => setForm({ ...form, stateName: e.target.value })}
+                  >
+                    {INDIA_STATES.map((st) => (
+                      <option key={st} value={st}>{st}</option>
+                    ))}
+                  </Select>
+                ) : (
+                  <Input
+                    label={isGu ? 'રાજ્ય / પ્રાંત' : 'State / Province'}
+                    placeholder="e.g. Ontario / California"
+                    value={form.stateName}
+                    onChange={(e) => setForm({ ...form, stateName: e.target.value })}
+                    required
+                  />
+                )}
+                <Input
+                  label={form.countryName === 'India' ? (isGu ? 'પિનકોડ (૬ અંક)' : 'Pincode (6 digits)') : (isGu ? 'પોસ્ટલ કોડ' : 'Postal / ZIP Code')}
+                  placeholder={form.countryName === 'India' ? 'e.g. 380007' : 'e.g. L6R3N2 / 95054'}
+                  maxLength={form.countryName === 'India' ? 6 : 12}
+                  inputMode={form.countryName === 'India' ? 'numeric' : 'text'}
+                  value={form.pincode}
+                  onChange={(e) =>
+                    setForm({
+                      ...form,
+                      pincode:
+                        form.countryName === 'India'
+                          ? e.target.value.replace(/\D+/g, '').slice(0, 6)
+                          : e.target.value.toUpperCase(),
+                    })
+                  }
+                  required
+                />
+              </div>
+
+              {combinedAddress && (
+                <div className="rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] px-3 py-2 text-xs text-[#475569]">
+                  <span className="font-semibold text-[#334155]">
+                    {isGu ? 'ફોર્મેટ થયેલ સરનામું: ' : 'Formatted Address Preview: '}
+                  </span>
+                  <span>{combinedAddress}</span>
+                </div>
+              )}
+            </div>
           </Card>
         </div>
 
