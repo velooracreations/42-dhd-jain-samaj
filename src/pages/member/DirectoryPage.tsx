@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Search, Users, Lock, LayoutGrid, Table2, MapPin, Phone } from 'lucide-react';
+import { Search, Users, Lock, LayoutGrid, Table2, MapPin, Phone, Trash2, AlertTriangle } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import { GOTRA_LIST, OFFICIAL_ZONES } from '@/lib/verifiedData';
 import { maskPhone } from '@/lib/utils';
@@ -7,7 +7,7 @@ import type { MemberProfile } from '@/lib/types';
 import { Badge, Button, Card, EmptyState, Modal, SectionHeading } from '@/components/ui/Primitives';
 
 export function DirectoryPage() {
-  const { lang, state } = useApp();
+  const { lang, state, deleteMember } = useApp();
   const isGu = lang === 'gu';
   const [query, setQuery] = useState('');
   const [zone, setZone] = useState('all');
@@ -15,9 +15,36 @@ export function DirectoryPage() {
   const [blood, setBlood] = useState('all');
   const [viewMode, setViewMode] = useState<'table' | 'cards'>('table');
   const [selected, setSelected] = useState<MemberProfile | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<MemberProfile | null>(null);
+  const [deleteEmptyFamily, setDeleteEmptyFamily] = useState(true);
+  const [deleting, setDeleting] = useState(false);
   const [visibleCount, setVisibleCount] = useState(50);
 
   const isAdmin = ['super_admin', 'main_admin', 'committee_admin'].includes(state.session?.role || '');
+  const canDelete = ['super_admin', 'main_admin'].includes(state.session?.role || '');
+
+  const isLastMemberInFamily = (m: MemberProfile | null) =>
+    Boolean(
+      m &&
+        m.family_id &&
+        state.members.filter((x) => x.family_id === m.family_id && x.id !== m.id).length === 0
+    );
+
+  const openDeleteConfirm = (m: MemberProfile) => {
+    setDeleteEmptyFamily(isLastMemberInFamily(m));
+    setDeleteTarget(m);
+  };
+
+  const confirmDelete = async () => {
+    if (!deleteTarget) return;
+    setDeleting(true);
+    const res = await deleteMember(deleteTarget.id, deleteEmptyFamily);
+    setDeleting(false);
+    if (res.ok) {
+      if (selected?.id === deleteTarget.id) setSelected(null);
+      setDeleteTarget(null);
+    }
+  };
 
   const zoneLabel = useMemo(() => {
     const map = new Map<string, string>();
@@ -174,6 +201,9 @@ export function DirectoryPage() {
                     <th className="py-3 px-3.5 font-semibold whitespace-nowrap">{isGu ? 'શહેર / રાજ્ય' : 'City / State'}</th>
                     <th className="py-3 px-3.5 font-semibold whitespace-nowrap">{isGu ? 'પિનકોડ' : 'Pincode'}</th>
                     <th className="py-3 px-3.5 font-semibold whitespace-nowrap">{isGu ? 'ઝોન' : 'Zone'}</th>
+                    {canDelete && (
+                      <th className="py-3 px-3.5 font-semibold whitespace-nowrap text-right">{isGu ? 'ક્રિયા' : 'Action'}</th>
+                    )}
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#E2E8F0]">
@@ -206,6 +236,22 @@ export function DirectoryPage() {
                       <td className="py-2.5 px-3.5 whitespace-nowrap">
                         <Badge tone="neutral">{zoneLabel(m.zone_slug)}</Badge>
                       </td>
+                      {canDelete && (
+                        <td className="py-2.5 px-3.5 whitespace-nowrap text-right">
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              openDeleteConfirm(m);
+                            }}
+                            aria-label={isGu ? `${m.full_name_en} ડિલીટ કરો` : `Delete ${m.full_name_en}`}
+                            title={isGu ? 'સભ્ય ડિલીટ કરો' : 'Delete member'}
+                            className="inline-flex items-center justify-center rounded-md p-1.5 text-red-700 hover:bg-red-50 transition-colors cursor-pointer"
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </button>
+                        </td>
+                      )}
                     </tr>
                   ))}
                 </tbody>
@@ -260,9 +306,23 @@ export function DirectoryPage() {
                     </p>
                   </div>
                 </div>
-                <Button size="sm" variant="outline" className="mt-4 w-full" onClick={() => setSelected(m)}>
-                  {isGu ? 'સંપૂર્ણ વિગત જુઓ' : 'View Full Details'}
-                </Button>
+                <div className="mt-4 flex items-center gap-2">
+                  <Button size="sm" variant="outline" className="flex-1" onClick={() => setSelected(m)}>
+                    {isGu ? 'સંપૂર્ણ વિગત જુઓ' : 'View Full Details'}
+                  </Button>
+                  {canDelete && (
+                    <Button
+                      size="sm"
+                      variant="danger"
+                      className="px-2.5"
+                      onClick={() => openDeleteConfirm(m)}
+                      aria-label={isGu ? `${m.full_name_en} ડિલીટ કરો` : `Delete ${m.full_name_en}`}
+                      title={isGu ? 'સભ્ય ડિલીટ કરો' : 'Delete member'}
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </Button>
+                  )}
+                </div>
               </Card>
             ))}
           </div>
@@ -343,6 +403,71 @@ export function DirectoryPage() {
                 )}
               </div>
             )}
+
+            {canDelete && (
+              <div className="pt-3 border-t border-[#E2E8F0] flex justify-end">
+                <Button size="sm" variant="danger" onClick={() => openDeleteConfirm(selected)}>
+                  <Trash2 className="h-4 w-4" /> {isGu ? 'આ સભ્ય ડિલીટ કરો' : 'Delete Member'}
+                </Button>
+              </div>
+            )}
+          </div>
+        )}
+      </Modal>
+
+      <Modal
+        open={!!deleteTarget}
+        onClose={() => !deleting && setDeleteTarget(null)}
+        title={isGu ? 'સભ્ય ડિલીટ કરવાની પુષ્ટિ' : 'Confirm Delete Member'}
+      >
+        {deleteTarget && (
+          <div className="space-y-4 text-sm text-[#334155]">
+            <div className="flex items-start gap-3 rounded-xl bg-red-50 border border-red-200 p-3.5 text-red-900">
+              <AlertTriangle className="h-5 w-5 shrink-0 mt-0.5 text-red-700" />
+              <div className="space-y-1 text-xs sm:text-sm">
+                <p className="font-semibold">
+                  {isGu
+                    ? 'આ ક્રિયા પાછી ખેંચી શકાતી નથી.'
+                    : 'This action permanently deletes the record from Supabase.'}
+                </p>
+                <p>
+                  <strong>{isGu ? 'નામ' : 'Name'}:</strong>{' '}
+                  {isGu && deleteTarget.full_name_gu ? deleteTarget.full_name_gu : deleteTarget.full_name_en}
+                </p>
+                <p className="font-mono text-xs">
+                  {deleteTarget.member_code}
+                  {deleteTarget.family_code ? ` · ${deleteTarget.family_code}` : ''}
+                </p>
+              </div>
+            </div>
+
+            {isLastMemberInFamily(deleteTarget) && deleteTarget.family_code && (
+              <label className="flex items-start gap-2.5 text-xs text-[#334155] cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={deleteEmptyFamily}
+                  onChange={(e) => setDeleteEmptyFamily(e.target.checked)}
+                  className="mt-0.5 h-4 w-4 accent-red-700"
+                />
+                <span>
+                  {isGu
+                    ? `ખાલી પડેલ પરિવાર રેકોર્ડ (${deleteTarget.family_code}) પણ ડિલીટ કરો.`
+                    : `Also remove empty household record (${deleteTarget.family_code}) so live family counts stay accurate.`}
+                </span>
+              </label>
+            )}
+
+            <div className="flex justify-end gap-2.5 pt-2">
+              <Button variant="outline" size="sm" onClick={() => setDeleteTarget(null)} disabled={deleting}>
+                {isGu ? 'રદ કરો' : 'Cancel'}
+              </Button>
+              <Button variant="danger" size="sm" onClick={confirmDelete} disabled={deleting}>
+                <Trash2 className="h-4 w-4" />
+                {deleting
+                  ? isGu ? 'ડિલીટ થઈ રહ્યું છે...' : 'Deleting...'
+                  : isGu ? 'હા, ડિલીટ કરો' : 'Yes, Delete'}
+              </Button>
+            </div>
           </div>
         )}
       </Modal>

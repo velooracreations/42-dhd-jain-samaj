@@ -74,6 +74,7 @@ interface AppContextValue {
   loadSandboxPreviewData: () => void;
   clearSandboxPreviewData: () => void;
   updateMemberStatus: (id: string, status: MemberProfile['status']) => void;
+  deleteMember: (id: string, deleteEmptyFamily?: boolean) => Promise<{ ok: boolean; message: string }>;
   approveRelationship: (id: string) => void;
   addRelationship: (personA: string, personB: string, relation: 'parent_child' | 'spouse' | 'adoptive_parent' | 'guardian', marriageDate?: string) => void;
   submitInvitation: (inv: Omit<Invitation, 'id' | 'status' | 'created_at' | 'rsvps' | 'submitted_by'>) => void;
@@ -668,6 +669,64 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     notify(`Member status updated to ${status}.`);
   };
 
+  const deleteMember: AppContextValue['deleteMember'] = async (id, deleteEmptyFamily = true) => {
+    const role = state.session?.role;
+    if (!role || !['super_admin', 'main_admin'].includes(role)) {
+      const msg =
+        lang === 'gu'
+          ? 'ફક્ત સુપર એડમિન અથવા મુખ્ય એડમિન જ સભ્યને ડિલીટ કરી શકે છે.'
+          : 'Only Super Admin or Main Admin can delete member records.';
+      notify(msg, 'error');
+      return { ok: false, message: msg };
+    }
+
+    const target = state.members.find((m) => m.id === id);
+    if (!target) {
+      return { ok: false, message: 'Member record not found.' };
+    }
+
+    const remainingInFamily = state.members.filter(
+      (m) => m.family_id === target.family_id && m.id !== id
+    );
+    const shouldDeleteFamily = Boolean(deleteEmptyFamily && target.family_id && remainingInFamily.length === 0);
+
+    if (supabase && state.session && !state.session.is_sandbox && state.dbStatus === 'live') {
+      const { error: memErr } = await supabase.from('member_profiles').delete().eq('id', id);
+      if (memErr) {
+        console.error('Supabase member delete error:', memErr);
+        notify(memErr.message || 'Unable to delete member record.', 'error');
+        return { ok: false, message: memErr.message || 'Delete failed.' };
+      }
+
+      if (shouldDeleteFamily) {
+        const { error: famErr } = await supabase.from('families').delete().eq('id', target.family_id);
+        if (famErr) {
+          console.error('Supabase empty family delete error:', famErr);
+        }
+      }
+    }
+
+    setState((prev) => ({
+      ...prev,
+      members: prev.members.filter((m) => m.id !== id),
+      families: shouldDeleteFamily ? prev.families.filter((f) => f.id !== target.family_id) : prev.families,
+      relationships: prev.relationships.filter((r) => r.person_a_id !== id && r.person_b_id !== id),
+      auditLogs: pushAudit(
+        prev,
+        'MEMBER_DELETE',
+        target.member_code,
+        `Deleted member ${target.full_name_en}${shouldDeleteFamily ? ` and empty family ${target.family_code}` : ''}`
+      ),
+    }));
+
+    const okMsg =
+      lang === 'gu'
+        ? `${target.full_name_gu || target.full_name_en} સફળતાપૂર્વક ડિલીટ થયા.`
+        : `Deleted ${target.full_name_en}${shouldDeleteFamily ? ` and family ${target.family_code}` : ''}.`;
+    notify(okMsg, 'info');
+    return { ok: true, message: okMsg };
+  };
+
   const approveRelationship = (id: string) => {
     setState((prev) => ({
       ...prev,
@@ -1171,6 +1230,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         loadSandboxPreviewData,
         clearSandboxPreviewData,
         updateMemberStatus,
+        deleteMember,
         approveRelationship,
         addRelationship,
         submitInvitation,
