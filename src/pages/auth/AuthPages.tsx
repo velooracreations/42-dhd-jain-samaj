@@ -39,14 +39,36 @@ function calculateAgeFromDob(dob: string): number | null {
   return age >= 0 ? age : null;
 }
 
+function GoogleIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" aria-hidden="true">
+      <path fill="#4285F4" d="M23.49 12.27c0-.81-.07-1.6-.21-2.36H12v4.47h6.44a5.51 5.51 0 0 1-2.39 3.62v3h3.87c2.26-2.08 3.57-5.15 3.57-8.73Z" />
+      <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.91l-3.87-3c-1.07.72-2.44 1.15-4.06 1.15-3.12 0-5.77-2.11-6.71-4.95H1.29v3.11A12 12 0 0 0 12 24Z" />
+      <path fill="#FBBC05" d="M5.29 14.29A7.2 7.2 0 0 1 4.91 12c0-.8.14-1.57.38-2.29V6.6H1.29A12 12 0 0 0 0 12c0 1.94.46 3.77 1.29 5.4l4-3.11Z" />
+      <path fill="#EA4335" d="M12 4.76c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.6l4 3.11c.94-2.84 3.59-4.95 6.71-4.95Z" />
+    </svg>
+  );
+}
+
 export function LoginPage() {
-  const { lang, state, loginWithSupabase } = useApp();
+  const { lang, state, loginWithSupabase, loginWithGoogle } = useApp();
   const isGu = lang === 'gu';
   const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [googleLoading, setGoogleLoading] = useState(false);
+
+  const handleGoogleLogin = async () => {
+    setError('');
+    setGoogleLoading(true);
+    const res = await loginWithGoogle();
+    if (!res.ok) {
+      setGoogleLoading(false);
+      setError(res.message);
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -94,6 +116,28 @@ export function LoginPage() {
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
+          <button
+            type="button"
+            onClick={handleGoogleLogin}
+            disabled={googleLoading || loading}
+            className="w-full min-h-[44px] inline-flex items-center justify-center gap-2.5 rounded-lg border border-[#CBD5E1] bg-white hover:bg-[#F8FAFC] px-4 py-2.5 text-sm font-semibold text-[#334155] shadow-sm transition-colors cursor-pointer disabled:opacity-60"
+          >
+            <GoogleIcon />
+            <span>
+              {googleLoading
+                ? isGu ? 'Google સાથે જોડાઈ રહ્યું છે...' : 'Connecting to Google...'
+                : isGu ? 'Google / Gmail થી લૉગિન કરો' : 'Continue with Google'}
+            </span>
+          </button>
+
+          <div className="relative flex items-center py-0.5">
+            <div className="flex-grow border-t border-[#E2E8F0]" />
+            <span className="shrink-0 mx-3 text-[11px] uppercase tracking-wider text-[#64748B]">
+              {isGu ? 'અથવા ઈમેઈલથી' : 'or with email'}
+            </span>
+            <div className="flex-grow border-t border-[#E2E8F0]" />
+          </div>
+
           <Input
             label={isGu ? 'ઈમેઈલ સરનામું' : 'Email Address'}
             type="email"
@@ -234,7 +278,7 @@ export function VerifyPage() {
 }
 
 export function RegisterPage() {
-  const { lang, registerMember, registerWithSupabase } = useApp();
+  const { lang, registerMember, registerWithSupabase, loginWithGoogle } = useApp();
   const isGu = lang === 'gu';
   const [submitted, setSubmitted] = useState(false);
   const [confirmMessage, setConfirmMessage] = useState('');
@@ -242,9 +286,20 @@ export function RegisterPage() {
   const [dupWarning, setDupWarning] = useState('');
   const [familyMode, setFamilyMode] = useState<'new' | 'existing'>('new');
   const [loading, setLoading] = useState(false);
+  const [googleLoading, setGoogleLoading] = useState(false);
   const [form, setForm] = useState(EMPTY_REGISTER_FORM);
   const calculatedAge = calculateAgeFromDob(form.dob);
   const isMinorDetected = calculatedAge !== null && calculatedAge < 18;
+
+  const handleGoogleSignUp = async () => {
+    setError('');
+    setGoogleLoading(true);
+    const res = await loginWithGoogle();
+    if (!res.ok) {
+      setGoogleLoading(false);
+      setError(res.message);
+    }
+  };
 
   const checkDuplicateRecord = async () => {
     if (!supabase) return null;
@@ -437,6 +492,27 @@ export function RegisterPage() {
           </Link>
         </p>
       </div>
+
+      <Card className="mb-4 p-3.5 sm:px-5 sm:py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#F8FAFC]">
+        <p className="text-xs text-[#475569]">
+          {isGu
+            ? 'પાસવર્ડ વગર ઝડપથી ખાતું બનાવવા અથવા લૉગિન કરવા તમારા Gmail / Google એકાઉન્ટનો ઉપયોગ કરો.'
+            : 'Quickest option: sign up or sign in instantly using your Gmail / Google account (no password needed).'}
+        </p>
+        <button
+          type="button"
+          onClick={handleGoogleSignUp}
+          disabled={googleLoading || loading}
+          className="shrink-0 min-h-[40px] inline-flex items-center justify-center gap-2 rounded-lg border border-[#CBD5E1] bg-white hover:bg-[#F8FAFC] px-4 py-2 text-xs sm:text-sm font-semibold text-[#334155] shadow-sm transition-colors cursor-pointer disabled:opacity-60"
+        >
+          <GoogleIcon />
+          <span>
+            {googleLoading
+              ? isGu ? 'Google સાથે જોડાઈ રહ્યું છે...' : 'Connecting...'
+              : isGu ? 'Google / Gmail થી સાઈન અપ' : 'Sign up with Google'}
+          </span>
+        </button>
+      </Card>
 
       <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
         {/* Main Full-Width Form Columns */}

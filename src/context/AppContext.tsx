@@ -45,6 +45,7 @@ interface AppContextValue {
   notify: (text: string, tone?: ToastMsg['tone']) => void;
   loginSandbox: (role: AppRole, email?: string, fullName?: string) => void;
   loginWithSupabase: (email: string, password: string) => Promise<{ ok: boolean; message: string; role?: AppRole }>;
+  loginWithGoogle: () => Promise<{ ok: boolean; message: string }>;
   registerWithSupabase: (email: string, password: string, fullName: string) => Promise<{ ok: boolean; message: string; needsEmailConfirm?: boolean }>;
   resetPassword: (email: string) => Promise<{ ok: boolean; message: string }>;
   registerMember: (data: {
@@ -502,6 +503,25 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       return { ok: true, message: 'Signed in', role: hydrated.role };
     } catch (e) {
       return { ok: false, message: e instanceof Error ? e.message : 'Login error.' };
+    }
+  };
+
+  const loginWithGoogle = async () => {
+    if (!supabase) return { ok: false, message: 'Authentication service is not configured.' };
+    try {
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+          redirectTo: `${window.location.origin}/dashboard`,
+          queryParams: {
+            prompt: 'select_account',
+          },
+        },
+      });
+      if (error) return { ok: false, message: error.message };
+      return { ok: true, message: 'Redirecting to Google...' };
+    } catch (e) {
+      return { ok: false, message: e instanceof Error ? e.message : 'Google sign-in error.' };
     }
   };
 
@@ -1131,6 +1151,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         notify,
         loginSandbox,
         loginWithSupabase,
+        loginWithGoogle,
         registerWithSupabase,
         resetPassword,
         registerMember,
